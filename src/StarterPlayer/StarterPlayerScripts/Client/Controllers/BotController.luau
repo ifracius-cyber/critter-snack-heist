@@ -2,8 +2,9 @@
 -- BotController (CONTRACTS v2 §8d): remote-free visuals for AI players.
 --  * Overhead tag on every bot model in workspace.RuntimeNpcs: name + "BOT" pill, team-colored; "!" bubble while
 --    the model's AlertUntil (server time) is in the future (townsfolk witness).
---  * Board (ScreenGui "Board", DisplayOrder 6, right side, collapsed by default): real players + bots sorted by
---    Crumbs, team dot, Heat, "BOT" tag. Reads Player attributes and ReplicatedStorage.Bots.<Name> attributes.
+--  * Board (ScreenGui "Board", DisplayOrder 6, right side under the toasts, collapsed by default; Bakery Wood panel_wood
+--    board, dark-brown Fredoka header, team-colored names, no dots/UICorner): real players + bots sorted by
+--    Crumbs, team color, Heat, "BOT" tag. Reads Player attributes and ReplicatedStorage.Bots.<Name> attributes.
 -- Combat/VFX feedback for bots reuses NotifyHit / NotifyEffect / NotifyKO (negative userIds; VfxController maps
 -- them to bot models).
 local Players = game:GetService("Players")
@@ -75,7 +76,7 @@ local function addTag(model: Model)
 	stroke(name, 2)
 	local pill = label(row, "Bot", "BOT", 11, UiTheme.BodyFont)
 	pill.BackgroundTransparency = 0
-	pill.BackgroundColor3 = UiTheme.Colors.Panel
+	pill.BackgroundColor3 = UiTheme.Colors.WoodDark
 	pill.Size = UDim2.fromOffset(30, 15)
 	local corner = Instance.new("UICorner")
 	corner.CornerRadius = UDim.new(0.4, 0)
@@ -110,44 +111,56 @@ end
 ------------------------------------------------------------------ board
 type Row = { name: string, bot: boolean, team: string, crumbs: number, heat: number, me: boolean }
 
-local board: Frame
+local board: ImageLabel
 local rowsFrame: Frame
-local header: TextButton
+local header: TextLabel
 local expanded = false
 
+-- Team colors for text on the light wood board (painted-palette lips, readable at 4.5:1 on cream wood).
+local BOARD_TEAM: { [string]: Color3 } = {
+	Civilian = UiTheme.Colors.WoodLip,
+	Bandit = Color3.fromHex("B0520F"),
+	Ranger = UiTheme.Colors.InfoLip,
+}
+
 local function buildBoard()
-	local gui = Instance.new("ScreenGui")
-	gui.Name = "Board"
-	gui.DisplayOrder = 6
-	gui.ResetOnSpawn = false
-	gui.ScreenInsets = Enum.ScreenInsets.CoreUISafeInsets
-	board = Instance.new("Frame")
-	board.Name = "Panel"
-	board.AnchorPoint = Vector2.new(1, 0)
-	board.Position = UDim2.new(1, -8, 0.3, 0)
-	board.Size = UDim2.fromOffset(210, 30)
-	board.AutomaticSize = Enum.AutomaticSize.Y
-	board.BackgroundColor3 = UiTheme.Colors.PanelDark
-	board.BackgroundTransparency = 0.15
-	board.Parent = gui
-	local corner = Instance.new("UICorner")
-	corner.CornerRadius = UDim.new(0, 10)
-	corner.Parent = board
-	stroke(board, 2)
+	local gui = UiTheme.screenGui("Board", 6)
+	-- Offsets are authored at the 390-pt phone reference and scaled as one unit by a UIScale (no layout tweening).
+	board = UiTheme.Panel({
+		Name = "Panel",
+		AnchorPoint = Vector2.new(1, 0),
+		Position = UDim2.new(1, -8, 0.42, 0),
+		Size = UDim2.fromOffset(190, 0),
+		AutomaticSize = Enum.AutomaticSize.Y,
+		Parent = gui,
+	})
+	local fit: UIScale = Instance.new("UIScale")
+	fit.Parent = board
+	UiTheme.onScale(board, function(kk: number)
+		fit.Scale = math.clamp(kk * 0.75, 0.9, 1.8)
+		board.SliceScale = 0.5
+	end)
+	local pad = Instance.new("UIPadding")
+	pad.PaddingTop = UDim.new(0, 18)
+	pad.PaddingBottom = UDim.new(0, 22)
+	pad.PaddingLeft = UDim.new(0, 16)
+	pad.PaddingRight = UDim.new(0, 16)
+	pad.Parent = board
 	local layout = Instance.new("UIListLayout")
 	layout.SortOrder = Enum.SortOrder.LayoutOrder
 	layout.Parent = board
-	header = Instance.new("TextButton")
-	header.Name = "Header"
-	header.Size = UDim2.new(1, 0, 0, 30)
-	header.BackgroundTransparency = 1
-	header.FontFace = UiTheme.HeaderFont
-	header.TextSize = 16
-	header.TextColor3 = UiTheme.Colors.Text
-	header.Text = "Players"
-	header.LayoutOrder = 0
-	header.Parent = board
-	header.Activated:Connect(function()
+	local headerBtn = Instance.new("TextButton")
+	headerBtn.Name = "Header"
+	headerBtn.Size = UDim2.new(1, 0, 0, 30)
+	headerBtn.BackgroundTransparency = 1
+	headerBtn.Text = ""
+	headerBtn.LayoutOrder = 0
+	headerBtn.Parent = board
+	header = label(headerBtn, "Label", "Players", 14, UiTheme.HeaderFont)
+	header.Size = UDim2.fromScale(1, 1)
+	header.TextColor3 = UiTheme.Colors.Outline
+	UiTheme.attachPress(headerBtn, nil, nil, {})
+	headerBtn.Activated:Connect(function()
 		expanded = not expanded
 		rowsFrame.Visible = expanded
 	end)
@@ -162,12 +175,6 @@ local function buildBoard()
 	local rl = Instance.new("UIListLayout")
 	rl.SortOrder = Enum.SortOrder.LayoutOrder
 	rl.Parent = rowsFrame
-	local pad = Instance.new("UIPadding")
-	pad.PaddingBottom = UDim.new(0, 6)
-	pad.PaddingLeft = UDim.new(0, 8)
-	pad.PaddingRight = UDim.new(0, 8)
-	pad.Parent = rowsFrame
-	gui.Parent = player:WaitForChild("PlayerGui")
 end
 
 local function collect(): { Row }
@@ -206,36 +213,23 @@ local function rowFrame(i: number): Frame
 	local f = Instance.new("Frame")
 	f.Name = "Row_" .. i
 	f.BackgroundTransparency = 1
-	f.Size = UDim2.new(1, 0, 0, 20)
+	f.Size = UDim2.new(1, 0, 0, 18)
 	f.LayoutOrder = i
-	local dot = Instance.new("Frame")
-	dot.Name = "Dot"
-	dot.Size = UDim2.fromOffset(8, 8)
-	dot.Position = UDim2.new(0, 0, 0.5, -4)
-	dot.Parent = f
-	local c = Instance.new("UICorner")
-	c.CornerRadius = UDim.new(1, 0)
-	c.Parent = dot
-	local n = label(f, "Name", "", 13, UiTheme.BodyFont)
+	local n = label(f, "Name", "", 12, UiTheme.BodyFont)
 	n.TextXAlignment = Enum.TextXAlignment.Left
-	n.Position = UDim2.fromOffset(12, 0)
-	n.Size = UDim2.new(1, -86, 1, 0)
+	n.Size = UDim2.new(1, -74, 1, 0)
 	n.TextTruncate = Enum.TextTruncate.AtEnd
-	local tag = label(f, "Bot", "BOT", 10, UiTheme.BodyFont)
-	tag.BackgroundTransparency = 0
-	tag.BackgroundColor3 = UiTheme.Colors.Panel
+	local tag = label(f, "Bot", "BOT", 10, UiTheme.HeaderFont)
+	tag.TextColor3 = UiTheme.Colors.InfoLip
 	tag.AnchorPoint = Vector2.new(1, 0.5)
-	tag.Position = UDim2.new(1, -46, 0.5, 0)
-	tag.Size = UDim2.fromOffset(26, 13)
-	local tc = Instance.new("UICorner")
-	tc.CornerRadius = UDim.new(0.4, 0)
-	tc.Parent = tag
-	local crumbs = label(f, "Crumbs", "", 13, UiTheme.BodyFont)
+	tag.Position = UDim2.new(1, -44, 0.5, 0)
+	tag.Size = UDim2.fromOffset(28, 14)
+	local crumbs = label(f, "Crumbs", "", 12, UiTheme.PriceFont)
 	crumbs.TextXAlignment = Enum.TextXAlignment.Right
 	crumbs.AnchorPoint = Vector2.new(1, 0)
 	crumbs.Position = UDim2.new(1, 0, 0, 0)
-	crumbs.Size = UDim2.new(0, 44, 1, 0)
-	crumbs.TextColor3 = UiTheme.Colors.Crumb
+	crumbs.Size = UDim2.new(0, 42, 1, 0)
+	crumbs.TextColor3 = UiTheme.Colors.Outline
 	f.Parent = rowsFrame
 	return f
 end
@@ -255,11 +249,10 @@ local function refreshBoard()
 	for i, r in rows do
 		local f = rowFrame(i)
 		f.Visible = true
-		local dot = f:FindFirstChild("Dot") :: Frame
-		dot.BackgroundColor3 = TEAM_COLORS[r.team] or UiTheme.Colors.Text
 		local n = f:FindFirstChild("Name") :: TextLabel
 		n.Text = r.name .. (if r.team == "Bandit" and r.heat > 1 then "  H" .. r.heat else "")
-		n.TextColor3 = if r.me then UiTheme.Colors.Gold else UiTheme.Colors.Text
+		n.TextColor3 = BOARD_TEAM[r.team] or UiTheme.Colors.Outline
+		n.FontFace = if r.me then UiTheme.HeaderFont else UiTheme.BodyFont
 		local botTag = f:FindFirstChild("Bot") :: TextLabel
 		botTag.Visible = r.bot
 		local c = f:FindFirstChild("Crumbs") :: TextLabel

@@ -1,36 +1,29 @@
 --!strict
--- HudController: currency pills, carry meter, zone list, left button stack.
+-- HudController (Bakery Wood): currency pills, bag bar, health + Heat bars, zone board, left button stack.
 -- Reads server state only (snapshot mirror + player attributes); never writes game state.
+-- All sizes are Scale with SizeConstraint RelativeYY (sized from screen height, so physical size holds from
+-- phone to tablet); labels use fixed TextSize per breakpoint (UiTheme registry), no TextScaled.
 --
--- ScreenGui "Hud" (ResetOnSpawn false, ScreenInsets CoreUISafeInsets, ZIndexBehavior Sibling)
---   ThemeLink (StyleLink)
---   TopBar (Frame, AnchorPoint (0.5,0), Position {0.5,0},{0.01,0}, Size {0.36,0},{0.07,0})
---     UIAspectRatioConstraint (6.5)  UIListLayout (Horizontal, centered, Padding 0.04)
---     CrumbsPill / GumdropsPill (Frame {0.48,0},{1,0}, $Panel, UICorner 0.5, UIStroke #1A1A2E)
---       UIScale "Punch"          -- 1 -> 1.15 -> 1 on gain
---       Icon (Frame, circle, $Crumb / $Gumdrop, UIAspectRatioConstraint 1)
---       Amount (TextLabel, header font, header stroke)
---       Pop (TextLabel "+N", hidden until a gain)
---   CarryMeter (Frame, AnchorPoint (0.5,0), Position {0.5,0},{0.095,0}, Size {0.26,0},{0.04,0})
---     UIAspectRatioConstraint (9)  UICorner  UIStroke
---     Fill (Frame, Size {ratio,0},{1,0}, $Gold -> $RobberOrange -> Danger near full)
---     Label (TextLabel "Bag 4 / 6 · 120 crumbs")
---   Vitals (Frame, AnchorPoint (0.5,0), Position {0.5,0},{0.142,0}, Size {0.3,0},{0.035,0}, transparent)
---     UIAspectRatioConstraint (12)  UIListLayout (Horizontal, centered, Padding 0.02)
---     HealthBar (Frame {0.68,0},{1,0}, $PanelDark, UICorner 0.5, UIStroke)   -- Health / MaxHealth attrs
---       Lag (Frame, white 0.35, trails the fill after damage)
---       Fill (Frame, Good > 50 % -> $RobberOrange > 25 % -> Danger)
---       Label (TextLabel "85 / 100", header style)
---     HeatMeter (Frame {0.3,0},{1,0}, $PanelDark, UICorner 0.5, UIStroke)   -- Heat 1-5, Bandits only
---       UIScale "Punch"  Label (TextLabel "Heat")
---       Pips (Frame) -> UIListLayout (Horizontal), Pip1..Pip5 (Frame circle, filled up to Heat)
---   Zones (Frame, Position {0.01,0},{0.01,0}, Size {0.2,0},{0.17,0}, UIAspectRatioConstraint 2.6)
---     UIListLayout (Vertical, Padding 0.04)
---     Zone_<zoneId> (Frame {1,0},{0.3,0}, $PanelDark 0.2) -> Dot (state color), Label ("Bakery  Open 2:31")
---   LeftStack (Frame, Position {0.01,0},{0.28,0}, Size {0.07,0},{0.34,0}, UIAspectRatioConstraint 0.3)
---     UIListLayout (Vertical, Padding 0.05)
---     Shop / Den / Settings (TextButton {1,0},{0.3,0}, UIAspectRatioConstraint 1, UISizeConstraint 44 pt)
--- Bottom-left (thumbstick) and bottom-right (jump + action cluster) are left empty.
+-- ScreenGui "Hud" (DisplayOrder 5, ResetOnSpawn false, ScreenInsets CoreUISafeInsets, ZIndexBehavior Sibling)
+--   TopBar (Frame, AnchorPoint (0.5,0), Position {0.5,0},{0.015,0}, Size {0.62,0},{0.075,0} RelativeYY)
+--     UIListLayout (Horizontal, centered, Padding 0.08)
+--     CrumbsPill / GumdropsPill (Frame {0.44,0},{1,0})                      -- UiTheme.CurrencyPill
+--       Punch (UIScale)  Bg (ImageLabel currency_pill_bg, Slice)  Icon (currency_crumbs / currency_gumdrops)
+--       Amount (TextLabel, Fredoka 18, cream, stroke)  Pop (TextLabel "+N", gold, under the pill)
+--       Hit (TextButton, transparent; Gumdrops only -> opens the Gumdrops tab, never a prompt)
+--   BagBar (Frame, AnchorPoint (0.5,0), Position {0.5,0},{0.1,0}, Size {0.46,0},{0.05,0} RelativeYY)
+--     Bar (progress_bar_bg) -> Clip -> Fill (progress_bar_fill_gold)   Icon (pass_backpack 3D)   Label "Bag 4 / 6 · 120"
+--   Vitals (Frame, AnchorPoint (0.5,0), Position {0.5,0},{0.162,0}, Size {0.62,0},{0.045,0} RelativeYY)
+--     UIListLayout (Horizontal, centered, Padding 0.03)
+--     HealthBar (Frame {0.62,0},{1,0}) -> Bar (bg) -> LagClip (gold fill), Clip (green fill), Label "85 / 100"
+--     HeatMeter (Frame {0.34,0},{1,0}, Bandits only) -> Punch (UIScale), Bar (gold fill = Heat/5), Label "Heat 3"
+--   Zones (ImageLabel panel_wood, Slice, Position {0.012,0},{0.02,0}, width 0.33-0.62 H (fits left of TopBar), height per row)
+--     UIPadding (40 px x SliceScale)  UIListLayout (Vertical)
+--     Zone_<zoneId> (TextLabel, RichText: dark-brown name + green/red/brown state + clock)
+--   LeftStack (Frame, Position {0.012,0},{0.27,0}, Size {0.12,0},{0.4,0} RelativeYY; clear of the thumbstick zone)
+--     UIListLayout (Vertical, Padding 0.03)
+--     Shop / Den / Settings (ImageButton round_button_wood, AR 1, >= 44 pt) -> Glyph (flat), Caption (TextLabel)
+-- Bottom-left (thumbstick) and bottom-right (jump + action cluster) stay empty.
 
 local Players = game:GetService("Players")
 local RunService = game:GetService("RunService")
@@ -67,18 +60,18 @@ type Pill = {
 	initialized: boolean,
 }
 
-type ZoneRow = { frame: Frame, dot: Frame, label: TextLabel, name: string, state: string, nextStateAt: number }
+type ZoneRow = { label: TextLabel, name: string, state: string, nextStateAt: number }
 
 local gui: ScreenGui
 local crumbsPill: Pill
 local gumdropsPill: Pill
-local carryFrame: Frame
-local carryFill: Frame
-local carryLabel: TextLabel
-local zonesFrame: Frame
+local bagFrame: Frame
+local bagBar: UiTheme.BarObj
+local bagLabel: TextLabel
+local zonesPanel: ImageLabel
 local zones: { [string]: ZoneRow } = {}
-local zoneOrder = 0
-local buttons: { [string]: TextButton } = {}
+local zoneCount = 0
+local buttons: { [string]: GuiButton } = {}
 local buttonCallbacks: { [string]: () -> () } = {}
 
 ------------------------------------------------------------------ helpers
@@ -109,57 +102,38 @@ local function humanizeZone(zoneId: string): string
 	end))
 end
 
+local function fire(name: string)
+	local cb = buttonCallbacks[name]
+	if cb then
+		cb()
+	end
+end
+
 ------------------------------------------------------------------ pills
-local function makePill(name: string, iconColor: Color3, layoutOrder: number): Pill
-	local frame: Frame = create("Frame", {
+local function makePill(name: string, icon: string, layoutOrder: number, parent: Instance): Pill
+	local p = UiTheme.CurrencyPill(icon, {
 		Name = name,
 		LayoutOrder = layoutOrder,
-		Size = UDim2.fromScale(0.48, 1),
-		BackgroundColor3 = C.Panel,
+		Size = UDim2.fromScale(0.44, 1),
+		Parent = parent,
 	})
-	UiTheme.corner(frame, UDim.new(0.5, 0))
-	UiTheme.stroke(frame, 3)
-	local punch: UIScale = create("UIScale", { Name = "Punch", Scale = 1, Parent = frame })
-	local icon: Frame = create("Frame", {
-		Name = "Icon",
-		AnchorPoint = Vector2.new(0, 0.5),
-		Position = UDim2.fromScale(0.04, 0.5),
-		Size = UDim2.fromScale(0.8, 0.8),
-		SizeConstraint = Enum.SizeConstraint.RelativeYY,
-		BackgroundColor3 = iconColor,
-		Parent = frame,
-	})
-	UiTheme.corner(icon, UDim.new(0.5, 0))
-	UiTheme.stroke(icon, 2)
-	local amount: TextLabel = create("TextLabel", {
-		Name = "Amount",
-		BackgroundTransparency = 1,
-		Position = UDim2.fromScale(0.3, 0.1),
-		Size = UDim2.fromScale(0.64, 0.8),
-		Text = "0",
-		TextScaled = true,
-		TextXAlignment = Enum.TextXAlignment.Center,
-		Parent = frame,
-	})
-	UiTheme.styleHeader(amount)
-	local pop: TextLabel = create("TextLabel", {
+	local pop = UiTheme.text({
 		Name = "Pop",
-		BackgroundTransparency = 1,
 		AnchorPoint = Vector2.new(0.5, 0),
-		Position = UDim2.fromScale(0.62, 1.05),
-		Size = UDim2.fromScale(0.6, 0.6),
+		Position = UDim2.fromScale(0.6, 1.05),
+		Size = UDim2.fromScale(0.7, 0.6),
 		Text = "",
-		TextScaled = true,
+		TextWrapped = false,
 		TextTransparency = 1,
 		Visible = false,
-		Parent = frame,
-	})
-	UiTheme.styleHeader(pop)
+		ZIndex = 4,
+		Parent = p.frame,
+	}, { size = 16, font = UiTheme.HeaderFont, color = C.Gold, stroke = 1 })
 	return {
-		frame = frame,
-		amount = amount,
+		frame = p.frame,
+		amount = p.amount,
 		pop = pop,
-		punch = punch,
+		punch = p.punch,
 		shown = 0,
 		target = 0,
 		token = 0,
@@ -175,7 +149,7 @@ local function showPop(pill: Pill, delta: number)
 	pop.Text = "+" .. formatNumber(delta)
 	pop.Visible = true
 	pop.TextTransparency = 0
-	pop.Position = UDim2.fromScale(0.62, 1.05)
+	pop.Position = UDim2.fromScale(0.6, 1.05)
 	if UiTheme.isReducedMotion() then
 		task.delay(1, function()
 			if pill.popToken == token then
@@ -185,14 +159,10 @@ local function showPop(pill: Pill, delta: number)
 		return
 	end
 	TweenService:Create(pop, TweenInfo.new(0.7, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
-		Position = UDim2.fromScale(0.62, 1.5),
+		Position = UDim2.fromScale(0.6, 1.5),
 		TextTransparency = 1,
 	}):Play()
-	local up = TweenService:Create(pill.punch, TweenInfo.new(0.08, Enum.EasingStyle.Quad), { Scale = 1.15 })
-	up.Completed:Connect(function()
-		TweenService:Create(pill.punch, TweenInfo.new(0.15, Enum.EasingStyle.Back), { Scale = 1 }):Play()
-	end)
-	up:Play()
+	UiTheme.punch(pill.punch, 1.15)
 end
 
 local function setPill(pill: Pill, value: number)
@@ -218,6 +188,7 @@ local function setPill(pill: Pill, value: number)
 		pill.amount.Text = formatNumber(value)
 		return
 	end
+	-- Count-up 0.5 s Quad-ish ease; text only changes inside a fixed-size label (no layout recompute).
 	task.spawn(function()
 		local t0 = os.clock()
 		while pill.token == token do
@@ -254,22 +225,16 @@ end
 
 ------------------------------------------------------------------ health + heat
 local healthFrame: Frame
-local healthFill: Frame
+local healthBar: UiTheme.BarObj
 local healthLag: Frame
 local healthLabel: TextLabel
 local healthShown = -1
+local healthLow = false
 local heatFrame: Frame
 local heatPunch: UIScale
-local heatPips: { Frame } = {}
+local heatBar: UiTheme.BarObj
+local heatLabel: TextLabel
 local heatShown = -1
-
-local HEAT_COLORS: { Color3 } = {
-	Color3.fromRGB(255, 214, 90),
-	Color3.fromRGB(255, 184, 64),
-	Color3.fromRGB(255, 140, 50),
-	Color3.fromRGB(245, 106, 56),
-	Color3.fromRGB(235, 70, 70),
-}
 
 local function refreshHealth()
 	local maxHp = tonumber(player:GetAttribute("MaxHealth")) or 0
@@ -279,22 +244,24 @@ local function refreshHealth()
 		return
 	end
 	local ratio = math.clamp(hp / maxHp, 0, 1)
-	local color = if ratio > 0.5 then C.Good elseif ratio > 0.25 then C.RobberOrange else C.Danger
-	local size = UDim2.fromScale(ratio, 1)
-	local rm = UiTheme.isReducedMotion()
 	local dropped = healthShown >= 0 and ratio < healthShown
 	healthShown = ratio
-	healthFill.BackgroundColor3 = color
-	if rm then
-		healthFill.Size = size
-		healthLag.Size = size
+	local low = ratio <= 0.3
+	if low ~= healthLow then
+		healthLow = low
+		-- Painted fills only (no tint): green while healthy, gold when low.
+		healthBar.setFill(if low then "gold" else "green")
+	end
+	healthBar.set(ratio)
+	local goal = UDim2.fromScale(ratio, 1)
+	if UiTheme.isReducedMotion() then
+		healthLag.Size = goal
 	else
-		TweenService:Create(healthFill, TweenInfo.new(0.12, Enum.EasingStyle.Quad), { Size = size }):Play()
-		-- The lag bar holds briefly after damage, then drains; on heal it snaps up with the fill.
+		-- The gold lag fill holds briefly after damage, then drains; on heal it snaps with the fill.
 		local lagInfo = if dropped
 			then TweenInfo.new(0.35, Enum.EasingStyle.Quad, Enum.EasingDirection.In, 0, false, 0.3)
 			else TweenInfo.new(0.12)
-		TweenService:Create(healthLag, lagInfo, { Size = size }):Play()
+		TweenService:Create(healthLag, lagInfo, { Size = goal }):Play()
 	end
 	healthLabel.Text = string.format("%d / %d", math.max(0, math.ceil(hp)), math.ceil(maxHp))
 end
@@ -303,159 +270,102 @@ local function refreshHeat()
 	local isBandit = player:GetAttribute("Team") == "Bandit"
 	local heat = math.clamp(math.floor(tonumber(player:GetAttribute("Heat")) or 0), 0, 5)
 	heatFrame.Visible = isBandit
-	for i, pip in heatPips do
-		local on = i <= heat
-		pip.BackgroundColor3 = if on then HEAT_COLORS[i] else C.Panel
-		pip.BackgroundTransparency = if on then 0 else 0.3
-	end
-	if heatShown >= 0 and heat > heatShown and isBandit and not UiTheme.isReducedMotion() then
-		heatPunch.Scale = 1
-		local up = TweenService:Create(heatPunch, TweenInfo.new(0.08, Enum.EasingStyle.Quad), { Scale = 1.15 })
-		up.Completed:Connect(function()
-			TweenService:Create(heatPunch, TweenInfo.new(0.15, Enum.EasingStyle.Back), { Scale = 1 }):Play()
-		end)
-		up:Play()
+	heatBar.set(heat / 5)
+	heatLabel.Text = "Heat " .. heat
+	if heatShown >= 0 and heat > heatShown and isBandit then
+		UiTheme.punch(heatPunch, 1.15)
 	end
 	heatShown = heat
+end
+
+local function barLabel(parent: Instance, text: string, size: number?): TextLabel
+	return UiTheme.text({
+		Name = "Label",
+		Size = UDim2.fromScale(1, 1),
+		Text = text,
+		TextWrapped = false,
+		ZIndex = 5,
+		Parent = parent,
+	}, { size = size or 12, font = UiTheme.HeaderFont, color = C.Cream, stroke = 1 })
 end
 
 local function buildVitals(parent: Instance)
 	local vitals: Frame = create("Frame", {
 		Name = "Vitals",
 		AnchorPoint = Vector2.new(0.5, 0),
-		Position = UDim2.fromScale(0.5, 0.142),
-		Size = UDim2.fromScale(0.3, 0.035),
+		Position = UDim2.fromScale(0.5, 0.162),
+		Size = UDim2.fromScale(0.62, 0.045),
+		SizeConstraint = Enum.SizeConstraint.RelativeYY,
 		BackgroundTransparency = 1,
 		Parent = parent,
 	})
-	create("UIAspectRatioConstraint", { AspectRatio = 12, Parent = vitals })
 	create("UIListLayout", {
 		FillDirection = Enum.FillDirection.Horizontal,
 		HorizontalAlignment = Enum.HorizontalAlignment.Center,
 		VerticalAlignment = Enum.VerticalAlignment.Center,
 		SortOrder = Enum.SortOrder.LayoutOrder,
-		Padding = UDim.new(0.02, 0),
+		Padding = UDim.new(0.03, 0),
 		Parent = vitals,
 	})
 
 	healthFrame = create("Frame", {
 		Name = "HealthBar",
 		LayoutOrder = 1,
-		Size = UDim2.fromScale(0.68, 1),
-		BackgroundColor3 = C.PanelDark,
+		Size = UDim2.fromScale(0.62, 1),
+		BackgroundTransparency = 1,
 		Visible = false,
 		Parent = vitals,
 	})
-	UiTheme.corner(healthFrame, UDim.new(0.5, 0))
-	UiTheme.stroke(healthFrame, 2)
+	healthBar = UiTheme.ProgressBar("green", { Size = UDim2.fromScale(1, 1), Parent = healthFrame })
+	healthBar.clip.ZIndex = 3
+	healthBar.fill.ZIndex = 3
 	healthLag = create("Frame", {
-		Name = "Lag",
-		Size = UDim2.fromScale(1, 1),
-		BackgroundColor3 = Color3.new(1, 1, 1),
-		BackgroundTransparency = 0.35,
-		BorderSizePixel = 0,
-		Parent = healthFrame,
-	})
-	UiTheme.corner(healthLag, UDim.new(0.5, 0))
-	healthFill = create("Frame", {
-		Name = "Fill",
-		Size = UDim2.fromScale(1, 1),
-		BackgroundColor3 = C.Good,
-		BorderSizePixel = 0,
-		ZIndex = 2,
-		Parent = healthFrame,
-	})
-	UiTheme.corner(healthFill, UDim.new(0.5, 0))
-	healthLabel = create("TextLabel", {
-		Name = "Label",
+		Name = "LagClip",
 		BackgroundTransparency = 1,
-		Position = UDim2.fromScale(0.05, 0.05),
-		Size = UDim2.fromScale(0.9, 0.9),
-		TextScaled = true,
-		ZIndex = 3,
-		Parent = healthFrame,
+		ClipsDescendants = true,
+		Size = UDim2.fromScale(1, 1),
+		ZIndex = 2,
+		Parent = healthBar.frame,
 	})
-	UiTheme.styleHeader(healthLabel)
+	local lagFill: ImageLabel = UiTheme.image("progress_bar_fill_gold", { Name = "Fill", ZIndex = 2, Parent = healthLag })
+	local function syncLag()
+		lagFill.Size = UDim2.fromOffset(healthBar.frame.AbsoluteSize.X, healthBar.frame.AbsoluteSize.Y)
+	end
+	healthBar.frame:GetPropertyChangedSignal("AbsoluteSize"):Connect(syncLag)
+	syncLag()
+	healthLabel = barLabel(healthBar.frame, "")
 
 	heatFrame = create("Frame", {
 		Name = "HeatMeter",
 		LayoutOrder = 2,
-		Size = UDim2.fromScale(0.3, 1),
-		BackgroundColor3 = C.PanelDark,
+		Size = UDim2.fromScale(0.34, 1),
+		BackgroundTransparency = 1,
 		Visible = false,
 		Parent = vitals,
 	})
-	UiTheme.corner(heatFrame, UDim.new(0.5, 0))
-	UiTheme.stroke(heatFrame, 2)
 	heatPunch = create("UIScale", { Name = "Punch", Scale = 1, Parent = heatFrame })
-	local heatLabel: TextLabel = create("TextLabel", {
-		Name = "Label",
-		BackgroundTransparency = 1,
-		Position = UDim2.fromScale(0.06, 0.1),
-		Size = UDim2.fromScale(0.34, 0.8),
-		Text = "Heat",
-		TextScaled = true,
-		Parent = heatFrame,
-	})
-	UiTheme.styleHeader(heatLabel)
-	local pips: Frame = create("Frame", {
-		Name = "Pips",
-		BackgroundTransparency = 1,
-		Position = UDim2.fromScale(0.42, 0.2),
-		Size = UDim2.fromScale(0.54, 0.6),
-		Parent = heatFrame,
-	})
-	create("UIListLayout", {
-		FillDirection = Enum.FillDirection.Horizontal,
-		HorizontalAlignment = Enum.HorizontalAlignment.Center,
-		VerticalAlignment = Enum.VerticalAlignment.Center,
-		SortOrder = Enum.SortOrder.LayoutOrder,
-		Padding = UDim.new(0.04, 0),
-		Parent = pips,
-	})
-	for i = 1, 5 do
-		local pip: Frame = create("Frame", {
-			Name = "Pip" .. i,
-			LayoutOrder = i,
-			Size = UDim2.fromScale(0.16, 1),
-			BackgroundColor3 = C.Panel,
-			Parent = pips,
-		})
-		create("UIAspectRatioConstraint", { AspectRatio = 1, Parent = pip })
-		UiTheme.corner(pip, UDim.new(0.5, 0))
-		UiTheme.stroke(pip, 1)
-		heatPips[i] = pip
-	end
+	heatBar = UiTheme.ProgressBar("gold", { Size = UDim2.fromScale(1, 1), Parent = heatFrame })
+	heatLabel = barLabel(heatBar.frame, "Heat 0")
 end
 
------------------------------------------------------------------- carry meter
+------------------------------------------------------------------ bag bar
 local function refreshCarry()
 	local role = player:GetAttribute("Role")
 	local weight = tonumber(player:GetAttribute("CarryWeight")) or 0
 	local cap = tonumber(player:GetAttribute("CarryCapacity")) or 0
 	local value = tonumber(player:GetAttribute("CarryValue")) or 0
-	carryFrame.Visible = role ~= "Ranger" and cap > 0
-	local ratio = if cap > 0 then math.clamp(weight / cap, 0, 1) else 0
-	local color = if ratio >= 0.95 then C.Danger elseif ratio >= 0.7 then C.RobberOrange else C.Gold
-	local goal = { Size = UDim2.fromScale(ratio, 1), BackgroundColor3 = color }
-	if UiTheme.isReducedMotion() then
-		carryFill.Size = goal.Size
-		carryFill.BackgroundColor3 = goal.BackgroundColor3
-	else
-		TweenService:Create(carryFill, TweenInfo.new(0.2, Enum.EasingStyle.Quad), goal):Play()
-	end
+	bagFrame.Visible = role ~= "Ranger" and cap > 0
+	bagBar.set(if cap > 0 then weight / cap else 0)
 	local function w(n: number): string
 		return if n == math.floor(n) then tostring(n) else string.format("%.1f", n)
 	end
-	carryLabel.Text = string.format("Bag %s / %s  ·  %s crumbs", w(weight), w(cap), formatNumber(value))
+	bagLabel.Text = string.format("Bag %s / %s  ·  %s", w(weight), w(cap), formatNumber(value))
 end
 
 ------------------------------------------------------------------ zones
-local STATE_COLOR: { [string]: Color3 } = {
-	Open = Color3.fromRGB(88, 204, 98),
-	Closing = UiTheme.Colors.RobberOrange,
-	Restocking = UiTheme.Colors.Disabled,
-}
+local STATE_HEX: { [string]: string } = { Open = "#2A8A3B", Closing = "#A52C33", Restocking = "#5E351C" }
+local ROW_H = 0.05 -- of screen height
+local PANEL_PAD_H = 0.045
 
 local function zoneDisplayName(zoneId: string): string
 	for _, model in CollectionService:GetTagged("HeistZone") do
@@ -469,56 +379,53 @@ local function zoneDisplayName(zoneId: string): string
 	return humanizeZone(zoneId)
 end
 
+local function layoutZones()
+	local h = PANEL_PAD_H + ROW_H * math.max(1, zoneCount)
+	-- Fit between the left edge and the centered TopBar (0.62 H wide) on narrow screens (tablet 4:3).
+	local abs = gui.AbsoluteSize
+	local aspect = if abs.Y > 0 then abs.X / abs.Y else 2
+	local width = math.clamp(aspect / 2 - 0.31 - 0.035, 0.33, 0.62)
+	zonesPanel.Size = UDim2.fromScale(width, h)
+	for _, row in zones do
+		UiTheme.registerText(row.label, 12 * math.max(0.75, width / 0.62))
+	end
+	zonesPanel.Visible = zoneCount > 0
+	for _, row in zones do
+		row.label.Size = UDim2.fromScale(1, ROW_H / h * 0.98)
+	end
+end
+
 local function upsertZone(zoneId: string, state: string, nextStateAt: number)
 	local row = zones[zoneId]
 	if not row then
-		zoneOrder += 1
-		local frame: Frame = create("Frame", {
+		zoneCount += 1
+		local label = UiTheme.text({
 			Name = "Zone_" .. zoneId,
-			LayoutOrder = zoneOrder,
-			Size = UDim2.fromScale(1, 0.3),
-			BackgroundColor3 = C.PanelDark,
-			BackgroundTransparency = 0.2,
-			Parent = zonesFrame,
-		})
-		UiTheme.corner(frame)
-		local dot: Frame = create("Frame", {
-			Name = "Dot",
-			AnchorPoint = Vector2.new(0, 0.5),
-			Position = UDim2.fromScale(0.03, 0.5),
-			Size = UDim2.fromScale(0.5, 0.5),
-			SizeConstraint = Enum.SizeConstraint.RelativeYY,
-			Parent = frame,
-		})
-		UiTheme.corner(dot, UDim.new(0.5, 0))
-		local label: TextLabel = create("TextLabel", {
-			Name = "Label",
-			BackgroundTransparency = 1,
-			Position = UDim2.fromScale(0.13, 0.1),
-			Size = UDim2.fromScale(0.84, 0.8),
-			TextScaled = true,
+			LayoutOrder = zoneCount,
+			Text = "",
+			RichText = true,
+			TextWrapped = false,
+			TextTruncate = Enum.TextTruncate.AtEnd,
 			TextXAlignment = Enum.TextXAlignment.Left,
-			FontFace = UiTheme.BodyFont,
-			TextColor3 = C.Text,
-			Parent = frame,
-		})
-		row = { frame = frame, dot = dot, label = label, name = zoneDisplayName(zoneId), state = state, nextStateAt = nextStateAt }
+			Parent = zonesPanel,
+		}, { size = 12, font = UiTheme.BodyFont, color = C.Outline })
+		row = { label = label, name = zoneDisplayName(zoneId), state = state, nextStateAt = nextStateAt }
 		zones[zoneId] = row
+		layoutZones()
 	end
 	row.state = state
 	row.nextStateAt = nextStateAt
-	row.dot.BackgroundColor3 = STATE_COLOR[state] or C.Disabled
 end
 
 local function renderZones()
 	local now = workspace:GetServerTimeNow()
 	for _, row in zones do
 		local left = formatClock(row.nextStateAt - now)
-		local text = if row.state == "Open"
-			then ("%s  Open %s"):format(row.name, left)
-			elseif row.state == "Closing" then ("%s  Closing %s"):format(row.name, left)
-			else ("%s  Restock %s"):format(row.name, left)
-		row.label.Text = text
+		local word = if row.state == "Open" then "Open" elseif row.state == "Closing" then "Closing" else "Restock"
+		local text = ('%s  <font color="%s">%s %s</font>'):format(row.name, STATE_HEX[row.state] or "#5E351C", word, left)
+		if row.label.Text ~= text then
+			row.label.Text = text
+		end
 	end
 end
 
@@ -538,36 +445,32 @@ local function seedZonesFromTags()
 end
 
 ------------------------------------------------------------------ left stack
-local function makeStackButton(name: string, label: string, order: number, parent: Instance): TextButton
-	local btn: TextButton = create("TextButton", {
+local function makeStackButton(name: string, glyph: string, caption: string, order: number, parent: Instance): GuiButton
+	local btn = UiTheme.RoundIconButton(glyph, {
 		Name = name,
 		LayoutOrder = order,
 		Size = UDim2.fromScale(1, 0.3),
-		Text = label,
-		TextScaled = true,
 		Parent = parent,
-	})
+	}, function()
+		fire(name)
+	end)
 	create("UIAspectRatioConstraint", { AspectRatio = 1, Parent = btn })
 	UiTheme.minTouch(btn)
-	create("UIPadding", {
-		PaddingTop = UDim.new(0.28, 0),
-		PaddingBottom = UDim.new(0.28, 0),
-		PaddingLeft = UDim.new(0.08, 0),
-		PaddingRight = UDim.new(0.08, 0),
+	UiTheme.text({
+		Name = "Caption",
+		AnchorPoint = Vector2.new(0.5, 0.5),
+		Position = UDim2.fromScale(0.5, 0.9),
+		Size = UDim2.fromScale(1.2, 0.3),
+		Text = caption,
+		TextWrapped = false,
+		ZIndex = btn.ZIndex + 2,
 		Parent = btn,
-	})
-	UiTheme.styleButton(btn, if name == "Shop" then "Gumdrop" else "Panel")
-	btn.Activated:Connect(function()
-		local cb = buttonCallbacks[name]
-		if cb then
-			cb()
-		end
-	end)
+	}, { size = 11, font = UiTheme.HeaderFont, color = C.Cream, stroke = 1 })
 	buttons[name] = btn
 	return btn
 end
 
--- Wire a left-stack button ("Shop", "Den", "Settings") to a callback.
+-- Wire a HUD button ("Shop", "Den", "Settings", "Gumdrops") to a callback.
 function HudController.bindButton(name: string, callback: () -> ())
 	buttonCallbacks[name] = callback
 end
@@ -583,88 +486,103 @@ function HudController.init()
 	local topBar: Frame = create("Frame", {
 		Name = "TopBar",
 		AnchorPoint = Vector2.new(0.5, 0),
-		Position = UDim2.fromScale(0.5, 0.01),
-		Size = UDim2.fromScale(0.36, 0.07),
+		Position = UDim2.fromScale(0.5, 0.015),
+		Size = UDim2.fromScale(0.62, 0.075),
+		SizeConstraint = Enum.SizeConstraint.RelativeYY,
 		BackgroundTransparency = 1,
 		Parent = gui,
 	})
-	create("UIAspectRatioConstraint", { AspectRatio = 6.5, Parent = topBar })
 	create("UIListLayout", {
 		FillDirection = Enum.FillDirection.Horizontal,
 		HorizontalAlignment = Enum.HorizontalAlignment.Center,
 		VerticalAlignment = Enum.VerticalAlignment.Center,
 		SortOrder = Enum.SortOrder.LayoutOrder,
-		Padding = UDim.new(0.04, 0),
+		Padding = UDim.new(0.08, 0),
 		Parent = topBar,
 	})
-	crumbsPill = makePill("CrumbsPill", C.Crumb, 1)
-	crumbsPill.frame.Parent = topBar
-	gumdropsPill = makePill("GumdropsPill", C.Gumdrop, 2)
-	gumdropsPill.frame.Parent = topBar
+	crumbsPill = makePill("CrumbsPill", "currency_crumbs", 1, topBar)
+	gumdropsPill = makePill("GumdropsPill", "currency_gumdrops", 2, topBar)
+	-- Tapping the Gumdrops pill opens the Gumdrops tab (player-initiated, never a purchase prompt).
+	local hit: TextButton = create("TextButton", {
+		Name = "Hit",
+		BackgroundTransparency = 1,
+		Text = "",
+		Size = UDim2.fromScale(1, 1),
+		ZIndex = 6,
+		Parent = gumdropsPill.frame,
+	})
+	UiTheme.attachPress(hit, nil, nil, {})
+	hit.Activated:Connect(function()
+		fire("Gumdrops")
+	end)
 
-	carryFrame = create("Frame", {
-		Name = "CarryMeter",
+	bagFrame = create("Frame", {
+		Name = "BagBar",
 		AnchorPoint = Vector2.new(0.5, 0),
-		Position = UDim2.fromScale(0.5, 0.095),
-		Size = UDim2.fromScale(0.26, 0.04),
-		BackgroundColor3 = C.PanelDark,
+		Position = UDim2.fromScale(0.5, 0.1),
+		Size = UDim2.fromScale(0.46, 0.05),
+		SizeConstraint = Enum.SizeConstraint.RelativeYY,
+		BackgroundTransparency = 1,
 		Visible = false,
 		Parent = gui,
 	})
-	create("UIAspectRatioConstraint", { AspectRatio = 9, Parent = carryFrame })
-	UiTheme.corner(carryFrame, UDim.new(0.5, 0))
-	UiTheme.stroke(carryFrame, 2)
-	carryFill = create("Frame", {
-		Name = "Fill",
-		Size = UDim2.fromScale(0, 1),
-		BackgroundColor3 = C.Gold,
-		BorderSizePixel = 0,
-		Parent = carryFrame,
+	bagBar = UiTheme.ProgressBar("gold", {
+		AnchorPoint = Vector2.new(1, 0),
+		Position = UDim2.fromScale(1, 0),
+		Size = UDim2.fromScale(0.9, 1),
+		Parent = bagFrame,
 	})
-	UiTheme.corner(carryFill, UDim.new(0.5, 0))
-	carryLabel = create("TextLabel", {
-		Name = "Label",
-		BackgroundTransparency = 1,
-		Position = UDim2.fromScale(0.04, 0.1),
-		Size = UDim2.fromScale(0.92, 0.8),
-		TextScaled = true,
-		ZIndex = 2,
-		Parent = carryFrame,
+	UiTheme.iconImage("pass_backpack", {
+		AnchorPoint = Vector2.new(0, 0.5),
+		Position = UDim2.fromScale(0, 0.45),
+		Size = UDim2.fromScale(1.5, 1.5),
+		SizeConstraint = Enum.SizeConstraint.RelativeYY,
+		ZIndex = 6,
+		Parent = bagFrame,
 	})
-	UiTheme.styleHeader(carryLabel)
+	bagLabel = barLabel(bagBar.frame, "", 12)
 
-	zonesFrame = create("Frame", {
+	zonesPanel = UiTheme.Panel({
 		Name = "Zones",
-		Position = UDim2.fromScale(0.01, 0.01),
-		Size = UDim2.fromScale(0.2, 0.17),
-		BackgroundTransparency = 1,
+		Position = UDim2.fromScale(0.012, 0.02),
+		Size = UDim2.fromScale(0.62, 0.1),
+		SizeConstraint = Enum.SizeConstraint.RelativeYY,
+		Visible = false,
 		Parent = gui,
 	})
-	create("UIAspectRatioConstraint", { AspectRatio = 2.6, Parent = zonesFrame })
+	local zPad: UIPadding = create("UIPadding", { Parent = zonesPanel })
+	gui:GetPropertyChangedSignal("AbsoluteSize"):Connect(layoutZones)
+	UiTheme.onScale(zonesPanel, function(_kk: number)
+		local p = math.floor(40 * UiTheme.sliceScale() + 0.5)
+		zPad.PaddingLeft = UDim.new(0, p)
+		zPad.PaddingRight = UDim.new(0, p)
+		zPad.PaddingTop = UDim.new(0, math.floor(p * 0.6))
+		zPad.PaddingBottom = UDim.new(0, math.floor(p * 0.8))
+	end)
 	create("UIListLayout", {
 		FillDirection = Enum.FillDirection.Vertical,
+		VerticalAlignment = Enum.VerticalAlignment.Center,
 		SortOrder = Enum.SortOrder.LayoutOrder,
-		Padding = UDim.new(0.04, 0),
-		Parent = zonesFrame,
+		Parent = zonesPanel,
 	})
 
 	local leftStack: Frame = create("Frame", {
 		Name = "LeftStack",
-		Position = UDim2.fromScale(0.01, 0.28),
-		Size = UDim2.fromScale(0.07, 0.34),
+		Position = UDim2.fromScale(0.012, 0.27),
+		Size = UDim2.fromScale(0.12, 0.4),
+		SizeConstraint = Enum.SizeConstraint.RelativeYY,
 		BackgroundTransparency = 1,
 		Parent = gui,
 	})
-	create("UIAspectRatioConstraint", { AspectRatio = 0.3, Parent = leftStack })
 	create("UIListLayout", {
 		FillDirection = Enum.FillDirection.Vertical,
 		SortOrder = Enum.SortOrder.LayoutOrder,
-		Padding = UDim.new(0.05, 0),
+		Padding = UDim.new(0.03, 0),
 		Parent = leftStack,
 	})
-	makeStackButton("Shop", "Shop", 1, leftStack)
-	makeStackButton("Den", "Den", 2, leftStack)
-	makeStackButton("Settings", "Settings", 3, leftStack)
+	makeStackButton("Shop", "shop", "Shop", 1, leftStack)
+	makeStackButton("Den", "den", "Den", 2, leftStack)
+	makeStackButton("Settings", "settings", "Settings", 3, leftStack)
 
 	-- Currency
 	DataController.onChanged(function(path, _value)
@@ -701,7 +619,7 @@ function HudController.init()
 	refreshHealth()
 	refreshHeat()
 
-	-- Zones
+	-- Zones (clock text refresh 4x/s; text only, fixed-size labels)
 	seedZonesFromTags()
 	Net.on("ZoneStateChanged", function(payload: any)
 		if type(payload) == "table" and type(payload.zoneId) == "string" and type(payload.state) == "string" then

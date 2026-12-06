@@ -4,13 +4,10 @@
 -- client attributes are prefixed Local and never read by the server); UiTheme.isReducedMotion() reads it.
 --
 -- ScreenGui "Settings" (Enabled false, DisplayOrder 31, ResetOnSpawn false, ScreenInsets CoreUISafeInsets)
---   ThemeLink (StyleLink)
---   Dim (TextButton, full screen, black 0.45; tap = close)
---   Window (Frame, AnchorPoint .5,.5, Size {0.5,0},{0.5,0}, UIAspectRatioConstraint 1.8, $PanelDark)
---     UIPadding  UICorner  UIStroke
---     Title (TextLabel "Settings", header style)
---     Close (TextButton "X", 44 pt min)                     -- also bound to Menu.Back
---     ReducedMotionRow (Frame) -> Label (TextLabel "Reduced motion"), Toggle (TextButton "On"/"Off")
+--   Dim (TextButton, full screen, black 1 -> 0.45; tap = close)
+--   Window (Frame, AnchorPoint .5,.5, Size {1.1,0},{0.6,0} RelativeYY, UIAspectRatioConstraint 1.8) -> Bounce (UIScale)
+--     Panel (panel_wood, Slice)  Header (header_plank + "SETTINGS")  Close (close_button, 44 pt min, Menu.Back)
+--     ReducedMotionRow (TextButton, whole row = hit target) -> Well (panel_inner), Label, Toggle (toggle_on/off)
 
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -35,7 +32,10 @@ local SettingsController = {}
 local DEFAULTS: Settings = { reducedMotion = false, musicVolume = 0.6, sfxVolume = 0.8, showKeyHints = true }
 
 local gui: ScreenGui
-local toggle: TextButton
+local toggle: UiTheme.ToggleObj
+local toggleRow: TextButton
+local dim: TextButton
+local bounce: UIScale
 local isOpen = false
 local closeMenu: (() -> ())? = nil
 
@@ -62,7 +62,7 @@ end
 local function applyLocal(s: Settings)
 	player:SetAttribute("LocalReducedMotion", s.reducedMotion)
 	if toggle then
-		toggle.Text = if s.reducedMotion then "On" else "Off"
+		toggle.set(s.reducedMotion)
 	end
 end
 
@@ -87,7 +87,9 @@ function SettingsController.close()
 		return
 	end
 	isOpen = false
-	gui.Enabled = false
+	UiTheme.modalClose(gui, dim, bounce, function()
+		return not isOpen
+	end)
 	if closeMenu then
 		closeMenu()
 		closeMenu = nil
@@ -101,17 +103,17 @@ function SettingsController.open()
 	end
 	isOpen = true
 	applyLocal(currentSettings())
-	gui.Enabled = true
+	UiTheme.modalOpen(gui, dim, bounce)
 	closeMenu = InputController.pushMenu({
 		back = SettingsController.close,
 		confirm = function()
-			if GuiService.SelectedObject == toggle then
+			if GuiService.SelectedObject == toggleRow then
 				SettingsController.setReducedMotion(not SettingsController.isReducedMotion())
 			end
 		end,
 	})
 	if UserInputService.GamepadEnabled then
-		GuiService.SelectedObject = toggle
+		GuiService.SelectedObject = toggleRow
 	end
 end
 
@@ -119,13 +121,14 @@ function SettingsController.init()
 	gui = UiTheme.screenGui("Settings", 31)
 	gui.Enabled = false
 
-	local dim: TextButton = create("TextButton", {
+	dim = create("TextButton", {
 		Name = "Dim",
 		Size = UDim2.fromScale(1, 1),
 		BackgroundColor3 = Color3.new(0, 0, 0),
-		BackgroundTransparency = 0.45,
+		BackgroundTransparency = 1,
 		Text = "",
 		AutoButtonColor = false,
+		Selectable = false,
 		Parent = gui,
 	})
 	dim.Activated:Connect(SettingsController.close)
@@ -133,84 +136,68 @@ function SettingsController.init()
 	local window: Frame = create("Frame", {
 		Name = "Window",
 		AnchorPoint = Vector2.new(0.5, 0.5),
-		Position = UDim2.fromScale(0.5, 0.5),
-		Size = UDim2.fromScale(0.5, 0.5),
-		BackgroundColor3 = C.PanelDark,
+		Position = UDim2.fromScale(0.5, 0.53),
+		Size = UDim2.fromScale(1.1, 0.6),
+		SizeConstraint = Enum.SizeConstraint.RelativeYY,
+		BackgroundTransparency = 1,
 		Active = true,
 		Parent = gui,
 	})
 	create("UIAspectRatioConstraint", { AspectRatio = 1.8, Parent = window })
-	UiTheme.corner(window, UDim.new(0.06, 0))
-	UiTheme.stroke(window, 4)
-	create("UIPadding", {
-		PaddingTop = UDim.new(0.05, 0),
-		PaddingBottom = UDim.new(0.05, 0),
-		PaddingLeft = UDim.new(0.05, 0),
-		PaddingRight = UDim.new(0.05, 0),
+	bounce = create("UIScale", { Name = "Bounce", Scale = 1, Parent = window })
+	UiTheme.Panel({ Name = "Panel", Size = UDim2.fromScale(1, 1), Parent = window })
+	UiTheme.Header("SETTINGS", {
+		AnchorPoint = Vector2.new(0.5, 0.5),
+		Position = UDim2.fromScale(0.5, 0.01),
+		Size = UDim2.fromScale(0.56, 0.2),
+		ZIndex = 5,
 		Parent = window,
-	})
-
-	local title: TextLabel = create("TextLabel", {
-		Name = "Title",
-		BackgroundTransparency = 1,
-		Size = UDim2.fromScale(0.6, 0.2),
-		Text = "Settings",
-		TextScaled = true,
-		TextXAlignment = Enum.TextXAlignment.Left,
-		Parent = window,
-	})
-	UiTheme.styleHeader(title)
-
-	local close: TextButton = create("TextButton", {
-		Name = "Close",
-		AnchorPoint = Vector2.new(1, 0),
-		Position = UDim2.fromScale(1, 0),
-		Size = UDim2.fromScale(0.2, 0.2),
+	}, 24)
+	local close = UiTheme.CloseButton({
+		AnchorPoint = Vector2.new(0.5, 0.5),
+		Position = UDim2.fromScale(0.97, 0.05),
+		Size = UDim2.fromScale(0.22, 0.22),
 		SizeConstraint = Enum.SizeConstraint.RelativeYY,
-		Text = "X",
-		TextScaled = true,
+		ZIndex = 6,
 		Parent = window,
-	})
-	create("UIAspectRatioConstraint", { AspectRatio = 1, Parent = close })
+	}, SettingsController.close)
 	UiTheme.minTouch(close)
-	UiTheme.styleButton(close, "Panel")
-	close.Activated:Connect(SettingsController.close)
-	InputController.bindMenuButton("Back", close)
+	InputController.bindMenuButton("Back", close :: any)
 
-	local row: Frame = create("Frame", {
+	-- The whole row is the hit target (>= 44 pt); the toggle sprite shows the state.
+	local row: TextButton = create("TextButton", {
 		Name = "ReducedMotionRow",
 		BackgroundTransparency = 1,
-		Position = UDim2.fromScale(0, 0.35),
-		Size = UDim2.fromScale(1, 0.22),
+		Text = "",
+		AutoButtonColor = false,
+		Position = UDim2.fromScale(0.08, 0.3),
+		Size = UDim2.fromScale(0.84, 0.26),
 		Parent = window,
 	})
-	create("TextLabel", {
+	UiTheme.Inset({ Name = "Well", Size = UDim2.fromScale(1, 1), Parent = row })
+	UiTheme.text({
 		Name = "Label",
-		BackgroundTransparency = 1,
-		Size = UDim2.fromScale(0.65, 1),
-		Text = "Reduced motion (less shake, flashes and pops)",
-		TextScaled = true,
-		TextWrapped = true,
+		Position = UDim2.fromScale(0.06, 0.1),
+		Size = UDim2.fromScale(0.6, 0.8),
+		Text = "Reduced motion\nLess shake, flashes and pops",
 		TextXAlignment = Enum.TextXAlignment.Left,
-		FontFace = UiTheme.BodyFont,
-		TextColor3 = C.Text,
+		ZIndex = 2,
 		Parent = row,
-	})
-	toggle = create("TextButton", {
-		Name = "Toggle",
-		AnchorPoint = Vector2.new(1, 0),
-		Position = UDim2.fromScale(1, 0),
-		Size = UDim2.fromScale(0.28, 1),
-		Text = "Off",
-		TextScaled = true,
+	}, { size = 14, font = UiTheme.BodyFont, color = C.Cream })
+	toggle = UiTheme.Toggle(false, {
+		AnchorPoint = Vector2.new(1, 0.5),
+		Position = UDim2.fromScale(0.95, 0.5),
+		Size = UDim2.fromScale(0.26, 0.62),
+		ZIndex = 2,
 		Parent = row,
-	})
-	create("UIPadding", { PaddingTop = UDim.new(0.2, 0), PaddingBottom = UDim.new(0.2, 0), Parent = toggle })
-	UiTheme.minTouch(toggle)
-	UiTheme.styleButton(toggle, "Blue")
-	toggle.Activated:Connect(function()
+	}, function(on: boolean)
+		SettingsController.setReducedMotion(on)
+	end)
+	UiTheme.attachPress(row, nil, nil, {})
+	row.Activated:Connect(function()
 		SettingsController.setReducedMotion(not SettingsController.isReducedMotion())
 	end)
+	toggleRow = row
 
 	-- Sync the local attribute whenever saved settings arrive (snapshot or delta).
 	DataController.onChanged(function(path, _value)

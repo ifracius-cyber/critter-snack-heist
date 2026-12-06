@@ -144,7 +144,6 @@ function TouchButtons.create(ctxName: string, actionName: string, label: string,
 	local btn: TextButton = create("TextButton", {
 		Name = actionName,
 		Text = label,
-		TextScaled = true,
 		Size = UDim2.fromOffset(56, 56),
 		Parent = getGroup(ctxName),
 	})

@@ -3,13 +3,10 @@
 -- extra toasts wait in a short queue (oldest dropped past 6).
 --
 -- ScreenGui "Toasts" (DisplayOrder 20, ResetOnSpawn false, ScreenInsets CoreUISafeInsets)
---   ThemeLink (StyleLink)
---   Stack (Frame, AnchorPoint (1,0), Position {0.99,0},{0.01,0}, Size {0.3,0},{0.3,0}, transparent)
---     UIAspectRatioConstraint (2.2)
+--   Stack (Frame, AnchorPoint (1,0), Position {0.99,0},{0.02,0}, Size {0.78,0},{0.36,0} RelativeYY, transparent)
 --     UIListLayout (Vertical, Right aligned, Padding 0.03 scale)
---     Toast_<n> (Frame, Size {1,0},{0.3,0}, $Panel fill, UICorner, UIStroke #1A1A2E)
---       Accent (Frame, left bar, 0.025 wide)
---       Text (TextLabel, TextScaled, Builder Sans)
+--     Toast_<n> (Frame {1,0},{0.3,0}) -> Plank (header_plank, Slice), Icon (currency_crumbs 3D | glyph star/info),
+--       Text (TextLabel, Builder Sans Bold 13 fixed size, dark brown)
 
 local TweenService = game:GetService("TweenService")
 
@@ -71,7 +68,7 @@ local PAYOUT_TEXT: { [string]: string } = {
 	Leftovers = "Leftovers from last season",
 }
 
-type QueuedToast = { text: string, accent: Color3 }
+type QueuedToast = { text: string, icon: string }
 
 local stack: Frame
 local visible = 0
@@ -102,38 +99,34 @@ local function showNext()
 	visible += 1
 	counter += 1
 
+	-- Wood plank toast: header_plank 3-slice, 3D crumb icon for payouts, flat glyph otherwise, dark-brown text.
 	local toast: Frame = create("Frame", {
 		Name = "Toast_" .. counter,
 		LayoutOrder = counter,
 		Size = UDim2.fromScale(1, 0.3),
-		BackgroundColor3 = C.Panel,
-		BackgroundTransparency = 0.08,
+		BackgroundTransparency = 1,
 		Parent = stack,
 	})
-	UiTheme.corner(toast)
-	UiTheme.stroke(toast, 2)
-	create("Frame", {
-		Name = "Accent",
-		Size = UDim2.fromScale(0.025, 0.7),
-		Position = UDim2.fromScale(0.03, 0.15),
-		BackgroundColor3 = item.accent,
-		BorderSizePixel = 0,
-		Parent = toast,
-	})
-	local label: TextLabel = create("TextLabel", {
+	local plank: ImageLabel = UiTheme.image("header_plank", { Name = "Plank", Size = UDim2.fromScale(1, 1), Parent = toast })
+	local iconImg: ImageLabel = if item.icon == "crumbs"
+		then UiTheme.iconImage("currency_crumbs", nil)
+		else UiTheme.glyphImage(if item.icon == "info" then "info" else "star", nil)
+	iconImg.AnchorPoint = Vector2.new(0, 0.5)
+	iconImg.Position = UDim2.fromScale(0.04, 0.45)
+	iconImg.Size = UDim2.fromScale(0.75, 0.75)
+	iconImg.SizeConstraint = Enum.SizeConstraint.RelativeYY
+	iconImg.ZIndex = 2
+	iconImg.Parent = toast
+	local label = UiTheme.text({
 		Name = "Text",
-		BackgroundTransparency = 1,
-		Position = UDim2.fromScale(0.09, 0.12),
-		Size = UDim2.fromScale(0.87, 0.76),
+		Position = UDim2.fromScale(0.17, 0.08),
+		Size = UDim2.fromScale(0.78, 0.76),
 		Text = item.text,
-		TextScaled = true,
 		TextWrapped = true,
 		TextXAlignment = Enum.TextXAlignment.Left,
-		FontFace = UiTheme.BodyFont,
-		TextColor3 = C.Text,
+		ZIndex = 2,
 		Parent = toast,
-	})
-	create("UITextSizeConstraint", { MaxTextSize = 28, Parent = label })
+	}, { size = 13, font = UiTheme.BodyFont, color = C.Outline })
 
 	local reduced = UiTheme.isReducedMotion()
 	if not reduced then
@@ -143,7 +136,8 @@ local function showNext()
 
 	task.delay(LIFETIME, function()
 		local fade = TweenInfo.new(if reduced then 0 else 0.2)
-		TweenService:Create(toast, fade, { BackgroundTransparency = 1 }):Play()
+		TweenService:Create(plank, fade, { ImageTransparency = 1 }):Play()
+		TweenService:Create(iconImg, fade, { ImageTransparency = 1 }):Play()
 		TweenService:Create(label, fade, { TextTransparency = 1 }):Play()
 		task.wait(if reduced then 0 else 0.2)
 		toast:Destroy()
@@ -152,11 +146,13 @@ local function showNext()
 	end)
 end
 
+-- accent is kept for older callers: the Crumb color picks the 3D crumb icon; Info/Catcher blue picks the info glyph.
 function ToastController.show(text: string, accent: Color3?)
 	if text == "" then
 		return
 	end
-	table.insert(queue, { text = text, accent = accent or C.Gold })
+	local icon = if accent == C.Crumb then "crumbs" elseif accent == C.CatcherBlue or accent == C.Info then "info" else "star"
+	table.insert(queue, { text = text, icon = icon })
 	while #queue > MAX_QUEUED do
 		table.remove(queue, 1)
 	end
@@ -188,12 +184,12 @@ function ToastController.init()
 	stack = create("Frame", {
 		Name = "Stack",
 		AnchorPoint = Vector2.new(1, 0),
-		Position = UDim2.fromScale(0.99, 0.01),
-		Size = UDim2.fromScale(0.3, 0.3),
+		Position = UDim2.fromScale(0.99, 0.02),
+		Size = UDim2.fromScale(0.78, 0.36),
+		SizeConstraint = Enum.SizeConstraint.RelativeYY,
 		BackgroundTransparency = 1,
 		Parent = gui,
 	})
-	create("UIAspectRatioConstraint", { AspectRatio = 2.2, Parent = stack })
 	create("UIListLayout", {
 		FillDirection = Enum.FillDirection.Vertical,
 		HorizontalAlignment = Enum.HorizontalAlignment.Right,

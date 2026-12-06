@@ -1,33 +1,40 @@
 --!strict
--- ShopController: shop SHELL modal. Opens only from a player action (HUD Shop button); never auto-opens.
--- Tiles come from RequestShopCatalog (ids + owned/eligible, no prices). Prices are read per viewer
--- from MarketplaceService:GetProductInfoAsync; id 0 (not created yet) shows "—".
--- Purchases go through RequestPurchase; the server issues the prompt. Buy buttons are disabled
--- while CritterState is Sneaking/Bubbled/InPen/Hidden or the catalog says prompts aren't allowed.
+-- ShopController (Bakery Wood): wood window, plank header "SHOP", tabs Passes / Gumdrops / Boosts / Bundles / Codes.
+-- Opens only from a player action (HUD Shop button / Gumdrops pill); never auto-opens, never mid-chase prompts.
+-- Tiles come from RequestShopCatalog (ids + owned/eligible, no prices). Prices are read per viewer from
+-- MarketplaceService:GetProductInfoAsync; id 0 (not created yet) shows "—". Purchases go through RequestPurchase
+-- (the server issues the prompt). Buy buttons are disabled while CritterState is Bubbled/InPen/Hidden/KO/Traveling,
+-- for Bandits outside The Hollow, or when the catalog says prompts aren't allowed. Copy is neutral ("Get", "View").
 --
 -- ScreenGui "Shop" (Enabled false, DisplayOrder 30, ResetOnSpawn false, ScreenInsets CoreUISafeInsets)
---   ThemeLink (StyleLink)
---   Dim (TextButton, full screen, black 0.45, no text; tap outside = close)
---   Window (Frame, AnchorPoint .5,.5, Position {.5,0},{.5,0}, Size {0.82,0},{0.82,0}, $PanelDark)
---     UIAspectRatioConstraint (1.6)  UICorner  UIStroke  UIPadding (0.03)
---     Title (TextLabel "Shop", header style)
---     Close (TextButton "X", 44 pt min)                      -- also bound to Menu.Back
---     Tabs (Frame, UIListLayout horizontal) -> Tab_Gumdrops / Tab_Passes / Tab_Products
---     Hint (TextLabel, shown while buying is paused)
---     Status (TextLabel "Loading...")
---     Grid (ScrollingFrame, AutomaticCanvasSize Y) -> UIGridLayout (+UIAspectRatioConstraint 0.8), UIPadding
---       Tile_<key> (Frame, $Panel, UICorner, UIStroke)
---         Ribbon (TextLabel "MOST POPULAR" / "BEST VALUE", optional)
---         Name (TextLabel)  Detail (TextLabel)  Price (TextLabel)  Buy (TextButton "Get"/"View"/"Owned")
+--   Dim (TextButton, full screen, black 1 -> 0.45; tap outside = close)
+--   Window (Frame, AnchorPoint .5,.5, Position {.5,0},{.53,0}, Size {0.92,0},{0.84,0})
+--     UIAspectRatioConstraint (1.6)  UISizeConstraint (max 1150 x 720)  Bounce (UIScale 0.85 -> 1)
+--     Panel (ImageLabel panel_wood, Slice, full size)
+--     Header (ImageLabel header_plank, AnchorPoint .5,.5, Position {.5,0},{0,0}, Size {0.36,0},{0.12,0})
+--       Title (Frame) -> Shadow, Text (TextLabel "SHOP", Fredoka, cream, dark stroke, hard shadow)
+--     Close (ImageButton close_button_normal/pressed, AnchorPoint .5,.5, Position {0.975,0},{0.035,0}, 0.12 H)
+--     Body (Frame, Position {0.045,0},{0.1,0}, Size {0.91,0},{0.85,0})
+--       Tabs (Frame {1,0},{0.14,0}) -> UIListLayout (Horizontal, centered) -> Tab_<name> (tab_wood_*, glyph_tab_*)
+--       Hint (TextLabel, shown while buying is paused)
+--       Well (ImageLabel panel_inner, Slice, Position {0,0},{0.2,0}, Size {1,0},{0.8,0})
+--         Grid (ScrollingFrame, AutomaticCanvasSize Y) -> UIGridLayout (4 cols, AR 0.74), UIPadding
+--           Tile_<key> (ImageButton rarity_frame_<r>, Slice; whole tile is the >= 44 pt hit target)
+--             Tag (tag_best_value / tag_most_popular, Fit, top)   Icon (3D pack_* / pass_* / tab_* icon, Fit)
+--             Name (TextLabel)  Detail (TextLabel)  PricePill (price_pill_gold -> Price)  Buy (button_green "Get")
+--         Codes (Frame, Codes tab only) -> Box (panel_inner + TextBox), Redeem (button_sky), Note (TextLabel)
+--         Status (TextLabel "Loading...")
 
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local MarketplaceService = game:GetService("MarketplaceService")
 local GuiService = game:GetService("GuiService")
 local UserInputService = game:GetService("UserInputService")
+local ContentProvider = game:GetService("ContentProvider")
 
 local Controllers = script.Parent
 local UiTheme = require(Controllers.UiTheme)
+local UiAssets = require(Controllers.UiAssets)
 local Net = require(Controllers.Net)
 local InputController = require(Controllers.InputController)
 local Types = require(ReplicatedStorage.Shared.Types)
@@ -40,9 +47,18 @@ local C = UiTheme.Colors
 
 local ShopController = {}
 
-local TABS = { "Gumdrops", "Passes", "Products" }
-local ROBUX = utf8.char(0xE002) -- Robux glyph in Roblox fonts
-local RIBBONS: { [string]: string } = { Gumdrops_Basket = "MOST POPULAR", Gumdrops_Wagon = "BEST VALUE" }
+local TABS = { "Passes", "Gumdrops", "Boosts", "Bundles", "Codes" }
+local TAB_GLYPH: { [string]: string } = {
+	Passes = "tab_passes",
+	Gumdrops = "tab_gumdrops",
+	Boosts = "tab_boosts",
+	Bundles = "tab_bundles",
+	Codes = "tab_codes",
+}
+local ROBUX = UiTheme.ROBUX
+-- Tags only where true (UI_STYLE §4.2): Wagon has the best Gumdrops-per-Robux in the ladder; Basket is the
+-- design's expected most-bought tier until real purchase data replaces it.
+local TAGS: { [string]: "best_value" | "most_popular" } = { Gumdrops_Wagon = "best_value", Gumdrops_Basket = "most_popular" }
 local BONUS: { [string]: string } = {
 	Gumdrops_Pouch = "+10%",
 	Gumdrops_Basket = "+20%",
@@ -52,31 +68,84 @@ local BONUS: { [string]: string } = {
 }
 local NAMES: { [string]: string } = {
 	StarterSnackSack = "Starter Snack Sack",
-	Gumdrops_Handful = "Handful of Gumdrops",
-	Gumdrops_Pouch = "Pouch of Gumdrops",
-	Gumdrops_Basket = "Basket of Gumdrops",
-	Gumdrops_Crate = "Crate of Gumdrops",
-	Gumdrops_Wagon = "Wagon of Gumdrops",
+	Gumdrops_Handful = "Handful",
+	Gumdrops_Pouch = "Pouch",
+	Gumdrops_Basket = "Basket",
+	Gumdrops_Crate = "Crate",
+	Gumdrops_Wagon = "Wagon",
 	Gumdrops_Trove = "Treasure Trove",
 	GoldenWhiskerClub = "Golden Whisker Club",
 	BurrowBasement = "Burrow Basement",
 	CrumbJarAutopilot = "Crumb Jar Autopilot",
 	ZoomiesRidePack = "Zoomies Ride Pack",
 	SnackPassPremium = "Snack Pass Premium",
+	SnackPassSkip = "Snack Pass Level",
 	SnackRush_10 = "Snack Rush (10 min)",
 	SnackRush_30 = "Snack Rush (30 min)",
 	DenClub = "Den Club",
 }
+-- 3D icon (Q17 = C) and frame rarity per item.
+local ICON_EXACT: { [string]: string } = {
+	Gumdrops_Handful = "pack_handful",
+	Gumdrops_Pouch = "pack_pouch",
+	Gumdrops_Basket = "pack_basket",
+	Gumdrops_Crate = "pack_crate",
+	Gumdrops_Wagon = "pack_wagon",
+	Gumdrops_Trove = "pack_trove",
+	GoldenWhiskerClub = "pass_vip",
+	BurrowBasement = "pass_basement",
+	CrumbJarAutopilot = "pass_autopilot",
+	ZoomiesRidePack = "pass_rides",
+	SnackPassPremium = "tab_passes",
+	DenClub = "pass_vip",
+	StarterSnackSack = "tab_bundles",
+}
+local ICON_PREFIX: { { string } } = {
+	{ "CrumbMult", "pass_crumbmult" },
+	{ "DenMult", "pass_denmult" },
+	{ "Backpack", "pass_backpack" },
+	{ "Ride_", "pass_rides" },
+	{ "SnackRush", "tab_boosts" },
+	{ "SnackPass", "tab_boosts" },
+	{ "Skin_", "tab_bundles" },
+}
+local RARITY: { [string]: string } = {
+	Gumdrops_Handful = "common",
+	Gumdrops_Pouch = "common",
+	Gumdrops_Basket = "rare",
+	Gumdrops_Crate = "rare",
+	Gumdrops_Wagon = "epic",
+	Gumdrops_Trove = "legendary",
+	GoldenWhiskerClub = "legendary",
+	StarterSnackSack = "epic",
+	SnackPassPremium = "epic",
+	DenClub = "legendary",
+}
+local SORT: { [string]: number } = {
+	StarterSnackSack = 0,
+	Gumdrops_Handful = 1,
+	Gumdrops_Pouch = 2,
+	Gumdrops_Basket = 3,
+	Gumdrops_Crate = 4,
+	Gumdrops_Wagon = 5,
+	Gumdrops_Trove = 6,
+	GoldenWhiskerClub = 1,
+	SnackRush_10 = 1,
+	SnackRush_30 = 2,
+}
 -- v2 (CONTRACTS §3.2 RequestPurchase): Bandits are blocked too (checked in buyBlocked)
 local BLOCKED_STATES: { [string]: boolean } = { Bubbled = true, InPen = true, Hidden = true, KO = true, Traveling = true }
 
-type Tile = { entry: CatalogEntry, frame: Frame, buy: TextButton, price: TextLabel }
+type Tile = { entry: CatalogEntry, frame: ImageButton, buy: UiTheme.ButtonObj, price: TextLabel }
 
 local gui: ScreenGui
+local dim: TextButton
+local bounce: UIScale
 local grid: ScrollingFrame
+local codesPage: Frame
 local statusLabel: TextLabel
 local hintLabel: TextLabel
-local tabButtons: { [string]: TextButton } = {}
+local tabObjs: { [string]: UiTheme.TabObj } = {}
 local tiles: { Tile } = {}
 local buyToEntry: { [GuiObject]: CatalogEntry } = {}
 local entries: { CatalogEntry } = {}
@@ -87,6 +156,7 @@ local closeMenu: (() -> ())? = nil
 local priceCache: { [string]: string } = {}
 local lastBuyAt = 0
 local monetization: any = nil
+local preloaded = false
 
 ------------------------------------------------------------------ helpers
 local function startsWith(s: string, prefix: string): boolean
@@ -100,7 +170,7 @@ local function displayName(key: string): string
 	end
 	local n = string.match(key, "^CrumbMult(%d+)x$")
 	if n then
-		return "Crumb Multiplier " .. n .. "x"
+		return "Crumbs " .. n .. "x"
 	end
 	n = string.match(key, "^DenMult(%d+)x$")
 	if n then
@@ -108,10 +178,36 @@ local function displayName(key: string): string
 	end
 	n = string.match(key, "^Backpack(%d+)$")
 	if n then
-		return ("Bottomless Backpack +%d%%"):format((tonumber(n) or 100) - 100)
+		return ("Backpack +%d%%"):format((tonumber(n) or 100) - 100)
 	end
-	local s = string.gsub(key, "_", " ")
+	local s = string.gsub(key, "^Ride_", "")
+	s = string.gsub(s, "^Skin_", "")
+	s = string.gsub(s, "_", " ")
 	return (string.gsub(s, "(%l)(%u)", "%1 %2"))
+end
+
+local function iconFor(key: string): string
+	local exact = ICON_EXACT[key]
+	if exact then
+		return exact
+	end
+	for _, pair in ICON_PREFIX do
+		if startsWith(key, pair[1]) then
+			return pair[2]
+		end
+	end
+	return "tab_bundles"
+end
+
+local function rarityFor(entry: CatalogEntry): string
+	local r = RARITY[entry.key]
+	if r then
+		return r
+	end
+	if startsWith(entry.key, "Ride_") then
+		return "rare"
+	end
+	return if entry.kind == "Pass" then "rare" else "common"
 end
 
 local function tabOf(entry: CatalogEntry): string?
@@ -122,25 +218,24 @@ local function tabOf(entry: CatalogEntry): string?
 	if entry.kind == "Pass" or entry.kind == "Subscription" then
 		return "Passes"
 	end
-	if startsWith(key, "Gumdrops_") or key == "StarterSnackSack" then
+	if startsWith(key, "Gumdrops_") then
 		return "Gumdrops"
 	end
-	return "Products"
+	if startsWith(key, "SnackRush") or startsWith(key, "SnackPass") then
+		return "Boosts"
+	end
+	return "Bundles" -- StarterSnackSack, skins and other bundles
 end
 
-local function gumdropAmount(key: string): number?
+local function grantInfo(key: string): any
 	if not monetization then
 		return nil
 	end
-	local ok, amount = pcall(function(): any
+	local ok, grant = pcall(function(): any
 		local def = monetization.Products[key]
-		local grant = def and def.grant
-		if grant then
-			return grant.amount or grant.gumdrops
-		end
-		return nil
+		return def and def.grant
 	end)
-	return if ok and type(amount) == "number" then amount else nil
+	return if ok then grant else nil
 end
 
 local function formatNumber(n: number): string
@@ -153,11 +248,35 @@ local function formatNumber(n: number): string
 	return out
 end
 
+-- Exact contents, no hype (UI_STYLE §4.1 #16).
+local function detailFor(entry: CatalogEntry): string
+	local grant = grantInfo(entry.key)
+	if type(grant) == "table" then
+		local amount = grant.amount or grant.gumdrops
+		if grant.kind == "Gumdrops" and type(amount) == "number" then
+			local bonus = BONUS[entry.key]
+			return formatNumber(amount) .. " Gumdrops" .. (if bonus then " (" .. bonus .. ")" else "")
+		elseif grant.kind == "Bundle" and type(amount) == "number" then
+			return formatNumber(amount) .. " Gumdrops + outfit + ride paint"
+		elseif grant.kind == "SnackRush" and type(grant.seconds) == "number" then
+			return "+50% loot, whole server"
+		elseif grant.kind == "PassLevelSkip" then
+			return "+1 Snack Pass level"
+		elseif grant.kind == "Skin" then
+			return "Cosmetic skin"
+		end
+	end
+	if entry.kind == "Subscription" then
+		return "Monthly"
+	end
+	return if entry.kind == "Pass" then "Forever" else ""
+end
+
 local function buyBlocked(): boolean
 	local state = tostring(player:GetAttribute("CritterState") or "Safe")
-	local serverState = game:GetService("ReplicatedStorage"):FindFirstChild("ServerState")
+	local serverState = ReplicatedStorage:FindFirstChild("ServerState")
 	local inHollow = serverState ~= nil and serverState:GetAttribute("PlaceKind") == "Hollow"
-	local bandit = player:GetAttribute("Team") == "Bandit" and not inHollow   -- everyone in The Hollow is a Bandit
+	local bandit = player:GetAttribute("Team") == "Bandit" and not inHollow -- everyone in The Hollow is a Bandit
 	return BLOCKED_STATES[state] == true or bandit or not promptsAllowed
 end
 
@@ -203,17 +322,19 @@ end
 ------------------------------------------------------------------ tiles
 local function refreshButtons()
 	local blocked = buyBlocked()
-	hintLabel.Visible = blocked and isOpen
+	hintLabel.Visible = blocked and isOpen and currentTab ~= "Codes"
 	for _, t in tiles do
 		local e = t.entry
 		if e.owned then
-			t.buy.Text = "Owned"
+			t.buy.setText("Owned")
 		elseif not e.eligible then
-			t.buy.Text = "Unavailable"
+			t.buy.setText("Unavailable")
 		else
-			t.buy.Text = if e.kind == "Pass" or e.kind == "Subscription" then "View" else "Get"
+			t.buy.setText(if e.kind == "Pass" or e.kind == "Subscription" then "View" else "Get")
 		end
-		UiTheme.setEnabled(t.buy, entryBuyable(e))
+		local ok = entryBuyable(e)
+		t.buy.setEnabled(ok)
+		t.frame.Active = ok
 	end
 end
 
@@ -230,97 +351,97 @@ local function onBuy(entry: CatalogEntry)
 end
 
 local function makeTile(entry: CatalogEntry, order: number): Tile
-	local frame: Frame = create("Frame", {
+	local frame: ImageButton = UiTheme.RarityFrame(rarityFor(entry), {
 		Name = "Tile_" .. entry.key,
 		LayoutOrder = order,
-		BackgroundColor3 = C.Panel,
-		Parent = grid,
-	})
-	UiTheme.corner(frame, UDim.new(0.08, 0))
-	UiTheme.stroke(frame, 3)
-
-	local ribbonText = RIBBONS[entry.key]
-	if ribbonText then
-		local ribbon: TextLabel = create("TextLabel", {
-			Name = "Ribbon",
-			AnchorPoint = Vector2.new(0.5, 0.5),
-			Position = UDim2.fromScale(0.5, 0.02),
-			Size = UDim2.fromScale(0.8, 0.11),
-			BackgroundColor3 = if entry.key == "Gumdrops_Wagon" then C.Gumdrop else C.Gold,
-			Text = ribbonText,
-			TextScaled = true,
-			ZIndex = 3,
-			Parent = frame,
-		})
-		UiTheme.corner(ribbon, UDim.new(0.5, 0))
-		UiTheme.styleHeader(ribbon)
-	end
-
-	local nameLabel: TextLabel = create("TextLabel", {
-		Name = "Name",
-		BackgroundTransparency = 1,
-		Position = UDim2.fromScale(0.06, 0.12),
-		Size = UDim2.fromScale(0.88, 0.2),
-		Text = displayName(entry.key),
-		TextScaled = true,
-		TextWrapped = true,
-		Parent = frame,
-	})
-	UiTheme.styleHeader(nameLabel)
-
-	local detailParts: { string } = {}
-	local amount = gumdropAmount(entry.key)
-	if amount then
-		table.insert(detailParts, formatNumber(amount) .. " Gumdrops")
-	end
-	local bonus = BONUS[entry.key]
-	if bonus then
-		table.insert(detailParts, bonus .. " bonus")
-	end
-	create("TextLabel", {
-		Name = "Detail",
-		BackgroundTransparency = 1,
-		Position = UDim2.fromScale(0.06, 0.34),
-		Size = UDim2.fromScale(0.88, 0.2),
-		Text = table.concat(detailParts, "\n"),
-		TextScaled = true,
-		TextWrapped = true,
-		FontFace = UiTheme.BodyFontRegular,
-		TextColor3 = C.Text,
-		Parent = frame,
-	})
-
-	local price: TextLabel = create("TextLabel", {
-		Name = "Price",
-		BackgroundTransparency = 1,
-		Position = UDim2.fromScale(0.06, 0.56),
-		Size = UDim2.fromScale(0.88, 0.13),
-		Text = "—",
-		TextScaled = true,
-		FontFace = UiTheme.BodyFont,
-		TextColor3 = C.Gold,
-		Parent = frame,
-	})
-
-	local buy: TextButton = create("TextButton", {
-		Name = "Buy",
-		AnchorPoint = Vector2.new(0.5, 1),
-		Position = UDim2.fromScale(0.5, 0.95),
-		Size = UDim2.fromScale(0.8, 0.2),
-		Text = "Get",
-		TextScaled = true,
-		Parent = frame,
-	})
-	UiTheme.minTouch(buy)
-	create("UIPadding", { PaddingTop = UDim.new(0.2, 0), PaddingBottom = UDim.new(0.2, 0), Parent = buy })
-	UiTheme.styleButton(buy, "Gold")
-	buy.Activated:Connect(function()
+		Selectable = false,
+	}, "ImageButton")
+	UiTheme.attachPress(frame, nil, nil, {}, false)
+	frame.Activated:Connect(function()
 		onBuy(entry)
 	end)
-	buyToEntry[buy] = entry
 
-	fetchPrice(entry, price)
-	return { entry = entry, frame = frame, buy = buy, price = price }
+	local tagKind = TAGS[entry.key]
+	if tagKind then
+		UiTheme.Tag(tagKind, {
+			AnchorPoint = Vector2.new(0.5, 0.5),
+			Position = UDim2.fromScale(0.5, 0.02),
+			Size = UDim2.fromScale(0.96, 0.17),
+			ZIndex = 4,
+			Parent = frame,
+		})
+	end
+
+	UiTheme.iconImage(iconFor(entry.key), {
+		AnchorPoint = Vector2.new(0.5, 0),
+		Position = UDim2.fromScale(0.5, 0.1),
+		Size = UDim2.fromScale(0.62, 0.62),
+		SizeConstraint = Enum.SizeConstraint.RelativeXX,
+		ZIndex = 2,
+		Parent = frame,
+	})
+
+	local nameLabel = UiTheme.text({
+		Name = "Name",
+		AnchorPoint = Vector2.new(0.5, 0),
+		Position = UDim2.fromScale(0.5, 0.52),
+		Size = UDim2.fromScale(0.76, 0.1),
+		Text = displayName(entry.key),
+		TextWrapped = false,
+		TextTruncate = Enum.TextTruncate.AtEnd,
+		ZIndex = 2,
+		Parent = frame,
+	}, { size = 13, font = UiTheme.HeaderFont, color = C.Outline })
+
+	local detailLabel = UiTheme.text({
+		Name = "Detail",
+		AnchorPoint = Vector2.new(0.5, 0),
+		Position = UDim2.fromScale(0.5, 0.61),
+		Size = UDim2.fromScale(0.76, 0.08),
+		Text = detailFor(entry),
+		TextWrapped = false,
+		TextTruncate = Enum.TextTruncate.AtEnd,
+		ZIndex = 2,
+		Parent = frame,
+	}, { size = 9, font = UiTheme.BodyFont, color = C.WoodLip })
+
+	local pill = UiTheme.PricePill({
+		AnchorPoint = Vector2.new(0.5, 0),
+		Position = UDim2.fromScale(0.5, 0.69),
+		Size = UDim2.fromScale(0.7, 0.11),
+		ZIndex = 2,
+		Parent = frame,
+	})
+	pill.label.ZIndex = 3
+
+	local buy = UiTheme.Button({
+		style = "green",
+		text = "Get",
+		textSize = 12,
+		props = {
+			Name = "Buy",
+			AnchorPoint = Vector2.new(0.5, 1),
+			Position = UDim2.fromScale(0.5, 1.02),
+			Size = UDim2.fromScale(0.82, 0.17),
+			ZIndex = 3,
+			Parent = frame,
+		},
+		onClick = function()
+			onBuy(entry)
+		end,
+	})
+	for _, d in buy.button:GetDescendants() do
+		if d:IsA("GuiObject") then
+			d.ZIndex = 4
+		end
+	end
+	buyToEntry[buy.button] = entry
+
+	frame.Parent = grid
+	UiTheme.shrinkToFit(nameLabel, 14)
+	UiTheme.shrinkToFit(detailLabel, 12)
+	fetchPrice(entry, pill.label)
+	return { entry = entry, frame = frame, buy = buy, price = pill.label }
 end
 
 local function clearTiles()
@@ -333,28 +454,49 @@ end
 
 local function renderTab()
 	clearTiles()
-	for name, btn in tabButtons do
-		UiTheme.setEnabled(btn, true)
-		btn.BackgroundTransparency = if name == currentTab then 0 else 0.45
+	for name, tab in tabObjs do
+		tab.setSelected(name == currentTab)
 	end
-	local order = 0
+	local codes = currentTab == "Codes"
+	codesPage.Visible = codes
+	grid.Visible = not codes
+	if codes then
+		statusLabel.Visible = false
+		hintLabel.Visible = false
+		return
+	end
+	local list: { CatalogEntry } = {}
 	for _, entry in entries do
 		if tabOf(entry) == currentTab then
-			order += 1
-			table.insert(tiles, makeTile(entry, order))
+			table.insert(list, entry)
 		end
 	end
+	-- Ladder order (small -> big), then by key, so the grid never depends on catalog order.
+	table.sort(list, function(a: CatalogEntry, b: CatalogEntry): boolean
+		local oa, ob = SORT[a.key] or 50, SORT[b.key] or 50
+		if oa ~= ob then
+			return oa < ob
+		end
+		return a.key < b.key
+	end)
+	for order, entry in list do
+		table.insert(tiles, makeTile(entry, order))
+	end
+	grid.CanvasPosition = Vector2.zero
 	statusLabel.Visible = #tiles == 0
 	if #tiles == 0 and statusLabel.Text ~= "Loading..." then
 		statusLabel.Text = "Nothing here yet."
 	end
 	refreshButtons()
 	if UserInputService.GamepadEnabled and tiles[1] then
-		GuiService.SelectedObject = tiles[1].buy
+		GuiService.SelectedObject = tiles[1].buy.button
 	end
 end
 
 local function selectTab(name: string)
+	if name == currentTab and #tiles > 0 then
+		return
+	end
 	currentTab = name
 	renderTab()
 end
@@ -380,7 +522,7 @@ end
 
 local function loadCatalog()
 	statusLabel.Text = "Loading..."
-	statusLabel.Visible = true
+	statusLabel.Visible = currentTab ~= "Codes"
 	local ok, res = Net.invoke("RequestShopCatalog", {})
 	local catalog = if ok then parseCatalog(res) else nil
 	if not catalog then
@@ -406,7 +548,9 @@ function ShopController.close()
 		return
 	end
 	isOpen = false
-	gui.Enabled = false
+	UiTheme.modalClose(gui, dim, bounce, function()
+		return not isOpen
+	end)
 	if closeMenu then
 		closeMenu()
 		closeMenu = nil
@@ -416,16 +560,33 @@ function ShopController.close()
 	end
 end
 
--- Player-initiated only (HUD button). Never call this from gameplay events.
+-- Player-initiated only (HUD button / Gumdrops pill). Never call this from gameplay events.
 function ShopController.open(tab: string?)
 	if isOpen then
+		if tab and table.find(TABS, tab) then
+			selectTab(tab)
+		end
 		return
 	end
 	isOpen = true
 	if tab and table.find(TABS, tab) then
 		currentTab = tab
 	end
-	gui.Enabled = true
+	UiTheme.modalOpen(gui, dim, bounce)
+	if not preloaded then
+		preloaded = true
+		task.spawn(function()
+			local list = {}
+			for name in UiAssets.Icons do
+				if startsWith(name, "pack_") or startsWith(name, "pass_") or startsWith(name, "tab_") then
+					table.insert(list, UiAssets.icon(name))
+				end
+			end
+			pcall(function()
+				ContentProvider:PreloadAsync(list)
+			end)
+		end)
+	end
 	closeMenu = InputController.pushMenu({
 		back = ShopController.close,
 		tabLeft = function()
@@ -450,6 +611,73 @@ function ShopController.isOpen(): boolean
 	return isOpen
 end
 
+------------------------------------------------------------------ codes page
+local function buildCodes(parent: Instance)
+	codesPage = create("Frame", {
+		Name = "Codes",
+		BackgroundTransparency = 1,
+		Size = UDim2.fromScale(1, 1),
+		Visible = false,
+		Parent = parent,
+	})
+	UiTheme.text({
+		Name = "Prompt",
+		AnchorPoint = Vector2.new(0.5, 0),
+		Position = UDim2.fromScale(0.5, 0.12),
+		Size = UDim2.fromScale(0.8, 0.12),
+		Text = "Got a code? Type it here.",
+		TextWrapped = false,
+		Parent = codesPage,
+	}, { size = 18, font = UiTheme.HeaderFont, color = C.Cream, stroke = 1 })
+	local boxBg = UiTheme.image("price_pill_gold", {
+		Name = "BoxBg",
+		AnchorPoint = Vector2.new(0.5, 0),
+		Position = UDim2.fromScale(0.5, 0.3),
+		Size = UDim2.fromScale(0.6, 0.18),
+		Parent = codesPage,
+	})
+	local box: TextBox = create("TextBox", {
+		Name = "Box",
+		BackgroundTransparency = 1,
+		Size = UDim2.fromScale(0.9, 0.86),
+		Position = UDim2.fromScale(0.05, 0),
+		Text = "",
+		PlaceholderText = "Enter code",
+		PlaceholderColor3 = C.WoodLip,
+		TextColor3 = C.Outline,
+		FontFace = UiTheme.PriceFont,
+		ClearTextOnFocus = false,
+		Parent = boxBg,
+	})
+	UiTheme.registerText(box, 18)
+	local note = UiTheme.text({
+		Name = "Note",
+		AnchorPoint = Vector2.new(0.5, 0),
+		Position = UDim2.fromScale(0.5, 0.78),
+		Size = UDim2.fromScale(0.8, 0.1),
+		Text = "",
+		Parent = codesPage,
+	}, { size = 13, font = UiTheme.BodyFont, color = C.Cream, stroke = 1 })
+	local redeem = UiTheme.Button({
+		style = "sky",
+		text = "Redeem",
+		textSize = 18,
+		props = {
+			Name = "Redeem",
+			AnchorPoint = Vector2.new(0.5, 0),
+			Position = UDim2.fromScale(0.5, 0.54),
+			Size = UDim2.fromScale(0.3, 0.18),
+			Parent = codesPage,
+		},
+		onClick = function()
+			-- TODO(lead-scripter): RequestRedeemCode remote. Until then codes are not live.
+			note.Text = if box.Text == "" then "Type a code first." else "Codes are coming soon!"
+		end,
+	})
+	create("UIAspectRatioConstraint", { AspectRatio = 192 / 80, DominantAxis = Enum.DominantAxis.Height, Parent = redeem.button })
+	UiTheme.minTouch(redeem.button)
+end
+
 ------------------------------------------------------------------ init
 function ShopController.init()
 	-- Optional: Gumdrop amounts for tile detail text. Prices never come from config.
@@ -466,13 +694,14 @@ function ShopController.init()
 	gui = UiTheme.screenGui("Shop", 30)
 	gui.Enabled = false
 
-	local dim: TextButton = create("TextButton", {
+	dim = create("TextButton", {
 		Name = "Dim",
 		Size = UDim2.fromScale(1, 1),
 		BackgroundColor3 = Color3.new(0, 0, 0),
-		BackgroundTransparency = 0.45,
+		BackgroundTransparency = 1,
 		Text = "",
 		AutoButtonColor = false,
+		Selectable = false,
 		Parent = gui,
 	})
 	dim.Activated:Connect(ShopController.close)
@@ -480,135 +709,133 @@ function ShopController.init()
 	local window: Frame = create("Frame", {
 		Name = "Window",
 		AnchorPoint = Vector2.new(0.5, 0.5),
-		Position = UDim2.fromScale(0.5, 0.5),
-		Size = UDim2.fromScale(0.82, 0.82),
-		BackgroundColor3 = C.PanelDark,
+		Position = UDim2.fromScale(0.5, 0.53),
+		Size = UDim2.fromScale(0.92, 0.84),
+		BackgroundTransparency = 1,
 		Active = true,
 		Parent = gui,
 	})
 	create("UIAspectRatioConstraint", { AspectRatio = 1.6, Parent = window })
-	UiTheme.corner(window, UDim.new(0.04, 0))
-	UiTheme.stroke(window, 4)
-	create("UIPadding", {
-		PaddingTop = UDim.new(0.03, 0),
-		PaddingBottom = UDim.new(0.03, 0),
-		PaddingLeft = UDim.new(0.03, 0),
-		PaddingRight = UDim.new(0.03, 0),
-		Parent = window,
-	})
+	create("UISizeConstraint", { MaxSize = Vector2.new(1150, 720), Parent = window })
+	bounce = create("UIScale", { Name = "Bounce", Scale = 1, Parent = window })
 
-	local title: TextLabel = create("TextLabel", {
-		Name = "Title",
-		BackgroundTransparency = 1,
-		Size = UDim2.fromScale(0.4, 0.1),
-		Text = "Shop",
-		TextScaled = true,
-		TextXAlignment = Enum.TextXAlignment.Left,
+	UiTheme.Panel({ Name = "Panel", Size = UDim2.fromScale(1, 1), Parent = window })
+	UiTheme.Header("SHOP", {
+		AnchorPoint = Vector2.new(0.5, 0.5),
+		Position = UDim2.fromScale(0.5, 0.005),
+		Size = UDim2.fromScale(0.36, 0.13),
+		ZIndex = 5,
 		Parent = window,
-	})
-	UiTheme.styleHeader(title)
+	}, 28)
 
-	local close: TextButton = create("TextButton", {
-		Name = "Close",
-		AnchorPoint = Vector2.new(1, 0),
-		Position = UDim2.fromScale(1, 0),
-		Size = UDim2.fromScale(0.1, 0.1),
+	local close = UiTheme.CloseButton({
+		AnchorPoint = Vector2.new(0.5, 0.5),
+		Position = UDim2.fromScale(0.975, 0.04),
+		Size = UDim2.fromScale(0.13, 0.13),
 		SizeConstraint = Enum.SizeConstraint.RelativeYY,
-		Text = "X",
-		TextScaled = true,
+		ZIndex = 6,
+		Parent = window,
+	}, ShopController.close)
+	UiTheme.minTouch(close)
+	InputController.bindMenuButton("Back", close :: any)
+
+	local body: Frame = create("Frame", {
+		Name = "Body",
+		BackgroundTransparency = 1,
+		Position = UDim2.fromScale(0.045, 0.095),
+		Size = UDim2.fromScale(0.91, 0.85),
 		Parent = window,
 	})
-	create("UIAspectRatioConstraint", { AspectRatio = 1, Parent = close })
-	UiTheme.minTouch(close)
-	UiTheme.styleButton(close, "Panel")
-	close.Activated:Connect(ShopController.close)
-	InputController.bindMenuButton("Back", close)
 
 	local tabsFrame: Frame = create("Frame", {
 		Name = "Tabs",
 		BackgroundTransparency = 1,
-		Position = UDim2.fromScale(0, 0.13),
-		Size = UDim2.fromScale(1, 0.1),
-		Parent = window,
+		Size = UDim2.fromScale(1, 0.15),
+		Parent = body,
 	})
 	create("UIListLayout", {
 		FillDirection = Enum.FillDirection.Horizontal,
+		HorizontalAlignment = Enum.HorizontalAlignment.Center,
+		VerticalAlignment = Enum.VerticalAlignment.Bottom,
 		SortOrder = Enum.SortOrder.LayoutOrder,
-		Padding = UDim.new(0.02, 0),
+		Padding = UDim.new(0.012, 0),
 		Parent = tabsFrame,
 	})
 	for i, name in TABS do
-		local tb: TextButton = create("TextButton", {
+		local tab = UiTheme.Tab(name, TAB_GLYPH[name], {
 			Name = "Tab_" .. name,
 			LayoutOrder = i,
-			Size = UDim2.fromScale(0.25, 1),
-			Text = name,
-			TextScaled = true,
+			Size = UDim2.fromScale(0.19, 1),
 			Parent = tabsFrame,
-		})
-		create("UIPadding", { PaddingTop = UDim.new(0.18, 0), PaddingBottom = UDim.new(0.18, 0), Parent = tb })
-		UiTheme.minTouch(tb)
-		UiTheme.styleButton(tb, if name == "Gumdrops" then "Gumdrop" else "Blue")
-		tb.Activated:Connect(function()
+		}, function()
 			selectTab(name)
 		end)
-		tabButtons[name] = tb
+		UiTheme.minTouch(tab.button)
+		tabObjs[name] = tab
 	end
 
-	hintLabel = create("TextLabel", {
+	hintLabel = UiTheme.text({
 		Name = "Hint",
-		BackgroundTransparency = 1,
-		Position = UDim2.fromScale(0, 0.24),
-		Size = UDim2.fromScale(1, 0.05),
+		Position = UDim2.fromScale(0, 0.155),
+		Size = UDim2.fromScale(1, 0.06),
 		Text = "Buying is paused during a heist. Head somewhere safe to shop.",
-		TextScaled = true,
-		FontFace = UiTheme.BodyFontRegular,
-		TextColor3 = C.RobberOrange,
+		TextWrapped = false,
 		Visible = false,
-		Parent = window,
+		Parent = body,
+	}, { size = 12, font = UiTheme.BodyFont, color = C.CloseLip })
+
+	local well = UiTheme.Inset({
+		Name = "Well",
+		Position = UDim2.fromScale(0, 0.215),
+		Size = UDim2.fromScale(1, 0.785),
+		Parent = body,
 	})
 
 	grid = create("ScrollingFrame", {
 		Name = "Grid",
 		BackgroundTransparency = 1,
-		Position = UDim2.fromScale(0, 0.3),
-		Size = UDim2.fromScale(1, 0.7),
+		Position = UDim2.fromScale(0.015, 0.03),
+		Size = UDim2.fromScale(0.97, 0.94),
 		CanvasSize = UDim2.fromScale(0, 0),
 		AutomaticCanvasSize = Enum.AutomaticSize.Y,
 		ScrollingDirection = Enum.ScrollingDirection.Y,
-		ScrollBarThickness = 8,
+		ScrollBarThickness = 6,
+		ScrollBarImageColor3 = C.Gold,
 		BorderSizePixel = 0,
-		Parent = window,
+		Parent = well,
 	})
 	local gridLayout = create("UIGridLayout", {
 		-- Width is scale; height comes from the aspect constraint (avoids scale-Y feedback with
-		-- AutomaticCanvasSize).
-		CellSize = UDim2.new(0.235, 0, 0, 100),
-		CellPadding = UDim2.new(0.02, 0, 0, 12),
+		-- AutomaticCanvasSize). 4 columns on phone/tablet/PC.
+		CellSize = UDim2.new(0.225, 0, 0, 2000),
+		CellPadding = UDim2.new(0.025, 0, 0, 14),
 		SortOrder = Enum.SortOrder.LayoutOrder,
 		HorizontalAlignment = Enum.HorizontalAlignment.Center,
 		Parent = grid,
 	})
-	create("UIAspectRatioConstraint", { AspectRatio = 0.8, Parent = gridLayout })
-	create("UIPadding", {
-		PaddingTop = UDim.new(0, 14), -- room for ribbons
+	create("UIAspectRatioConstraint", { AspectRatio = 0.74, DominantAxis = Enum.DominantAxis.Width, Parent = gridLayout })
+	local gridPad: UIPadding = create("UIPadding", {
 		PaddingLeft = UDim.new(0.01, 0),
-		PaddingRight = UDim.new(0.01, 0),
+		PaddingRight = UDim.new(0.02, 0),
 		Parent = grid,
 	})
+	UiTheme.onScale(grid, function(kk: number)
+		gridPad.PaddingTop = UDim.new(0, math.floor(14 * kk)) -- room for the tag planks
+		gridPad.PaddingBottom = UDim.new(0, math.floor(10 * kk))
+		gridLayout.CellPadding = UDim2.new(0.025, 0, 0, math.floor(16 * kk))
+	end)
 
-	statusLabel = create("TextLabel", {
+	buildCodes(well)
+
+	statusLabel = UiTheme.text({
 		Name = "Status",
-		BackgroundTransparency = 1,
-		Position = UDim2.fromScale(0, 0.5),
-		Size = UDim2.fromScale(1, 0.08),
+		AnchorPoint = Vector2.new(0.5, 0.5),
+		Position = UDim2.fromScale(0.5, 0.5),
+		Size = UDim2.fromScale(1, 0.1),
 		Text = "",
-		TextScaled = true,
-		FontFace = UiTheme.BodyFont,
-		TextColor3 = C.Text,
 		Visible = false,
-		Parent = window,
-	})
+		Parent = well,
+	}, { size = 16, font = UiTheme.HeaderFont, color = C.Cream, stroke = 1 })
 
 	player:GetAttributeChangedSignal("CritterState"):Connect(function()
 		if isOpen then

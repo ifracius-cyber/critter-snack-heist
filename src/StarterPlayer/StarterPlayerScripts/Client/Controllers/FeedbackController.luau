@@ -6,14 +6,12 @@
 -- Copy rule: never "dead", "kill" or "die". KO copy is "Knocked out!" with dizzy stars.
 --
 -- ScreenGui "KoOverlay" (DisplayOrder 25, Enabled false, ResetOnSpawn false, IgnoreGuiInset true)
---   ThemeLink (StyleLink)
 --   Dim (Frame, full screen, black, BackgroundTransparency 1 -> 0.5)
---   Card (Frame, AnchorPoint .5,.5, Position {0.5,0},{0.42,0}, Size {0.4,0},{0.3,0}, $PanelDark)
---     UIAspectRatioConstraint (2.2)  UICorner  UIStroke  UIPadding (0.06)
---     Stars (TextLabel "★ ★ ★", gold, gentle sway; static under reduced motion)
---     Title (TextLabel "Knocked out!", header style)
---     Detail (TextLabel "Your snacks dropped nearby!" / "", body font)
---     Countdown (TextLabel "Back to town in 3", body font)
+--   Card (Frame, AnchorPoint .5,.5, Position {0.5,0},{0.45,0}, Size {0.95,0},{0.48,0} RelativeYY, AR 2) -> UIScale pop
+--     Panel (panel_wood, Slice)  Header (header_plank + "Knocked out!" Fredoka, stroke + hard shadow)
+--     Stars (Frame) -> Star1..3 (flat glyph_star, gentle sway; static under reduced motion)
+--     Detail (TextLabel "Your snacks dropped nearby!", Builder Sans Bold 16, dark brown)
+--     Countdown (TextLabel "Back to town in 3", Fredoka 20, gold + stroke)
 --
 -- ScreenGui "TravelFade" (DisplayOrder 40, Enabled false, ResetOnSpawn false, IgnoreGuiInset true)
 --   Fade (Frame, full screen, #1A1A2E, BackgroundTransparency 1 -> 0)
@@ -69,7 +67,7 @@ local function showDamageNumber(position: Vector3, amount: number, received: boo
 	local bb: BillboardGui = create("BillboardGui", {
 		Name = "Dmg_" .. numberCount,
 		Adornee = anchor,
-		Size = UDim2.fromScale(3, 1.2),
+		Size = UDim2.fromOffset(120, 48),
 		AlwaysOnTop = true,
 		LightInfluence = 0,
 		MaxDistance = 120,
@@ -81,7 +79,7 @@ local function showDamageNumber(position: Vector3, amount: number, received: boo
 		BackgroundTransparency = 1,
 		Size = UDim2.fromScale(1, 1),
 		Text = (if received then "-" else "") .. tostring(math.floor(amount + 0.5)),
-		TextScaled = true,
+		TextSize = 30,
 		Parent = bb,
 	})
 	UiTheme.styleHeader(label)
@@ -161,7 +159,7 @@ end
 local koGui: ScreenGui
 local koDim: Frame
 local koCard: Frame
-local koStars: TextLabel
+local koStars: Frame
 local koDetail: TextLabel
 local koCountdown: TextLabel
 local koToken = 0
@@ -185,70 +183,69 @@ local function buildKoOverlay()
 		BorderSizePixel = 0,
 		Parent = koGui,
 	})
+	-- Storybook card: wood panel, plank title, three flat gold stars swaying, cream text on the board.
 	koCard = create("Frame", {
 		Name = "Card",
 		AnchorPoint = Vector2.new(0.5, 0.5),
-		Position = UDim2.fromScale(0.5, 0.42),
-		Size = UDim2.fromScale(0.4, 0.3),
-		BackgroundColor3 = C.PanelDark,
-		BackgroundTransparency = 0.05,
+		Position = UDim2.fromScale(0.5, 0.45),
+		Size = UDim2.fromScale(0.95, 0.48),
+		SizeConstraint = Enum.SizeConstraint.RelativeYY,
+		BackgroundTransparency = 1,
 		Parent = koGui,
 	})
-	create("UIAspectRatioConstraint", { AspectRatio = 2.2, Parent = koCard })
-	create("UISizeConstraint", { MinSize = Vector2.new(260, 118), Parent = koCard })
-	UiTheme.corner(koCard, UDim.new(0.12, 0))
-	UiTheme.stroke(koCard, 3)
-	create("UIPadding", {
-		PaddingTop = UDim.new(0.06, 0),
-		PaddingBottom = UDim.new(0.06, 0),
-		PaddingLeft = UDim.new(0.06, 0),
-		PaddingRight = UDim.new(0.06, 0),
+	create("UIAspectRatioConstraint", { AspectRatio = 2, Parent = koCard })
+	UiTheme.Panel({ Name = "Panel", Size = UDim2.fromScale(1, 1), Parent = koCard })
+	UiTheme.Header("Knocked out!", {
+		AnchorPoint = Vector2.new(0.5, 0.5),
+		Position = UDim2.fromScale(0.5, 0.02),
+		Size = UDim2.fromScale(0.7, 0.24),
+		ZIndex = 4,
 		Parent = koCard,
-	})
-	koStars = create("TextLabel", {
+	}, 24)
+	koStars = create("Frame", {
 		Name = "Stars",
-		BackgroundTransparency = 1,
 		AnchorPoint = Vector2.new(0.5, 0),
-		Position = UDim2.fromScale(0.5, 0),
-		Size = UDim2.fromScale(0.5, 0.22),
-		Text = "★  ★  ★",
-		TextScaled = true,
-		FontFace = UiTheme.BodyFont,
-		TextColor3 = C.Gold,
-		Parent = koCard,
-	})
-	local title: TextLabel = create("TextLabel", {
-		Name = "Title",
+		Position = UDim2.fromScale(0.5, 0.2),
+		Size = UDim2.fromScale(0.5, 0.26),
 		BackgroundTransparency = 1,
-		Position = UDim2.fromScale(0, 0.22),
-		Size = UDim2.fromScale(1, 0.34),
-		Text = "Knocked out!",
-		TextScaled = true,
+		ZIndex = 2,
 		Parent = koCard,
 	})
-	UiTheme.styleHeader(title)
-	koDetail = create("TextLabel", {
+	create("UIListLayout", {
+		FillDirection = Enum.FillDirection.Horizontal,
+		HorizontalAlignment = Enum.HorizontalAlignment.Center,
+		VerticalAlignment = Enum.VerticalAlignment.Center,
+		Padding = UDim.new(0.06, 0),
+		Parent = koStars,
+	})
+	for i = 1, 3 do
+		UiTheme.glyphImage("star", {
+			Name = "Star" .. i,
+			LayoutOrder = i,
+			Size = UDim2.fromScale(if i == 2 then 1 else 0.8, if i == 2 then 1 else 0.8),
+			SizeConstraint = Enum.SizeConstraint.RelativeYY,
+			ZIndex = 2,
+			Parent = koStars,
+		})
+	end
+	koDetail = UiTheme.text({
 		Name = "Detail",
-		BackgroundTransparency = 1,
-		Position = UDim2.fromScale(0, 0.58),
-		Size = UDim2.fromScale(1, 0.18),
+		Position = UDim2.fromScale(0.08, 0.5),
+		Size = UDim2.fromScale(0.84, 0.16),
 		Text = "",
-		TextScaled = true,
-		FontFace = UiTheme.BodyFontRegular,
-		TextColor3 = C.Text,
+		TextWrapped = false,
+		ZIndex = 2,
 		Parent = koCard,
-	})
-	koCountdown = create("TextLabel", {
+	}, { size = 16, font = UiTheme.BodyFont, color = C.Outline })
+	koCountdown = UiTheme.text({
 		Name = "Countdown",
-		BackgroundTransparency = 1,
-		Position = UDim2.fromScale(0, 0.78),
-		Size = UDim2.fromScale(1, 0.22),
+		Position = UDim2.fromScale(0.08, 0.68),
+		Size = UDim2.fromScale(0.84, 0.18),
 		Text = "",
-		TextScaled = true,
-		FontFace = UiTheme.BodyFont,
-		TextColor3 = C.Gold,
+		TextWrapped = false,
+		ZIndex = 2,
 		Parent = koCard,
-	})
+	}, { size = 20, font = UiTheme.HeaderFont, color = C.Gold, stroke = 1 })
 end
 
 local function hideKo(token: number)
@@ -281,7 +278,11 @@ local function onKO(payload: any)
 	local rm = UiTheme.isReducedMotion()
 	koGui.Enabled = true
 	koCard.Visible = true
-	koStars.Rotation = 0
+	for _, st in koStars:GetChildren() do
+		if st:IsA("GuiObject") then
+			st.Rotation = 0
+		end
+	end
 	if rm then
 		koDim.BackgroundTransparency = 0.5
 	else
@@ -302,7 +303,12 @@ local function onKO(payload: any)
 			koCountdown.Text = string.format(template, math.max(1, math.ceil(left)))
 			if not rm then
 				-- Gentle dizzy sway: ±10° over ~1.2 s, never a flash.
-				koStars.Rotation = math.sin((os.clock() - t0) * 5) * 10
+				local r = math.sin((os.clock() - t0) * 5) * 10
+				for i, st in koStars:GetChildren() do
+					if st:IsA("GuiObject") then
+						st.Rotation = if i % 2 == 0 then -r else r
+					end
+				end
 			end
 			task.wait(0.05)
 		end
@@ -341,11 +347,11 @@ local function buildTravelFade()
 		Position = UDim2.fromScale(0.5, 0.5),
 		Size = UDim2.fromScale(0.5, 0.08),
 		Text = "Off we go...",
-		TextScaled = true,
 		TextTransparency = 1,
 		Parent = travelFade,
 	})
 	UiTheme.styleHeader(travelLabel)
+	UiTheme.registerText(travelLabel, 26)
 end
 
 local function setFade(on: boolean, text: string?)
