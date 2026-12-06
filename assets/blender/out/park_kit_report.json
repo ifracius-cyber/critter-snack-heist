@@ -1,0 +1,77 @@
+{
+  "name": "park_kit",
+  "assets": {
+    "prop_park_fountain": {
+      "meshparts": 3,
+      "parts": {
+        "prop_park_fountain_PlasterCream": 96,
+        "prop_park_fountain_Trim": 882,
+        "prop_park_fountain_Water": 654
+      },
+      "tris_lod0": 1632,
+      "tris_lod1": 676
+    },
+    "prop_park_planter": {
+      "meshparts": 3,
+      "parts": {
+        "prop_park_planter_PlasterCream": 8,
+        "prop_park_planter_Trim": 198,
+        "prop_park_planter_Leaves": 554
+      },
+      "tris_lod0": 760,
+      "tris_lod1": 336
+    },
+    "gnd_shade": {
+      "meshparts": 1,
+      "parts": {
+        "gnd_shade_Decal": 8
+      },
+      "tris_lod0": 8,
+      "tris_lod1": 8
+    },
+    "gnd_worn": {
+      "meshparts": 1,
+      "parts": {
+        "gnd_worn_Decal": 8
+      },
+      "tris_lod0": 8,
+      "tris_lod1": 8
+    },
+    "gnd_path": {
+      "meshparts": 1,
+      "parts": {
+        "gnd_path_Decal": 8
+      },
+      "tris_lod0": 8,
+      "tris_lod1": 8
+    },
+    "gnd_meadow": {
+      "meshparts": 1,
+      "parts": {
+        "gnd_meadow_Decal": 8
+      },
+      "tris_lod0": 8,
+      "tris_lod1": 8
+    }
+  },
+  "textures": {
+    "lawn_Color": "ground_lawn_Color.png",
+    "lawn_Normal": "ground_lawn_Normal.png",
+    "lawn_Roughness": "ground_lawn_Roughness.png",
+    "meadow_Color": "ground_meadow_Color.png",
+    "meadow_Normal": "ground_meadow_Normal.png",
+    "meadow_Roughness": "ground_meadow_Roughness.png",
+    "atlas_Color": "park_ground_atlas_Color.png",
+    "atlas_Roughness": "park_ground_atlas_Roughness.png"
+  },
+  "gpu_mb_estimate": {
+    "lawn_set": 8.0,
+    "meadow_set": 8.0,
+    "ground_atlas": 5.7
+  },
+  "fbx_mb": {
+    "lod0": 0.22,
+    "lod1": 0.14
+  },
+  "errors": []
+}

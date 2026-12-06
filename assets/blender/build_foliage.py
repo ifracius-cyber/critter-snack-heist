@@ -22,6 +22,10 @@ Assets (MeshPart = <asset>_<Group>; Group "Leaves"/"Grass"/"Flowers"/"Plant" are
     fol_tree_blossom    flowering tree (pink blossom), h ~16                       Trunk + Leaves
     fol_tree_sapling    young tree, h ~9                                           Trunk + Leaves
     fol_planter_pot     terracotta pot + flowering plant, d 3.4, h ~4.3            Pot + Plant
+    fol_grass_edge      8-stud verge strip, 22 one-segment cards (lawn / path edges) Grass      (v2)
+    fol_grass_tuft      clustered tuft, 4 sub-clumps in ~3.6 studs (round trees)    Grass      (v2)
+v2 (2026-12-06): fol_bush_round / fol_bush_flowering rebuilt (core 0.72 of the leaf volume, stand-off cards,
+outline sprigs, base skirt, extra lobes) and the two grass assets added; V2 meshes also go to foliage_kit_v2.fbx.
 
 Cards are single-sided: set MeshPart.DoubleSided = true in Studio (scriptable; PlaceFoliage.luau does it).
 Every MeshPart uses the same SurfaceAppearance (atlas ColorMap/NormalMap/RoughnessMap, AlphaMode Transparency),
@@ -60,7 +64,8 @@ OPAQUE = {"hedge", "bark", "palm_bark", "pot", "canopy", "blossom_core", "bush_c
 BUDGET = {
     "fol_grass_clump_s": 150, "fol_grass_clump_m": 150, "fol_grass_patch_l": 150, "fol_grass_tall": 150,
     "fol_flowers_sunny": 200, "fol_flowers_berry": 200,
-    "fol_bush_round": 500, "fol_bush_flowering": 500, "fol_hedge_trimmed": 500,
+    "fol_bush_round": 560, "fol_bush_flowering": 500, "fol_hedge_trimmed": 500,
+    "fol_grass_edge": 80, "fol_grass_tuft": 80,
     "fol_tree_shade": 1200, "fol_tree_palm_twin": 1200, "fol_tree_blossom": 1200, "fol_tree_sapling": 600,
     "fol_planter_pot": 300,
 }
@@ -283,30 +288,99 @@ def flower_patch(lod, seed, freg):
 
 
 # ---------------------------------------------------------------- bushes + hedge
+def _skirt(b, g, rng, n, r, z, regs, size):
+    """Leaf cards round the base, leaning out and down: hides the core's ground line, breaks the round outline."""
+    for i in range(n):
+        a = 2 * math.pi * i / n + rng.uniform(-0.25, 0.25)
+        rr = r * rng.uniform(0.85, 1.1)
+        s = rng.uniform(*size)
+        c = (rr * math.cos(a), rr * math.sin(a), z * rng.uniform(0.8, 1.3))
+        nrm = (math.cos(a), math.sin(a), rng.uniform(0.15, 0.6))
+        reg = regs[i % len(regs)]
+        b.leaf_card(g, reg, c, nrm, rng.uniform(0, 2 * math.pi), s, s)
+
+
+def _sprigs(b, g, rng, blobs, n, regs, size, reach=0.55):
+    """Cards pushed well past the blob surface (outline breakup): the silhouette reads as leaves, not a dome."""
+    scatter_cards(b, g, rng, blobs, n, regs, size, out=reach, zmin=0.05)
+
+
 def bush_round(lod):
+    """v2 (2026-12-06 park polish): the opaque core shrinks to 0.72 of the leaf volume, two irregular lobes, cards
+    stand off the core (out 0.24) + outline sprigs + a base skirt, so the bush reads as leaves, not a green dome."""
     rng = random.Random(41)
     b = G()
     blobs = [((0, 0, 2.5), 3.0, 3.0, 2.6), ((1.3, 0.9, 3.4), 1.9, 1.8, 1.8), ((-1.5, -0.7, 3.1), 2.0, 1.9, 1.7),
              ((0.2, -1.6, 2.2), 1.8, 1.6, 1.6), ((-0.6, 1.5, 2.4), 1.7, 1.7, 1.5)]
+    lobes = [((1.9, -1.3, 3.9), 1.3, 1.2, 1.15), ((-0.5, 0.4, 4.4), 1.4, 1.3, 0.9), ((-2.4, 1.0, 2.2), 1.1, 1.1, 1.0)]
+    k = 0.72
     for i, (c, rx, ry, rz) in enumerate(blobs):
-        seg, rings = (10, 6) if i == 0 else (7, 4)
+        seg, rings = (8, 5) if i == 0 else (6, 4)
         if lod:
-            seg, rings = max(6, seg - 3), max(3, rings - 2)
-        b.ellipsoid("Leaves", "bush_core", c, rx, ry, rz, seg, rings, zcut=0.0 if i == 0 else None, srep=2.0)
-    scatter_cards(b, "Leaves", rng, blobs, 70 if lod == 0 else 30, ["leaf_bush"], (1.6, 2.4), out=0.18, zmin=-0.2)
+            seg, rings = (6, 3) if i == 0 else (5, 3)
+        cc = (c[0], c[1], c[2] * (0.92 if i else 1.0))
+        b.ellipsoid("Leaves", "bush_core", cc, rx * k, ry * k, rz * k, seg, rings, zcut=0.0 if i == 0 else None, srep=2.0)
+    allb = blobs + lobes
+    scatter_cards(b, "Leaves", rng, allb, 96 if lod == 0 else 40, ["leaf_bush"], (1.6, 2.4), out=0.24, zmin=-0.25)
+    _sprigs(b, "Leaves", rng, allb, 22 if lod == 0 else 8, ["leaf_bush"], (1.2, 1.8), reach=0.4)
+    _skirt(b, "Leaves", rng, 14 if lod == 0 else 6, 2.7, 0.75, ["leaf_bush"], (1.4, 1.9))
     return b
 
 
 def bush_flowering(lod):
+    """v2: same treatment as bush_round (smaller core, stand-off cards, sprigs, skirt, two lobes)."""
     rng = random.Random(43)
     b = G()
     blobs = [((0, 0, 1.9), 2.2, 2.1, 1.9), ((0.9, 0.5, 2.7), 1.4, 1.3, 1.3), ((-1.0, -0.4, 2.5), 1.4, 1.4, 1.2)]
+    lobes = [((0.2, -1.1, 3.0), 1.0, 1.0, 0.85), ((-1.4, 1.0, 1.6), 0.9, 0.9, 0.8)]
+    k = 0.72
     for i, (c, rx, ry, rz) in enumerate(blobs):
-        seg, rings = (9, 5) if i == 0 else (6, 4)
+        seg, rings = (8, 5) if i == 0 else (6, 4)
         if lod:
-            seg, rings = 6, 3
-        b.ellipsoid("Leaves", "bush_core", c, rx, ry, rz, seg, rings, zcut=0.0 if i == 0 else None, srep=2.0)
-    scatter_cards(b, "Leaves", rng, blobs, 64 if lod == 0 else 28, ["blossom", "blossom", "leaf_bush"], (1.2, 1.9), out=0.15, zmin=-0.1)
+            seg, rings = (6, 3) if i == 0 else (5, 3)
+        b.ellipsoid("Leaves", "bush_core", c, rx * k, ry * k, rz * k, seg, rings, zcut=0.0 if i == 0 else None, srep=2.0)
+    allb = blobs + lobes
+    regs = ["blossom", "blossom", "leaf_bush"]
+    scatter_cards(b, "Leaves", rng, allb, 80 if lod == 0 else 34, regs, (1.2, 1.8), out=0.24, zmin=-0.15)
+    _sprigs(b, "Leaves", rng, allb, 16 if lod == 0 else 6, regs, (1.0, 1.5), reach=0.4)
+    _skirt(b, "Leaves", rng, 10 if lod == 0 else 5, 2.1, 0.6, ["leaf_bush", "blossom"], (1.2, 1.7))
+    return b
+
+
+def grass_edge(lod, seed=71, length=8.0, half_w=0.75):
+    """Lawn-edge / path-edge strip: one-segment cards along local X (8 studs), tallest in the middle third,
+    ragged ends, so strips laid end to end read as a continuous uneven verge (few instances, few tris)."""
+    rng = random.Random(seed)
+    b = G()
+    n = 22 if lod == 0 else 11
+    for i in range(n):
+        x = -length / 2 + length * (i + rng.uniform(0.1, 0.9)) / n
+        y = rng.uniform(-half_w, half_w)
+        e = 1.0 - abs(x) / (length / 2)
+        hh = (0.8 + 1.0 * e ** 0.6) * rng.uniform(0.75, 1.15)
+        a = rng.uniform(0, math.pi)
+        reg = "grass_b" if rng.random() < 0.18 else "grass_a"
+        b.card("Grass", reg, (x, y, 0.0), (math.cos(a), math.sin(a), 0.0), (0, 0, 1), rng.uniform(1.1, 1.6), hh,
+               lean=(rng.uniform(-0.25, 0.25), rng.uniform(-0.3, 0.3), 0.0), segs=1)
+    return b
+
+
+def grass_tuft(lod, seed=73):
+    """Clustered tuft: 3-4 sub-clumps in a 3.6-stud cluster (one instance = what used to be 3-4 clumps)."""
+    rng = random.Random(seed)
+    b = G()
+    subs = [(0.0, 0.0, 1.0), (1.2, 0.5, 0.75), (-0.9, 0.9, 0.7), (0.3, -1.2, 0.8)]
+    per = 6 if lod == 0 else 3
+    for sx, sy, s in subs:
+        for i in range(per):
+            a = 2 * math.pi * i / per + rng.uniform(-0.5, 0.5)
+            base = (sx + rng.uniform(-0.35, 0.35), sy + rng.uniform(-0.35, 0.35), 0.0)
+            right = (math.cos(a), math.sin(a), 0.0)
+            out = (base[0] - sx, base[1] - sy, 0.0)
+            hh = (1.0 + 1.1 * s) * rng.uniform(0.75, 1.1)
+            reg = "grass_b" if (i == 0 and s > 0.9) else "grass_a"
+            b.card("Grass", reg, base, right, (0, 0, 1), rng.uniform(1.0, 1.5), hh,
+                   lean=v_mul(v_norm((out[0] + 0.01, out[1], 0.0)), hh * rng.uniform(0.1, 0.3)), segs=1)
     return b
 
 
@@ -516,7 +590,11 @@ ASSETS = {
     "fol_bush_round": bush_round, "fol_bush_flowering": bush_flowering, "fol_hedge_trimmed": hedge_trimmed,
     "fol_tree_shade": tree_shade, "fol_tree_palm_twin": tree_palm_twin, "fol_tree_blossom": tree_blossom,
     "fol_tree_sapling": tree_sapling, "fol_planter_pot": planter_pot,
+    "fol_grass_edge": lambda lod: grass_edge(lod), "fol_grass_tuft": lambda lod: grass_tuft(lod),
 }
+# v2 (2026-12-06 park polish): the meshes that changed or are new; exported alone as foliage_kit_v2.fbx and uploaded
+# as one Model (same atlas, no new textures). The other 12 assets keep their foliage_kit (v1) uploads.
+V2 = ["fol_bush_round", "fol_bush_flowering", "fol_grass_edge", "fol_grass_tuft"]
 # invisible collision proxy per placement (Roblox size X, Y, Z, centred at (0, Y/2, 0) above the pivot); None = no collider
 COLLISION = {
     "fol_tree_shade": [2.4, 12.0, 2.4], "fol_tree_blossom": [1.8, 8.0, 1.8], "fol_tree_sapling": [0.8, 6.0, 0.8],
@@ -1011,6 +1089,14 @@ def run_blender(args):
     K.export_objects(lod1, p1, embed=False)
     for o in lod1:
         o.hide_set(True)
+    v2_0 = [o for o in lod0 if any(o.name.startswith(a + "_") for a in V2)]
+    v2_1 = [o for o in lod1 if any(o.name.startswith(a + "_") for a in V2)]
+    K.export_objects(v2_0, os.path.join(folder, NAME + "_v2.fbx"), embed=False)
+    for o in v2_1:
+        o.hide_set(False)
+    K.export_objects(v2_1, os.path.join(folder, NAME + "_v2_LOD1.fbx"), embed=False)
+    for o in v2_1:
+        o.hide_set(True)
     note = "pivot = bottom centre of each asset (ground contact); Roblox axes, studs; place part.CFrame = pivot * CFrame.new(centre) * Rpi"
     with open(os.path.join(folder, NAME + "_PartCentres.json"), "w") as fh:
         json.dump(dict(pivot_note=note, parts=centres), fh, indent=2)
@@ -1103,7 +1189,8 @@ def render_previews(out, cols, mat):
     layout = {"fol_tree_shade": (-26, 30), "fol_tree_palm_twin": (0, 34), "fol_tree_blossom": (22, 28), "fol_tree_sapling": (36, 14),
               "fol_bush_round": (-20, 6), "fol_bush_flowering": (-8, 4), "fol_hedge_trimmed": (8, 8), "fol_planter_pot": (22, 2),
               "fol_grass_patch_l": (-24, -10), "fol_grass_clump_m": (-12, -10), "fol_grass_clump_s": (-6, -14), "fol_grass_tall": (2, -10),
-              "fol_flowers_sunny": (10, -12), "fol_flowers_berry": (18, -12)}
+              "fol_flowers_sunny": (10, -12), "fol_flowers_berry": (18, -12),
+              "fol_grass_edge": (28, -6), "fol_grass_tuft": (30, -14)}
     for base, (c, o0) in cols.items():
         for o in o0.values():
             o.hide_render = True

@@ -192,7 +192,8 @@
     "foliage_atlas_Color": 86683757704679,
     "foliage_atlas_Normal": 80203650685322,
     "foliage_atlas_Roughness": 76428297402497,
-    "foliage_particles": 116444364060111
+    "foliage_particles": 116444364060111,
+    "foliage_kit_v2": 122063844829281
   },
   "sky_note": "Cartoon skybox (build_skybox.py), 1024 faces, Approved. Rt/Up are the v2 renders (warm sun glow); orientation measured with labelled test faces (skydbg_* images 80100544548102, 90569253034195, 77389585501718, 86446550348887, 121244867824273, 88239438742365 are throwaway tests).",
   "sky": {
@@ -212,5 +213,25 @@
     "close": 89056149423727,
     "success": 130378474223829,
     "error": 91501650514390
+  },
+  "park_note": "Park polish 2026-12-06 (build_park_kit.py, build_foliage.py v2). Images uploaded as Decal assets; *_image = the Image id used in SurfaceAppearance / MaterialVariant (InsertService:LoadAsset(decal).Decal.Texture). All Approved.",
+  "park": {
+    "park_kit": 94759480359455,
+    "ground_lawn_Color_decal": 108921121698981,
+    "ground_lawn_Color_image": 113693888591367,
+    "ground_lawn_Normal_decal": 74065888474367,
+    "ground_lawn_Normal_image": 102660894460818,
+    "ground_lawn_Roughness_decal": 121902037434220,
+    "ground_lawn_Roughness_image": 73883022356082,
+    "ground_meadow_Color_decal": 86208833858161,
+    "ground_meadow_Color_image": 132630847254452,
+    "ground_meadow_Normal_decal": 78252026548143,
+    "ground_meadow_Normal_image": 99590861653715,
+    "ground_meadow_Roughness_decal": 109730547206803,
+    "ground_meadow_Roughness_image": 133453476443838,
+    "park_ground_atlas_Color_decal": 78726873610894,
+    "park_ground_atlas_Color_image": 104982295593596,
+    "park_ground_atlas_Roughness_decal": 138869332149493,
+    "park_ground_atlas_Roughness_image": 132619060824181
   }
 }

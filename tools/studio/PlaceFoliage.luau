@@ -3,7 +3,8 @@
 -- Crumbton foliage kit (assets/blender/build_foliage.py, out/fbx/foliage_kit/) + cartoon sky (build_skybox.py).
 -- Run from the Studio MCP command bar (Edit). Globals you may set before the script body:
 --   MODE = "gameplay" (default) | "showroom" (asset place: one of each in a row)
---   STEP = "foliage" | "sky" | "revert_sky" | "all" (default "all")
+--   STEP = "foliage" | "sky" | "revert_sky" | "all" (default "all") | "park" (park polish pass, after "foliage"; see
+--          the park polish section below)
 -- Needs ServerStorage.foliage_kit (insert asset 121536053755280 once; this script never re-inserts it, every
 -- placement is a :Clone() of a template built from it).
 --
@@ -66,13 +67,15 @@ local COLLIDER = {
 }
 local TRIS = { fol_grass_clump_s = 40, fol_grass_clump_m = 72, fol_grass_patch_l = 144, fol_grass_tall = 72, fol_flowers_sunny = 92,
 	fol_flowers_berry = 92, fol_bush_round = 406, fol_bush_flowering = 270, fol_hedge_trimmed = 74, fol_tree_shade = 870,
-	fol_tree_palm_twin = 636, fol_tree_blossom = 810, fol_tree_sapling = 388, fol_planter_pot = 164 }
+	fol_tree_palm_twin = 636, fol_tree_blossom = 810, fol_tree_sapling = 388, fol_planter_pot = 164,
+	fol_grass_edge = 44, fol_grass_tuft = 48 } -- v2 bush tris (470 / 346) are applied when the v2 templates load
 local SWAY = { Grass = 7, Flowers = 6, Plant = 5, Leaves = 1.4 } -- degrees; bushes override below
 local BUSH_SWAY = 2.2
 local SHADOW = { fol_bush_round = true, fol_hedge_trimmed = true, fol_tree_shade = true, fol_tree_palm_twin = true,
 	fol_tree_blossom = true, fol_tree_sapling = true }
 local GROUP = { Grass = "Grass", Flowers = "Flowers", Bush = "Bushes", Hedge = "Hedges", Tree = "Trees", Planter = "Planters" }
 local function kindOf(asset)
+	if asset:find("^gnd_") then return "Ground" end
 	if asset:find("grass") then return "Grass" elseif asset:find("flowers") then return "Flowers"
 	elseif asset:find("bush") then return "Bush" elseif asset:find("hedge") then return "Hedge"
 	elseif asset:find("tree") then return "Tree" else return "Planter" end
@@ -172,6 +175,12 @@ end
 
 ---------------------------------------------------------------------------------------------- templates
 local templates = {}
+local templatesV1 = {} -- v1 entries of assets that v2 replaced (bush swap needs the old centres / sizes)
+-- foliage_kit_v2 _PartCentres.json (Roblox axes, studs from the asset pivot)
+local CENTRE_V2 = {
+	fol_bush_round_Leaves = Vector3.new(-0.2693, 2.9167, -0.0461), fol_bush_flowering_Leaves = Vector3.new(0.0479, 2.0128, 0.1899),
+	fol_grass_edge_Grass = Vector3.new(-0.3029, 0.9347, -0.072), fol_grass_tuft_Grass = Vector3.new(0.0976, 1.102, 0.3557),
+}
 local function buildTemplates()
 	local kit = SS:FindFirstChild("foliage_kit") or SS:FindFirstChild("KitTemplates_Foliage")
 	assert(kit, "insert foliage_kit (121536053755280) into ServerStorage first")
@@ -200,6 +209,30 @@ local function buildTemplates()
 	assert(n == 14, "expected 14 foliage assets, got " .. n)
 	kit.Name = "KitTemplates_Foliage"
 	kit.Parent = SS
+	-- v2 (park polish, 2026-12-06): softer bushes + grass edge strip + tuft cluster from foliage_kit_v2 (122063844829281).
+	-- Fresh runs use the v2 bush meshes; the v1 templates stay for anything that still references them.
+	local v2 = SS:FindFirstChild("foliage_kit_v2") or SS:FindFirstChild("KitTemplates_FoliageV2")
+	if v2 then
+		for _, d in v2:GetDescendants() do if d:IsA("PackageLink") then d:Destroy() end end
+		for _, p in v2:GetDescendants() do
+			if p:IsA("MeshPart") and CENTRE_V2[p.Name] then
+				local asset, group = p.Name:match("^(.+)_(%a+)$")
+				for _, old in p:GetChildren() do if old:IsA("SurfaceAppearance") then old:Destroy() end end
+				sa:Clone().Parent = p
+				p.TextureID = ""
+				p.Anchored = true; p.CanCollide = false; p.CanQuery = false; p.CanTouch = false
+				pcall(function() p.CollisionFidelity = Enum.CollisionFidelity.Box end)
+				pcall(function() p.DoubleSided = true end)
+				p.CastShadow = SHADOW[asset] == true
+				p.Color = Color3.new(1, 1, 1)
+				templatesV1[asset] = templates[asset]
+				TRIS[asset] = ({ fol_bush_round = 470, fol_bush_flowering = 346 })[asset] or TRIS[asset]
+				templates[asset] = { { part = p, group = group, centre = CENTRE_V2[p.Name], sway = true, size = p.Size } }
+			end
+		end
+		v2.Name = "KitTemplates_FoliageV2"
+		v2.Parent = SS
+	end
 end
 
 local placed = { count = {}, tris = 0, instances = 0, colliders = 0, sway = 0 }
@@ -266,6 +299,7 @@ local CELL = 16
 local grid = {}
 local function key(i, j) return i * 100003 + j end
 local IGNORE = { TownGround = true, HubGround = true, BurrowGround = true, HollowSafeZone = true }
+local function ignored(d) return IGNORE[d.Name] or d:GetAttribute("LawnOverlay") == true end
 local function addBox(list, b)
 	for i = math.floor(b[1] / CELL), math.floor(b[2] / CELL) do
 		for j = math.floor(b[3] / CELL), math.floor(b[4] / CELL) do
@@ -285,7 +319,7 @@ end
 local function buildGrid()
 	local n = 0
 	for _, d in workspace:GetDescendants() do
-		if d:IsA("BasePart") and not d:IsA("Terrain") and not IGNORE[d.Name] and not d:IsDescendantOf(ROOT) then
+		if d:IsA("BasePart") and not d:IsA("Terrain") and not ignored(d) and not d:IsDescendantOf(ROOT) then
 			addBox(grid, aabb(d)); n += 1
 		end
 	end
@@ -576,11 +610,480 @@ local function ambient()
 	say("ambient: 3 LeafDrift emitters (Rate 3, life 7-10 s, LightInfluence 1, tag AmbientFoliageFx)")
 end
 
+---------------------------------------------------------------------------------------------- park polish (STEP "park")
+-- 2026-12-06 review of 22_after_park: flat tiled lawns, sparse grass, graybox fountain, teal planters, blobby bushes.
+-- Needs ServerStorage.park_kit (94759480359455) and ServerStorage.foliage_kit_v2 (122063844829281) inserted once, and
+-- StaticGeometry.Foliage from STEP "foliage". Adds, in this order:
+--   1. MaterialVariants (MaterialService): CrumbtonLawn (lawn maps, 12 studs/tile, Organic pattern = no visible tiling),
+--      CrumbtonLawnLush (same maps, 9 studs/tile, darker part tint), CrumbtonLawnMeadow (meadow maps, 14 studs/tile).
+--      TownGround + HubGround -> CrumbtonLawn; thin overlay parts (attribute LawnOverlay, top +0.05, never collide):
+--      park blocks B6 / B2 -> Meadow, house strips N / S -> Lush.
+--   2. Fountain: graybox ParkFountain + Spout -> PendingAssets.GrayboxParkFountain; prop_park_fountain + 3 Box colliders.
+--   3. Planters: the 11 teal prop_loop_planter visuals -> PendingAssets.ParkOriginalLoopPlanters; prop_park_planter in the
+--      same models (their 12x4x12 Collision stays).
+--   4. Dirt paths (gnd_path decal meshes along the PATHS polylines, B6 picnic park + B2 Crumbton Sq) + worn patches at
+--      path mouths / benches / pen exits. Foliage in the path corridor: grass / flowers parked
+--      (PendingAssets.FoliageOnParkPaths), trees / bushes / pots pushed sideways out of the corridor.
+--   5. Ground decals: gnd_shade under every tree, gnd_meadow patches on the plain lawns (not under trees / on paths).
+--      Heights: overlay 0.05, meadow 0.10, shade 0.13, path 0.16 / 0.17 (alternating), worn 0.19 (no z-fighting).
+--   6. Grass density: fol_grass_edge strips + fol_grass_tuft clusters along both path edges, block lawn edges (inset from
+--      the walks) and round tree bases; all WindSway, no collision, keep-out = same grid as the foliage pass + KEEP_CLEAR.
+--   7. Bush swap: every Bushes / HideSpotBushes MeshPart -> v2 mesh at the same pivot / yaw / scale (old part parked in
+--      PendingAssets.FoliageBushesV1).
+local PARK = {
+	kit = 94759480359455, foliage_v2 = 122063844829281,
+	lawn = { Color = 113693888591367, Normal = 102660894460818, Roughness = 73883022356082 },
+	meadow = { Color = 132630847254452, Normal = 99590861653715, Roughness = 133453476443838 },
+	atlas = { Color = 104982295593596, Roughness = 132619060824181 }, -- Image ids (the Decal uploads resolve to these)
+}
+-- park_kit_PartCentres.json
+local PCENTRE = {
+	prop_park_fountain_PlasterCream = Vector3.new(0, 3.775, 0), prop_park_fountain_Trim = Vector3.new(0, 4.375, 0),
+	prop_park_fountain_Water = Vector3.new(0, 5.7844, 0),
+	prop_park_planter_PlasterCream = Vector3.new(0, 1.65, 0), prop_park_planter_Trim = Vector3.new(0, 1.65, 0),
+	prop_park_planter_Leaves = Vector3.new(-0.016, 5.0019, -0.0154),
+	gnd_shade_Decal = Vector3.new(0, 0.015, 0), gnd_worn_Decal = Vector3.new(0, 0.015, 0), gnd_path_Decal = Vector3.new(0, 0.015, 0),
+	gnd_meadow_Decal = Vector3.new(0, 0.015, 0),
+}
+local FOUNTAIN_BOXES = { { "BasinA", Vector3.new(17, 2.6, 12), 1.3 }, { "BasinB", Vector3.new(12, 2.6, 17), 1.3 }, { "Core", Vector3.new(3.4, 9, 3.4), 4.5 } }
+local PTRIS = { prop_park_fountain = 1632, prop_park_planter = 760, gnd = 8 }
+local PATH_HW = 2.8 -- corridor half width (decal is 6 wide with soft edges)
+local function circle(cx, cz, r, n)
+	local t = {}
+	for i = 0, n - 1 do local a = 2 * math.pi * i / n; table.insert(t, Vector2.new(cx + r * math.cos(a), cz + r * math.sin(a))) end
+	return t
+end
+local function V(t) local o = {}; for _, p in t do table.insert(o, Vector2.new(p[1], p[2])) end; return o end
+local PATHS = {
+	{ name = "B6_Ring", pts = circle(600, 104, 14.5, 20), closed = true },
+	{ name = "B6_W", pts = V({ { 512, 97 }, { 540, 98 }, { 565, 97.5 }, { 586, 101 } }) },
+	{ name = "B6_E", pts = V({ { 688, 111 }, { 660, 112 }, { 635, 111 }, { 614, 107.5 } }) },
+	{ name = "B6_N", pts = V({ { 610, 16 }, { 609, 40 }, { 607, 64 }, { 605, 90 } }) },
+	{ name = "B6_S", pts = V({ { 622, 192 }, { 616, 170 }, { 609, 145 }, { 604, 118 } }) },
+	{ name = "B2_Ring", pts = circle(400, -104, 26, 30), closed = true },
+	{ name = "B2_N", pts = V({ { 400, -78 }, { 392, -58 }, { 390.5, -36 }, { 390, -16 } }) },
+	{ name = "B2_S", pts = V({ { 400, -130 }, { 400.5, -155 }, { 400, -180 }, { 400, -192 } }) },
+	{ name = "B2_W", pts = V({ { 374, -104 }, { 345, -100 }, { 320, -98 } }) },
+	{ name = "B2_E", pts = V({ { 426, -104 }, { 455, -108.5 }, { 480, -110 } }) },
+}
+-- worn patches: path mouths at the walks, benches (in front), pen exits; {x, z, scale}
+local WORN = {
+	{ 514, 97, 0.8 }, { 686, 111, 0.8 }, { 610, 18, 0.8 }, { 622, 190, 0.8 }, { 390, -18, 0.8 }, { 400, -190, 0.8 },
+	{ 322, -98, 0.8 }, { 478, -110, 0.8 }, { 600, 69, 0.7 }, { 600, 139, 0.7 }, { 400, -43, 0.7 }, { 370, -157, 0.7 },
+	{ 430, -157, 0.7 }, { 336, -40, 0.9 }, { 464, -40, 0.9 }, { 400, -180, 0.9 },
+}
+local OVERLAYS = { -- {name, variant, x0, x1, z0, z1, tint}
+	{ "LawnOverlay_B6", "CrumbtonLawnMeadow", 512, 688, 16, 192, Color3.fromRGB(255, 255, 255) },
+	{ "LawnOverlay_B2", "CrumbtonLawnMeadow", 320, 480, -192, -16, Color3.fromRGB(255, 255, 255) },
+	{ "LawnOverlay_YardsN", "CrumbtonLawnLush", 128, 688, -320, -224, Color3.fromRGB(214, 232, 206) },
+	{ "LawnOverlay_YardsS", "CrumbtonLawnLush", 128, 688, 224, 320, Color3.fromRGB(214, 232, 206) },
+}
+local LAWN_BLOCKS = { "B1", "B2", "B3", "B4", "B5", "B6" }
+
+local function img(id) return "rbxassetid://" .. id end
+local function segDist(p, a, b)
+	local ab = b - a
+	local t = math.clamp((p - a):Dot(ab) / math.max(ab:Dot(ab), 1e-6), 0, 1)
+	local q = a + ab * t
+	return (p - q).Magnitude, q, ab.Unit
+end
+local function pathDist(p)
+	local best, bq, bd = 1e9, nil, nil
+	for _, path in PATHS do
+		local n = #path.pts
+		for i = 1, (path.closed and n or n - 1) do
+			local d, q, dir = segDist(p, path.pts[i], path.pts[i % n + 1])
+			if d < best then best, bq, bd = d, q, dir end
+		end
+	end
+	return best, bq, bd
+end
+
+local function parkPolish()
+	local MS = game:GetService("MaterialService")
+	local pcount = { instances = 0, tris = 0, parts = {} }
+	local function count(k, tris) pcount.parts[k] = (pcount.parts[k] or 0) + 1; pcount.tris += tris or 0 end
+	local rng2 = Random.new(20261207)
+
+	-- 0. templates
+	local kit = SS:FindFirstChild("park_kit") or SS:FindFirstChild("KitTemplates_Park")
+	assert(kit, "insert park_kit (94759480359455) into ServerStorage first")
+	assert(SS:FindFirstChild("KitTemplates_FoliageV2"), "insert foliage_kit_v2 (122063844829281) into ServerStorage first")
+	for _, d in kit:GetDescendants() do if d:IsA("PackageLink") then d:Destroy() end end
+	local function findSA(suffix)
+		for _, root in { workspace, SS } do
+			for _, d in root:GetDescendants() do
+				if d:IsA("MeshPart") and d.Name:sub(-#suffix - 1) == "_" .. suffix and not d:IsDescendantOf(kit) then
+					local sa = d:FindFirstChildOfClass("SurfaceAppearance"); if sa then return sa end
+				end
+			end
+		end
+	end
+	local SA = { PlasterCream = findSA("PlasterCream"), Trim = findSA("Trim") }
+	assert(SA.PlasterCream and SA.Trim, "shared PlasterCream / Trim SurfaceAppearances not found")
+	local folSA = SS.KitTemplates_Foliage:FindFirstChildWhichIsA("SurfaceAppearance", true)
+	local gSA = Instance.new("SurfaceAppearance")
+	gSA.Name = "ParkGroundAtlas"; gSA.ColorMap = img(PARK.atlas.Color); gSA.RoughnessMap = img(PARK.atlas.Roughness)
+	gSA.AlphaMode = Enum.AlphaMode.Transparency
+	local T = {}
+	for _, p in kit:GetDescendants() do
+		if p:IsA("MeshPart") and PCENTRE[p.Name] then
+			local fam = p.Name:match("_(%a+)$")
+			for _, old in p:GetChildren() do if old:IsA("SurfaceAppearance") then old:Destroy() end end
+			local src = (fam == "Water" or fam == "Decal") and gSA or (fam == "Leaves" and folSA) or SA[fam]
+			src:Clone().Parent = p
+			p.TextureID = ""; p.Color = Color3.new(1, 1, 1)
+			p.Anchored = true; p.CanCollide = false; p.CanQuery = false; p.CanTouch = false
+			pcall(function() p.CollisionFidelity = Enum.CollisionFidelity.Box end)
+			pcall(function() p.DoubleSided = fam == "Leaves" end)
+			p.CastShadow = fam == "PlasterCream" or fam == "Trim"
+			T[p.Name] = p
+		end
+	end
+	kit.Name = "KitTemplates_Park"; kit.Parent = SS
+	local function put(name, pivot, scale, parent, sway)
+		local t = T[name]
+		local p = t:Clone()
+		p.Size = t.Size * scale
+		p.CFrame = pivot * CFrame.new(PCENTRE[name] * scale) * Rpi
+		if sway then CS:AddTag(p, "WindSway"); p:SetAttribute("SwayAmp", sway) end
+		p.Parent = parent
+		pcount.instances += 1
+		return p
+	end
+
+	-- 1. lawn MaterialVariants + overlays
+	local function mv(name, maps, spt)
+		local v = MS:FindFirstChild(name) or Instance.new("MaterialVariant")
+		v.Name = name; v.BaseMaterial = Enum.Material.Grass
+		v.ColorMap = img(maps.Color); v.NormalMap = img(maps.Normal); v.RoughnessMap = img(maps.Roughness)
+		v.StudsPerTile = spt
+		pcall(function() v.MaterialPattern = Enum.MaterialPattern.Organic end)
+		v.Parent = MS
+	end
+	mv("CrumbtonLawn", PARK.lawn, 12); mv("CrumbtonLawnLush", PARK.lawn, 9); mv("CrumbtonLawnMeadow", PARK.meadow, 14)
+	for _, gnd in { workspace.StaticGeometry.Crumbton:FindFirstChild("TownGround"), workspace.StaticGeometry.TheHollow:FindFirstChild("HubGround") } do
+		if gnd and gnd:GetAttribute("PreParkColor") == nil then
+			gnd:SetAttribute("PreParkColor", gnd.Color); gnd:SetAttribute("PreParkVariant", gnd.MaterialVariant)
+			gnd.MaterialVariant = "CrumbtonLawn"; gnd.Color = Color3.fromRGB(240, 248, 236)
+		end
+	end
+	local groundF = folder(ROOT, "ParkGround")
+	for _, o in OVERLAYS do
+		local p = Instance.new("Part"); p.Name = o[1]; p.Anchored = true
+		p.CanCollide = false; p.CanQuery = false; p.CanTouch = false; p.CastShadow = false
+		p.Material = Enum.Material.Grass; p.MaterialVariant = o[2]; p.Color = o[7]
+		p.Size = Vector3.new(o[4] - o[3], 0.2, o[6] - o[5]); p.CFrame = CFrame.new((o[3] + o[4]) / 2, 0.05 - 0.1, (o[5] + o[6]) / 2)
+		p:SetAttribute("LawnOverlay", true); p.Parent = groundF
+		pcount.instances += 1
+	end
+	say("lawn: MaterialVariants CrumbtonLawn (12 spt) / Lush (9) / Meadow (14), Organic; TownGround+HubGround -> CrumbtonLawn; 4 overlays")
+
+	-- 2. fountain
+	local parksF = folder(workspace.StaticGeometry, "CrumbtonParks")
+	local cover = workspace.StaticGeometry.Crumbton:FindFirstChild("Cover")
+	local gf = pendFolder("GrayboxParkFountain")
+	for _, n in { "ParkFountain", "ParkFountainSpout" } do local p = cover and cover:FindFirstChild(n); if p then p.Parent = gf end end
+	local fm = Instance.new("Model"); fm.Name = "ParkFountain"
+	pcall(function() fm.ModelStreamingMode = Enum.ModelStreamingMode.Atomic end)
+	local fpiv = CFrame.new(600, 0, 104)
+	for _, n in { "prop_park_fountain_PlasterCream", "prop_park_fountain_Trim", "prop_park_fountain_Water" } do put(n, fpiv, 1, fm) end
+	local colF = Instance.new("Folder"); colF.Name = "Collision"; colF.Parent = fm
+	for _, b in FOUNTAIN_BOXES do
+		local c = Instance.new("Part"); c.Name = b[1]; c.Anchored = true; c.Transparency = 1; c.CanCollide = true; c.CanQuery = true
+		c.CanTouch = false; c.CastShadow = false; c.Size = b[2]; c.CFrame = fpiv * CFrame.new(0, b[3], 0); c.Parent = colF
+	end
+	fm.WorldPivot = fpiv; fm.Parent = parksF
+	count("prop_park_fountain", PTRIS.prop_park_fountain)
+
+	-- 3. planters (same models, same colliders)
+	local lp = workspace.StaticGeometry.CrumbtonStreets:FindFirstChild("LoopPlanters")
+	local pf = pendFolder("ParkOriginalLoopPlanters")
+	for _, m in (lp and lp:GetChildren() or {}) do
+		local vis = m:FindFirstChild("prop_loop_planter_Trim")
+		if vis then
+			local piv = m.WorldPivot
+			vis.Name = m.Name .. "_prop_loop_planter_Trim"; vis.Parent = pf
+			for _, n in { "prop_park_planter_PlasterCream", "prop_park_planter_Trim" } do put(n, piv, 1, m) end
+			put("prop_park_planter_Leaves", piv, 1, m, 1.6)
+			m:SetAttribute("Mesh", "prop_park_planter")
+			count("prop_park_planter", PTRIS.prop_park_planter)
+		end
+	end
+	task.wait()
+
+	-- obstacle grid (everything but foliage / ground / overlays), after the fountain is in
+	grid = {}
+	local nObs = buildGrid()
+	local KC = {}
+	for tag, rad in KEEP_CLEAR do
+		for _, inst in CS:GetTagged(tag) do
+			local pos = inst:IsA("Model") and inst:GetPivot().Position or (inst:IsA("BasePart") and inst.Position) or nil
+			if pos then table.insert(KC, { Vector2.new(pos.X, pos.Z), rad * 0.6 }) end
+		end
+	end
+	local function kcHit(x, z) local p = Vector2.new(x, z); for _, k in KC do if (p - k[1]).Magnitude < k[2] then return true end end; return false end
+	say(("park grid: %d obstacle parts, %d keep-clear points"):format(nObs, #KC))
+
+	-- 4a. hard obstacles inside a path corridor (report only; paths were routed round benches / planters / hide spots)
+	local blocked = {}
+	for _, d in workspace:GetDescendants() do
+		if d:IsA("BasePart") and d.CanCollide and not ignored(d) and not d:IsDescendantOf(ROOT) and d.Size.Y > 0.5 and d.Size.Magnitude < 60 then
+			local b = aabb(d)
+			if b[6] > 0.3 and b[5] < 3 then
+				local cx, cz = (b[1] + b[2]) / 2, (b[3] + b[4]) / 2
+				local r = math.min(b[2] - b[1], b[4] - b[3]) / 2 -- thin long walls (Pen) are judged by their thickness
+				local dd = pathDist(Vector2.new(cx, cz))
+				if dd < PATH_HW + r then table.insert(blocked, d:GetFullName()) end
+			end
+		end
+	end
+	say("path corridor hard obstacles: " .. (#blocked == 0 and "none" or table.concat(blocked, ", ")))
+
+	-- 4b. foliage in the corridor: small -> parked, trees / bushes / pots -> pushed out
+	local onPath = pendFolder("FoliageOnParkPaths")
+	local parked, pushed = 0, 0
+	local RAD = { fol_tree_shade = 2.6, fol_tree_blossom = 2.1, fol_tree_palm_twin = 2.6, fol_tree_sapling = 1.4, fol_planter_pot = 1.9,
+		fol_bush_round = 3.4, fol_bush_flowering = 2.6 }
+	for _, gname in { "Grass", "Flowers", "Trees", "Bushes", "Planters" } do
+		local g = ROOT:FindFirstChild(gname)
+		for _, it in (g and g:GetChildren() or {}) do
+			local pos = it:IsA("Model") and it.WorldPivot.Position or it.Position
+			local p2 = Vector2.new(pos.X, pos.Z)
+			local asset = (it:IsA("Model") and it.Name or it.Name:match("^(.+)_%a+$")) or it.Name
+			local r = RAD[asset]
+			if r and it:IsA("BasePart") then r *= it.Size.X / (asset == "fol_bush_round" and 8.3 or 6.3) end
+			local d, q = pathDist(p2)
+			if (gname == "Grass" or gname == "Flowers") then
+				if d < PATH_HW + 0.8 then it.Parent = onPath; parked += 1 end
+			elseif r and d < PATH_HW + r then
+				local dir = (p2 - q).Magnitude > 0.01 and (p2 - q).Unit or Vector2.new(1, 0)
+				local delta = dir * (PATH_HW + r + 0.6 - d)
+				local np = p2 + delta
+				if pathDist(np) >= PATH_HW + r and not hits(grid, np.X, np.Y, r, -0.6, 4) then
+					local d3 = Vector3.new(delta.X, 0, delta.Y)
+					if it:IsA("Model") then it:PivotTo(it:GetPivot() + d3) else it.CFrame += d3 end
+					pushed += 1
+				else
+					it.Parent = onPath; parked += 1
+				end
+			end
+		end
+	end
+	say(("path corridor foliage: %d parked (PendingAssets.FoliageOnParkPaths), %d pushed sideways"):format(parked, pushed))
+	task.wait()
+
+	-- 4c. path decals + worn patches
+	local pathF = folder(groundF, "Paths")
+	local nseg = 0
+	for _, path in PATHS do
+		local pts = path.pts
+		local n = #pts
+		-- resample at <= 8 studs
+		local samp = {}
+		for i = 1, (path.closed and n or n - 1) do
+			local a, b = pts[i], pts[i % n + 1]
+			local k = math.max(1, math.ceil((b - a).Magnitude / 8))
+			for j = 0, k - 1 do table.insert(samp, a + (b - a) * (j / k)) end
+		end
+		if path.closed then table.insert(samp, samp[1]) else table.insert(samp, pts[n]) end
+		for i = 1, #samp - 1 do
+			local a, b = samp[i], samp[i + 1]
+			local mid, len = (a + b) / 2, (b - a).Magnitude
+			local yaw = math.atan2(-(b - a).X, -(b - a).Y) -- local -Z (look) along the segment
+			nseg += 1
+			local y = (nseg % 2 == 0) and 0.16 or 0.17
+			local piv = CFrame.new(mid.X, y, mid.Y) * CFrame.Angles(0, yaw, 0)
+			local p = put("gnd_path_Decal", piv, 1, pathF)
+			p.Size = Vector3.new(6 * rng2:NextNumber(0.95, 1.08), p.Size.Y, (len + 4) )
+			p.CFrame = piv * CFrame.new(PCENTRE.gnd_path_Decal) * Rpi
+			count("gnd_path", PTRIS.gnd)
+		end
+	end
+	local wornF = folder(groundF, "Worn")
+	for _, w in WORN do
+		put("gnd_worn_Decal", CFrame.new(w[1], 0.19, w[2]) * CFrame.Angles(0, rng2:NextNumber(0, 6.28), 0), w[3], wornF)
+		count("gnd_worn", PTRIS.gnd)
+	end
+	task.wait()
+
+	-- 5. shade under trees, meadow patches on plain lawns
+	local shadeF = folder(groundF, "Shade")
+	local SHADE = { fol_tree_shade = 1.45, fol_tree_blossom = 1.1, fol_tree_palm_twin = 0.95, fol_tree_sapling = 0.6 }
+	local treeXZ = {}
+	for _, t in ROOT.Trees:GetChildren() do
+		local asset = t:GetAttribute("Asset") or (t.Name == "HollowTree" and "fol_tree_shade") or t.Name
+		local s = SHADE[asset]
+		if s then
+			local piv = t.WorldPivot
+			local trunk = t:FindFirstChild("Collision")
+			local sc = trunk and (trunk.Size.X / (COLLIDER[asset] and COLLIDER[asset].X or trunk.Size.X)) or 1
+			put("gnd_shade_Decal", CFrame.new(piv.X + 1.2, 0.13, piv.Z + 0.8) * CFrame.Angles(0, rng2:NextNumber(0, 6.28), 0), s * sc, shadeF)
+			count("gnd_shade", PTRIS.gnd)
+			table.insert(treeXZ, { piv.X, piv.Z, sc, asset })
+		end
+	end
+	-- trees from the street kit (prop_palm) also get a small blot
+	for _, m in workspace.StaticGeometry.CrumbtonStreets.Palms:GetChildren() do
+		local piv = m.WorldPivot
+		do
+			local onWalk = false
+			for _, b in (grid[key(math.floor(piv.X / CELL), math.floor(piv.Z / CELL))] or {}) do
+				local part = b[7]
+				if part and part.Name:match("_Walk$") and piv.X > b[1] and piv.X < b[2] and piv.Z > b[3] and piv.Z < b[4] then onWalk = true end
+			end
+			if not onWalk then
+				put("gnd_shade_Decal", CFrame.new(piv.X + 1, 0.13, piv.Z + 0.6) * CFrame.Angles(0, rng2:NextNumber(0, 6.28), 0), 0.8, shadeF)
+				count("gnd_shade", PTRIS.gnd)
+			end
+		end
+	end
+	local meadowF = folder(groundF, "Meadow")
+	local nMeadow = 0
+	for _, reg in { "B1", "B3", "B4", "B5", "N", "S", "Hub" } do
+		local r = REGIONS[reg]
+		local want = (reg == "Hub") and 3 or 6
+		local got, tries = 0, 0
+		while got < want and tries < 200 do
+			tries += 1
+			local x, z = rng2:NextNumber(r[1] + 8, r[2] - 8), rng2:NextNumber(r[3] + 8, r[4] - 8)
+			local s = rng2:NextNumber(0.8, 1.4)
+			local ok = not hits(grid, x, z, 7 * s, -0.6, 0.6)
+			for _, t in treeXZ do if ok and (Vector2.new(t[1], t[2]) - Vector2.new(x, z)).Magnitude < 9 * s + 5 then ok = false end end
+			if ok then
+				put("gnd_meadow_Decal", CFrame.new(x, 0.10, z) * CFrame.Angles(0, rng2:NextNumber(0, 6.28), 0), s, meadowF)
+				count("gnd_meadow", PTRIS.gnd); got += 1; nMeadow += 1
+			end
+		end
+	end
+	task.wait()
+
+	-- 6. grass density
+	local vT = { fol_grass_edge = templates.fol_grass_edge, fol_grass_tuft = templates.fol_grass_tuft }
+	assert(vT.fol_grass_edge and vT.fol_grass_tuft, "v2 grass templates missing (KitTemplates_FoliageV2)")
+	local grassF = folder(ROOT, "GrassV2")
+	local nG = { path = 0, edge = 0, tree = 0 }
+	local function grassAt(asset, x, z, yawRad, s, what, allowPath)
+		local r = (asset == "fol_grass_edge") and 1.0 or 1.6
+		if hits(grid, x, z, r * s, -0.6, 2) or kcHit(x, z) then return false end
+		if not allowPath and pathDist(Vector2.new(x, z)) < PATH_HW + 0.6 then return false end
+		if allowPath and pathDist(Vector2.new(x, z)) < PATH_HW - 0.4 then return false end
+		local t = vT[asset][1]
+		local p = t.part:Clone()
+		p.Size = t.size * s
+		p.CFrame = CFrame.new(x, 0, z) * CFrame.Angles(0, yawRad, 0) * CFrame.new(t.centre * s) * Rpi
+		CS:AddTag(p, "WindSway"); p:SetAttribute("SwayAmp", 6)
+		p.Parent = grassF
+		pcount.instances += 1
+		count(asset, TRIS[asset])
+		nG[what] += 1
+		return true
+	end
+	-- along path edges
+	for _, path in PATHS do
+		local pts, n = path.pts, #path.pts
+		for i = 1, (path.closed and n or n - 1) do
+			local a, b = pts[i], pts[i % n + 1]
+			local L = (b - a).Magnitude
+			local dir = (b - a).Unit
+			local nrm = Vector2.new(-dir.Y, dir.X)
+			local d = rng2:NextNumber(0, 3)
+			while d < L do
+				for _, side in { -1, 1 } do
+					if rng2:NextNumber() < 0.8 then
+						local off = PATH_HW + 0.5 + rng2:NextNumber(0, 0.6)
+						local q = a + dir * (d + rng2:NextNumber(-1, 1)) + nrm * side * off
+						local edge = rng2:NextNumber() < 0.6
+						local yaw = math.atan2(-dir.Y, dir.X) -- local X along the path
+						grassAt(edge and "fol_grass_edge" or "fol_grass_tuft", q.X, q.Y, edge and yaw or rng2:NextNumber(0, 6.28),
+							rng2:NextNumber(0.8, 1.1), "path", true)
+					end
+				end
+				d += rng2:NextNumber(6, 8.5)
+			end
+		end
+	end
+	task.wait()
+	-- block lawn edges (inset 1.2 from the walks), strips along the street-facing yard edges
+	local function edgeRun(x0, z0, x1, z1)
+		local a, b = Vector2.new(x0, z0), Vector2.new(x1, z1)
+		local L, dir = (b - a).Magnitude, (b - a).Unit
+		local yaw = math.atan2(-dir.Y, dir.X)
+		local d = rng2:NextNumber(0, 6)
+		while d < L do
+			if rng2:NextNumber() < 0.55 then
+				local q = a + dir * d
+				grassAt("fol_grass_edge", q.X, q.Y, yaw + rng2:NextNumber(-0.15, 0.15), rng2:NextNumber(0.85, 1.15), "edge", false)
+			end
+			d += rng2:NextNumber(10, 14)
+		end
+	end
+	for _, reg in LAWN_BLOCKS do
+		local r = REGIONS[reg]
+		local i = 1.4
+		edgeRun(r[1] + i, r[3] + i, r[2] - i, r[3] + i); edgeRun(r[1] + i, r[4] - i, r[2] - i, r[4] - i)
+		edgeRun(r[1] + i, r[3] + i, r[1] + i, r[4] - i); edgeRun(r[2] - i, r[3] + i, r[2] - i, r[4] - i)
+	end
+	edgeRun(128, -225.4, 688, -225.4); edgeRun(128, 225.4, 688, 225.4)
+	task.wait()
+	-- tree bases
+	for _, t in treeXZ do
+		local nT = (t[4] == "fol_tree_sapling") and 1 or 2
+		for _ = 1, nT do
+			local a, rr = rng2:NextNumber(0, 6.28), rng2:NextNumber(2.6, 4.2) * t[3]
+			grassAt("fol_grass_tuft", t[1] + math.cos(a) * rr, t[2] + math.sin(a) * rr, rng2:NextNumber(0, 6.28), rng2:NextNumber(0.85, 1.15), "tree", false)
+		end
+	end
+	say(("grass v2: path edges %d, lawn edges %d, tree bases %d"):format(nG.path, nG.edge, nG.tree))
+	task.wait()
+
+	-- 7. bush swap (same pivot / yaw / scale)
+	local bf = pendFolder("FoliageBushesV1")
+	local swapped = 0
+	for _, gname in { "Bushes", "HideSpotBushes" } do
+		local g = ROOT:FindFirstChild(gname)
+		for _, it in (g and g:GetChildren() or {}) do
+			if it:IsA("MeshPart") and it:GetAttribute("BushV2") == nil then
+				local asset = it.Name:match("^(fol_bush_%a+)_Leaves$") or "fol_bush_round" -- HideSpot visuals are round bushes
+				local old, new = templatesV1[asset][1], templates[asset][1]
+				local s = it.Size.X / old.size.X
+				local pivot = it.CFrame * Rpi:Inverse() * CFrame.new(-old.centre * s)
+				local p = new.part:Clone()
+				p.Name = it.Name
+				p.Size = new.size * s
+				p.CFrame = pivot * CFrame.new(new.centre * s) * Rpi
+				for k, v in it:GetAttributes() do p:SetAttribute(k, v) end
+				for _, tg in CS:GetTags(it) do CS:AddTag(p, tg) end
+				p.CastShadow = it.CastShadow
+				p:SetAttribute("BushV2", true)
+				p.Parent = g
+				it.Parent = bf
+				swapped += 1
+				pcount.tris += TRIS[asset] - (asset == "fol_bush_round" and 406 or 270)
+			end
+		end
+	end
+	say("bush swap: " .. swapped .. " bushes -> v2 meshes (v1 parts in PendingAssets.FoliageBushesV1)")
+
+	local parts = {}
+	for k, v in pcount.parts do table.insert(parts, k .. "=" .. v) end
+	table.sort(parts)
+	say("park placed: " .. table.concat(parts, ", "))
+	say(("park added instances ~%d, LOD0 tris +%d"):format(pcount.instances, pcount.tris))
+end
+
 ---------------------------------------------------------------------------------------------- run
 local CHS = game:GetService("ChangeHistoryService")
 local rec = CHS:TryBeginRecording("PlaceFoliage " .. MODE .. " " .. STEP)
 if STEP == "revert_sky" then
 	revertSky()
+elseif STEP == "park" then
+	assert(MODE == "gameplay", "STEP park is gameplay-only")
+	ROOT = workspace.StaticGeometry:FindFirstChild("Foliage")
+	assert(ROOT, "run STEP foliage first")
+	assert(not ROOT:FindFirstChild("ParkGround"), "already placed: Foliage.ParkGround exists")
+	buildTemplates()
+	parkPolish()
 else
 	if STEP == "all" or STEP == "sky" then applySky() end
 	if STEP == "all" or STEP == "foliage" then

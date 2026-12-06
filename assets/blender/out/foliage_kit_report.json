@@ -100,14 +100,14 @@
     "fol_bush_round": {
       "meshparts": 1,
       "parts": {
-        "fol_bush_round_Leaves": 406
+        "fol_bush_round_Leaves": 470
       },
-      "tris_lod0": 406,
-      "tris_lod1": 196,
+      "tris_lod0": 470,
+      "tris_lod1": 210,
       "size_studs": [
-        8.3351,
-        5.6894,
-        8.1529
+        9.0036,
+        6.7133,
+        8.4972
       ],
       "sway_parts": [
         "fol_bush_round_Leaves"
@@ -116,14 +116,14 @@
     "fol_bush_flowering": {
       "meshparts": 1,
       "parts": {
-        "fol_bush_flowering_Leaves": 270
+        "fol_bush_flowering_Leaves": 346
       },
-      "tris_lod0": 270,
-      "tris_lod1": 126,
+      "tris_lod0": 346,
+      "tris_lod1": 152,
       "size_studs": [
-        6.2954,
-        4.0412,
-        5.6482
+        6.6435,
+        5.0335,
+        6.1716
       ],
       "sway_parts": [
         "fol_bush_flowering_Leaves"
@@ -227,6 +227,38 @@
       "sway_parts": [
         "fol_planter_pot_Plant"
       ]
+    },
+    "fol_grass_edge": {
+      "meshparts": 1,
+      "parts": {
+        "fol_grass_edge_Grass": 44
+      },
+      "tris_lod0": 44,
+      "tris_lod1": 22,
+      "size_studs": [
+        8.9669,
+        1.8694,
+        2.8484
+      ],
+      "sway_parts": [
+        "fol_grass_edge_Grass"
+      ]
+    },
+    "fol_grass_tuft": {
+      "meshparts": 1,
+      "parts": {
+        "fol_grass_tuft_Grass": 48
+      },
+      "tris_lod0": 48,
+      "tris_lod1": 24,
+      "size_studs": [
+        4.162,
+        2.2039,
+        4.3623
+      ],
+      "sway_parts": [
+        "fol_grass_tuft_Grass"
+      ]
     }
   },
   "atlas": {
@@ -236,8 +268,8 @@
     "gpu_mb_estimate": 8.0
   },
   "fbx_mb": {
-    "lod0": 0.41,
-    "lod1": 0.24
+    "lod0": 0.44,
+    "lod1": 0.25
   },
   "errors": []
 }
