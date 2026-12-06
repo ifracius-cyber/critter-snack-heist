@@ -21,13 +21,13 @@
     },
     {
       "mesh": "gp_bakery_counter",
-      "family": "Counters",
+      "family": "Bakery",
       "replaces": "zone_bakery Counter (30 x 3.5 x 4)",
       "placement": "bottom centre, yaw 0"
     },
     {
       "mesh": "gp_bakery_display_island",
-      "family": "Counters",
+      "family": "Bakery",
       "replaces": "zone_bakery DisplayIsland (14 x 4 x 10)",
       "placement": "bottom centre, yaw 0"
     },
@@ -63,7 +63,7 @@
     },
     {
       "mesh": "gp_candy_display_island",
-      "family": "Counters",
+      "family": "Candy",
       "replaces": "candy display island (14 x 4 x 10)",
       "placement": "bottom centre"
     },
@@ -75,7 +75,7 @@
     },
     {
       "mesh": "gp_candy_counter",
-      "family": "Counters",
+      "family": "Candy",
       "replaces": "zone_candy Counter (22 x 3.5 x 4)",
       "placement": "bottom centre, yaw 0"
     },
@@ -219,103 +219,103 @@
     },
     {
       "mesh": "gp_pen_wall_7",
-      "family": "Pen",
+      "family": "Exterior",
       "replaces": "LostFoundPen PenWallN/S/E/W (4 modules per side)",
       "placement": "wall centre line; modules at -10.5, -3.5, 3.5, 10.5 along each side"
     },
     {
       "mesh": "gp_pen_corner_post",
-      "family": "Pen",
+      "family": "Exterior",
       "replaces": "Pen corners (4)",
       "placement": "wall corners"
     },
     {
       "mesh": "gp_pen_roof_14",
-      "family": "Pen",
+      "family": "Exterior",
       "replaces": "PenRoof (4 quarters)",
       "placement": "pen centre on the ground, yaw 0/90/180/270"
     },
     {
       "mesh": "gp_pen_floor_7",
-      "family": "Pen",
+      "family": "Exterior",
       "replaces": "PenFloor (16 modules)",
       "placement": "bottom at y 0, 7-stud grid"
     },
     {
       "mesh": "gp_pen_sign",
-      "family": "Pen",
+      "family": "Exterior",
       "replaces": "PenSign (20 x 4 at y 16)",
       "placement": "bottom centre at the PenSign bottom, front -Y"
     },
     {
       "mesh": "gp_pen_exit_gate",
-      "family": "Pen",
+      "family": "Exterior",
       "replaces": "PenExit_1-3 pads + PenExitSign_1-3",
       "placement": "PenExit pad centre on the ground; sign side = local -Z (north)"
     },
     {
       "mesh": "gp_tunnel_mouth",
-      "family": "Tunnel",
+      "family": "Exterior",
       "replaces": "BurrowTunnel Posts/Lintel/BackPlate/MouthFloor",
       "placement": "pivot = the graybox CFrame frame (Blender +Y = LookVector); no extra yaw"
     },
     {
       "mesh": "gp_lobby_wall_6",
-      "family": "Tunnel",
+      "family": "Exterior",
       "replaces": "TunnelLobby Walls (4 x 6.5 per side)",
       "placement": "inner face, floor y -40"
     },
     {
       "mesh": "gp_lobby_floor_7",
-      "family": "Tunnel",
+      "family": "Exterior",
       "replaces": "TunnelLobby Floor (16 modules)",
       "placement": "bottom at y -41"
     },
     {
       "mesh": "gp_lobby_ceiling_7",
-      "family": "Tunnel",
+      "family": "Exterior",
       "replaces": "TunnelLobby Ceiling (16 modules)",
       "placement": "underside at y -27"
     },
     {
       "mesh": "gp_lobby_lamp",
-      "family": "Tunnel",
+      "family": "Exterior",
       "replaces": "TunnelLobby Lamp",
       "placement": "hook at the ceiling (y -27)"
     },
     {
       "mesh": "gp_lobby_sign",
-      "family": "Tunnel",
+      "family": "Exterior",
       "replaces": "TunnelLobby LobbySign (14 x 3)",
       "placement": "bottom centre, front -Y"
     },
     {
       "mesh": "gp_trolley_stop_pad",
-      "family": "Pen",
+      "family": "Exterior",
       "replaces": "TrolleyStop_* pads (12 x 8)",
       "placement": "pad centre on the ground"
     },
     {
       "mesh": "gp_trolley_stop_pole",
-      "family": "Pen",
+      "family": "Exterior",
       "replaces": "TrolleyStopPole + TrolleyStopSign, TrolleyPadPole/Sign",
       "placement": "pole base, sign faces local +Z"
     },
     {
       "mesh": "gp_trolley_bench",
-      "family": "Pen",
+      "family": "Exterior",
       "replaces": "trolley stop bench (new)",
       "placement": "bottom centre, front -Y"
     },
     {
       "mesh": "gp_ride_garage",
-      "family": "Yard",
+      "family": "Exterior",
       "replaces": "RideGarage pad + RideGarageRoof + 4 RideGaragePost",
       "placement": "RideGarage pad centre on the ground, yaw 0"
     },
     {
       "mesh": "gp_crate_dock",
-      "family": "Yard",
+      "family": "Exterior",
       "replaces": "CrateDock Deck/CranePost/CraneArm/Sign",
       "placement": "pivot = the graybox CFrame frame (Blender +Y = LookVector); no extra yaw"
     },
@@ -339,19 +339,19 @@
     },
     {
       "mesh": "gp_night_light_post",
-      "family": "Yard",
+      "family": "Exterior",
       "replaces": "NightLightPost_* (0.8 x 10)",
       "placement": "bottom centre; head on top"
     },
     {
       "mesh": "gp_park_bench",
-      "family": "Yard",
+      "family": "Exterior",
       "replaces": "hub / park benches",
       "placement": "bottom centre, sitter faces local +Z"
     },
     {
       "mesh": "gp_patrol_beacon",
-      "family": "Yard",
+      "family": "Exterior",
       "replaces": "PatrolBeacon_* + PatrolBeaconTop_* (1.5 x 10, light 3)",
       "placement": "bottom centre"
     }
@@ -624,7 +624,7 @@
   },
   "import_checklist": [
     "Import each FBX with the repo importer preset (scale 0.01 FBX = 1 stud, -Z forward, Y up); LOD1 is optional (RenderFidelity Automatic also makes LODs).",
-    "Upload the 4 maps per family once (textures/gp_<family>_*.png; Color + Normal 1024, Roughness + Metalness 512). One SurfaceAppearance per family, reused by every MeshPart of that family (instancing).",
+    "Upload the maps per family once (textures/gp_<family>_*.png; Color 1024, Normal 512, Roughness + Metalness 256; no Metalness file = leave MetalnessMap empty). One SurfaceAppearance per family, reused by every MeshPart of that family (instancing).",
     "Visual MeshParts: Anchored, CanCollide/CanTouch/CanQuery false, CollisionFidelity Box, RenderFidelity Automatic, CastShadow off for pieces < 4 studs (pads, jars, crates, lamps, signs).",
     "Collision from _Collision.json (box Parts, Transparency 1) or keep the listed graybox Parts invisible.",
     "*_Glow MeshParts: Material Neon, no SurfaceAppearance.",
@@ -633,8 +633,8 @@
   ],
   "families": {
     "Bakery": {
-      "px_per_stud": 13.6,
-      "uv_fill": 0.422,
+      "px_per_stud": 11.3,
+      "uv_fill": 0.368,
       "maps": {
         "Color": "textures\\gp_bakery_Color.png",
         "Normal": "textures\\gp_bakery_Normal.png",
@@ -645,12 +645,14 @@
         "gp_bakery_oven",
         "gp_bakery_bread_rack",
         "gp_bakery_flour_sacks",
+        "gp_bakery_counter",
+        "gp_bakery_display_island",
         "gp_yard_crate"
       ]
     },
     "Candy": {
-      "px_per_stud": 11.5,
-      "uv_fill": 0.241,
+      "px_per_stud": 13.2,
+      "uv_fill": 0.407,
       "maps": {
         "Color": "textures\\gp_candy_Color.png",
         "Normal": "textures\\gp_candy_Normal.png",
@@ -662,28 +664,14 @@
         "gp_candy_bin_long",
         "gp_gumball_tower",
         "gp_lollipop_display",
-        "gp_candy_shelf_row"
-      ]
-    },
-    "Counters": {
-      "px_per_stud": 15.6,
-      "uv_fill": 0.528,
-      "maps": {
-        "Color": "textures\\gp_counters_Color.png",
-        "Normal": "textures\\gp_counters_Normal.png",
-        "Roughness": "textures\\gp_counters_Roughness.png",
-        "Metalness": "textures\\gp_counters_Metalness.png"
-      },
-      "assets": [
-        "gp_bakery_counter",
-        "gp_bakery_display_island",
         "gp_candy_display_island",
+        "gp_candy_shelf_row",
         "gp_candy_counter"
       ]
     },
     "Trucks": {
-      "px_per_stud": 15.8,
-      "uv_fill": 0.479,
+      "px_per_stud": 17.0,
+      "uv_fill": 0.466,
       "maps": {
         "Color": "textures\\gp_trucks_Color.png",
         "Normal": "textures\\gp_trucks_Normal.png",
@@ -699,8 +687,8 @@
       ]
     },
     "Interior": {
-      "px_per_stud": 16.5,
-      "uv_fill": 0.519,
+      "px_per_stud": 18.1,
+      "uv_fill": 0.552,
       "maps": {
         "Color": "textures\\gp_interior_Color.png",
         "Normal": "textures\\gp_interior_Normal.png",
@@ -725,8 +713,8 @@
       ]
     },
     "Swap": {
-      "px_per_stud": 17.8,
-      "uv_fill": 0.543,
+      "px_per_stud": 19.8,
+      "uv_fill": 0.561,
       "maps": {
         "Color": "textures\\gp_swap_Color.png",
         "Normal": "textures\\gp_swap_Normal.png",
@@ -743,14 +731,14 @@
         "gp_ranger_desk"
       ]
     },
-    "Pen": {
-      "px_per_stud": 18.7,
-      "uv_fill": 0.451,
+    "Exterior": {
+      "px_per_stud": 10.0,
+      "uv_fill": 0.437,
       "maps": {
-        "Color": "textures\\gp_pen_Color.png",
-        "Normal": "textures\\gp_pen_Normal.png",
-        "Roughness": "textures\\gp_pen_Roughness.png",
-        "Metalness": "textures\\gp_pen_Metalness.png"
+        "Color": "textures\\gp_exterior_Color.png",
+        "Normal": "textures\\gp_exterior_Normal.png",
+        "Roughness": "textures\\gp_exterior_Roughness.png",
+        "Metalness": "textures\\gp_exterior_Metalness.png"
       },
       "assets": [
         "gp_pen_wall_7",
@@ -759,39 +747,15 @@
         "gp_pen_floor_7",
         "gp_pen_sign",
         "gp_pen_exit_gate",
-        "gp_trolley_stop_pad",
-        "gp_trolley_stop_pole",
-        "gp_trolley_bench"
-      ]
-    },
-    "Tunnel": {
-      "px_per_stud": 17.1,
-      "uv_fill": 0.566,
-      "maps": {
-        "Color": "textures\\gp_tunnel_Color.png",
-        "Normal": "textures\\gp_tunnel_Normal.png",
-        "Roughness": "textures\\gp_tunnel_Roughness.png",
-        "Metalness": "textures\\gp_tunnel_Metalness.png"
-      },
-      "assets": [
         "gp_tunnel_mouth",
         "gp_lobby_wall_6",
         "gp_lobby_floor_7",
         "gp_lobby_ceiling_7",
         "gp_lobby_lamp",
-        "gp_lobby_sign"
-      ]
-    },
-    "Yard": {
-      "px_per_stud": 14.4,
-      "uv_fill": 0.483,
-      "maps": {
-        "Color": "textures\\gp_yard_Color.png",
-        "Normal": "textures\\gp_yard_Normal.png",
-        "Roughness": "textures\\gp_yard_Roughness.png",
-        "Metalness": "textures\\gp_yard_Metalness.png"
-      },
-      "assets": [
+        "gp_lobby_sign",
+        "gp_trolley_stop_pad",
+        "gp_trolley_stop_pole",
+        "gp_trolley_bench",
         "gp_ride_garage",
         "gp_crate_dock",
         "gp_night_light_post",

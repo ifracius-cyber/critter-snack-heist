@@ -13,11 +13,12 @@ Texture pipeline (owner rule 2026-12-06: full PBR, baked AO + curvature edge wea
   2. SOURCE surfaces are 31 tileable 512 px procedural PBR sets (oak planks, enamel, brick, canvas weave + stitching,
      brushed steel, bread crust, sugar glass...), box-projected in world studs (grain follows each face's long axis).
      They are bake inputs only and never ship.
-  3. Per FAMILY (9 families) all assets are unwrapped together (Smart UV + average scale + pack) into ONE shared 1024
-     atlas and Cycles-baked: Color (source x tint x colour variation x baked AO x curvature edge wear x grime/dust),
-     tangent Normal (source normal + bevel-rounded edges = the high-poly look), Roughness, Metalness.
-     Color + Normal ship at 1024, Roughness + Metalness at 512 (PERF_BUDGET 6). One SurfaceAppearance per family,
-     shared by every MeshPart of every asset in it, so all placements instance.
+  3. Per FAMILY (6 atlases: Bakery, Candy, Trucks, Interior, Swap, Exterior) all assets are unwrapped together (Smart UV
+     + average scale + pack; undersides shrunk; small parts and glossy candy/plastic/glass share one swatch cell per
+     material) into ONE shared atlas, Cycles-baked at 1024: Color (source x tint x colour variation x baked AO x
+     curvature edge wear x grime/dust), tangent Normal (source normal + bevel-rounded edges), Roughness, Metalness.
+     Shipped sizes (memory budget <= 45 MB, all 6 loaded): Color 1024, Normal 512, Roughness 256, Metalness 256 (not
+     written when ~0 everywhere). One SurfaceAppearance per family, shared by every MeshPart in it, so placements instance.
   4. *_Glow MeshParts (lenses, oven embers, lamps) are not baked: Studio sets Material Neon, no SurfaceAppearance.
 
 Conventions: 1 unit = 1 stud, Z up, origin bottom centre, front = Blender -Y (Roblox +Z at yaw 0), the footprint of the
@@ -47,7 +48,7 @@ from build_building_kit import MB  # noqa: E402
 NAME = "gameplay_props"
 MESHPART_MAX_TRIS = 4000
 BAKE_SIZE = 1024
-SMALL_SIZE = 512                       # Roughness / Metalness ship at 512
+MAP_SIZE = {"Color": 1024, "Normal": 512, "Roughness": 256, "Metalness": 256}   # shipped sizes (bake at 1024)
 SRC_SIZE = 512
 
 
@@ -2019,17 +2020,17 @@ ASSETS = [
     ("gp_bakery_oven", gp_bakery_oven, "Bakery", 5000, "zone_bakery Oven1-3 (10 x 10 x 6)", "graybox part bottom centre, yaw 0"),
     ("gp_bakery_bread_rack", gp_bakery_bread_rack, "Bakery", 6500, "zone_bakery BreadRack (3 x 9 x 16)", "bottom centre, yaw 0"),
     ("gp_bakery_flour_sacks", gp_bakery_flour_sacks, "Bakery", 4000, "zone_bakery FlourSacks (6 x 3 x 8)", "bottom centre, yaw 0"),
-    ("gp_bakery_counter", gp_bakery_counter, "Counters", 5000, "zone_bakery Counter (30 x 3.5 x 4)", "bottom centre, yaw 0"),
-    ("gp_bakery_display_island", gp_bakery_display_island, "Counters", 5000, "zone_bakery DisplayIsland (14 x 4 x 10)",
+    ("gp_bakery_counter", gp_bakery_counter, "Bakery", 5000, "zone_bakery Counter (30 x 3.5 x 4)", "bottom centre, yaw 0"),
+    ("gp_bakery_display_island", gp_bakery_display_island, "Bakery", 5000, "zone_bakery DisplayIsland (14 x 4 x 10)",
      "bottom centre, yaw 0"),
     ("gp_yard_crate", gp_yard_crate, "Bakery", 3500, "zone_bakery YardCrate1-3 (6 x 5 x 6)", "bottom centre, any yaw"),
     ("gp_candy_bin_wide", gp_candy_bin_wide, "Candy", 3500, "zone_candy CandyBin1 (8 x 3 x 5)", "bottom centre, yaw 0"),
     ("gp_candy_bin_long", gp_candy_bin_long, "Candy", 3500, "zone_candy CandyBin2 (5 x 3 x 10)", "bottom centre, yaw 0"),
     ("gp_gumball_tower", gp_gumball_tower, "Candy", 10000, "zone_candy GumballTower (cylinder 12 x 12)", "bottom centre, yaw 0"),
     ("gp_lollipop_display", gp_lollipop_display, "Candy", 2500, "zone_candy Lollipop (1 x 10 x 1)", "bottom centre, yaw 0"),
-    ("gp_candy_display_island", gp_candy_display_island, "Counters", 5000, "candy display island (14 x 4 x 10)", "bottom centre"),
+    ("gp_candy_display_island", gp_candy_display_island, "Candy", 5000, "candy display island (14 x 4 x 10)", "bottom centre"),
     ("gp_candy_shelf_row", gp_candy_shelf_row, "Candy", 9000, "zone_candy ShelfRow1-3 (20 x 8 x 3)", "bottom centre, yaw 0"),
-    ("gp_candy_counter", gp_candy_counter, "Counters", 5000, "zone_candy Counter (22 x 3.5 x 4)", "bottom centre, yaw 0"),
+    ("gp_candy_counter", gp_candy_counter, "Candy", 5000, "zone_candy Counter (22 x 3.5 x 4)", "bottom centre, yaw 0"),
     ("gp_condiment_kiosk", gp_condiment_kiosk, "Trucks", 5000, "zone_trucks CondimentKiosk (12 x 7 x 12)", "bottom centre"),
     ("gp_ticket_kiosk", gp_ticket_kiosk, "Trucks", 3000, "Food Truck Alley Kiosk (new 6 x 9 x 5)", "bottom centre, front -Y"),
     ("gp_order_booth", gp_order_booth, "Trucks", 3500, "Food Truck Alley Booth (new 10 x 10 x 6)", "bottom centre, front -Y"),
@@ -2061,38 +2062,38 @@ ASSETS = [
     ("gp_crumb_jar", gp_crumb_jar, "Swap", 2500, "Den CrumbJar Jar/Lid/Panel (3.5 x 4, lid 3.8)", "jar bottom centre"),
     ("gp_loose_pile", gp_loose_pile, "Swap", 2000, "Den LoosePile (3 x 1.5 x 3)", "bottom centre; scale per SizeTier"),
     ("gp_snack_swap_counter", gp_snack_swap_counter, "Trucks", 3500, "SnackSwap Counter (16 x 4 x 4)", "bottom centre, front -Y"),
-    ("gp_pen_wall_7", gp_pen_wall_7, "Pen", 2500, "LostFoundPen PenWallN/S/E/W (4 modules per side)",
+    ("gp_pen_wall_7", gp_pen_wall_7, "Exterior", 2500, "LostFoundPen PenWallN/S/E/W (4 modules per side)",
      "wall centre line; modules at -10.5, -3.5, 3.5, 10.5 along each side"),
-    ("gp_pen_corner_post", gp_pen_corner_post, "Pen", 800, "Pen corners (4)", "wall corners"),
-    ("gp_pen_roof_14", gp_pen_roof_14, "Pen", 2500, "PenRoof (4 quarters)", "pen centre on the ground, yaw 0/90/180/270"),
-    ("gp_pen_floor_7", gp_pen_floor_7, "Pen", 100, "PenFloor (16 modules)", "bottom at y 0, 7-stud grid"),
-    ("gp_pen_sign", gp_pen_sign, "Pen", 1200, "PenSign (20 x 4 at y 16)", "bottom centre at the PenSign bottom, front -Y"),
-    ("gp_pen_exit_gate", gp_pen_exit_gate, "Pen", 1500, "PenExit_1-3 pads + PenExitSign_1-3",
+    ("gp_pen_corner_post", gp_pen_corner_post, "Exterior", 800, "Pen corners (4)", "wall corners"),
+    ("gp_pen_roof_14", gp_pen_roof_14, "Exterior", 2500, "PenRoof (4 quarters)", "pen centre on the ground, yaw 0/90/180/270"),
+    ("gp_pen_floor_7", gp_pen_floor_7, "Exterior", 100, "PenFloor (16 modules)", "bottom at y 0, 7-stud grid"),
+    ("gp_pen_sign", gp_pen_sign, "Exterior", 1200, "PenSign (20 x 4 at y 16)", "bottom centre at the PenSign bottom, front -Y"),
+    ("gp_pen_exit_gate", gp_pen_exit_gate, "Exterior", 1500, "PenExit_1-3 pads + PenExitSign_1-3",
      "PenExit pad centre on the ground; sign side = local -Z (north)"),
-    ("gp_tunnel_mouth", gp_tunnel_mouth, "Tunnel", 3500, "BurrowTunnel Posts/Lintel/BackPlate/MouthFloor", FRAME),
-    ("gp_lobby_wall_6", gp_lobby_wall_6, "Tunnel", 600, "TunnelLobby Walls (4 x 6.5 per side)", "inner face, floor y -40"),
-    ("gp_lobby_floor_7", gp_lobby_floor_7, "Tunnel", 300, "TunnelLobby Floor (16 modules)", "bottom at y -41"),
-    ("gp_lobby_ceiling_7", gp_lobby_ceiling_7, "Tunnel", 300, "TunnelLobby Ceiling (16 modules)", "underside at y -27"),
-    ("gp_lobby_lamp", gp_lobby_lamp, "Tunnel", 600, "TunnelLobby Lamp", "hook at the ceiling (y -27)"),
-    ("gp_lobby_sign", gp_lobby_sign, "Tunnel", 800, "TunnelLobby LobbySign (14 x 3)", "bottom centre, front -Y"),
-    ("gp_trolley_stop_pad", gp_trolley_stop_pad, "Pen", 2000, "TrolleyStop_* pads (12 x 8)", "pad centre on the ground"),
-    ("gp_trolley_stop_pole", gp_trolley_stop_pole, "Pen", 1200, "TrolleyStopPole + TrolleyStopSign, TrolleyPadPole/Sign",
+    ("gp_tunnel_mouth", gp_tunnel_mouth, "Exterior", 3500, "BurrowTunnel Posts/Lintel/BackPlate/MouthFloor", FRAME),
+    ("gp_lobby_wall_6", gp_lobby_wall_6, "Exterior", 600, "TunnelLobby Walls (4 x 6.5 per side)", "inner face, floor y -40"),
+    ("gp_lobby_floor_7", gp_lobby_floor_7, "Exterior", 300, "TunnelLobby Floor (16 modules)", "bottom at y -41"),
+    ("gp_lobby_ceiling_7", gp_lobby_ceiling_7, "Exterior", 300, "TunnelLobby Ceiling (16 modules)", "underside at y -27"),
+    ("gp_lobby_lamp", gp_lobby_lamp, "Exterior", 600, "TunnelLobby Lamp", "hook at the ceiling (y -27)"),
+    ("gp_lobby_sign", gp_lobby_sign, "Exterior", 800, "TunnelLobby LobbySign (14 x 3)", "bottom centre, front -Y"),
+    ("gp_trolley_stop_pad", gp_trolley_stop_pad, "Exterior", 2000, "TrolleyStop_* pads (12 x 8)", "pad centre on the ground"),
+    ("gp_trolley_stop_pole", gp_trolley_stop_pole, "Exterior", 1200, "TrolleyStopPole + TrolleyStopSign, TrolleyPadPole/Sign",
      "pole base, sign faces local +Z"),
-    ("gp_trolley_bench", gp_trolley_bench, "Pen", 1200, "trolley stop bench (new)", "bottom centre, front -Y"),
-    ("gp_ride_garage", gp_ride_garage, "Yard", 3000, "RideGarage pad + RideGarageRoof + 4 RideGaragePost",
+    ("gp_trolley_bench", gp_trolley_bench, "Exterior", 1200, "trolley stop bench (new)", "bottom centre, front -Y"),
+    ("gp_ride_garage", gp_ride_garage, "Exterior", 3000, "RideGarage pad + RideGarageRoof + 4 RideGaragePost",
      "RideGarage pad centre on the ground, yaw 0"),
-    ("gp_crate_dock", gp_crate_dock, "Yard", 5000, "CrateDock Deck/CranePost/CraneArm/Sign", FRAME),
+    ("gp_crate_dock", gp_crate_dock, "Exterior", 5000, "CrateDock Deck/CranePost/CraneArm/Sign", FRAME),
     ("gp_dock_crate", gp_dock_crate, "Swap", 1500, "CrateDock CrateStack_1-3 (4 x 4 x 4)", "bottom centre"),
     ("gp_upgrade_board", gp_upgrade_board, "Swap", 2500, "UpgradeBoard PostL/PostR/Board", "bottom centre, front -Y"),
     ("gp_ranger_desk", gp_ranger_desk, "Swap", 2500, "RangerHQ Desk (10 x 4 x 4)", FRAME),
-    ("gp_night_light_post", gp_night_light_post, "Yard", 800, "NightLightPost_* (0.8 x 10)", "bottom centre; head on top"),
-    ("gp_park_bench", gp_park_bench, "Yard", 1500, "hub / park benches", "bottom centre, sitter faces local +Z"),
-    ("gp_patrol_beacon", gp_patrol_beacon, "Yard", 3500, "PatrolBeacon_* + PatrolBeaconTop_* (1.5 x 10, light 3)", "bottom centre"),
+    ("gp_night_light_post", gp_night_light_post, "Exterior", 800, "NightLightPost_* (0.8 x 10)", "bottom centre; head on top"),
+    ("gp_park_bench", gp_park_bench, "Exterior", 1500, "hub / park benches", "bottom centre, sitter faces local +Z"),
+    ("gp_patrol_beacon", gp_patrol_beacon, "Exterior", 3500, "PatrolBeacon_* + PatrolBeaconTop_* (1.5 x 10, light 3)", "bottom centre"),
 ]
 BUILDERS = {a[0]: a[1] for a in ASSETS}
 FAMILY = {a[0]: a[2] for a in ASSETS}
 BUDGET = {a[0]: a[3] for a in ASSETS}
-FAMILIES = ["Bakery", "Candy", "Counters", "Trucks", "Interior", "Swap", "Pen", "Tunnel", "Yard"]
+FAMILIES = ["Bakery", "Candy", "Trucks", "Interior", "Swap", "Exterior"]
 FRAME_ASSETS = {"gp_pantry_closet", "gp_pantry_door_green", "gp_pantry_door_purple", "gp_pantry_door_gold", "gp_swap_cart_frame",
                 "gp_swap_cart_canopy", "gp_tunnel_mouth", "gp_crate_dock",
                 "gp_ranger_desk", "gp_night_light_head"}
@@ -2573,16 +2574,16 @@ def cull_buried(objs):
     return removed
 
 
-def shrink_down_faces(objs, k=0.5, lows=None):
+def shrink_down_faces(objs, k=0.4, sw=None):
     """Undersides (normal z < -0.7) are rarely seen: scale their BakeUV faces about their own centre before packing."""
     import bmesh
     for o in objs:
-        low = (lows or {}).get(o.name, set())
+        low = (sw or {}).get(o.name, set())
         bm = bmesh.new()
         bm.from_mesh(o.data)
         lay = bm.loops.layers.uv.get("BakeUV")
         for f in bm.faces:
-            if f.normal.z < -0.7 and f.material_index not in low:
+            if f.normal.z < -0.7 and f.index not in low:
                 uv = [l[lay].uv.copy() for l in f.loops]
                 cx = sum(t.x for t in uv) / len(uv)
                 cy = sum(t.y for t in uv) / len(uv)
@@ -2609,17 +2610,49 @@ def tinted_copy(mat, hexv):
     return m2
 
 
-def _low_slots(o):
-    return {i for i, sl in enumerate(o.material_slots) if sl.material and any(
+SWATCH_MAX = 1.3        # connected parts smaller than this (studs) share a swatch cell instead of their own UV island
+KEEP_ISLAND_SRC = {"bread", "cookie", "crumbs", "burlap", "canvas", "flour"}   # small food / fabric keep real islands
+
+
+def swatch_faces(o):
+    """Face indices that bake into shared swatch cells: glossy low-detail materials (candy, plastic, glass), undersides
+    (normal z < -0.7, rarely seen) and every small connected part (shelf products, knobs, gumballs, bulbs). Tiny islands
+    waste most of their space on margins."""
+    import bmesh
+    low = {i for i, sl in enumerate(o.material_slots) if sl.material and any(
         sl.material.name.startswith("gpsrc_%s_" % s) for s in LOWDETAIL_SRC)}
+    keep = {i for i, sl in enumerate(o.material_slots) if sl.material and any(
+        sl.material.name.startswith("gpsrc_%s_" % s) for s in KEEP_ISLAND_SRC)}
+    bm = bmesh.new()
+    bm.from_mesh(o.data)
+    bm.faces.ensure_lookup_table()
+    out, seen = set(), set()
+    for f0 in bm.faces:
+        if f0.index in seen:
+            continue
+        comp, stack = [], [f0]
+        seen.add(f0.index)
+        while stack:
+            f = stack.pop()
+            comp.append(f)
+            for e in f.edges:
+                for g in e.link_faces:
+                    if g.index not in seen:
+                        seen.add(g.index)
+                        stack.append(g)
+        vs = [v.co for f in comp for v in f.verts]
+        ext = max(max(v[i] for v in vs) - min(v[i] for v in vs) for i in range(3))
+        if ext < SWATCH_MAX and not any(f.material_index in keep for f in comp):
+            out.update(f.index for f in comp)
+    out.update(f.index for f in bm.faces if f.material_index in low or f.normal.z < -0.7)
+    bm.free()
+    return out
 
 
-def _select_faces(objs, lows):
-    """Select every face except low-detail ones (glossy candy / plastic / glass)."""
+def _select_faces(objs, sw):
     for o in objs:
         me = o.data
-        low = lows[o.name]
-        sel = [p.material_index not in low for p in me.polygons]
+        sel = [p.index not in sw[o.name] for p in me.polygons]
         vsel = [False] * len(me.vertices)
         for p, s in zip(me.polygons, sel):
             if s:
@@ -2631,72 +2664,136 @@ def _select_faces(objs, lows):
         me.update()
 
 
+def shelf_pack(objs, sw, width, margin=6.0 / 1024):
+    """Deterministic shelf packer over BakeUV islands (UV-connected faces, all objects together) into
+    [0, width] x [0, 1]: islands laid long side horizontal, sorted by height, uniform scale found by bisection.
+    Replaces bpy.ops.uv.pack_islands, which left large parts of the atlas empty with many small islands."""
+    import bmesh
+    bms, isl = {}, []
+    for o in objs:
+        bm = bmesh.new()
+        bm.from_mesh(o.data)
+        bm.faces.ensure_lookup_table()
+        lay = bm.loops.layers.uv.get("BakeUV")
+        bms[o.name] = (bm, lay)
+        par = list(range(len(bm.faces)))
+
+        def find(i):
+            while par[i] != i:
+                par[i] = par[par[i]]
+                i = par[i]
+            return i
+        for e in bm.edges:
+            ls = e.link_loops
+            if len(ls) != 2:
+                continue
+            l1, l2 = ls
+            if l1.face.index in sw[o.name] or l2.face.index in sw[o.name]:
+                continue
+            if (l1[lay].uv - l2.link_loop_next[lay].uv).length < 1e-5 and (l1.link_loop_next[lay].uv - l2[lay].uv).length < 1e-5:
+                par[find(l1.face.index)] = find(l2.face.index)
+        groups = {}
+        for f in bm.faces:
+            if f.index not in sw[o.name]:
+                groups.setdefault(find(f.index), []).append(f)
+        for fs in groups.values():
+            us = [l[lay].uv.x for f in fs for l in f.loops]
+            vs = [l[lay].uv.y for f in fs for l in f.loops]
+            w, h = max(us) - min(us), max(vs) - min(vs)
+            rot = h > w
+            isl.append(dict(o=o.name, faces=fs, x0=min(us), y0=min(vs), w=max(w, h) if rot else w, h=min(w, h) if rot else h,
+                            rot=rot, sw=w, sh=h))
+    isl.sort(key=lambda d: -d["h"])
+
+    def layout(s, place=False):
+        x = y = rowh = 0.0
+        for d in isl:
+            w, h = d["w"] * s + margin, d["h"] * s + margin
+            if x + w > width and x > 0:
+                y += rowh
+                x, rowh = 0.0, 0.0
+            if place:
+                d["ox"], d["oy"] = x + margin / 2, y + margin / 2
+            x += w
+            rowh = max(rowh, h)
+        return y + rowh
+    lo, hi = 0.0, 50.0
+    for _ in range(40):
+        mid = (lo + hi) / 2
+        if layout(mid) <= 1.0:
+            lo = mid
+        else:
+            hi = mid
+    s = lo
+    layout(s, place=True)
+    for d in isl:
+        bm, lay = bms[d["o"]]
+        for f in d["faces"]:
+            for l in f.loops:
+                u, v = l[lay].uv.x - d["x0"], l[lay].uv.y - d["y0"]
+                if d["rot"]:
+                    u, v = v, d["sw"] - u
+                l[lay].uv = (d["ox"] + u * s, d["oy"] + v * s)
+    for o in objs:
+        bm, lay = bms[o.name]
+        bm.to_mesh(o.data)
+        bm.free()
+    return len(isl)
+
+
 def unwrap_family(objs):
-    """Shared atlas UVs ('BakeUV'): Smart UV, uniform texel density, packed together. Low-detail glossy surfaces
-    (candy, plastic, glass) do not fragment the atlas: every face of one such material shares one swatch cell in a
-    strip on the right edge (overlapping UVs, same colour); the rest packs into the remaining space."""
+    """Shared atlas UVs ('BakeUV'): Smart UV, uniform texel density, packed together. Swatch faces
+    (see swatch_faces) overlap in one small cell per material in a strip on the right edge; the packed islands get
+    the rest. Returns {object name: swatch face indices}."""
     import bpy
     import bmesh
     for o in objs:
         uvl = o.data.uv_layers.new(name="BakeUV")
         o.data.uv_layers.active = uvl
         uvl.active_render = True
-    lows = {o.name: _low_slots(o) for o in objs}
+    sw = {o.name: swatch_faces(o) for o in objs}
     bpy.context.tool_settings.mesh_select_mode = (False, False, True)
-    _select_faces(objs, lows)
+    _select_faces(objs, sw)
     _select(objs, objs[0])
     bpy.ops.object.mode_set(mode="EDIT")
-    bpy.ops.uv.smart_project(angle_limit=math.radians(80.0), island_margin=0.001, area_weight=0.0, correct_aspect=True,
+    bpy.ops.uv.smart_project(angle_limit=math.radians(80.0), island_margin=0.0, area_weight=0.0, correct_aspect=True,
                              scale_to_bounds=False)
     bpy.ops.uv.select_all(action="SELECT")
     bpy.ops.uv.average_islands_scale()
     bpy.ops.object.mode_set(mode="OBJECT")
-    shrink_down_faces(objs, lows=lows)
-    _select_faces(objs, lows)
-    bpy.ops.object.mode_set(mode="EDIT")
-    bpy.ops.uv.select_all(action="SELECT")
-    try:
-        for shape in ("AABB", "CONCAVE"):
-            bpy.ops.uv.pack_islands(udim_source="CLOSEST_UDIM", rotate=True, scale=True, merge_overlap=False,
-                                    margin_method="FRACTION", margin=0.002, shape_method=shape)
-    except TypeError:
-        bpy.ops.uv.pack_islands(rotate=True, margin=0.0022)
-    bpy.ops.object.mode_set(mode="OBJECT")
-    names = sorted({o.material_slots[i].material.name for o in objs for i in lows[o.name]})
-    if not names:
-        return
-    rows = 20
-    ncol = int(math.ceil(len(names) / float(rows)))
+    names = sorted({o.material_slots[o.data.polygons[i].material_index].material.name for o in objs for i in sw[o.name]})
+    rows = 32
+    ncol = max(1, int(math.ceil(len(names) / float(rows)))) if names else 0
     cs = 1.0 / rows
-    x_main = 1.0 - ncol * cs - 0.004
-    cell = {n: (x_main + 0.004 + (k // rows) * cs, (k % rows) * cs) for k, n in enumerate(names)}
+    x_main = 1.0 - ncol * cs - (0.003 if names else 0.0)
+    cell = {n: (x_main + 0.003 + (k // rows) * cs, (k % rows) * cs) for k, n in enumerate(names)}
+    n_isl = shelf_pack(objs, sw, x_main)
+    print("[uv] %d islands packed, %d swatch materials" % (n_isl, len(names)))
     for o in objs:
         bm = bmesh.new()
         bm.from_mesh(o.data)
         lay, src = bm.loops.layers.uv.get("BakeUV"), bm.loops.layers.uv.get("UVMap")
         for f in bm.faces:
-            if f.material_index in lows[o.name]:
+            if f.index in sw[o.name]:
                 cx, cy = cell[o.material_slots[f.material_index].material.name]
                 for l in f.loops:
                     u, v = l[src].uv
-                    l[lay].uv = (cx + cs * (0.15 + 0.7 * (u % 1.0)), cy + cs * (0.15 + 0.7 * (v % 1.0)))
-            else:
-                for l in f.loops:
-                    l[lay].uv.x *= x_main
+                    l[lay].uv = (cx + cs * (0.2 + 0.6 * (u % 1.0)), cy + cs * (0.2 + 0.6 * (v % 1.0)))
         bm.to_mesh(o.data)
         bm.free()
+    return sw
 
 
-def texel_density(objs, size):
+def texel_density(objs, size, sw):
+    """(px per stud on packed faces, UV fill of packed faces)."""
     import bmesh
     a3, a2 = 0.0, 0.0
     for o in objs:
         bm = bmesh.new()
         bm.from_mesh(o.data)
         lay = bm.loops.layers.uv.get("BakeUV")
-        low = _low_slots(o)
         for f in bm.faces:
-            if f.material_index in low:
+            if f.index in sw[o.name]:
                 continue
             a3 += f.calc_area()
             uv = [l[lay].uv for l in f.loops]
@@ -2709,10 +2806,11 @@ def texel_density(objs, size):
 
 
 def bake_family(fam, objs, tex_dir, samples):
-    """Bake Color / Normal / Roughness / Metalness for every object of a family into one shared atlas."""
+    """Bake Color / Normal / Roughness / Metalness at 1024 into one shared atlas, then ship at MAP_SIZE. A Metalness map
+    that is ~0 everywhere is not written (SurfaceAppearance without MetalnessMap)."""
     import bpy
     scene = bpy.context.scene
-    scene.render.bake.margin = 4
+    scene.render.bake.margin = 2  # < half the 6 px island gap: per-object dilation must not overwrite neighbours
     try:
         scene.render.bake.margin_type = "EXTEND"
     except (AttributeError, TypeError):
@@ -2736,7 +2834,7 @@ def bake_family(fam, objs, tex_dir, samples):
         if old:
             bpy.data.images.remove(old)
         img = bpy.data.images.new(iname, BAKE_SIZE, BAKE_SIZE, alpha=False)
-        img.generated_color = (0.5, 0.5, 1.0, 1.0) if m_name == "Normal" else (0.5, 0.5, 0.5, 1.0)
+        img.generated_color = (0.5, 0.5, 1.0, 1.0) if m_name == "Normal" else (0.0, 0.0, 0.0, 1.0)
         if nonc:
             img.colorspace_settings.name = "Non-Color"
         for mat in mats:
@@ -2753,27 +2851,65 @@ def bake_family(fam, objs, tex_dir, samples):
         _select(objs, objs[0])
         if m_name == "Normal":
             scene.render.bake.normal_space = "TANGENT"
-            bpy.ops.object.bake(type="NORMAL", normal_space="TANGENT", margin=4, use_clear=True)
+            bpy.ops.object.bake(type="NORMAL", normal_space="TANGENT", margin=2, use_clear=True)
         else:
-            bpy.ops.object.bake(type="EMIT", margin=4, use_clear=True)
-        if m_name in ("Roughness", "Metalness"):
-            img.scale(SMALL_SIZE, SMALL_SIZE)
+            bpy.ops.object.bake(type="EMIT", margin=2, use_clear=True)
         p = os.path.join(tex_dir, "gp_%s_%s.png" % (fam.lower(), m_name))
+        if m_name == "Metalness":
+            import numpy as np
+            px = np.empty(BAKE_SIZE * BAKE_SIZE * 4, np.float32)
+            img.pixels.foreach_get(px)
+            if float(np.percentile(px.reshape(-1, 4)[:, 0], 99.5)) < 0.04:
+                if os.path.exists(p):
+                    os.remove(p)
+                print("[bake] %s Metalness ~0 everywhere: map dropped" % fam)
+                continue
+        size = MAP_SIZE[m_name]
+        if size != BAKE_SIZE:
+            img.scale(size, size)
         img.filepath_raw = p
         img.file_format = "PNG"
         img.save()
         img.filepath = p
         paths[m_name] = p
-        print("[bake] %s %s" % (fam, m_name))
+        print("[bake] %s %s %d" % (fam, m_name, size))
     for mat in mats:
         route(mat, None)
     return paths
 
 
 def family_material(fam, paths):
+    """Image-based material the FBX / Studio import sees (no Metalness link when the map was dropped)."""
     import bpy
-    import pbr_bake
-    mat = pbr_bake.final_material("gp_%s" % fam.lower(), paths)
+    name = "gp_%s_PBR" % fam.lower()
+    old = bpy.data.materials.get(name)
+    if old:
+        bpy.data.materials.remove(old)
+    mat = bpy.data.materials.new(name)
+    mat.use_nodes = True
+    nt = mat.node_tree
+    for n in list(nt.nodes):
+        nt.nodes.remove(n)
+    out = nt.nodes.new("ShaderNodeOutputMaterial")
+    bsdf = nt.nodes.new("ShaderNodeBsdfPrincipled")
+    nt.links.new(bsdf.outputs["BSDF"], out.inputs["Surface"])
+
+    def tex(key, nonc):
+        img = bpy.data.images.load(paths[key], check_existing=True)
+        if nonc:
+            img.colorspace_settings.name = "Non-Color"
+        t = nt.nodes.new("ShaderNodeTexImage")
+        t.image = img
+        return t.outputs["Color"]
+    nt.links.new(tex("Color", False), bsdf.inputs["Base Color"])
+    nt.links.new(tex("Roughness", True), bsdf.inputs["Roughness"])
+    if "Metalness" in paths:
+        nt.links.new(tex("Metalness", True), bsdf.inputs["Metallic"])
+    else:
+        bsdf.inputs["Metallic"].default_value = 0.0
+    nm = nt.nodes.new("ShaderNodeNormalMap")
+    nt.links.new(tex("Normal", True), nm.inputs["Color"])
+    nt.links.new(nm.outputs["Normal"], bsdf.inputs["Normal"])
     return mat
 
 
@@ -2830,8 +2966,8 @@ def run_blender(args):
             rows[n]["culled_faces"] = culled
             baked.extend(o for g, o in o0.items() if not g.startswith("Glow"))
             objs[n] = (coll, o0)
-        unwrap_family(baked)
-        dens, uv_used = texel_density(baked, BAKE_SIZE)
+        sw = unwrap_family(baked)
+        dens, uv_used = texel_density(baked, BAKE_SIZE, sw)
         paths = bake_family(fam, baked, tex_dir, args.bake_samples)
         mat = family_material(fam, paths)
         for o in baked:
@@ -2899,7 +3035,7 @@ def run_blender(args):
         import_checklist=[
             "Import each FBX with the repo importer preset (scale 0.01 FBX = 1 stud, -Z forward, Y up); LOD1 is optional "
             "(RenderFidelity Automatic also makes LODs).",
-            "Upload the 4 maps per family once (textures/gp_<family>_*.png; Color + Normal 1024, Roughness + Metalness 512). "
+            "Upload the maps per family once (textures/gp_<family>_*.png; Color 1024, Normal 512, Roughness + Metalness 256; no Metalness file = leave MetalnessMap empty). "
             "One SurfaceAppearance per family, reused by every MeshPart of that family (instancing).",
             "Visual MeshParts: Anchored, CanCollide/CanTouch/CanQuery false, CollisionFidelity Box, RenderFidelity Automatic, "
             "CastShadow off for pieces < 4 studs (pads, jars, crates, lamps, signs).",
@@ -2913,10 +3049,15 @@ def run_blender(args):
     with open(os.path.join(folder, NAME + "_Layout.json"), "w") as fh:
         json.dump(layout, fh, indent=2)
     sizes = {k: H.fbx_size_mb(v) for k, v in paths_fbx.items()}
-    per_fam_mb = round(2 * BAKE_SIZE * BAKE_SIZE * 4 * 4 / 3 / 2 ** 20 + 2 * SMALL_SIZE * SMALL_SIZE * 4 * 4 / 3 / 2 ** 20, 1)
+    mb = lambda px: px * px * 4 * 4 / 3.0 / 2 ** 20  # noqa: E731  RGBA8 + mips (PERF_BUDGET 6)
+    per_fam = {fm: round(sum(mb(MAP_SIZE[k]) for k in fi["maps"]), 2) for fm, fi in fam_info.items()}
+    for fm, fi in fam_info.items():
+        fi["memory_mb"] = per_fam[fm]
     report = dict(name=NAME, assets=rows, families=fam_info, total_unique_lod0=sum(r.get("tris_lod0", r["tris"]) for r in rows.values()),
-                  texture_memory_mb=dict(per_family=per_fam_mb, total=round(per_fam_mb * len(fam_info), 1),
-                                         note="RGBA8 + mips estimate (PERF_BUDGET 6); heist families stream with their zone"),
+                  texture_memory_mb=dict(per_family=per_fam, total=round(sum(per_fam.values()), 1),
+                                         before=dict(per_family=13.33, atlases=9, total=120.0,
+                                                     note="v1: 9 atlases, Color + Normal 1024, Roughness + Metalness 512"),
+                                         note="RGBA8 + mips estimate (PERF_BUDGET 6), worst case all atlases loaded"),
                   fbx_mb=sizes, warnings=warns, errors=errs)
     with open(os.path.join(folder, NAME + "_report.json"), "w") as fh:
         json.dump(report, fh, indent=2)

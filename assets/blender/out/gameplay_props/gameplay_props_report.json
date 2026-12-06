@@ -63,7 +63,7 @@
       }
     },
     "gp_bakery_counter": {
-      "family": "Counters",
+      "family": "Bakery",
       "tris": 1950,
       "budget": 5000,
       "parts": {
@@ -82,7 +82,7 @@
       }
     },
     "gp_bakery_display_island": {
-      "family": "Counters",
+      "family": "Bakery",
       "tris": 1688,
       "budget": 5000,
       "parts": {
@@ -198,7 +198,7 @@
       }
     },
     "gp_candy_display_island": {
-      "family": "Counters",
+      "family": "Candy",
       "tris": 1726,
       "budget": 5000,
       "parts": {
@@ -240,7 +240,7 @@
       }
     },
     "gp_candy_counter": {
-      "family": "Counters",
+      "family": "Candy",
       "tris": 1242,
       "budget": 5000,
       "parts": {
@@ -270,11 +270,11 @@
         7.28,
         11.8
       ],
-      "culled_faces": 70,
-      "tris_lod0": 2258,
-      "tris_lod1": 1129,
+      "culled_faces": 67,
+      "tris_lod0": 2261,
+      "tris_lod1": 1130,
       "meshparts": {
-        "gp_condiment_kiosk_Body": 2258
+        "gp_condiment_kiosk_Body": 2261
       }
     },
     "gp_ticket_kiosk": {
@@ -714,7 +714,7 @@
       }
     },
     "gp_pen_wall_7": {
-      "family": "Pen",
+      "family": "Exterior",
       "tris": 924,
       "budget": 2500,
       "parts": {
@@ -733,7 +733,7 @@
       }
     },
     "gp_pen_corner_post": {
-      "family": "Pen",
+      "family": "Exterior",
       "tris": 378,
       "budget": 800,
       "parts": {
@@ -752,7 +752,7 @@
       }
     },
     "gp_pen_roof_14": {
-      "family": "Pen",
+      "family": "Exterior",
       "tris": 1252,
       "budget": 2500,
       "parts": {
@@ -773,7 +773,7 @@
       }
     },
     "gp_pen_floor_7": {
-      "family": "Pen",
+      "family": "Exterior",
       "tris": 18,
       "budget": 100,
       "parts": {
@@ -792,7 +792,7 @@
       }
     },
     "gp_pen_sign": {
-      "family": "Pen",
+      "family": "Exterior",
       "tris": 776,
       "budget": 1200,
       "parts": {
@@ -804,16 +804,16 @@
         6.0,
         0.54
       ],
-      "culled_faces": 11,
-      "tris_lod0": 765,
-      "tris_lod1": 381,
+      "culled_faces": 12,
+      "tris_lod0": 764,
+      "tris_lod1": 382,
       "meshparts": {
-        "gp_pen_sign_Body": 297,
+        "gp_pen_sign_Body": 296,
         "gp_pen_sign_Glow": 468
       }
     },
     "gp_pen_exit_gate": {
-      "family": "Pen",
+      "family": "Exterior",
       "tris": 667,
       "budget": 1500,
       "parts": {
@@ -834,7 +834,7 @@
       }
     },
     "gp_tunnel_mouth": {
-      "family": "Tunnel",
+      "family": "Exterior",
       "tris": 1168,
       "budget": 3500,
       "parts": {
@@ -846,16 +846,16 @@
         14.25,
         7.0
       ],
-      "culled_faces": 98,
-      "tris_lod0": 1070,
-      "tris_lod1": 550,
+      "culled_faces": 101,
+      "tris_lod0": 1067,
+      "tris_lod1": 548,
       "meshparts": {
-        "gp_tunnel_mouth_Body": 1038,
+        "gp_tunnel_mouth_Body": 1035,
         "gp_tunnel_mouth_Glow": 32
       }
     },
     "gp_lobby_wall_6": {
-      "family": "Tunnel",
+      "family": "Exterior",
       "tris": 184,
       "budget": 600,
       "parts": {
@@ -874,7 +874,7 @@
       }
     },
     "gp_lobby_floor_7": {
-      "family": "Tunnel",
+      "family": "Exterior",
       "tris": 228,
       "budget": 300,
       "parts": {
@@ -893,7 +893,7 @@
       }
     },
     "gp_lobby_ceiling_7": {
-      "family": "Tunnel",
+      "family": "Exterior",
       "tris": 92,
       "budget": 300,
       "parts": {
@@ -912,7 +912,7 @@
       }
     },
     "gp_lobby_lamp": {
-      "family": "Tunnel",
+      "family": "Exterior",
       "tris": 172,
       "budget": 600,
       "parts": {
@@ -933,7 +933,7 @@
       }
     },
     "gp_lobby_sign": {
-      "family": "Tunnel",
+      "family": "Exterior",
       "tris": 232,
       "budget": 800,
       "parts": {
@@ -952,7 +952,7 @@
       }
     },
     "gp_trolley_stop_pad": {
-      "family": "Pen",
+      "family": "Exterior",
       "tris": 988,
       "budget": 2000,
       "parts": {
@@ -971,7 +971,7 @@
       }
     },
     "gp_trolley_stop_pole": {
-      "family": "Pen",
+      "family": "Exterior",
       "tris": 510,
       "budget": 1200,
       "parts": {
@@ -990,7 +990,7 @@
       }
     },
     "gp_trolley_bench": {
-      "family": "Pen",
+      "family": "Exterior",
       "tris": 396,
       "budget": 1200,
       "parts": {
@@ -1009,7 +1009,7 @@
       }
     },
     "gp_ride_garage": {
-      "family": "Yard",
+      "family": "Exterior",
       "tris": 1070,
       "budget": 3000,
       "parts": {
@@ -1021,16 +1021,16 @@
         10.45,
         18.35
       ],
-      "culled_faces": 17,
-      "tris_lod0": 1053,
-      "tris_lod1": 527,
+      "culled_faces": 16,
+      "tris_lod0": 1054,
+      "tris_lod1": 528,
       "meshparts": {
-        "gp_ride_garage_Body": 1051,
+        "gp_ride_garage_Body": 1052,
         "gp_ride_garage_Glow": 2
       }
     },
     "gp_crate_dock": {
-      "family": "Yard",
+      "family": "Exterior",
       "tris": 1676,
       "budget": 5000,
       "parts": {
@@ -1108,7 +1108,7 @@
       }
     },
     "gp_night_light_post": {
-      "family": "Yard",
+      "family": "Exterior",
       "tris": 250,
       "budget": 800,
       "parts": {
@@ -1127,7 +1127,7 @@
       }
     },
     "gp_park_bench": {
-      "family": "Yard",
+      "family": "Exterior",
       "tris": 684,
       "budget": 1500,
       "parts": {
@@ -1146,7 +1146,7 @@
       }
     },
     "gp_patrol_beacon": {
-      "family": "Yard",
+      "family": "Exterior",
       "tris": 1416,
       "budget": 3500,
       "parts": {
@@ -1169,8 +1169,8 @@
   },
   "families": {
     "Bakery": {
-      "px_per_stud": 13.6,
-      "uv_fill": 0.422,
+      "px_per_stud": 11.3,
+      "uv_fill": 0.368,
       "maps": {
         "Color": "textures\\gp_bakery_Color.png",
         "Normal": "textures\\gp_bakery_Normal.png",
@@ -1181,12 +1181,15 @@
         "gp_bakery_oven",
         "gp_bakery_bread_rack",
         "gp_bakery_flour_sacks",
+        "gp_bakery_counter",
+        "gp_bakery_display_island",
         "gp_yard_crate"
-      ]
+      ],
+      "memory_mb": 7.33
     },
     "Candy": {
-      "px_per_stud": 11.5,
-      "uv_fill": 0.241,
+      "px_per_stud": 13.2,
+      "uv_fill": 0.407,
       "maps": {
         "Color": "textures\\gp_candy_Color.png",
         "Normal": "textures\\gp_candy_Normal.png",
@@ -1198,28 +1201,15 @@
         "gp_candy_bin_long",
         "gp_gumball_tower",
         "gp_lollipop_display",
-        "gp_candy_shelf_row"
-      ]
-    },
-    "Counters": {
-      "px_per_stud": 15.6,
-      "uv_fill": 0.528,
-      "maps": {
-        "Color": "textures\\gp_counters_Color.png",
-        "Normal": "textures\\gp_counters_Normal.png",
-        "Roughness": "textures\\gp_counters_Roughness.png",
-        "Metalness": "textures\\gp_counters_Metalness.png"
-      },
-      "assets": [
-        "gp_bakery_counter",
-        "gp_bakery_display_island",
         "gp_candy_display_island",
+        "gp_candy_shelf_row",
         "gp_candy_counter"
-      ]
+      ],
+      "memory_mb": 7.33
     },
     "Trucks": {
-      "px_per_stud": 15.8,
-      "uv_fill": 0.479,
+      "px_per_stud": 17.0,
+      "uv_fill": 0.466,
       "maps": {
         "Color": "textures\\gp_trucks_Color.png",
         "Normal": "textures\\gp_trucks_Normal.png",
@@ -1232,11 +1222,12 @@
         "gp_order_booth",
         "gp_picnic_table",
         "gp_snack_swap_counter"
-      ]
+      ],
+      "memory_mb": 7.33
     },
     "Interior": {
-      "px_per_stud": 16.5,
-      "uv_fill": 0.519,
+      "px_per_stud": 18.1,
+      "uv_fill": 0.552,
       "maps": {
         "Color": "textures\\gp_interior_Color.png",
         "Normal": "textures\\gp_interior_Normal.png",
@@ -1258,11 +1249,12 @@
         "gp_alarm_squeak_pad",
         "gp_alarm_bell_box",
         "gp_night_light_head"
-      ]
+      ],
+      "memory_mb": 7.33
     },
     "Swap": {
-      "px_per_stud": 17.8,
-      "uv_fill": 0.543,
+      "px_per_stud": 19.8,
+      "uv_fill": 0.561,
       "maps": {
         "Color": "textures\\gp_swap_Color.png",
         "Normal": "textures\\gp_swap_Normal.png",
@@ -1277,16 +1269,17 @@
         "gp_dock_crate",
         "gp_upgrade_board",
         "gp_ranger_desk"
-      ]
+      ],
+      "memory_mb": 7.33
     },
-    "Pen": {
-      "px_per_stud": 18.7,
-      "uv_fill": 0.451,
+    "Exterior": {
+      "px_per_stud": 10.0,
+      "uv_fill": 0.437,
       "maps": {
-        "Color": "textures\\gp_pen_Color.png",
-        "Normal": "textures\\gp_pen_Normal.png",
-        "Roughness": "textures\\gp_pen_Roughness.png",
-        "Metalness": "textures\\gp_pen_Metalness.png"
+        "Color": "textures\\gp_exterior_Color.png",
+        "Normal": "textures\\gp_exterior_Normal.png",
+        "Roughness": "textures\\gp_exterior_Roughness.png",
+        "Metalness": "textures\\gp_exterior_Metalness.png"
       },
       "assets": [
         "gp_pen_wall_7",
@@ -1295,124 +1288,114 @@
         "gp_pen_floor_7",
         "gp_pen_sign",
         "gp_pen_exit_gate",
-        "gp_trolley_stop_pad",
-        "gp_trolley_stop_pole",
-        "gp_trolley_bench"
-      ]
-    },
-    "Tunnel": {
-      "px_per_stud": 17.1,
-      "uv_fill": 0.566,
-      "maps": {
-        "Color": "textures\\gp_tunnel_Color.png",
-        "Normal": "textures\\gp_tunnel_Normal.png",
-        "Roughness": "textures\\gp_tunnel_Roughness.png",
-        "Metalness": "textures\\gp_tunnel_Metalness.png"
-      },
-      "assets": [
         "gp_tunnel_mouth",
         "gp_lobby_wall_6",
         "gp_lobby_floor_7",
         "gp_lobby_ceiling_7",
         "gp_lobby_lamp",
-        "gp_lobby_sign"
-      ]
-    },
-    "Yard": {
-      "px_per_stud": 14.4,
-      "uv_fill": 0.483,
-      "maps": {
-        "Color": "textures\\gp_yard_Color.png",
-        "Normal": "textures\\gp_yard_Normal.png",
-        "Roughness": "textures\\gp_yard_Roughness.png",
-        "Metalness": "textures\\gp_yard_Metalness.png"
-      },
-      "assets": [
+        "gp_lobby_sign",
+        "gp_trolley_stop_pad",
+        "gp_trolley_stop_pole",
+        "gp_trolley_bench",
         "gp_ride_garage",
         "gp_crate_dock",
         "gp_night_light_post",
         "gp_park_bench",
         "gp_patrol_beacon"
-      ]
+      ],
+      "memory_mb": 7.33
     }
   },
   "total_unique_lod0": 64111,
   "texture_memory_mb": {
-    "per_family": 13.3,
-    "total": 119.7,
-    "note": "RGBA8 + mips estimate (PERF_BUDGET 6); heist families stream with their zone"
+    "per_family": {
+      "Bakery": 7.33,
+      "Candy": 7.33,
+      "Trucks": 7.33,
+      "Interior": 7.33,
+      "Swap": 7.33,
+      "Exterior": 7.33
+    },
+    "total": 44.0,
+    "before": {
+      "per_family": 13.33,
+      "atlases": 9,
+      "total": 120.0,
+      "note": "v1: 9 atlases, Color + Normal 1024, Roughness + Metalness 512"
+    },
+    "note": "RGBA8 + mips estimate (PERF_BUDGET 6), worst case all atlases loaded"
   },
   "fbx_mb": {
-    "gp_bakery_oven": 0.13,
+    "gp_bakery_oven": 0.11,
     "gp_bakery_oven_LOD1": 0.1,
-    "gp_bakery_bread_rack": 0.44,
-    "gp_bakery_bread_rack_LOD1": 0.3,
-    "gp_bakery_flour_sacks": 0.16,
-    "gp_bakery_flour_sacks_LOD1": 0.1,
-    "gp_yard_crate": 0.14,
-    "gp_yard_crate_LOD1": 0.11,
+    "gp_bakery_bread_rack": 0.41,
+    "gp_bakery_bread_rack_LOD1": 0.29,
+    "gp_bakery_flour_sacks": 0.15,
+    "gp_bakery_flour_sacks_LOD1": 0.09,
+    "gp_bakery_counter": 0.14,
+    "gp_bakery_counter_LOD1": 0.11,
+    "gp_bakery_display_island": 0.14,
+    "gp_bakery_display_island_LOD1": 0.1,
+    "gp_yard_crate": 0.12,
+    "gp_yard_crate_LOD1": 0.1,
     "gp_candy_bin_wide": 0.11,
     "gp_candy_bin_wide_LOD1": 0.08,
-    "gp_candy_bin_long": 0.13,
-    "gp_candy_bin_long_LOD1": 0.1,
-    "gp_gumball_tower": 0.54,
+    "gp_candy_bin_long": 0.12,
+    "gp_candy_bin_long_LOD1": 0.09,
+    "gp_gumball_tower": 0.53,
     "gp_gumball_tower_LOD1": 0.4,
     "gp_lollipop_display": 0.12,
     "gp_lollipop_display_LOD1": 0.08,
-    "gp_candy_shelf_row": 0.57,
-    "gp_candy_shelf_row_LOD1": 0.44,
-    "gp_bakery_counter": 0.16,
-    "gp_bakery_counter_LOD1": 0.11,
-    "gp_bakery_display_island": 0.15,
-    "gp_bakery_display_island_LOD1": 0.11,
-    "gp_candy_display_island": 0.14,
+    "gp_candy_display_island": 0.13,
     "gp_candy_display_island_LOD1": 0.1,
+    "gp_candy_shelf_row": 0.56,
+    "gp_candy_shelf_row_LOD1": 0.44,
     "gp_candy_counter": 0.11,
     "gp_candy_counter_LOD1": 0.08,
-    "gp_condiment_kiosk": 0.19,
-    "gp_condiment_kiosk_LOD1": 0.14,
-    "gp_ticket_kiosk": 0.05,
+    "gp_condiment_kiosk": 0.17,
+    "gp_condiment_kiosk_LOD1": 0.13,
+    "gp_ticket_kiosk": 0.04,
     "gp_ticket_kiosk_LOD1": 0.04,
-    "gp_order_booth": 0.08,
+    "gp_order_booth": 0.07,
     "gp_order_booth_LOD1": 0.06,
     "gp_picnic_table": 0.05,
     "gp_picnic_table_LOD1": 0.05,
     "gp_snack_swap_counter": 0.11,
-    "gp_snack_swap_counter_LOD1": 0.08,
+    "gp_snack_swap_counter_LOD1": 0.07,
     "gp_int_wall_8x16": 0.04,
     "gp_int_wall_8x16_LOD1": 0.04,
     "gp_int_wall_8x12": 0.04,
-    "gp_int_wall_8x12_LOD1": 0.04,
-    "gp_int_doorway_8x16": 0.04,
+    "gp_int_wall_8x12_LOD1": 0.03,
+    "gp_int_doorway_8x16": 0.03,
     "gp_int_doorway_8x16_LOD1": 0.03,
     "gp_int_floor_check_8": 0.02,
     "gp_int_floor_check_8_LOD1": 0.02,
     "gp_int_floor_planks_8": 0.02,
     "gp_int_floor_planks_8_LOD1": 0.02,
-    "gp_int_ceiling_8": 0.04,
-    "gp_int_ceiling_8_LOD1": 0.04,
+    "gp_int_ceiling_8": 0.03,
+    "gp_int_ceiling_8_LOD1": 0.03,
     "gp_int_corner_16": 0.03,
     "gp_int_corner_16_LOD1": 0.03,
-    "gp_pantry_closet": 0.13,
+    "gp_pantry_closet": 0.12,
     "gp_pantry_closet_LOD1": 0.1,
-    "gp_pantry_door_green": 0.07,
+    "gp_pantry_door_green": 0.06,
     "gp_pantry_door_green_LOD1": 0.06,
-    "gp_pantry_door_purple": 0.07,
+    "gp_pantry_door_purple": 0.06,
     "gp_pantry_door_purple_LOD1": 0.06,
-    "gp_pantry_door_gold": 0.07,
+    "gp_pantry_door_gold": 0.06,
     "gp_pantry_door_gold_LOD1": 0.06,
-    "gp_alarm_squeak_pad": 0.05,
+    "gp_alarm_squeak_pad": 0.04,
     "gp_alarm_squeak_pad_LOD1": 0.04,
     "gp_alarm_bell_box": 0.05,
     "gp_alarm_bell_box_LOD1": 0.04,
-    "gp_night_light_head": 0.06,
+    "gp_night_light_head": 0.05,
     "gp_night_light_head_LOD1": 0.05,
-    "gp_swap_cart_frame": 0.16,
+    "gp_swap_cart_frame": 0.15,
     "gp_swap_cart_frame_LOD1": 0.1,
-    "gp_swap_cart_canopy": 0.09,
+    "gp_swap_cart_canopy": 0.08,
     "gp_swap_cart_canopy_LOD1": 0.07,
-    "gp_crumb_jar": 0.08,
-    "gp_crumb_jar_LOD1": 0.06,
+    "gp_crumb_jar": 0.07,
+    "gp_crumb_jar_LOD1": 0.05,
     "gp_loose_pile": 0.08,
     "gp_loose_pile_LOD1": 0.06,
     "gp_dock_crate": 0.06,
@@ -1421,27 +1404,21 @@
     "gp_upgrade_board_LOD1": 0.06,
     "gp_ranger_desk": 0.08,
     "gp_ranger_desk_LOD1": 0.06,
-    "gp_pen_wall_7": 0.08,
+    "gp_pen_wall_7": 0.07,
     "gp_pen_wall_7_LOD1": 0.06,
-    "gp_pen_corner_post": 0.05,
+    "gp_pen_corner_post": 0.04,
     "gp_pen_corner_post_LOD1": 0.04,
-    "gp_pen_roof_14": 0.08,
+    "gp_pen_roof_14": 0.07,
     "gp_pen_roof_14_LOD1": 0.07,
     "gp_pen_floor_7": 0.02,
     "gp_pen_floor_7_LOD1": 0.02,
-    "gp_pen_sign": 0.06,
+    "gp_pen_sign": 0.05,
     "gp_pen_sign_LOD1": 0.05,
     "gp_pen_exit_gate": 0.07,
     "gp_pen_exit_gate_LOD1": 0.06,
-    "gp_trolley_stop_pad": 0.07,
-    "gp_trolley_stop_pad_LOD1": 0.06,
-    "gp_trolley_stop_pole": 0.05,
-    "gp_trolley_stop_pole_LOD1": 0.05,
-    "gp_trolley_bench": 0.05,
-    "gp_trolley_bench_LOD1": 0.04,
-    "gp_tunnel_mouth": 0.09,
+    "gp_tunnel_mouth": 0.08,
     "gp_tunnel_mouth_LOD1": 0.08,
-    "gp_lobby_wall_6": 0.04,
+    "gp_lobby_wall_6": 0.03,
     "gp_lobby_wall_6_LOD1": 0.03,
     "gp_lobby_floor_7": 0.03,
     "gp_lobby_floor_7_LOD1": 0.03,
@@ -1451,15 +1428,21 @@
     "gp_lobby_lamp_LOD1": 0.04,
     "gp_lobby_sign": 0.04,
     "gp_lobby_sign_LOD1": 0.03,
-    "gp_ride_garage": 0.1,
-    "gp_ride_garage_LOD1": 0.08,
-    "gp_crate_dock": 0.15,
+    "gp_trolley_stop_pad": 0.05,
+    "gp_trolley_stop_pad_LOD1": 0.05,
+    "gp_trolley_stop_pole": 0.05,
+    "gp_trolley_stop_pole_LOD1": 0.05,
+    "gp_trolley_bench": 0.05,
+    "gp_trolley_bench_LOD1": 0.04,
+    "gp_ride_garage": 0.08,
+    "gp_ride_garage_LOD1": 0.07,
+    "gp_crate_dock": 0.13,
     "gp_crate_dock_LOD1": 0.1,
     "gp_night_light_post": 0.04,
-    "gp_night_light_post_LOD1": 0.03,
+    "gp_night_light_post_LOD1": 0.04,
     "gp_park_bench": 0.07,
     "gp_park_bench_LOD1": 0.05,
-    "gp_patrol_beacon": 0.14,
+    "gp_patrol_beacon": 0.13,
     "gp_patrol_beacon_LOD1": 0.09
   },
   "warnings": [],
