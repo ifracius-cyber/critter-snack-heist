@@ -1,0 +1,3680 @@
+{
+  "conventions": "Blender sign-local X right, Z up, sign face toward -Y; pivot = centre of the cabinet BACK plane.\nRoblox: X right, Y up, Z = -Blender Y, so the sign face points Roblox +Z (sign-local). Mount with\nCFrame.lookAt(pivotPos, pivotPos - n) where n = plate outward normal (see _Layout.json mount).",
+  "signs": {
+    "bakery": {
+      "title": "Butterbun Bakery",
+      "zone": "zone_bakery",
+      "building_pivot": [
+        184.0,
+        0.5,
+        -64.0
+      ],
+      "sign_plate": {
+        "source": "assets/blender/build_hero_building.py main sign (p_sign_board on S facade, u 18, z 12.3)",
+        "file": "out/fbx/bld_butterbun_bakery (no Layout.json; computed from the build script)",
+        "centre": [
+          -4.0,
+          13.7,
+          29.1
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "size": [
+          28.0,
+          2.8
+        ],
+        "text": "BUTTERBUN BAKERY",
+        "plate_index": null
+      },
+      "mount": {
+        "relative_to_plate": {
+          "right": 0.0,
+          "up": 0.0,
+          "out": 0.35,
+          "note": "sign pivot = plate centre + up*0.00 + normal*0.35; sign +Z (face) = plate normal"
+        },
+        "pivot_building_local": [
+          -4.0,
+          13.7,
+          29.45
+        ],
+        "cframe_building_local": {
+          "position": [
+            -4.0,
+            13.7,
+            29.45
+          ],
+          "rightVector": [
+            1,
+            0,
+            0
+          ],
+          "upVector": [
+            0,
+            1,
+            0
+          ],
+          "lookVector": [
+            0,
+            0,
+            -1
+          ],
+          "luau": "CFrame.lookAt(Vector3.new(-4.000, 13.700, 29.450), Vector3.new(-4.000, 13.700, 28.450))"
+        },
+        "hide": "Delete the flat plate's SurfaceGui text for this plate (the 3D sign replaces it)."
+      },
+      "cabinet_size": [
+        28.0,
+        3.4
+      ],
+      "neon": {
+        "A": "#FFD36B",
+        "B": "#FF7A66",
+        "bulbs": "#FFE7A6"
+      },
+      "colour_names": {
+        "A": "butter",
+        "B": "coral"
+      },
+      "font_style": "butterbun",
+      "glyph_kit": "ns_glyphs_butterbun.fbx",
+      "parts": [
+        {
+          "meshpart": "ns_bakery_Cabinet",
+          "role": "Cabinet",
+          "centre": [
+            0.0,
+            0.0,
+            0.285
+          ]
+        },
+        {
+          "meshpart": "ns_bakery_Hardware",
+          "role": "Hardware",
+          "centre": [
+            0.0,
+            0.785,
+            0.005
+          ]
+        },
+        {
+          "meshpart": "ns_bakery_TubeA_butter",
+          "role": "TubeA",
+          "centre": [
+            -12.2,
+            0.217,
+            0.616
+          ]
+        },
+        {
+          "meshpart": "ns_bakery_TubeB_coral",
+          "role": "TubeB",
+          "centre": [
+            0.0,
+            0.0,
+            0.606
+          ]
+        }
+      ],
+      "letters": [
+        {
+          "char": "B",
+          "line": 1,
+          "solid": "ns_glyph_butterbun_B",
+          "tube": "ns_glyph_butterbun_B_Tube",
+          "tube_colour": "#FFD36B",
+          "role": "A",
+          "scale": 1.7145,
+          "pivot": [
+            -10.56,
+            -0.857,
+            0.45
+          ],
+          "centre": [
+            -9.835,
+            0.0,
+            0.673
+          ],
+          "size": [
+            1.514,
+            2.006,
+            0.446
+          ]
+        },
+        {
+          "char": "U",
+          "line": 1,
+          "solid": "ns_glyph_butterbun_U",
+          "tube": "ns_glyph_butterbun_U_Tube",
+          "tube_colour": "#FFD36B",
+          "role": "A",
+          "scale": 1.7145,
+          "pivot": [
+            -8.985,
+            -0.857,
+            0.45
+          ],
+          "centre": [
+            -8.128,
+            -0.06,
+            0.673
+          ],
+          "size": [
+            1.505,
+            1.893,
+            0.446
+          ]
+        },
+        {
+          "char": "T",
+          "line": 1,
+          "solid": "ns_glyph_butterbun_T",
+          "tube": "ns_glyph_butterbun_T_Tube",
+          "tube_colour": "#FFD36B",
+          "role": "A",
+          "scale": 1.7145,
+          "pivot": [
+            -7.441,
+            -0.857,
+            0.45
+          ],
+          "centre": [
+            -6.448,
+            0.059,
+            0.673
+          ],
+          "size": [
+            1.01,
+            1.889,
+            0.446
+          ]
+        },
+        {
+          "char": "T",
+          "line": 1,
+          "solid": "ns_glyph_butterbun_T",
+          "tube": "ns_glyph_butterbun_T_Tube",
+          "tube_colour": "#FFD36B",
+          "role": "A",
+          "scale": 1.7145,
+          "pivot": [
+            -5.866,
+            -0.857,
+            0.45
+          ],
+          "centre": [
+            -4.873,
+            0.059,
+            0.673
+          ],
+          "size": [
+            1.01,
+            1.889,
+            0.446
+          ]
+        },
+        {
+          "char": "E",
+          "line": 1,
+          "solid": "ns_glyph_butterbun_E",
+          "tube": "ns_glyph_butterbun_E_Tube",
+          "tube_colour": "#FFD36B",
+          "role": "A",
+          "scale": 1.7145,
+          "pivot": [
+            -4.29,
+            -0.857,
+            0.45
+          ],
+          "centre": [
+            -3.62,
+            0.0,
+            0.673
+          ],
+          "size": [
+            1.404,
+            2.006,
+            0.446
+          ]
+        },
+        {
+          "char": "R",
+          "line": 1,
+          "solid": "ns_glyph_butterbun_R",
+          "tube": "ns_glyph_butterbun_R_Tube",
+          "tube_colour": "#FFD36B",
+          "role": "A",
+          "scale": 1.7145,
+          "pivot": [
+            -2.841,
+            -0.857,
+            0.45
+          ],
+          "centre": [
+            -2.093,
+            0.045,
+            0.673
+          ],
+          "size": [
+            1.49,
+            1.915,
+            0.446
+          ]
+        },
+        {
+          "char": "B",
+          "line": 1,
+          "solid": "ns_glyph_butterbun_B",
+          "tube": "ns_glyph_butterbun_B_Tube",
+          "tube_colour": "#FFD36B",
+          "role": "A",
+          "scale": 1.7145,
+          "pivot": [
+            -1.297,
+            -0.857,
+            0.45
+          ],
+          "centre": [
+            -0.572,
+            0.0,
+            0.673
+          ],
+          "size": [
+            1.514,
+            2.006,
+            0.446
+          ]
+        },
+        {
+          "char": "U",
+          "line": 1,
+          "solid": "ns_glyph_butterbun_U",
+          "tube": "ns_glyph_butterbun_U_Tube",
+          "tube_colour": "#FFD36B",
+          "role": "A",
+          "scale": 1.7145,
+          "pivot": [
+            0.278,
+            -0.857,
+            0.45
+          ],
+          "centre": [
+            1.135,
+            -0.06,
+            0.673
+          ],
+          "size": [
+            1.505,
+            1.893,
+            0.446
+          ]
+        },
+        {
+          "char": "N",
+          "line": 1,
+          "solid": "ns_glyph_butterbun_N",
+          "tube": "ns_glyph_butterbun_N_Tube",
+          "tube_colour": "#FFD36B",
+          "role": "A",
+          "scale": 1.7145,
+          "pivot": [
+            1.822,
+            -0.857,
+            0.45
+          ],
+          "centre": [
+            2.628,
+            0.0,
+            0.673
+          ],
+          "size": [
+            1.606,
+            2.441,
+            0.446
+          ]
+        },
+        {
+          "char": "B",
+          "line": 1,
+          "solid": "ns_glyph_butterbun_B",
+          "tube": "ns_glyph_butterbun_B_Tube",
+          "tube_colour": "#FFD36B",
+          "role": "A",
+          "scale": 1.7145,
+          "pivot": [
+            4.257,
+            -0.857,
+            0.45
+          ],
+          "centre": [
+            4.982,
+            0.0,
+            0.673
+          ],
+          "size": [
+            1.514,
+            2.006,
+            0.446
+          ]
+        },
+        {
+          "char": "A",
+          "line": 1,
+          "solid": "ns_glyph_butterbun_A",
+          "tube": "ns_glyph_butterbun_A_Tube",
+          "tube_colour": "#FFD36B",
+          "role": "A",
+          "scale": 1.7145,
+          "pivot": [
+            5.832,
+            -0.857,
+            0.45
+          ],
+          "centre": [
+            6.554,
+            0.146,
+            0.673
+          ],
+          "size": [
+            1.409,
+            2.141,
+            0.446
+          ]
+        },
+        {
+          "char": "K",
+          "line": 1,
+          "solid": "ns_glyph_butterbun_K",
+          "tube": "ns_glyph_butterbun_K_Tube",
+          "tube_colour": "#FFD36B",
+          "role": "A",
+          "scale": 1.7145,
+          "pivot": [
+            7.534,
+            -0.857,
+            0.45
+          ],
+          "centre": [
+            8.287,
+            0.023,
+            0.673
+          ],
+          "size": [
+            1.5,
+            1.883,
+            0.446
+          ]
+        },
+        {
+          "char": "E",
+          "line": 1,
+          "solid": "ns_glyph_butterbun_E",
+          "tube": "ns_glyph_butterbun_E_Tube",
+          "tube_colour": "#FFD36B",
+          "role": "A",
+          "scale": 1.7145,
+          "pivot": [
+            9.046,
+            -0.857,
+            0.45
+          ],
+          "centre": [
+            9.716,
+            0.0,
+            0.673
+          ],
+          "size": [
+            1.404,
+            2.006,
+            0.446
+          ]
+        },
+        {
+          "char": "R",
+          "line": 1,
+          "solid": "ns_glyph_butterbun_R",
+          "tube": "ns_glyph_butterbun_R_Tube",
+          "tube_colour": "#FFD36B",
+          "role": "A",
+          "scale": 1.7145,
+          "pivot": [
+            10.495,
+            -0.857,
+            0.45
+          ],
+          "centre": [
+            11.243,
+            0.045,
+            0.673
+          ],
+          "size": [
+            1.49,
+            1.915,
+            0.446
+          ]
+        },
+        {
+          "char": "Y",
+          "line": 1,
+          "solid": "ns_glyph_butterbun_Y",
+          "tube": "ns_glyph_butterbun_Y_Tube",
+          "tube_colour": "#FFD36B",
+          "role": "A",
+          "scale": 1.7145,
+          "pivot": [
+            12.039,
+            -0.857,
+            0.45
+          ],
+          "centre": [
+            13.021,
+            0.031,
+            0.673
+          ],
+          "size": [
+            1.26,
+            1.833,
+            0.446
+          ]
+        }
+      ],
+      "icon": {
+        "kind": "croissant",
+        "centre": [
+          -12.2,
+          0.0,
+          0.57
+        ],
+        "size": 2.2800000000000002,
+        "sparkle_attachment": [
+          -12.2,
+          0.0,
+          0.87
+        ]
+      },
+      "light": {
+        "type": "SurfaceLight",
+        "attach_to": "ns_bakery_Cabinet",
+        "face": "Front (sign +Z)",
+        "note": "one light per sign: Range 12-16, Brightness 1.2, Angle 120, Color = neon A, Shadows false"
+      },
+      "chase": {
+        "parts": [],
+        "bulbs": 0,
+        "note": "3 interleaved phases; bulb i is in phase i % 3"
+      },
+      "lod1": [
+        "ns_bakery_LOD1_Body",
+        "ns_bakery_LOD1_TubeA_butter",
+        "ns_bakery_LOD1_TubeB_coral"
+      ]
+    },
+    "candy": {
+      "title": "Sugarplum Corner Candy Co.",
+      "zone": "zone_candy",
+      "building_pivot": [
+        392.0,
+        0.5,
+        96.0
+      ],
+      "sign_plate": {
+        "source": "assets/blender/build_candy_co.py rooftop sign frame (p_roof_sign, N side)",
+        "file": "out/fbx/bld_sugarplum_candy_co (no Layout.json; computed from the build script)",
+        "centre": [
+          0.0,
+          37.0,
+          -30.3
+        ],
+        "normal": [
+          0,
+          0,
+          -1
+        ],
+        "size": [
+          34.0,
+          6.0
+        ],
+        "text": "SUGARPLUM CORNER CANDY CO.",
+        "plate_index": null
+      },
+      "mount": {
+        "relative_to_plate": {
+          "right": 0.0,
+          "up": 0.2,
+          "out": 0.35,
+          "note": "sign pivot = plate centre + up*0.20 + normal*0.35; sign +Z (face) = plate normal"
+        },
+        "pivot_building_local": [
+          0.0,
+          37.2,
+          -30.65
+        ],
+        "cframe_building_local": {
+          "position": [
+            0.0,
+            37.2,
+            -30.65
+          ],
+          "rightVector": [
+            -1,
+            0,
+            0
+          ],
+          "upVector": [
+            0,
+            1,
+            0
+          ],
+          "lookVector": [
+            0,
+            0,
+            1
+          ],
+          "luau": "CFrame.lookAt(Vector3.new(0.000, 37.200, -30.650), Vector3.new(0.000, 37.200, -29.650))"
+        },
+        "hide": "Delete the flat plate's SurfaceGui text for this plate (the 3D sign replaces it)."
+      },
+      "cabinet_size": [
+        33.0,
+        6.4
+      ],
+      "neon": {
+        "A": "#FF3FA4",
+        "B": "#5CFFC8",
+        "bulbs": "#FFE7A6"
+      },
+      "colour_names": {
+        "A": "hotpink",
+        "B": "mint"
+      },
+      "font_style": "sugarplum",
+      "glyph_kit": "ns_glyphs_sugarplum.fbx",
+      "parts": [
+        {
+          "meshpart": "ns_candy_Cabinet",
+          "role": "Cabinet",
+          "centre": [
+            0.0,
+            0.55,
+            0.285
+          ]
+        },
+        {
+          "meshpart": "ns_candy_Hardware",
+          "role": "Hardware",
+          "centre": [
+            0.0,
+            0.785,
+            0.005
+          ]
+        },
+        {
+          "meshpart": "ns_candy_TubeA_hotpink",
+          "role": "TubeA",
+          "centre": [
+            -13.352,
+            0.646,
+            0.662
+          ]
+        },
+        {
+          "meshpart": "ns_candy_TubeB_mint",
+          "role": "TubeB",
+          "centre": [
+            -13.46,
+            0.042,
+            0.662
+          ]
+        },
+        {
+          "meshpart": "ns_candy_BulbsP0",
+          "role": "BulbsP0",
+          "centre": [
+            0.0,
+            0.0,
+            0.653
+          ]
+        },
+        {
+          "meshpart": "ns_candy_BulbsP1",
+          "role": "BulbsP1",
+          "centre": [
+            0.0,
+            0.0,
+            0.653
+          ]
+        },
+        {
+          "meshpart": "ns_candy_BulbsP2",
+          "role": "BulbsP2",
+          "centre": [
+            0.0,
+            0.0,
+            0.653
+          ]
+        }
+      ],
+      "letters": [
+        {
+          "char": "S",
+          "line": 1,
+          "solid": "ns_glyph_sugarplum_S",
+          "tube": "ns_glyph_sugarplum_S_Tube",
+          "tube_colour": "#FF3FA4",
+          "role": "A",
+          "scale": 1.6782,
+          "pivot": [
+            -10.66,
+            0.352,
+            0.45
+          ],
+          "centre": [
+            -9.945,
+            1.191,
+            0.702
+          ],
+          "size": [
+            1.428,
+            2.076,
+            0.503
+          ]
+        },
+        {
+          "char": "U",
+          "line": 1,
+          "solid": "ns_glyph_sugarplum_U",
+          "tube": "ns_glyph_sugarplum_U_Tube",
+          "tube_colour": "#FF3FA4",
+          "role": "A",
+          "scale": 1.6782,
+          "pivot": [
+            -9.012,
+            0.352,
+            0.45
+          ],
+          "centre": [
+            -8.28,
+            1.089,
+            0.702
+          ],
+          "size": [
+            1.463,
+            1.883,
+            0.503
+          ]
+        },
+        {
+          "char": "G",
+          "line": 1,
+          "solid": "ns_glyph_sugarplum_G",
+          "tube": "ns_glyph_sugarplum_G_Tube",
+          "tube_colour": "#FF3FA4",
+          "role": "A",
+          "scale": 1.6782,
+          "pivot": [
+            -7.33,
+            0.352,
+            0.45
+          ],
+          "centre": [
+            -6.498,
+            1.191,
+            0.702
+          ],
+          "size": [
+            1.67,
+            2.094,
+            0.503
+          ]
+        },
+        {
+          "char": "A",
+          "line": 1,
+          "solid": "ns_glyph_sugarplum_A",
+          "tube": "ns_glyph_sugarplum_A_Tube",
+          "tube_colour": "#FF3FA4",
+          "role": "A",
+          "scale": 1.6782,
+          "pivot": [
+            -5.442,
+            0.352,
+            0.45
+          ],
+          "centre": [
+            -4.625,
+            1.408,
+            0.702
+          ],
+          "size": [
+            1.611,
+            2.25,
+            0.503
+          ]
+        },
+        {
+          "char": "R",
+          "line": 1,
+          "solid": "ns_glyph_sugarplum_R",
+          "tube": "ns_glyph_sugarplum_R_Tube",
+          "tube_colour": "#FF3FA4",
+          "role": "A",
+          "scale": 1.6782,
+          "pivot": [
+            -3.589,
+            0.352,
+            0.45
+          ],
+          "centre": [
+            -2.872,
+            1.235,
+            0.702
+          ],
+          "size": [
+            1.435,
+            1.992,
+            0.503
+          ]
+        },
+        {
+          "char": "P",
+          "line": 1,
+          "solid": "ns_glyph_sugarplum_P",
+          "tube": "ns_glyph_sugarplum_P_Tube",
+          "tube_colour": "#FF3FA4",
+          "role": "A",
+          "scale": 1.6782,
+          "pivot": [
+            -1.906,
+            0.352,
+            0.45
+          ],
+          "centre": [
+            -1.189,
+            1.292,
+            0.702
+          ],
+          "size": [
+            1.435,
+            1.88,
+            0.503
+          ]
+        },
+        {
+          "char": "L",
+          "line": 1,
+          "solid": "ns_glyph_sugarplum_L",
+          "tube": "ns_glyph_sugarplum_L_Tube",
+          "tube_colour": "#FF3FA4",
+          "role": "A",
+          "scale": 1.6782,
+          "pivot": [
+            -0.258,
+            0.352,
+            0.45
+          ],
+          "centre": [
+            0.287,
+            1.09,
+            0.702
+          ],
+          "size": [
+            1.091,
+            1.88,
+            0.503
+          ]
+        },
+        {
+          "char": "U",
+          "line": 1,
+          "solid": "ns_glyph_sugarplum_U",
+          "tube": "ns_glyph_sugarplum_U_Tube",
+          "tube_colour": "#FF3FA4",
+          "role": "A",
+          "scale": 1.6782,
+          "pivot": [
+            1.253,
+            0.352,
+            0.45
+          ],
+          "centre": [
+            1.985,
+            1.089,
+            0.702
+          ],
+          "size": [
+            1.463,
+            1.883,
+            0.503
+          ]
+        },
+        {
+          "char": "M",
+          "line": 1,
+          "solid": "ns_glyph_sugarplum_M",
+          "tube": "ns_glyph_sugarplum_M_Tube",
+          "tube_colour": "#FF3FA4",
+          "role": "A",
+          "scale": 1.6782,
+          "pivot": [
+            2.935,
+            0.352,
+            0.45
+          ],
+          "centre": [
+            3.804,
+            1.434,
+            0.702
+          ],
+          "size": [
+            1.739,
+            2.165,
+            0.503
+          ]
+        },
+        {
+          "char": "C",
+          "line": 1,
+          "solid": "ns_glyph_sugarplum_C",
+          "tube": "ns_glyph_sugarplum_C_Tube",
+          "tube_colour": "#FF3FA4",
+          "role": "A",
+          "scale": 1.6782,
+          "pivot": [
+            5.713,
+            0.352,
+            0.45
+          ],
+          "centre": [
+            6.42,
+            1.191,
+            0.702
+          ],
+          "size": [
+            1.418,
+            2.094,
+            0.503
+          ]
+        },
+        {
+          "char": "O",
+          "line": 1,
+          "solid": "ns_glyph_sugarplum_O",
+          "tube": "ns_glyph_sugarplum_O_Tube",
+          "tube_colour": "#FF3FA4",
+          "role": "A",
+          "scale": 1.6782,
+          "pivot": [
+            7.43,
+            0.352,
+            0.45
+          ],
+          "centre": [
+            8.283,
+            1.191,
+            0.702
+          ],
+          "size": [
+            1.708,
+            2.094,
+            0.503
+          ]
+        },
+        {
+          "char": "R",
+          "line": 1,
+          "solid": "ns_glyph_sugarplum_R",
+          "tube": "ns_glyph_sugarplum_R_Tube",
+          "tube_colour": "#FF3FA4",
+          "role": "A",
+          "scale": 1.6782,
+          "pivot": [
+            9.352,
+            0.352,
+            0.45
+          ],
+          "centre": [
+            10.069,
+            1.235,
+            0.702
+          ],
+          "size": [
+            1.435,
+            1.992,
+            0.503
+          ]
+        },
+        {
+          "char": "N",
+          "line": 1,
+          "solid": "ns_glyph_sugarplum_N",
+          "tube": "ns_glyph_sugarplum_N_Tube",
+          "tube_colour": "#FF3FA4",
+          "role": "A",
+          "scale": 1.6782,
+          "pivot": [
+            11.034,
+            0.352,
+            0.45
+          ],
+          "centre": [
+            11.766,
+            1.191,
+            0.702
+          ],
+          "size": [
+            1.463,
+            2.645,
+            0.503
+          ]
+        },
+        {
+          "char": "E",
+          "line": 1,
+          "solid": "ns_glyph_sugarplum_E",
+          "tube": "ns_glyph_sugarplum_E_Tube",
+          "tube_colour": "#FF3FA4",
+          "role": "A",
+          "scale": 1.6782,
+          "pivot": [
+            12.716,
+            0.352,
+            0.45
+          ],
+          "centre": [
+            13.297,
+            1.191,
+            0.702
+          ],
+          "size": [
+            1.16,
+            2.081,
+            0.503
+          ]
+        },
+        {
+          "char": "R",
+          "line": 1,
+          "solid": "ns_glyph_sugarplum_R",
+          "tube": "ns_glyph_sugarplum_R_Tube",
+          "tube_colour": "#FF3FA4",
+          "role": "A",
+          "scale": 1.6782,
+          "pivot": [
+            14.296,
+            0.352,
+            0.45
+          ],
+          "centre": [
+            15.013,
+            1.235,
+            0.702
+          ],
+          "size": [
+            1.435,
+            1.992,
+            0.503
+          ]
+        },
+        {
+          "char": "C",
+          "line": 2,
+          "solid": "ns_glyph_sugarplum_C",
+          "tube": "ns_glyph_sugarplum_C_Tube",
+          "tube_colour": "#5CFFC8",
+          "role": "B",
+          "scale": 1.691,
+          "pivot": [
+            -4.293,
+            -2.028,
+            0.45
+          ],
+          "centre": [
+            -3.581,
+            -1.183,
+            0.704
+          ],
+          "size": [
+            1.429,
+            2.11,
+            0.507
+          ]
+        },
+        {
+          "char": "A",
+          "line": 2,
+          "solid": "ns_glyph_sugarplum_A",
+          "tube": "ns_glyph_sugarplum_A_Tube",
+          "tube_colour": "#5CFFC8",
+          "role": "B",
+          "scale": 1.691,
+          "pivot": [
+            -2.564,
+            -2.028,
+            0.45
+          ],
+          "centre": [
+            -1.74,
+            -0.964,
+            0.704
+          ],
+          "size": [
+            1.623,
+            2.268,
+            0.507
+          ]
+        },
+        {
+          "char": "N",
+          "line": 2,
+          "solid": "ns_glyph_sugarplum_N",
+          "tube": "ns_glyph_sugarplum_N_Tube",
+          "tube_colour": "#5CFFC8",
+          "role": "B",
+          "scale": 1.691,
+          "pivot": [
+            -0.696,
+            -2.028,
+            0.45
+          ],
+          "centre": [
+            0.041,
+            -1.183,
+            0.704
+          ],
+          "size": [
+            1.475,
+            2.665,
+            0.507
+          ]
+        },
+        {
+          "char": "D",
+          "line": 2,
+          "solid": "ns_glyph_sugarplum_D",
+          "tube": "ns_glyph_sugarplum_D_Tube",
+          "tube_colour": "#5CFFC8",
+          "role": "B",
+          "scale": 1.691,
+          "pivot": [
+            0.999,
+            -2.028,
+            0.45
+          ],
+          "centre": [
+            1.772,
+            -1.183,
+            0.704
+          ],
+          "size": [
+            1.547,
+            2.097,
+            0.507
+          ]
+        },
+        {
+          "char": "Y",
+          "line": 2,
+          "solid": "ns_glyph_sugarplum_Y",
+          "tube": "ns_glyph_sugarplum_Y_Tube",
+          "tube_colour": "#5CFFC8",
+          "role": "B",
+          "scale": 1.691,
+          "pivot": [
+            2.763,
+            -2.028,
+            0.45
+          ],
+          "centre": [
+            3.517,
+            -1.127,
+            0.704
+          ],
+          "size": [
+            1.444,
+            1.803,
+            0.507
+          ]
+        },
+        {
+          "char": "C",
+          "line": 2,
+          "solid": "ns_glyph_sugarplum_C",
+          "tube": "ns_glyph_sugarplum_C_Tube",
+          "tube_colour": "#5CFFC8",
+          "role": "B",
+          "scale": 1.691,
+          "pivot": [
+            5.321,
+            -2.028,
+            0.45
+          ],
+          "centre": [
+            6.033,
+            -1.183,
+            0.704
+          ],
+          "size": [
+            1.429,
+            2.11,
+            0.507
+          ]
+        },
+        {
+          "char": "O",
+          "line": 2,
+          "solid": "ns_glyph_sugarplum_O",
+          "tube": "ns_glyph_sugarplum_O_Tube",
+          "tube_colour": "#5CFFC8",
+          "role": "B",
+          "scale": 1.691,
+          "pivot": [
+            7.051,
+            -2.028,
+            0.45
+          ],
+          "centre": [
+            7.91,
+            -1.183,
+            0.704
+          ],
+          "size": [
+            1.721,
+            2.11,
+            0.507
+          ]
+        },
+        {
+          "char": ".",
+          "line": 2,
+          "solid": "ns_glyph_sugarplum_dot",
+          "tube": "ns_glyph_sugarplum_dot_Tube",
+          "tube_colour": "#5CFFC8",
+          "role": "B",
+          "scale": 1.691,
+          "pivot": [
+            8.987,
+            -2.028,
+            0.45
+          ],
+          "centre": [
+            9.19,
+            -1.91,
+            0.704
+          ],
+          "size": [
+            0.406,
+            0.135,
+            0.507
+          ]
+        }
+      ],
+      "icon": {
+        "kind": "lollipop",
+        "centre": [
+          -13.46,
+          0.0,
+          0.57
+        ],
+        "size": 4.6,
+        "sparkle_attachment": [
+          -13.46,
+          0.0,
+          0.87
+        ]
+      },
+      "light": {
+        "type": "SurfaceLight",
+        "attach_to": "ns_candy_Cabinet",
+        "face": "Front (sign +Z)",
+        "note": "one light per sign: Range 12-16, Brightness 1.2, Angle 120, Color = neon A, Shadows false"
+      },
+      "chase": {
+        "parts": [
+          "ns_candy_BulbsP0",
+          "ns_candy_BulbsP1",
+          "ns_candy_BulbsP2"
+        ],
+        "bulbs": 68,
+        "note": "3 interleaved phases; bulb i is in phase i % 3"
+      },
+      "lod1": [
+        "ns_candy_LOD1_Body",
+        "ns_candy_LOD1_TubeA_hotpink",
+        "ns_candy_LOD1_TubeB_mint",
+        "ns_candy_LOD1_Bulbs"
+      ]
+    },
+    "trucks": {
+      "title": "Food Truck Alley",
+      "zone": "zone_trucks",
+      "building_pivot": [
+        600.0,
+        0.5,
+        -104.0
+      ],
+      "sign_plate": {
+        "source": "assets/blender/build_food_truck_alley.py p_arch_sign over the S gateway",
+        "file": "out/fbx/bld_food_truck_alley/bld_food_truck_alley_Layout.json (alley pivot)",
+        "centre": [
+          30.0,
+          14.9,
+          80.5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "size": [
+          14.0,
+          2.8
+        ],
+        "text": "FOOD TRUCK ALLEY",
+        "plate_index": null
+      },
+      "mount": {
+        "relative_to_plate": {
+          "right": 0.0,
+          "up": 1.4,
+          "out": 0.35,
+          "note": "sign pivot = plate centre + up*1.40 + normal*0.35; sign +Z (face) = plate normal"
+        },
+        "pivot_building_local": [
+          30.0,
+          16.3,
+          80.85
+        ],
+        "cframe_building_local": {
+          "position": [
+            30.0,
+            16.3,
+            80.85
+          ],
+          "rightVector": [
+            1,
+            0,
+            0
+          ],
+          "upVector": [
+            0,
+            1,
+            0
+          ],
+          "lookVector": [
+            0,
+            0,
+            -1
+          ],
+          "luau": "CFrame.lookAt(Vector3.new(30.000, 16.300, 80.850), Vector3.new(30.000, 16.300, 79.850))"
+        },
+        "hide": "Delete the flat plate's SurfaceGui text for this plate (the 3D sign replaces it)."
+      },
+      "cabinet_size": [
+        15.5,
+        5.6
+      ],
+      "neon": {
+        "A": "#FF8A1F",
+        "B": "#22E0D0",
+        "bulbs": "#FFE7A6"
+      },
+      "colour_names": {
+        "A": "orange",
+        "B": "teal"
+      },
+      "font_style": "alleydiner",
+      "glyph_kit": "ns_glyphs_alleydiner.fbx",
+      "parts": [
+        {
+          "meshpart": "ns_trucks_Cabinet",
+          "role": "Cabinet",
+          "centre": [
+            0.0,
+            0.55,
+            0.285
+          ]
+        },
+        {
+          "meshpart": "ns_trucks_Hardware",
+          "role": "Hardware",
+          "centre": [
+            0.0,
+            0.785,
+            0.005
+          ]
+        },
+        {
+          "meshpart": "ns_trucks_TubeA_orange",
+          "role": "TubeA",
+          "centre": [
+            -3.057,
+            -1.331,
+            0.614
+          ]
+        },
+        {
+          "meshpart": "ns_trucks_TubeB_teal",
+          "role": "TubeB",
+          "centre": [
+            -3.04,
+            -1.09,
+            0.614
+          ]
+        },
+        {
+          "meshpart": "ns_trucks_BulbsP0",
+          "role": "BulbsP0",
+          "centre": [
+            0.0,
+            0.0,
+            0.653
+          ]
+        },
+        {
+          "meshpart": "ns_trucks_BulbsP1",
+          "role": "BulbsP1",
+          "centre": [
+            0.0,
+            0.0,
+            0.653
+          ]
+        },
+        {
+          "meshpart": "ns_trucks_BulbsP2",
+          "role": "BulbsP2",
+          "centre": [
+            0.0,
+            0.0,
+            0.653
+          ]
+        }
+      ],
+      "letters": [
+        {
+          "char": "F",
+          "line": 1,
+          "solid": "ns_glyph_alleydiner_F",
+          "tube": "ns_glyph_alleydiner_F_Tube",
+          "tube_colour": "#FF8A1F",
+          "role": "A",
+          "scale": 1.7186,
+          "pivot": [
+            -6.967,
+            0.161,
+            0.45
+          ],
+          "centre": [
+            -6.388,
+            1.099,
+            0.691
+          ],
+          "size": [
+            1.155,
+            1.921,
+            0.481
+          ]
+        },
+        {
+          "char": "O",
+          "line": 1,
+          "solid": "ns_glyph_alleydiner_O",
+          "tube": "ns_glyph_alleydiner_O_Tube",
+          "tube_colour": "#FF8A1F",
+          "role": "A",
+          "scale": 1.7186,
+          "pivot": [
+            -5.613,
+            0.161,
+            0.45
+          ],
+          "centre": [
+            -4.807,
+            1.02,
+            0.691
+          ],
+          "size": [
+            1.408,
+            2.114,
+            0.481
+          ]
+        },
+        {
+          "char": "O",
+          "line": 1,
+          "solid": "ns_glyph_alleydiner_O",
+          "tube": "ns_glyph_alleydiner_O_Tube",
+          "tube_colour": "#FF8A1F",
+          "role": "A",
+          "scale": 1.7186,
+          "pivot": [
+            -3.984,
+            0.161,
+            0.45
+          ],
+          "centre": [
+            -3.178,
+            1.02,
+            0.691
+          ],
+          "size": [
+            1.408,
+            2.114,
+            0.481
+          ]
+        },
+        {
+          "char": "D",
+          "line": 1,
+          "solid": "ns_glyph_alleydiner_D",
+          "tube": "ns_glyph_alleydiner_D_Tube",
+          "tube_colour": "#FF8A1F",
+          "role": "A",
+          "scale": 1.7186,
+          "pivot": [
+            -2.354,
+            0.161,
+            0.45
+          ],
+          "centre": [
+            -1.679,
+            1.02,
+            0.691
+          ],
+          "size": [
+            1.396,
+            2.08,
+            0.481
+          ]
+        },
+        {
+          "char": "T",
+          "line": 1,
+          "solid": "ns_glyph_alleydiner_T",
+          "tube": "ns_glyph_alleydiner_T_Tube",
+          "tube_colour": "#FF8A1F",
+          "role": "A",
+          "scale": 1.7186,
+          "pivot": [
+            -0.021,
+            0.161,
+            0.45
+          ],
+          "centre": [
+            0.806,
+            1.099,
+            0.691
+          ],
+          "size": [
+            0.88,
+            1.921,
+            0.481
+          ]
+        },
+        {
+          "char": "R",
+          "line": 1,
+          "solid": "ns_glyph_alleydiner_R",
+          "tube": "ns_glyph_alleydiner_R_Tube",
+          "tube_colour": "#FF8A1F",
+          "role": "A",
+          "scale": 1.7186,
+          "pivot": [
+            1.444,
+            0.161,
+            0.45
+          ],
+          "centre": [
+            2.116,
+            1.075,
+            0.691
+          ],
+          "size": [
+            1.341,
+            1.968,
+            0.481
+          ]
+        },
+        {
+          "char": "U",
+          "line": 1,
+          "solid": "ns_glyph_alleydiner_U",
+          "tube": "ns_glyph_alleydiner_U_Tube",
+          "tube_colour": "#FF8A1F",
+          "role": "A",
+          "scale": 1.7186,
+          "pivot": [
+            2.88,
+            0.161,
+            0.45
+          ],
+          "centre": [
+            3.622,
+            0.936,
+            0.691
+          ],
+          "size": [
+            1.353,
+            1.932,
+            0.481
+          ]
+        },
+        {
+          "char": "C",
+          "line": 1,
+          "solid": "ns_glyph_alleydiner_C",
+          "tube": "ns_glyph_alleydiner_C_Tube",
+          "tube_colour": "#FF8A1F",
+          "role": "A",
+          "scale": 1.7186,
+          "pivot": [
+            4.317,
+            0.161,
+            0.45
+          ],
+          "centre": [
+            5.042,
+            1.02,
+            0.691
+          ],
+          "size": [
+            1.267,
+            2.021,
+            0.481
+          ]
+        },
+        {
+          "char": "K",
+          "line": 1,
+          "solid": "ns_glyph_alleydiner_K",
+          "tube": "ns_glyph_alleydiner_K_Tube",
+          "tube_colour": "#FF8A1F",
+          "role": "A",
+          "scale": 1.7186,
+          "pivot": [
+            5.781,
+            0.161,
+            0.45
+          ],
+          "centre": [
+            6.443,
+            1.043,
+            0.691
+          ],
+          "size": [
+            1.32,
+            1.913,
+            0.481
+          ]
+        },
+        {
+          "char": "A",
+          "line": 2,
+          "solid": "ns_glyph_alleydiner_A",
+          "tube": "ns_glyph_alleydiner_A_Tube",
+          "tube_colour": "#22E0D0",
+          "role": "B",
+          "scale": 1.4472,
+          "pivot": [
+            -1.55,
+            -1.908,
+            0.45
+          ],
+          "centre": [
+            -0.977,
+            -1.024,
+            0.653
+          ],
+          "size": [
+            1.124,
+            1.883,
+            0.405
+          ]
+        },
+        {
+          "char": "L",
+          "line": 2,
+          "solid": "ns_glyph_alleydiner_L",
+          "tube": "ns_glyph_alleydiner_L_Tube",
+          "tube_colour": "#22E0D0",
+          "role": "B",
+          "scale": 1.4472,
+          "pivot": [
+            -0.224,
+            -1.908,
+            0.45
+          ],
+          "centre": [
+            0.144,
+            -1.251,
+            0.653
+          ],
+          "size": [
+            0.773,
+            1.618,
+            0.405
+          ]
+        },
+        {
+          "char": "L",
+          "line": 2,
+          "solid": "ns_glyph_alleydiner_L",
+          "tube": "ns_glyph_alleydiner_L_Tube",
+          "tube_colour": "#22E0D0",
+          "role": "B",
+          "scale": 1.4472,
+          "pivot": [
+            0.87,
+            -1.908,
+            0.45
+          ],
+          "centre": [
+            1.238,
+            -1.251,
+            0.653
+          ],
+          "size": [
+            0.773,
+            1.618,
+            0.405
+          ]
+        },
+        {
+          "char": "E",
+          "line": 2,
+          "solid": "ns_glyph_alleydiner_E",
+          "tube": "ns_glyph_alleydiner_E_Tube",
+          "tube_colour": "#22E0D0",
+          "role": "B",
+          "scale": 1.4472,
+          "pivot": [
+            1.964,
+            -1.908,
+            0.45
+          ],
+          "centre": [
+            2.442,
+            -1.184,
+            0.653
+          ],
+          "size": [
+            0.993,
+            1.751,
+            0.405
+          ]
+        },
+        {
+          "char": "Y",
+          "line": 2,
+          "solid": "ns_glyph_alleydiner_Y",
+          "tube": "ns_glyph_alleydiner_Y_Tube",
+          "tube_colour": "#22E0D0",
+          "role": "B",
+          "scale": 1.4472,
+          "pivot": [
+            3.105,
+            -1.908,
+            0.45
+          ],
+          "centre": [
+            3.795,
+            -1.153,
+            0.653
+          ],
+          "size": [
+            1.012,
+            1.547,
+            0.405
+          ]
+        }
+      ],
+      "icon": {
+        "kind": "truck",
+        "centre": [
+          -3.05,
+          -1.184,
+          0.57
+        ],
+        "size": 2.2,
+        "sparkle_attachment": [
+          -3.05,
+          -1.184,
+          0.87
+        ]
+      },
+      "light": {
+        "type": "PointLight",
+        "attach_to": "ns_trucks_Cabinet",
+        "face": "Front (sign +Z)",
+        "note": "one light per sign: Range 12-16, Brightness 1.2, Angle 120, Color = neon A, Shadows false"
+      },
+      "chase": {
+        "parts": [
+          "ns_trucks_BulbsP0",
+          "ns_trucks_BulbsP1",
+          "ns_trucks_BulbsP2"
+        ],
+        "bulbs": 35,
+        "note": "3 interleaved phases; bulb i is in phase i % 3"
+      },
+      "lod1": [
+        "ns_trucks_LOD1_Body",
+        "ns_trucks_LOD1_TubeA_orange",
+        "ns_trucks_LOD1_TubeB_teal",
+        "ns_trucks_LOD1_Bulbs"
+      ]
+    },
+    "donuts": {
+      "title": "Sprinkle Ring Donuts",
+      "zone": "zone_donuts",
+      "building_pivot": "shop lot pivot (downtown_heists Layout: shop-local)",
+      "sign_plate": {
+        "source": "out/downtown_heists/downtown_heists_Layout.json shops.donuts.SignPlates[0]",
+        "file": "out/downtown_heists/downtown_heists_Layout.json",
+        "centre": [
+          5.0,
+          12.7,
+          24.46
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "size": [
+          46.0,
+          2.2
+        ],
+        "text": "SPRINKLE RING DONUTS",
+        "plate_index": 0
+      },
+      "mount": {
+        "relative_to_plate": {
+          "right": 0.0,
+          "up": 0.0,
+          "out": 0.35,
+          "note": "sign pivot = plate centre + up*0.00 + normal*0.35; sign +Z (face) = plate normal"
+        },
+        "pivot_building_local": [
+          5.0,
+          12.7,
+          24.81
+        ],
+        "cframe_building_local": {
+          "position": [
+            5.0,
+            12.7,
+            24.81
+          ],
+          "rightVector": [
+            1,
+            0,
+            0
+          ],
+          "upVector": [
+            0,
+            1,
+            0
+          ],
+          "lookVector": [
+            0,
+            0,
+            -1
+          ],
+          "luau": "CFrame.lookAt(Vector3.new(5.000, 12.700, 24.810), Vector3.new(5.000, 12.700, 23.810))"
+        },
+        "hide": "Delete the flat plate's SurfaceGui text for this plate (the 3D sign replaces it)."
+      },
+      "cabinet_size": [
+        34.0,
+        3.4
+      ],
+      "neon": {
+        "A": "#FF2BD6",
+        "B": "#FFE53B",
+        "bulbs": "#FFE7A6"
+      },
+      "colour_names": {
+        "A": "magenta",
+        "B": "yellow"
+      },
+      "font_style": "sprinkle",
+      "glyph_kit": "ns_glyphs_sprinkle.fbx",
+      "parts": [
+        {
+          "meshpart": "ns_donuts_Cabinet",
+          "role": "Cabinet",
+          "centre": [
+            0.0,
+            0.0,
+            0.285
+          ]
+        },
+        {
+          "meshpart": "ns_donuts_Hardware",
+          "role": "Hardware",
+          "centre": [
+            0.0,
+            0.785,
+            0.005
+          ]
+        },
+        {
+          "meshpart": "ns_donuts_TubeA_magenta",
+          "role": "TubeA",
+          "centre": [
+            -13.435,
+            0.013,
+            0.612
+          ]
+        },
+        {
+          "meshpart": "ns_donuts_TubeB_yellow",
+          "role": "TubeB",
+          "centre": [
+            -13.434,
+            0.0,
+            0.612
+          ]
+        },
+        {
+          "meshpart": "ns_donuts_BulbsP0",
+          "role": "BulbsP0",
+          "centre": [
+            0.18,
+            0.0,
+            0.653
+          ]
+        },
+        {
+          "meshpart": "ns_donuts_BulbsP1",
+          "role": "BulbsP1",
+          "centre": [
+            0.0,
+            0.0,
+            0.653
+          ]
+        },
+        {
+          "meshpart": "ns_donuts_BulbsP2",
+          "role": "BulbsP2",
+          "centre": [
+            -0.478,
+            0.0,
+            0.653
+          ]
+        }
+      ],
+      "letters": [
+        {
+          "char": "S",
+          "line": 1,
+          "solid": "ns_glyph_sprinkle_S",
+          "tube": "ns_glyph_sprinkle_S_Tube",
+          "tube_colour": "#FF2BD6",
+          "role": "A",
+          "scale": 1.6,
+          "pivot": [
+            -11.874,
+            -0.8,
+            0.45
+          ],
+          "centre": [
+            -11.082,
+            0.0,
+            0.674
+          ],
+          "size": [
+            1.386,
+            1.915,
+            0.448
+          ]
+        },
+        {
+          "char": "P",
+          "line": 1,
+          "solid": "ns_glyph_sprinkle_P",
+          "tube": "ns_glyph_sprinkle_P_Tube",
+          "tube_colour": "#FF2BD6",
+          "role": "A",
+          "scale": 1.6,
+          "pivot": [
+            -10.418,
+            -0.8,
+            0.45
+          ],
+          "centre": [
+            -9.668,
+            0.062,
+            0.674
+          ],
+          "size": [
+            1.491,
+            1.794,
+            0.448
+          ]
+        },
+        {
+          "char": "R",
+          "line": 1,
+          "solid": "ns_glyph_sprinkle_R",
+          "tube": "ns_glyph_sprinkle_R_Tube",
+          "tube_colour": "#FF2BD6",
+          "role": "A",
+          "scale": 1.6,
+          "pivot": [
+            -8.962,
+            -0.8,
+            0.45
+          ],
+          "centre": [
+            -8.212,
+            0.05,
+            0.674
+          ],
+          "size": [
+            1.491,
+            1.821,
+            0.448
+          ]
+        },
+        {
+          "char": "I",
+          "line": 1,
+          "solid": "ns_glyph_sprinkle_I",
+          "tube": "ns_glyph_sprinkle_I_Tube",
+          "tube_colour": "#FF2BD6",
+          "role": "A",
+          "scale": 1.6,
+          "pivot": [
+            -7.476,
+            -0.8,
+            0.45
+          ],
+          "centre": [
+            -7.14,
+            0.0,
+            0.674
+          ],
+          "size": [
+            0.664,
+            1.669,
+            0.448
+          ]
+        },
+        {
+          "char": "N",
+          "line": 1,
+          "solid": "ns_glyph_sprinkle_N",
+          "tube": "ns_glyph_sprinkle_N_Tube",
+          "tube_colour": "#FF2BD6",
+          "role": "A",
+          "scale": 1.6,
+          "pivot": [
+            -6.932,
+            -0.8,
+            0.45
+          ],
+          "centre": [
+            -6.126,
+            0.0,
+            0.674
+          ],
+          "size": [
+            1.606,
+            2.398,
+            0.448
+          ]
+        },
+        {
+          "char": "K",
+          "line": 1,
+          "solid": "ns_glyph_sprinkle_K",
+          "tube": "ns_glyph_sprinkle_K_Tube",
+          "tube_colour": "#FF2BD6",
+          "role": "A",
+          "scale": 1.6,
+          "pivot": [
+            -5.445,
+            -0.8,
+            0.45
+          ],
+          "centre": [
+            -4.693,
+            0.026,
+            0.674
+          ],
+          "size": [
+            1.498,
+            1.787,
+            0.448
+          ]
+        },
+        {
+          "char": "L",
+          "line": 1,
+          "solid": "ns_glyph_sprinkle_L",
+          "tube": "ns_glyph_sprinkle_L_Tube",
+          "tube_colour": "#FF2BD6",
+          "role": "A",
+          "scale": 1.6,
+          "pivot": [
+            -3.989,
+            -0.8,
+            0.45
+          ],
+          "centre": [
+            -3.533,
+            -0.062,
+            0.674
+          ],
+          "size": [
+            0.989,
+            1.794,
+            0.448
+          ]
+        },
+        {
+          "char": "E",
+          "line": 1,
+          "solid": "ns_glyph_sprinkle_E",
+          "tube": "ns_glyph_sprinkle_E_Tube",
+          "tube_colour": "#FF2BD6",
+          "role": "A",
+          "scale": 1.6,
+          "pivot": [
+            -2.655,
+            -0.8,
+            0.45
+          ],
+          "centre": [
+            -1.993,
+            0.0,
+            0.674
+          ],
+          "size": [
+            1.402,
+            1.92,
+            0.448
+          ]
+        },
+        {
+          "char": "R",
+          "line": 1,
+          "solid": "ns_glyph_sprinkle_R",
+          "tube": "ns_glyph_sprinkle_R_Tube",
+          "tube_colour": "#FF2BD6",
+          "role": "A",
+          "scale": 1.6,
+          "pivot": [
+            -0.46,
+            -0.8,
+            0.45
+          ],
+          "centre": [
+            0.29,
+            0.05,
+            0.674
+          ],
+          "size": [
+            1.491,
+            1.821,
+            0.448
+          ]
+        },
+        {
+          "char": "I",
+          "line": 1,
+          "solid": "ns_glyph_sprinkle_I",
+          "tube": "ns_glyph_sprinkle_I_Tube",
+          "tube_colour": "#FF2BD6",
+          "role": "A",
+          "scale": 1.6,
+          "pivot": [
+            1.027,
+            -0.8,
+            0.45
+          ],
+          "centre": [
+            1.363,
+            0.0,
+            0.674
+          ],
+          "size": [
+            0.664,
+            1.669,
+            0.448
+          ]
+        },
+        {
+          "char": "N",
+          "line": 1,
+          "solid": "ns_glyph_sprinkle_N",
+          "tube": "ns_glyph_sprinkle_N_Tube",
+          "tube_colour": "#FF2BD6",
+          "role": "A",
+          "scale": 1.6,
+          "pivot": [
+            1.571,
+            -0.8,
+            0.45
+          ],
+          "centre": [
+            2.377,
+            0.0,
+            0.674
+          ],
+          "size": [
+            1.606,
+            2.398,
+            0.448
+          ]
+        },
+        {
+          "char": "G",
+          "line": 1,
+          "solid": "ns_glyph_sprinkle_G",
+          "tube": "ns_glyph_sprinkle_G_Tube",
+          "tube_colour": "#FF2BD6",
+          "role": "A",
+          "scale": 1.6,
+          "pivot": [
+            3.057,
+            -0.8,
+            0.45
+          ],
+          "centre": [
+            3.937,
+            0.0,
+            0.674
+          ],
+          "size": [
+            1.461,
+            1.933,
+            0.448
+          ]
+        },
+        {
+          "char": "D",
+          "line": 1,
+          "solid": "ns_glyph_sprinkle_D",
+          "tube": "ns_glyph_sprinkle_D_Tube",
+          "tube_colour": "#FF2BD6",
+          "role": "A",
+          "scale": 1.6,
+          "pivot": [
+            5.526,
+            -0.8,
+            0.45
+          ],
+          "centre": [
+            6.268,
+            0.0,
+            0.674
+          ],
+          "size": [
+            1.563,
+            1.92,
+            0.448
+          ]
+        },
+        {
+          "char": "O",
+          "line": 1,
+          "solid": "ns_glyph_sprinkle_O",
+          "tube": "ns_glyph_sprinkle_O_Tube",
+          "tube_colour": "#FF2BD6",
+          "role": "A",
+          "scale": 1.6,
+          "pivot": [
+            7.073,
+            -0.8,
+            0.45
+          ],
+          "centre": [
+            7.987,
+            0.0,
+            0.674
+          ],
+          "size": [
+            1.525,
+            1.931,
+            0.448
+          ]
+        },
+        {
+          "char": "N",
+          "line": 1,
+          "solid": "ns_glyph_sprinkle_N",
+          "tube": "ns_glyph_sprinkle_N_Tube",
+          "tube_colour": "#FF2BD6",
+          "role": "A",
+          "scale": 1.6,
+          "pivot": [
+            8.772,
+            -0.8,
+            0.45
+          ],
+          "centre": [
+            9.578,
+            0.0,
+            0.674
+          ],
+          "size": [
+            1.606,
+            2.398,
+            0.448
+          ]
+        },
+        {
+          "char": "U",
+          "line": 1,
+          "solid": "ns_glyph_sprinkle_U",
+          "tube": "ns_glyph_sprinkle_U_Tube",
+          "tube_colour": "#FF2BD6",
+          "role": "A",
+          "scale": 1.6,
+          "pivot": [
+            10.259,
+            -0.8,
+            0.45
+          ],
+          "centre": [
+            11.117,
+            -0.064,
+            0.674
+          ],
+          "size": [
+            1.506,
+            1.798,
+            0.448
+          ]
+        },
+        {
+          "char": "T",
+          "line": 1,
+          "solid": "ns_glyph_sprinkle_T",
+          "tube": "ns_glyph_sprinkle_T_Tube",
+          "tube_colour": "#FF2BD6",
+          "role": "A",
+          "scale": 1.6,
+          "pivot": [
+            11.745,
+            -0.8,
+            0.45
+          ],
+          "centre": [
+            12.732,
+            0.062,
+            0.674
+          ],
+          "size": [
+            0.995,
+            1.794,
+            0.448
+          ]
+        },
+        {
+          "char": "S",
+          "line": 1,
+          "solid": "ns_glyph_sprinkle_S",
+          "tube": "ns_glyph_sprinkle_S_Tube",
+          "tube_colour": "#FF2BD6",
+          "role": "A",
+          "scale": 1.6,
+          "pivot": [
+            13.262,
+            -0.8,
+            0.45
+          ],
+          "centre": [
+            14.054,
+            0.0,
+            0.674
+          ],
+          "size": [
+            1.386,
+            1.915,
+            0.448
+          ]
+        }
+      ],
+      "icon": {
+        "kind": "donut",
+        "centre": [
+          -13.434,
+          0.0,
+          0.57
+        ],
+        "size": 2.12,
+        "sparkle_attachment": [
+          -13.434,
+          0.0,
+          0.87
+        ]
+      },
+      "light": {
+        "type": "SurfaceLight",
+        "attach_to": "ns_donuts_Cabinet",
+        "face": "Front (sign +Z)",
+        "note": "one light per sign: Range 12-16, Brightness 1.2, Angle 120, Color = neon A, Shadows false"
+      },
+      "chase": {
+        "parts": [
+          "ns_donuts_BulbsP0",
+          "ns_donuts_BulbsP1",
+          "ns_donuts_BulbsP2"
+        ],
+        "bulbs": 65,
+        "note": "3 interleaved phases; bulb i is in phase i % 3"
+      },
+      "lod1": [
+        "ns_donuts_LOD1_Body",
+        "ns_donuts_LOD1_TubeA_magenta",
+        "ns_donuts_LOD1_TubeB_yellow",
+        "ns_donuts_LOD1_Bulbs"
+      ]
+    },
+    "creamery": {
+      "title": "Frosty Paws Creamery",
+      "zone": "zone_creamery",
+      "building_pivot": "shop lot pivot (downtown_heists Layout: shop-local)",
+      "sign_plate": {
+        "source": "out/downtown_heists/downtown_heists_Layout.json shops.creamery.SignPlates[7] (rooftop)",
+        "file": "out/downtown_heists/downtown_heists_Layout.json",
+        "centre": [
+          0.0,
+          28.35,
+          16.82
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "size": [
+          19.0,
+          3.2
+        ],
+        "text": "FROSTY PAWS",
+        "plate_index": 7
+      },
+      "mount": {
+        "relative_to_plate": {
+          "right": 0.0,
+          "up": 1.2,
+          "out": 0.35,
+          "note": "sign pivot = plate centre + up*1.20 + normal*0.35; sign +Z (face) = plate normal"
+        },
+        "pivot_building_local": [
+          0.0,
+          29.55,
+          17.17
+        ],
+        "cframe_building_local": {
+          "position": [
+            0.0,
+            29.55,
+            17.17
+          ],
+          "rightVector": [
+            1,
+            0,
+            0
+          ],
+          "upVector": [
+            0,
+            1,
+            0
+          ],
+          "lookVector": [
+            0,
+            0,
+            -1
+          ],
+          "luau": "CFrame.lookAt(Vector3.new(0.000, 29.550, 17.170), Vector3.new(0.000, 29.550, 16.170))"
+        },
+        "hide": "Delete the flat plate's SurfaceGui text for this plate (the 3D sign replaces it)."
+      },
+      "cabinet_size": [
+        23.5,
+        5.6
+      ],
+      "neon": {
+        "A": "#7DFFCF",
+        "B": "#B79CFF",
+        "bulbs": "#FFE7A6"
+      },
+      "colour_names": {
+        "A": "mint",
+        "B": "lavender"
+      },
+      "font_style": "frosty",
+      "glyph_kit": "ns_glyphs_frosty.fbx",
+      "parts": [
+        {
+          "meshpart": "ns_creamery_Cabinet",
+          "role": "Cabinet",
+          "centre": [
+            0.0,
+            0.55,
+            0.285
+          ]
+        },
+        {
+          "meshpart": "ns_creamery_Hardware",
+          "role": "Hardware",
+          "centre": [
+            0.0,
+            0.785,
+            0.005
+          ]
+        },
+        {
+          "meshpart": "ns_creamery_TubeA_mint",
+          "role": "TubeA",
+          "centre": [
+            -8.852,
+            0.742,
+            0.656
+          ]
+        },
+        {
+          "meshpart": "ns_creamery_TubeB_lavender",
+          "role": "TubeB",
+          "centre": [
+            -8.86,
+            -0.113,
+            0.656
+          ]
+        },
+        {
+          "meshpart": "ns_creamery_BulbsP0",
+          "role": "BulbsP0",
+          "centre": [
+            0.0,
+            0.0,
+            0.653
+          ]
+        },
+        {
+          "meshpart": "ns_creamery_BulbsP1",
+          "role": "BulbsP1",
+          "centre": [
+            0.0,
+            0.0,
+            0.653
+          ]
+        },
+        {
+          "meshpart": "ns_creamery_BulbsP2",
+          "role": "BulbsP2",
+          "centre": [
+            0.0,
+            0.0,
+            0.653
+          ]
+        }
+      ],
+      "letters": [
+        {
+          "char": "F",
+          "line": 1,
+          "solid": "ns_glyph_frosty_F",
+          "tube": "ns_glyph_frosty_F_Tube",
+          "tube_colour": "#7DFFCF",
+          "role": "A",
+          "scale": 1.7255,
+          "pivot": [
+            -6.21,
+            0.013,
+            0.45
+          ],
+          "centre": [
+            -5.663,
+            0.941,
+            0.674
+          ],
+          "size": [
+            1.096,
+            1.855,
+            0.449
+          ]
+        },
+        {
+          "char": "R",
+          "line": 1,
+          "solid": "ns_glyph_frosty_R",
+          "tube": "ns_glyph_frosty_R_Tube",
+          "tube_colour": "#7DFFCF",
+          "role": "A",
+          "scale": 1.7255,
+          "pivot": [
+            -4.726,
+            0.013,
+            0.45
+          ],
+          "centre": [
+            -4.072,
+            0.905,
+            0.674
+          ],
+          "size": [
+            1.306,
+            1.927,
+            0.449
+          ]
+        },
+        {
+          "char": "O",
+          "line": 1,
+          "solid": "ns_glyph_frosty_O",
+          "tube": "ns_glyph_frosty_O_Tube",
+          "tube_colour": "#7DFFCF",
+          "role": "A",
+          "scale": 1.7255,
+          "pivot": [
+            -3.139,
+            0.013,
+            0.45
+          ],
+          "centre": [
+            -2.354,
+            0.876,
+            0.674
+          ],
+          "size": [
+            1.574,
+            1.993,
+            0.449
+          ]
+        },
+        {
+          "char": "S",
+          "line": 1,
+          "solid": "ns_glyph_frosty_S",
+          "tube": "ns_glyph_frosty_S_Tube",
+          "tube_colour": "#7DFFCF",
+          "role": "A",
+          "scale": 1.7255,
+          "pivot": [
+            -1.31,
+            0.013,
+            0.45
+          ],
+          "centre": [
+            -0.663,
+            0.876,
+            0.674
+          ],
+          "size": [
+            1.291,
+            1.979,
+            0.449
+          ]
+        },
+        {
+          "char": "T",
+          "line": 1,
+          "solid": "ns_glyph_frosty_T",
+          "tube": "ns_glyph_frosty_T_Tube",
+          "tube_colour": "#7DFFCF",
+          "role": "A",
+          "scale": 1.7255,
+          "pivot": [
+            0.243,
+            0.013,
+            0.45
+          ],
+          "centre": [
+            0.925,
+            0.941,
+            0.674
+          ],
+          "size": [
+            1.104,
+            1.855,
+            0.449
+          ]
+        },
+        {
+          "char": "Y",
+          "line": 1,
+          "solid": "ns_glyph_frosty_Y",
+          "tube": "ns_glyph_frosty_Y_Tube",
+          "tube_colour": "#7DFFCF",
+          "role": "A",
+          "scale": 1.7255,
+          "pivot": [
+            1.865,
+            0.013,
+            0.45
+          ],
+          "centre": [
+            2.547,
+            0.91,
+            0.674
+          ],
+          "size": [
+            1.322,
+            1.795,
+            0.449
+          ]
+        },
+        {
+          "char": "P",
+          "line": 1,
+          "solid": "ns_glyph_frosty_P",
+          "tube": "ns_glyph_frosty_P_Tube",
+          "tube_colour": "#7DFFCF",
+          "role": "A",
+          "scale": 1.7255,
+          "pivot": [
+            4.367,
+            0.013,
+            0.45
+          ],
+          "centre": [
+            5.016,
+            0.941,
+            0.674
+          ],
+          "size": [
+            1.298,
+            1.855,
+            0.449
+          ]
+        },
+        {
+          "char": "A",
+          "line": 1,
+          "solid": "ns_glyph_frosty_A",
+          "tube": "ns_glyph_frosty_A_Tube",
+          "tube_colour": "#7DFFCF",
+          "role": "A",
+          "scale": 1.7255,
+          "pivot": [
+            5.92,
+            0.013,
+            0.45
+          ],
+          "centre": [
+            6.671,
+            1.016,
+            0.674
+          ],
+          "size": [
+            1.486,
+            2.093,
+            0.449
+          ]
+        },
+        {
+          "char": "W",
+          "line": 1,
+          "solid": "ns_glyph_frosty_W",
+          "tube": "ns_glyph_frosty_W_Tube",
+          "tube_colour": "#7DFFCF",
+          "role": "A",
+          "scale": 1.7255,
+          "pivot": [
+            7.68,
+            0.013,
+            0.45
+          ],
+          "centre": [
+            8.569,
+            0.727,
+            0.674
+          ],
+          "size": [
+            1.772,
+            2.074,
+            0.449
+          ]
+        },
+        {
+          "char": "S",
+          "line": 1,
+          "solid": "ns_glyph_frosty_S",
+          "tube": "ns_glyph_frosty_S_Tube",
+          "tube_colour": "#7DFFCF",
+          "role": "A",
+          "scale": 1.7255,
+          "pivot": [
+            9.716,
+            0.013,
+            0.45
+          ],
+          "centre": [
+            10.363,
+            0.876,
+            0.674
+          ],
+          "size": [
+            1.291,
+            1.979,
+            0.449
+          ]
+        },
+        {
+          "char": "C",
+          "line": 2,
+          "solid": "ns_glyph_frosty_C",
+          "tube": "ns_glyph_frosty_C_Tube",
+          "tube_colour": "#B79CFF",
+          "role": "B",
+          "scale": 1.2634,
+          "pivot": [
+            -2.268,
+            -1.774,
+            0.45
+          ],
+          "centre": [
+            -1.79,
+            -1.142,
+            0.614
+          ],
+          "size": [
+            0.958,
+            1.459,
+            0.328
+          ]
+        },
+        {
+          "char": "R",
+          "line": 2,
+          "solid": "ns_glyph_frosty_R",
+          "tube": "ns_glyph_frosty_R_Tube",
+          "tube_colour": "#B79CFF",
+          "role": "B",
+          "scale": 1.2634,
+          "pivot": [
+            -1.081,
+            -1.774,
+            0.45
+          ],
+          "centre": [
+            -0.602,
+            -1.121,
+            0.614
+          ],
+          "size": [
+            0.956,
+            1.411,
+            0.328
+          ]
+        },
+        {
+          "char": "E",
+          "line": 2,
+          "solid": "ns_glyph_frosty_E",
+          "tube": "ns_glyph_frosty_E_Tube",
+          "tube_colour": "#B79CFF",
+          "role": "B",
+          "scale": 1.2634,
+          "pivot": [
+            0.082,
+            -1.774,
+            0.45
+          ],
+          "centre": [
+            0.482,
+            -1.142,
+            0.614
+          ],
+          "size": [
+            0.802,
+            1.453,
+            0.328
+          ]
+        },
+        {
+          "char": "A",
+          "line": 2,
+          "solid": "ns_glyph_frosty_A",
+          "tube": "ns_glyph_frosty_A_Tube",
+          "tube_colour": "#B79CFF",
+          "role": "B",
+          "scale": 1.2634,
+          "pivot": [
+            1.168,
+            -1.774,
+            0.45
+          ],
+          "centre": [
+            1.718,
+            -1.04,
+            0.614
+          ],
+          "size": [
+            1.088,
+            1.533,
+            0.328
+          ]
+        },
+        {
+          "char": "M",
+          "line": 2,
+          "solid": "ns_glyph_frosty_M",
+          "tube": "ns_glyph_frosty_M_Tube",
+          "tube_colour": "#B79CFF",
+          "role": "B",
+          "scale": 1.2634,
+          "pivot": [
+            2.457,
+            -1.774,
+            0.45
+          ],
+          "centre": [
+            3.044,
+            -1.027,
+            0.614
+          ],
+          "size": [
+            1.175,
+            1.492,
+            0.328
+          ]
+        },
+        {
+          "char": "E",
+          "line": 2,
+          "solid": "ns_glyph_frosty_E",
+          "tube": "ns_glyph_frosty_E_Tube",
+          "tube_colour": "#B79CFF",
+          "role": "B",
+          "scale": 1.2634,
+          "pivot": [
+            3.821,
+            -1.774,
+            0.45
+          ],
+          "centre": [
+            4.221,
+            -1.142,
+            0.614
+          ],
+          "size": [
+            0.802,
+            1.453,
+            0.328
+          ]
+        },
+        {
+          "char": "R",
+          "line": 2,
+          "solid": "ns_glyph_frosty_R",
+          "tube": "ns_glyph_frosty_R_Tube",
+          "tube_colour": "#B79CFF",
+          "role": "B",
+          "scale": 1.2634,
+          "pivot": [
+            4.908,
+            -1.774,
+            0.45
+          ],
+          "centre": [
+            5.387,
+            -1.121,
+            0.614
+          ],
+          "size": [
+            0.956,
+            1.411,
+            0.328
+          ]
+        },
+        {
+          "char": "Y",
+          "line": 2,
+          "solid": "ns_glyph_frosty_Y",
+          "tube": "ns_glyph_frosty_Y_Tube",
+          "tube_colour": "#B79CFF",
+          "role": "B",
+          "scale": 1.2634,
+          "pivot": [
+            6.07,
+            -1.774,
+            0.45
+          ],
+          "centre": [
+            6.569,
+            -1.117,
+            0.614
+          ],
+          "size": [
+            0.968,
+            1.314,
+            0.328
+          ]
+        }
+      ],
+      "icon": {
+        "kind": "cone",
+        "centre": [
+          -8.86,
+          0.0,
+          0.57
+        ],
+        "size": 4.3,
+        "sparkle_attachment": [
+          -8.86,
+          0.0,
+          0.87
+        ]
+      },
+      "light": {
+        "type": "SurfaceLight",
+        "attach_to": "ns_creamery_Cabinet",
+        "face": "Front (sign +Z)",
+        "note": "one light per sign: Range 12-16, Brightness 1.2, Angle 120, Color = neon A, Shadows false"
+      },
+      "chase": {
+        "parts": [
+          "ns_creamery_BulbsP0",
+          "ns_creamery_BulbsP1",
+          "ns_creamery_BulbsP2"
+        ],
+        "bulbs": 50,
+        "note": "3 interleaved phases; bulb i is in phase i % 3"
+      },
+      "lod1": [
+        "ns_creamery_LOD1_Body",
+        "ns_creamery_LOD1_TubeA_mint",
+        "ns_creamery_LOD1_TubeB_lavender",
+        "ns_creamery_LOD1_Bulbs"
+      ]
+    },
+    "cereal": {
+      "title": "Crunchtime Cereal Depot",
+      "zone": "zone_cereal",
+      "building_pivot": "shop lot pivot (downtown_heists Layout: shop-local)",
+      "sign_plate": {
+        "source": "out/downtown_heists/downtown_heists_Layout.json shops.cereal.SignPlates[8] (rooftop)",
+        "file": "out/downtown_heists/downtown_heists_Layout.json",
+        "centre": [
+          -14.0,
+          28.5,
+          28.82
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "size": [
+          31.0,
+          3.8
+        ],
+        "text": "CRUNCHTIME",
+        "plate_index": 8
+      },
+      "mount": {
+        "relative_to_plate": {
+          "right": 0.0,
+          "up": 1.2,
+          "out": 0.35,
+          "note": "sign pivot = plate centre + up*1.20 + normal*0.35; sign +Z (face) = plate normal"
+        },
+        "pivot_building_local": [
+          -14.0,
+          29.7,
+          29.17
+        ],
+        "cframe_building_local": {
+          "position": [
+            -14.0,
+            29.7,
+            29.17
+          ],
+          "rightVector": [
+            1,
+            0,
+            0
+          ],
+          "upVector": [
+            0,
+            1,
+            0
+          ],
+          "lookVector": [
+            0,
+            0,
+            -1
+          ],
+          "luau": "CFrame.lookAt(Vector3.new(-14.000, 29.700, 29.170), Vector3.new(-14.000, 29.700, 28.170))"
+        },
+        "hide": "Delete the flat plate's SurfaceGui text for this plate (the 3D sign replaces it)."
+      },
+      "cabinet_size": [
+        31.0,
+        6.2
+      ],
+      "neon": {
+        "A": "#FFD21F",
+        "B": "#FF3B3B",
+        "bulbs": "#FFE7A6"
+      },
+      "colour_names": {
+        "A": "sunny",
+        "B": "red"
+      },
+      "font_style": "crunch",
+      "glyph_kit": "ns_glyphs_crunch.fbx",
+      "parts": [
+        {
+          "meshpart": "ns_cereal_Cabinet",
+          "role": "Cabinet",
+          "centre": [
+            0.0,
+            0.55,
+            0.285
+          ]
+        },
+        {
+          "meshpart": "ns_cereal_Hardware",
+          "role": "Hardware",
+          "centre": [
+            0.0,
+            0.785,
+            0.005
+          ]
+        },
+        {
+          "meshpart": "ns_cereal_TubeA_sunny",
+          "role": "TubeA",
+          "centre": [
+            -10.938,
+            0.94,
+            0.664
+          ]
+        },
+        {
+          "meshpart": "ns_cereal_TubeB_red",
+          "role": "TubeB",
+          "centre": [
+            -11.292,
+            -1.031,
+            0.664
+          ]
+        },
+        {
+          "meshpart": "ns_cereal_BulbsP0",
+          "role": "BulbsP0",
+          "centre": [
+            0.0,
+            0.0,
+            0.653
+          ]
+        },
+        {
+          "meshpart": "ns_cereal_BulbsP1",
+          "role": "BulbsP1",
+          "centre": [
+            0.0,
+            0.0,
+            0.653
+          ]
+        },
+        {
+          "meshpart": "ns_cereal_BulbsP2",
+          "role": "BulbsP2",
+          "centre": [
+            0.0,
+            0.0,
+            0.653
+          ]
+        }
+      ],
+      "letters": [
+        {
+          "char": "C",
+          "line": 1,
+          "solid": "ns_glyph_crunch_C",
+          "tube": "ns_glyph_crunch_C_Tube",
+          "tube_colour": "#FFD21F",
+          "role": "A",
+          "scale": 2.3444,
+          "pivot": [
+            -8.442,
+            -0.289,
+            0.45
+          ],
+          "centre": [
+            -7.481,
+            0.883,
+            0.825
+          ],
+          "size": [
+            1.948,
+            3.043,
+            0.75
+          ]
+        },
+        {
+          "char": "R",
+          "line": 1,
+          "solid": "ns_glyph_crunch_R",
+          "tube": "ns_glyph_crunch_R_Tube",
+          "tube_colour": "#FFD21F",
+          "role": "A",
+          "scale": 2.3444,
+          "pivot": [
+            -6.051,
+            -0.289,
+            0.45
+          ],
+          "centre": [
+            -5.029,
+            0.951,
+            0.825
+          ],
+          "size": [
+            2.044,
+            2.818,
+            0.75
+          ]
+        },
+        {
+          "char": "U",
+          "line": 1,
+          "solid": "ns_glyph_crunch_U",
+          "tube": "ns_glyph_crunch_U_Tube",
+          "tube_colour": "#FFD21F",
+          "role": "A",
+          "scale": 2.3444,
+          "pivot": [
+            -3.706,
+            -0.289,
+            0.45
+          ],
+          "centre": [
+            -2.674,
+            0.717,
+            0.825
+          ],
+          "size": [
+            2.063,
+            2.675,
+            0.75
+          ]
+        },
+        {
+          "char": "N",
+          "line": 1,
+          "solid": "ns_glyph_crunch_N",
+          "tube": "ns_glyph_crunch_N_Tube",
+          "tube_colour": "#FFD21F",
+          "role": "A",
+          "scale": 2.3444,
+          "pivot": [
+            -1.362,
+            -0.289,
+            0.45
+          ],
+          "centre": [
+            -0.33,
+            0.883,
+            0.825
+          ],
+          "size": [
+            2.063,
+            3.81,
+            0.75
+          ]
+        },
+        {
+          "char": "C",
+          "line": 1,
+          "solid": "ns_glyph_crunch_C",
+          "tube": "ns_glyph_crunch_C_Tube",
+          "tube_colour": "#FFD21F",
+          "role": "A",
+          "scale": 2.3444,
+          "pivot": [
+            0.982,
+            -0.289,
+            0.45
+          ],
+          "centre": [
+            1.943,
+            0.883,
+            0.825
+          ],
+          "size": [
+            1.948,
+            3.043,
+            0.75
+          ]
+        },
+        {
+          "char": "H",
+          "line": 1,
+          "solid": "ns_glyph_crunch_H",
+          "tube": "ns_glyph_crunch_H_Tube",
+          "tube_colour": "#FFD21F",
+          "role": "A",
+          "scale": 2.3444,
+          "pivot": [
+            3.374,
+            -0.289,
+            0.45
+          ],
+          "centre": [
+            4.406,
+            0.883,
+            0.825
+          ],
+          "size": [
+            2.063,
+            2.344,
+            0.75
+          ]
+        },
+        {
+          "char": "T",
+          "line": 1,
+          "solid": "ns_glyph_crunch_T",
+          "tube": "ns_glyph_crunch_T_Tube",
+          "tube_colour": "#FFD21F",
+          "role": "A",
+          "scale": 2.3444,
+          "pivot": [
+            5.718,
+            -0.289,
+            0.45
+          ],
+          "centre": [
+            6.773,
+            1.036,
+            0.825
+          ],
+          "size": [
+            1.5,
+            2.649,
+            0.75
+          ]
+        },
+        {
+          "char": "I",
+          "line": 1,
+          "solid": "ns_glyph_crunch_I",
+          "tube": "ns_glyph_crunch_I_Tube",
+          "tube_colour": "#FFD21F",
+          "role": "A",
+          "scale": 2.3444,
+          "pivot": [
+            8.109,
+            -0.289,
+            0.45
+          ],
+          "centre": [
+            8.414,
+            0.883,
+            0.825
+          ],
+          "size": [
+            0.61,
+            2.344,
+            0.75
+          ]
+        },
+        {
+          "char": "M",
+          "line": 1,
+          "solid": "ns_glyph_crunch_M",
+          "tube": "ns_glyph_crunch_M_Tube",
+          "tube_colour": "#FFD21F",
+          "role": "A",
+          "scale": 2.3444,
+          "pivot": [
+            9.0,
+            -0.289,
+            0.45
+          ],
+          "centre": [
+            10.219,
+            1.251,
+            0.825
+          ],
+          "size": [
+            2.438,
+            3.081,
+            0.75
+          ]
+        },
+        {
+          "char": "E",
+          "line": 1,
+          "solid": "ns_glyph_crunch_E",
+          "tube": "ns_glyph_crunch_E_Tube",
+          "tube_colour": "#FFD21F",
+          "role": "A",
+          "scale": 2.3444,
+          "pivot": [
+            11.72,
+            -0.289,
+            0.45
+          ],
+          "centre": [
+            12.529,
+            0.883,
+            0.825
+          ],
+          "size": [
+            1.618,
+            2.954,
+            0.75
+          ]
+        },
+        {
+          "char": "C",
+          "line": 2,
+          "solid": "ns_glyph_crunch_C",
+          "tube": "ns_glyph_crunch_C_Tube",
+          "tube_colour": "#FF3B3B",
+          "role": "B",
+          "scale": 1.1928,
+          "pivot": [
+            -4.187,
+            -2.205,
+            0.45
+          ],
+          "centre": [
+            -3.698,
+            -1.609,
+            0.641
+          ],
+          "size": [
+            0.991,
+            1.548,
+            0.382
+          ]
+        },
+        {
+          "char": "E",
+          "line": 2,
+          "solid": "ns_glyph_crunch_E",
+          "tube": "ns_glyph_crunch_E_Tube",
+          "tube_colour": "#FF3B3B",
+          "role": "B",
+          "scale": 1.1928,
+          "pivot": [
+            -2.97,
+            -2.205,
+            0.45
+          ],
+          "centre": [
+            -2.558,
+            -1.609,
+            0.641
+          ],
+          "size": [
+            0.823,
+            1.503,
+            0.382
+          ]
+        },
+        {
+          "char": "R",
+          "line": 2,
+          "solid": "ns_glyph_crunch_R",
+          "tube": "ns_glyph_crunch_R_Tube",
+          "tube_colour": "#FF3B3B",
+          "role": "B",
+          "scale": 1.1928,
+          "pivot": [
+            -1.849,
+            -2.205,
+            0.45
+          ],
+          "centre": [
+            -1.329,
+            -1.574,
+            0.641
+          ],
+          "size": [
+            1.04,
+            1.434,
+            0.382
+          ]
+        },
+        {
+          "char": "E",
+          "line": 2,
+          "solid": "ns_glyph_crunch_E",
+          "tube": "ns_glyph_crunch_E_Tube",
+          "tube_colour": "#FF3B3B",
+          "role": "B",
+          "scale": 1.1928,
+          "pivot": [
+            -0.656,
+            -2.205,
+            0.45
+          ],
+          "centre": [
+            -0.244,
+            -1.609,
+            0.641
+          ],
+          "size": [
+            0.823,
+            1.503,
+            0.382
+          ]
+        },
+        {
+          "char": "A",
+          "line": 2,
+          "solid": "ns_glyph_crunch_A",
+          "tube": "ns_glyph_crunch_A_Tube",
+          "tube_colour": "#FF3B3B",
+          "role": "B",
+          "scale": 1.1928,
+          "pivot": [
+            0.465,
+            -2.205,
+            0.45
+          ],
+          "centre": [
+            1.049,
+            -1.442,
+            0.641
+          ],
+          "size": [
+            1.151,
+            1.633,
+            0.382
+          ]
+        },
+        {
+          "char": "L",
+          "line": 2,
+          "solid": "ns_glyph_crunch_L",
+          "tube": "ns_glyph_crunch_L_Tube",
+          "tube_colour": "#FF3B3B",
+          "role": "B",
+          "scale": 1.1928,
+          "pivot": [
+            1.777,
+            -2.205,
+            0.45
+          ],
+          "centre": [
+            2.165,
+            -1.686,
+            0.641
+          ],
+          "size": [
+            0.775,
+            1.348,
+            0.382
+          ]
+        },
+        {
+          "char": "D",
+          "line": 2,
+          "solid": "ns_glyph_crunch_D",
+          "tube": "ns_glyph_crunch_D_Tube",
+          "tube_colour": "#FF3B3B",
+          "role": "B",
+          "scale": 1.1928,
+          "pivot": [
+            3.423,
+            -2.205,
+            0.45
+          ],
+          "centre": [
+            3.975,
+            -1.609,
+            0.641
+          ],
+          "size": [
+            1.105,
+            1.503,
+            0.382
+          ]
+        },
+        {
+          "char": "E",
+          "line": 2,
+          "solid": "ns_glyph_crunch_E",
+          "tube": "ns_glyph_crunch_E_Tube",
+          "tube_colour": "#FF3B3B",
+          "role": "B",
+          "scale": 1.1928,
+          "pivot": [
+            4.663,
+            -2.205,
+            0.45
+          ],
+          "centre": [
+            5.075,
+            -1.609,
+            0.641
+          ],
+          "size": [
+            0.823,
+            1.503,
+            0.382
+          ]
+        },
+        {
+          "char": "P",
+          "line": 2,
+          "solid": "ns_glyph_crunch_P",
+          "tube": "ns_glyph_crunch_P_Tube",
+          "tube_colour": "#FF3B3B",
+          "role": "B",
+          "scale": 1.1928,
+          "pivot": [
+            5.785,
+            -2.205,
+            0.45
+          ],
+          "centre": [
+            6.305,
+            -1.531,
+            0.641
+          ],
+          "size": [
+            1.04,
+            1.348,
+            0.382
+          ]
+        },
+        {
+          "char": "O",
+          "line": 2,
+          "solid": "ns_glyph_crunch_O",
+          "tube": "ns_glyph_crunch_O_Tube",
+          "tube_colour": "#FF3B3B",
+          "role": "B",
+          "scale": 1.1928,
+          "pivot": [
+            6.954,
+            -2.205,
+            0.45
+          ],
+          "centre": [
+            7.562,
+            -1.609,
+            0.641
+          ],
+          "size": [
+            1.232,
+            1.546,
+            0.382
+          ]
+        },
+        {
+          "char": "T",
+          "line": 2,
+          "solid": "ns_glyph_crunch_T",
+          "tube": "ns_glyph_crunch_T_Tube",
+          "tube_colour": "#FF3B3B",
+          "role": "B",
+          "scale": 1.1928,
+          "pivot": [
+            8.313,
+            -2.205,
+            0.45
+          ],
+          "centre": [
+            8.85,
+            -1.531,
+            0.641
+          ],
+          "size": [
+            0.763,
+            1.348,
+            0.382
+          ]
+        }
+      ],
+      "icon": {
+        "kind": "bowl",
+        "centre": [
+          -11.292,
+          0.0,
+          0.57
+        ],
+        "size": 4.7,
+        "sparkle_attachment": [
+          -11.292,
+          0.0,
+          0.87
+        ]
+      },
+      "light": {
+        "type": "SurfaceLight",
+        "attach_to": "ns_cereal_Cabinet",
+        "face": "Front (sign +Z)",
+        "note": "one light per sign: Range 12-16, Brightness 1.2, Angle 120, Color = neon A, Shadows false"
+      },
+      "chase": {
+        "parts": [
+          "ns_cereal_BulbsP0",
+          "ns_cereal_BulbsP1",
+          "ns_cereal_BulbsP2"
+        ],
+        "bulbs": 64,
+        "note": "3 interleaved phases; bulb i is in phase i % 3"
+      },
+      "lod1": [
+        "ns_cereal_LOD1_Body",
+        "ns_cereal_LOD1_TubeA_sunny",
+        "ns_cereal_LOD1_TubeB_red",
+        "ns_cereal_LOD1_Bulbs"
+      ]
+    }
+  },
+  "materials": {
+    "atlas": "ns_atlas_PBR: one SurfaceAppearance (textures/ns_atlas_Color 1024, Normal 512, Roughness 256, Metalness 256) shared by every *_Cabinet, *_Hardware, *_LOD1_Body and ns_glyph_<style>_<char> solid MeshPart.",
+    "neon": "*_Tube*, *_Bulbs* and ns_glyph_*_Tube MeshParts: NO SurfaceAppearance, Material Neon (night) / Glass or SmoothPlastic (day), Color = the hex in the part name or the letter's tube_colour. Glyph tube meshes are colour-neutral (ns_neon_white) so one upload serves both colours."
+  },
+  "letter_instancing": "Upload each ns_glyphs_<style>.fbx once. For every letter: clone solid + tube, set Size = size (uniform scale 'scale' of the cap-height-1 kit mesh), CFrame = signCFrame * CFrame.new(centre) (no rotation), tube Color = tube_colour. All positions are sign-local Roblox studs from the sign pivot."
+}
