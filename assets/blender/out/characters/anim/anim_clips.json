@@ -139,7 +139,9 @@
     }
    ],
    "channels": "body",
-   "variants": []
+   "variants": [
+    "squirrel"
+   ]
   },
   "carry_walk_heavy": {
    "frames": 44,
@@ -163,7 +165,9 @@
     }
    ],
    "channels": "body",
-   "variants": []
+   "variants": [
+    "squirrel"
+   ]
   },
   "idle": {
    "frames": 120,
@@ -190,7 +194,9 @@
    "desc": "idle variant: look around, tail flick",
    "markers": [],
    "channels": "body",
-   "variants": []
+   "variants": [
+    "squirrel"
+   ]
   },
   "jump": {
    "frames": 12,
@@ -201,7 +207,9 @@
    "desc": "take-off into tuck (Roblox plays it as the jump starts)",
    "markers": [],
    "channels": "body",
-   "variants": []
+   "variants": [
+    "squirrel"
+   ]
   },
   "fall": {
    "frames": 24,
@@ -212,7 +220,9 @@
    "desc": "falling: paws flail, legs bicycle",
    "markers": [],
    "channels": "body",
-   "variants": []
+   "variants": [
+    "squirrel"
+   ]
   },
   "land": {
    "frames": 14,
@@ -236,7 +246,9 @@
     }
    ],
    "channels": "body",
-   "variants": []
+   "variants": [
+    "squirrel"
+   ]
   },
   "swim": {
    "frames": 36,
@@ -247,7 +259,9 @@
    "desc": "surface dog-paddle, head up, tail rudder",
    "markers": [],
    "channels": "body",
-   "variants": []
+   "variants": [
+    "squirrel"
+   ]
   },
   "climb": {
    "frames": 30,
@@ -277,7 +291,9 @@
     }
    ],
    "channels": "body",
-   "variants": []
+   "variants": [
+    "squirrel"
+   ]
   },
   "carry_idle": {
    "frames": 90,
@@ -288,7 +304,9 @@
    "desc": "standing with the loot sack over the right shoulder",
    "markers": [],
    "channels": "body",
-   "variants": []
+   "variants": [
+    "squirrel"
+   ]
   },
   "grab": {
    "frames": 18,
@@ -306,7 +324,9 @@
     }
    ],
    "channels": "body",
-   "variants": []
+   "variants": [
+    "squirrel"
+   ]
   },
   "drop": {
    "frames": 14,
@@ -324,7 +344,9 @@
     }
    ],
    "channels": "body",
-   "variants": []
+   "variants": [
+    "squirrel"
+   ]
   },
   "throw": {
    "frames": 22,
@@ -342,7 +364,9 @@
     }
    ],
    "channels": "body",
-   "variants": []
+   "variants": [
+    "squirrel"
+   ]
   },
   "paw_swipe": {
    "frames": 16,
@@ -366,7 +390,9 @@
     }
    ],
    "channels": "body",
-   "variants": []
+   "variants": [
+    "squirrel"
+   ]
   },
   "charge_dash": {
    "frames": 24,
@@ -396,7 +422,9 @@
     }
    ],
    "channels": "body",
-   "variants": []
+   "variants": [
+    "squirrel"
+   ]
   },
   "energy_bolt": {
    "frames": 24,
@@ -420,7 +448,9 @@
     }
    ],
    "channels": "body",
-   "variants": []
+   "variants": [
+    "squirrel"
+   ]
   },
   "hit_react": {
    "frames": 14,
@@ -431,7 +461,9 @@
    "desc": "cartoon flinch back and recover",
    "markers": [],
    "channels": "body",
-   "variants": []
+   "variants": [
+    "squirrel"
+   ]
   },
   "ko": {
    "frames": 40,
@@ -504,7 +536,9 @@
    "desc": "hold-up reaction \"Paws up!\": paws raised, frozen, nervous tremble",
    "markers": [],
    "channels": "body",
-   "variants": []
+   "variants": [
+    "squirrel"
+   ]
   },
   "wave": {
    "frames": 36,
@@ -515,7 +549,9 @@
    "desc": "friendly wave (right paw)",
    "markers": [],
    "channels": "body",
-   "variants": []
+   "variants": [
+    "squirrel"
+   ]
   },
   "dance": {
    "frames": 64,
@@ -526,7 +562,9 @@
    "desc": "bouncy side-step dance with arm pumps and tail wag",
    "markers": [],
    "channels": "body",
-   "variants": []
+   "variants": [
+    "squirrel"
+   ]
   },
   "cheer": {
    "frames": 40,
@@ -537,7 +575,9 @@
    "desc": "happy hop with both paws up",
    "markers": [],
    "channels": "body",
-   "variants": []
+   "variants": [
+    "squirrel"
+   ]
   },
   "laugh": {
    "frames": 30,
@@ -548,7 +588,9 @@
    "desc": "belly laugh: paws on tummy, chuckling bob",
    "markers": [],
    "channels": "body",
-   "variants": []
+   "variants": [
+    "squirrel"
+   ]
   },
   "sit": {
    "frames": 90,
@@ -559,7 +601,9 @@
    "desc": "seated (bench / Roblox Seat): paws on knees, breathing",
    "markers": [],
    "channels": "body",
-   "variants": []
+   "variants": [
+    "squirrel"
+   ]
   },
   "ride_sit": {
    "frames": 40,
@@ -570,7 +614,9 @@
    "desc": "astride an animal ride: legs wrapped, paws on the reins, gait bob",
    "markers": [],
    "channels": "body",
-   "variants": []
+   "variants": [
+    "squirrel"
+   ]
   },
   "ranger_net_throw": {
    "frames": 26,
@@ -588,7 +634,9 @@
     }
    ],
    "channels": "body",
-   "variants": []
+   "variants": [
+    "squirrel"
+   ]
   },
   "ranger_whistle_point": {
    "frames": 44,
@@ -606,7 +654,9 @@
     }
    ],
    "channels": "body",
-   "variants": []
+   "variants": [
+    "squirrel"
+   ]
   },
   "baker_knead": {
    "frames": 40,
@@ -630,7 +680,9 @@
     }
    ],
    "channels": "body",
-   "variants": []
+   "variants": [
+    "squirrel"
+   ]
   },
   "cashier_idle": {
    "frames": 120,
@@ -660,7 +712,9 @@
     }
    ],
    "channels": "body",
-   "variants": []
+   "variants": [
+    "squirrel"
+   ]
   },
   "cook_flip": {
    "frames": 40,
@@ -684,7 +738,9 @@
     }
    ],
    "channels": "body",
-   "variants": []
+   "variants": [
+    "squirrel"
+   ]
   },
   "face_blink": {
    "frames": 120,

@@ -33,3 +33,9 @@ assets/blender/out/sky/debug/
 # sync_to_studio output
 Assets/_sync/
 assets/_sync/
+
+# Generated Studio sync chunks and animation KeyframeSequences (regenerate: tools/sync, tools/studio/gen)
+Assets/_sync/
+Assets/_anim_rbx/out*/
+Assets/_anim_rbx/upload_list.txt
+assets/blender/out/characters/anim/anim_poses.json

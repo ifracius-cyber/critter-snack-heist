@@ -57,9 +57,9 @@ ROLES = ["civilian", "bandit", "ranger", "baker", "cashier", "cook"]
 TAIL_TUNE = {"squirrel": dict(scale=0.5, max_lift=6.0, max_sway=14.0)}
 PAWS_UP = {
     "default": dict(swing=14, rais=112, sweep=0, elbow=58, wrist=32, ftw=6, ut=-6, head=-8, tail=30),
-    # squirrel: short arms + giant head -> a wide "V" over the head: arms nearly vertical and out to the side,
-    # forearms straight-ish, paws turned to face forward, head ducked forward (cowering) so the paws clear the ears.
-    "squirrel": dict(swing=4, rais=150, sweep=-8, elbow=18, wrist=14, ftw=40, ut=-4, head=10, tail=14),
+    # squirrel: arms are 1.25 studs vs a ~2.5 stud head, so paws can't clear the head top. Instead: arms high and wide
+    # (out past the cheeks), forearms up, paws facing forward, slight lean back so the face + paws read from the front.
+    "squirrel": dict(swing=12, rais=135, sweep=-16, elbow=45, wrist=28, ftw=18, ut=-6, head=0, tail=14),
 }
 R15 = ["Head", "UpperTorso", "LowerTorso", "LeftUpperArm", "LeftLowerArm", "LeftHand", "RightUpperArm",
        "RightLowerArm", "RightHand", "LeftUpperLeg", "LeftLowerLeg", "LeftFoot", "RightUpperLeg",
@@ -2237,6 +2237,12 @@ def place_char(key, rigs, merged, sacks, coll, x, rotz, clipname, frame, role="c
 
 def render_poses(rigs, merged, sacks, tmpd):
     sheet = POSE_SHEET[:4] if PREVIEW else POSE_SHEET
+    if "--paws-sheet" in ARGV:  # quick look: hold-up pose on every species + squirrel tail-heavy clips
+        sheet = [('"PAWS UP!"', "paws_up", 0, k, "cashier", False, False) for k in SPECIES] + [
+            ("CHEER", "cheer", 10, "squirrel", "civilian", False, False),
+            ("JUMP", "jump", 3, "squirrel", "civilian", False, False),
+            ("HIT REACT", "hit_react", 4, "squirrel", "civilian", False, False),
+            ("LAUGH", "laugh", 7, "squirrel", "civilian", False, False)]
     per_row = 4
     angles = (-30, 90, 160)
     cell = 9.6

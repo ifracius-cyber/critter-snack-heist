@@ -1344,11 +1344,149 @@
  },
  "checks": {
   "outfit_penetration": {
+   "squirrel/civilian": {
+    "rest_inside_pct": 20.24,
+    "mean_new_inside_pct": 1.34,
+    "worst_new_inside_pct": 2.52,
+    "worst_at": "charge_dash@16"
+   },
+   "squirrel/bandit": {
+    "rest_inside_pct": 19.26,
+    "mean_new_inside_pct": 1.87,
+    "worst_new_inside_pct": 3.07,
+    "worst_at": "paws_up@0"
+   },
+   "squirrel/ranger": {
+    "rest_inside_pct": 17.05,
+    "mean_new_inside_pct": 1.46,
+    "worst_new_inside_pct": 3.35,
+    "worst_at": "energy_bolt@8"
+   },
+   "squirrel/baker": {
+    "rest_inside_pct": 20.84,
+    "mean_new_inside_pct": 3.58,
+    "worst_new_inside_pct": 10.31,
+    "worst_at": "laugh@0"
+   },
+   "squirrel/cashier": {
+    "rest_inside_pct": 23.42,
+    "mean_new_inside_pct": 1.26,
+    "worst_new_inside_pct": 2.51,
+    "worst_at": "energy_bolt@8"
+   },
+   "squirrel/cook": {
+    "rest_inside_pct": 17.03,
+    "mean_new_inside_pct": 3.72,
+    "worst_new_inside_pct": 12.01,
+    "worst_at": "cheer@13"
+   },
    "raccoon/civilian": {
     "rest_inside_pct": 19.11,
-    "mean_new_inside_pct": 1.52,
+    "mean_new_inside_pct": 1.66,
+    "worst_new_inside_pct": 2.68,
+    "worst_at": "sit@0"
+   },
+   "raccoon/bandit": {
+    "rest_inside_pct": 16.7,
+    "mean_new_inside_pct": 1.55,
+    "worst_new_inside_pct": 3.85,
+    "worst_at": "laugh@10"
+   },
+   "raccoon/ranger": {
+    "rest_inside_pct": 15.31,
+    "mean_new_inside_pct": 1.85,
+    "worst_new_inside_pct": 2.86,
+    "worst_at": "ride_sit@0"
+   },
+   "raccoon/baker": {
+    "rest_inside_pct": 20.5,
+    "mean_new_inside_pct": 2.97,
+    "worst_new_inside_pct": 8.44,
+    "worst_at": "paws_up@0"
+   },
+   "raccoon/cashier": {
+    "rest_inside_pct": 14.07,
+    "mean_new_inside_pct": 1.28,
+    "worst_new_inside_pct": 2.34,
+    "worst_at": "sit@0"
+   },
+   "raccoon/cook": {
+    "rest_inside_pct": 16.68,
+    "mean_new_inside_pct": 2.94,
+    "worst_new_inside_pct": 8.64,
+    "worst_at": "paws_up@0"
+   },
+   "hamster/civilian": {
+    "rest_inside_pct": 19.16,
+    "mean_new_inside_pct": 1.18,
+    "worst_new_inside_pct": 2.27,
+    "worst_at": "charge_dash@8"
+   },
+   "hamster/bandit": {
+    "rest_inside_pct": 18.44,
+    "mean_new_inside_pct": 0.95,
+    "worst_new_inside_pct": 1.88,
+    "worst_at": "ride_sit@13"
+   },
+   "hamster/ranger": {
+    "rest_inside_pct": 15.63,
+    "mean_new_inside_pct": 1.23,
     "worst_new_inside_pct": 2.05,
-    "worst_at": "sneak@32"
+    "worst_at": "dance@21"
+   },
+   "hamster/baker": {
+    "rest_inside_pct": 19.63,
+    "mean_new_inside_pct": 1.96,
+    "worst_new_inside_pct": 3.22,
+    "worst_at": "climb@20"
+   },
+   "hamster/cashier": {
+    "rest_inside_pct": 14.53,
+    "mean_new_inside_pct": 0.85,
+    "worst_new_inside_pct": 1.71,
+    "worst_at": "ride_sit@13"
+   },
+   "hamster/cook": {
+    "rest_inside_pct": 15.04,
+    "mean_new_inside_pct": 2.12,
+    "worst_new_inside_pct": 3.41,
+    "worst_at": "climb@20"
+   },
+   "redpanda/civilian": {
+    "rest_inside_pct": 16.19,
+    "mean_new_inside_pct": 2.47,
+    "worst_new_inside_pct": 3.6,
+    "worst_at": "sit@30"
+   },
+   "redpanda/bandit": {
+    "rest_inside_pct": 13.84,
+    "mean_new_inside_pct": 2.23,
+    "worst_new_inside_pct": 3.09,
+    "worst_at": "sit@30"
+   },
+   "redpanda/ranger": {
+    "rest_inside_pct": 13.35,
+    "mean_new_inside_pct": 2.11,
+    "worst_new_inside_pct": 3.03,
+    "worst_at": "paw_swipe@10"
+   },
+   "redpanda/baker": {
+    "rest_inside_pct": 15.42,
+    "mean_new_inside_pct": 3.69,
+    "worst_new_inside_pct": 5.89,
+    "worst_at": "sit@30"
+   },
+   "redpanda/cashier": {
+    "rest_inside_pct": 13.66,
+    "mean_new_inside_pct": 2.03,
+    "worst_new_inside_pct": 3.22,
+    "worst_at": "ride_sit@26"
+   },
+   "redpanda/cook": {
+    "rest_inside_pct": 14.11,
+    "mean_new_inside_pct": 2.36,
+    "worst_new_inside_pct": 3.77,
+    "worst_at": "sit@30"
    }
   },
   "tail_head_clearance_studs": {
@@ -1435,11 +1573,11 @@
     },
     "paws_up": {
      "tune_off": [
-      0.636,
+      0.345,
       2
      ],
      "tune_on": [
-      1.113,
+      0.781,
       4
      ]
     },
@@ -1964,12 +2102,12 @@
   "paws_up": {
    "squirrel": {
     "Left": {
-     "above_head_top": -0.837,
-     "to_head_top": 1.367
+     "above_head_top": -1.164,
+     "to_head_top": 1.775
     },
     "Right": {
-     "above_head_top": -0.837,
-     "to_head_top": 1.367
+     "above_head_top": -1.164,
+     "to_head_top": 1.775
     }
    },
    "raccoon": {
@@ -2002,8 +2140,172 @@
      "to_head_top": 1.875
     }
    }
+  },
+  "fbx_roundtrip_max_bone_head_error_studs": {
+   "walk": 0.0,
+   "paw_swipe": 0.0,
+   "ko": 0.0
   }
  },
- "exports": {},
+ "exports": {
+  "squirrel_R15": 1.576892,
+  "squirrel_civilian_R15": 1.83526,
+  "squirrel_civilian_skinned": 0.299468,
+  "squirrel_bandit_R15": 2.147468,
+  "squirrel_bandit_skinned": 0.611644,
+  "squirrel_ranger_R15": 2.124636,
+  "squirrel_ranger_skinned": 0.588828,
+  "squirrel_baker_R15": 2.007452,
+  "squirrel_baker_skinned": 0.471628,
+  "squirrel_cashier_R15": 1.933564,
+  "squirrel_cashier_skinned": 0.397756,
+  "squirrel_cook_R15": 2.001708,
+  "squirrel_cook_skinned": 0.465868,
+  "squirrel_LootSack": 0.215884,
+  "raccoon_R15": 1.619964,
+  "raccoon_civilian_R15": 1.87894,
+  "raccoon_civilian_skinned": 0.2999,
+  "raccoon_bandit_R15": 2.189996,
+  "raccoon_bandit_skinned": 0.61094,
+  "raccoon_ranger_R15": 2.167276,
+  "raccoon_ranger_skinned": 0.588204,
+  "raccoon_baker_R15": 2.049772,
+  "raccoon_baker_skinned": 0.4707,
+  "raccoon_cashier_R15": 1.976748,
+  "raccoon_cashier_skinned": 0.397708,
+  "raccoon_cook_R15": 2.045372,
+  "raccoon_cook_skinned": 0.466284,
+  "raccoon_LootSack": 0.215596,
+  "hamster_R15": 1.58958,
+  "hamster_civilian_R15": 1.844796,
+  "hamster_civilian_skinned": 0.296236,
+  "hamster_bandit_R15": 2.153548,
+  "hamster_bandit_skinned": 0.604972,
+  "hamster_ranger_R15": 2.133804,
+  "hamster_ranger_skinned": 0.585212,
+  "hamster_baker_R15": 2.019564,
+  "hamster_baker_skinned": 0.470972,
+  "hamster_cashier_R15": 1.94414,
+  "hamster_cashier_skinned": 0.395564,
+  "hamster_cook_R15": 2.012652,
+  "hamster_cook_skinned": 0.464044,
+  "hamster_LootSack": 0.215724,
+  "redpanda_R15": 1.641148,
+  "redpanda_civilian_R15": 1.899452,
+  "redpanda_civilian_skinned": 0.299244,
+  "redpanda_bandit_R15": 2.210396,
+  "redpanda_bandit_skinned": 0.610156,
+  "redpanda_ranger_R15": 2.188396,
+  "redpanda_ranger_skinned": 0.588172,
+  "redpanda_baker_R15": 2.073356,
+  "redpanda_baker_skinned": 0.473116,
+  "redpanda_cashier_R15": 1.997708,
+  "redpanda_cashier_skinned": 0.397484,
+  "redpanda_cook_R15": 2.067772,
+  "redpanda_cook_skinned": 0.4675,
+  "redpanda_LootSack": 0.215804,
+  "anim_walk.fbx": 0.251,
+  "anim_walk_squirrel.fbx": 0.252,
+  "anim_walk_raccoon.fbx": 0.251,
+  "anim_walk_hamster.fbx": 0.251,
+  "anim_walk_redpanda.fbx": 0.252,
+  "anim_run.fbx": 0.237,
+  "anim_run_squirrel.fbx": 0.237,
+  "anim_run_raccoon.fbx": 0.237,
+  "anim_run_hamster.fbx": 0.237,
+  "anim_run_redpanda.fbx": 0.237,
+  "anim_sneak.fbx": 0.283,
+  "anim_sneak_squirrel.fbx": 0.285,
+  "anim_sneak_raccoon.fbx": 0.283,
+  "anim_sneak_hamster.fbx": 0.283,
+  "anim_sneak_redpanda.fbx": 0.284,
+  "anim_carry_walk.fbx": 0.26,
+  "anim_carry_walk_squirrel.fbx": 0.26,
+  "anim_carry_walk_raccoon.fbx": 0.26,
+  "anim_carry_walk_hamster.fbx": 0.26,
+  "anim_carry_walk_redpanda.fbx": 0.26,
+  "anim_carry_run.fbx": 0.248,
+  "anim_carry_run_squirrel.fbx": 0.248,
+  "anim_carry_walk_heavy.fbx": 0.277,
+  "anim_carry_walk_heavy_squirrel.fbx": 0.277,
+  "anim_idle.fbx": 0.406,
+  "anim_idle_squirrel.fbx": 0.408,
+  "anim_idle_raccoon.fbx": 0.405,
+  "anim_idle_hamster.fbx": 0.406,
+  "anim_idle_redpanda.fbx": 0.408,
+  "anim_idle2.fbx": 0.512,
+  "anim_idle2_squirrel.fbx": 0.512,
+  "anim_jump.fbx": 0.22,
+  "anim_jump_squirrel.fbx": 0.22,
+  "anim_fall.fbx": 0.248,
+  "anim_fall_squirrel.fbx": 0.248,
+  "anim_land.fbx": 0.226,
+  "anim_land_squirrel.fbx": 0.226,
+  "anim_swim.fbx": 0.257,
+  "anim_swim_squirrel.fbx": 0.259,
+  "anim_climb.fbx": 0.264,
+  "anim_climb_squirrel.fbx": 0.264,
+  "anim_carry_idle.fbx": 0.349,
+  "anim_carry_idle_squirrel.fbx": 0.35,
+  "anim_grab.fbx": 0.231,
+  "anim_grab_squirrel.fbx": 0.231,
+  "anim_drop.fbx": 0.226,
+  "anim_drop_squirrel.fbx": 0.226,
+  "anim_throw.fbx": 0.242,
+  "anim_throw_squirrel.fbx": 0.242,
+  "anim_paw_swipe.fbx": 0.226,
+  "anim_paw_swipe_squirrel.fbx": 0.226,
+  "anim_charge_dash.fbx": 0.248,
+  "anim_charge_dash_squirrel.fbx": 0.248,
+  "anim_energy_bolt.fbx": 0.248,
+  "anim_energy_bolt_squirrel.fbx": 0.248,
+  "anim_hit_react.fbx": 0.226,
+  "anim_hit_react_squirrel.fbx": 0.226,
+  "anim_ko.fbx": 0.268,
+  "anim_ko_squirrel.fbx": 0.267,
+  "anim_ko_raccoon.fbx": 0.268,
+  "anim_ko_hamster.fbx": 0.268,
+  "anim_ko_redpanda.fbx": 0.268,
+  "anim_ko_loop.fbx": 0.29,
+  "anim_ko_loop_squirrel.fbx": 0.29,
+  "anim_ko_loop_raccoon.fbx": 0.29,
+  "anim_ko_loop_hamster.fbx": 0.29,
+  "anim_ko_loop_redpanda.fbx": 0.29,
+  "anim_get_up.fbx": 0.264,
+  "anim_get_up_squirrel.fbx": 0.264,
+  "anim_get_up_raccoon.fbx": 0.264,
+  "anim_get_up_hamster.fbx": 0.264,
+  "anim_get_up_redpanda.fbx": 0.264,
+  "anim_paws_up.fbx": 0.254,
+  "anim_paws_up_squirrel.fbx": 0.254,
+  "anim_wave.fbx": 0.25,
+  "anim_wave_squirrel.fbx": 0.251,
+  "anim_dance.fbx": 0.309,
+  "anim_dance_squirrel.fbx": 0.309,
+  "anim_cheer.fbx": 0.257,
+  "anim_cheer_squirrel.fbx": 0.257,
+  "anim_laugh.fbx": 0.264,
+  "anim_laugh_squirrel.fbx": 0.264,
+  "anim_sit.fbx": 0.345,
+  "anim_sit_squirrel.fbx": 0.345,
+  "anim_ride_sit.fbx": 0.257,
+  "anim_ride_sit_squirrel.fbx": 0.257,
+  "anim_ranger_net_throw.fbx": 0.253,
+  "anim_ranger_net_throw_squirrel.fbx": 0.253,
+  "anim_ranger_whistle_point.fbx": 0.269,
+  "anim_ranger_whistle_point_squirrel.fbx": 0.269,
+  "anim_baker_knead.fbx": 0.261,
+  "anim_baker_knead_squirrel.fbx": 0.262,
+  "anim_cashier_idle.fbx": 0.386,
+  "anim_cashier_idle_squirrel.fbx": 0.387,
+  "anim_cook_flip.fbx": 0.258,
+  "anim_cook_flip_squirrel.fbx": 0.26,
+  "anim_face_blink.fbx": 0.177,
+  "anim_face_neutral.fbx": 0.092,
+  "anim_face_happy.fbx": 0.092,
+  "anim_face_worried.fbx": 0.092,
+  "anim_face_surprised.fbx": 0.092,
+  "anim_face_dizzy.fbx": 0.129
+ },
  "bone_rename": "HumanoidRootPart -> HumanoidRootNode (Roblox character spec)"
 }

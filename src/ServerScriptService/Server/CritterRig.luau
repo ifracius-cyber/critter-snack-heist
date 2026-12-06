@@ -36,23 +36,27 @@ function CritterRig.ready(): boolean
 	return false
 end
 
-local function jointed(part: BasePart): boolean
-	for _, d in part:GetChildren() do
-		if d:IsA("JointInstance") or d:IsA("WeldConstraint") or d:IsA("RigidConstraint") then
-			return true
+-- Every part held by a joint. FBX-imported rigs use AnimationConstraint (Attachment0 on the parent part) instead
+-- of Motor6D, so those count too; anything left over (tail, outfits, props) gets welded to LowerTorso so it sits in
+-- the same assembly as the bones that skin it (a skinned mesh outside that assembly renders rigid, unposed).
+local function jointedSet(model: Model): { [BasePart]: boolean }
+	local set: { [BasePart]: boolean } = {}
+	local function add(p: any)
+		if p and p:IsA("BasePart") then
+			set[p] = true
 		end
 	end
-	-- Motor6D / Weld living on the other part
-	local model = part:FindFirstAncestorOfClass("Model")
-	if model then
-		for _, j in model:GetDescendants() do
-			if (j:IsA("JointInstance") and (j.Part0 == part or j.Part1 == part))
-				or (j:IsA("WeldConstraint") and (j.Part0 == part or j.Part1 == part)) then
-				return true
-			end
+	for _, j in model:GetDescendants() do
+		if j:IsA("JointInstance") or j:IsA("WeldConstraint") then
+			add((j :: any).Part0)
+			add((j :: any).Part1)
+		elseif j:IsA("AnimationConstraint") or j:IsA("RigidConstraint") or j:IsA("BallSocketConstraint") then
+			local c = j :: any
+			add(c.Attachment0 and c.Attachment0.Parent)
+			add(c.Attachment1 and c.Attachment1.Parent)
 		end
 	end
-	return false
+	return set
 end
 
 local function outfitRole(name: string): string?
@@ -102,6 +106,9 @@ local function prepare(model: Model, species: string)
 	model:SetAttribute("Species", species)
 	model:SetAttribute("CritterRig", true)
 	root.Transparency = 1
+	-- The FBX importer gives the root proxy a rotated PivotOffset: PivotTo would lay the critter on its back.
+	root.PivotOffset = CFrame.identity
+	local jointed = jointedSet(model)
 	for _, d in model:GetDescendants() do
 		if d:IsA("BasePart") and d ~= root then
 			d.CanCollide = false
@@ -111,7 +118,7 @@ local function prepare(model: Model, species: string)
 			-- sight lines or clicks.
 			local name = d.Name
 			d.CanQuery = not (name == "Tail" or outfitRole(name) ~= nil)
-			if lower and lower:IsA("BasePart") and not jointed(d) then
+			if lower and lower:IsA("BasePart") and not jointed[d] then
 				local w = Instance.new("WeldConstraint")
 				w.Part0, w.Part1 = lower, d
 				w.Parent = d

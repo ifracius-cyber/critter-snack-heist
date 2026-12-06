@@ -82,7 +82,7 @@ for (const [srcRel, parentPath, rootName] of MAP) {
   if (!fs.existsSync(srcDir)) continue;
   entries.length = 0;
   walk(srcDir, parentPath.concat(rootName));
-  cur += `do local p = resolve(${luaList(parentPath)}); local old = p:FindFirstChild(${JSON.stringify(rootName)}); if old then old:Destroy() end; local f = Instance.new("Folder"); f.Name = ${JSON.stringify(rootName)}; f.Parent = p end\n`;
+  cur += `do local p = resolve(${luaList(parentPath)}); local old = p:FindFirstChild(${JSON.stringify(rootName)}); if old then local ss = game:GetService("ServerStorage"); local pa = ss:FindFirstChild("PendingAssets") or Instance.new("Folder", ss); pa.Name = "PendingAssets"; local bk = pa:FindFirstChild("SyncBackup") or Instance.new("Folder", pa); bk.Name = "SyncBackup"; old.Name = old.Name .. "_" .. p.Name .. "_" .. os.time(); old.Parent = bk end; local f = Instance.new("Folder"); f.Name = ${JSON.stringify(rootName)}; f.Parent = p end\n`;
   for (const e of entries) {
     const line = `put(${luaList(e.parent)}, ${JSON.stringify(e.name)}, ${JSON.stringify(e.className)}, ${e.source !== undefined ? longString(e.source) : 'nil'})\n`;
     if (cur.length + line.length > 90000) flush();
