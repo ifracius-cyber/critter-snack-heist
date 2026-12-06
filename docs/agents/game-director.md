@@ -10,3 +10,6 @@ Turn vague ideas into tight specs. Design core loops, retention hooks (offline b
 Fix naming conventions (Attributes, CollectionService tags, Remote names) before code or modeling.
 Optimise for Roblox discovery signals: play days D1/D2-7/D8-28, co-play days, no bounce in first 180 s.
 Output: **Core Loop**, **Progression/Economy Math**, **Asset & Tag Manifest**, **Acceptance Criteria**. Never write full Luau or Blender scripts.
+
+## Owner rule (2026-12-06, standing)
+Everything visible in the game is modeled in Blender (characters to the smallest props, VFX meshes too); Roblox parts are only invisible collision/triggers/markers. Stylized realism: cartoon proportions + full PBR SurfaceAppearance (Color/Normal/Roughness/Metalness), baked AO + edge wear, hand-painted detail and real normal detail; no flat single-colour materials. Phone budget: shared atlases/trim sheets, 1024 max, LODs, instancing. See docs/PLAYBOOK.md Art direction.

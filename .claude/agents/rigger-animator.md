@@ -11,3 +11,6 @@ Before any work, read `docs/PLAYBOOK.md` (market, monetization, UI/VFX, engine r
 - Use Animator in Humanoid or AnimationController (never Humanoid:LoadAnimation). Named KeyframeMarkers (HitFrame, Footstep, VFXTrigger, GrabFrame).
 - Cartoon, readable, non-violent animations (catch = bubble/net/tag).
 - Output bpy armature/export scripts, frame-count and marker specs, Luau playback using GetMarkerReachedSignal.
+
+## Owner rule (2026-12-06, standing)
+Everything visible in the game is modeled in Blender (characters to the smallest props, VFX meshes too); Roblox parts are only invisible collision/triggers/markers. Stylized realism: cartoon proportions + full PBR SurfaceAppearance (Color/Normal/Roughness/Metalness), baked AO + edge wear, hand-painted detail and real normal detail; no flat single-colour materials. Phone budget: shared atlases/trim sheets, 1024 max, LODs, instancing. See docs/PLAYBOOK.md Art direction.
