@@ -211,8 +211,11 @@ local function knockOut(victim: Player, attacker: Player?)
 	TelemetryService.log("KO", { victim = victim.UserId, by = if attacker then attacker.UserId else 0, team = team })
 	KOd.fire({ victim = victim, attacker = attacker, team = team, position = pos, dropped = dropped, farmed = farmed, inHollow = inHollow, bounty = bounty })
 
+	-- A Bandit without an unlocked den respawns in town (TravelService.koRespawn), so tell the client "Town".
+	local profile = DataService.get(victim)
+	local hasDen = profile ~= nil and profile.permanent.denUnlocked == true
 	local respawnKind: Types.RespawnKind = if inHollow then "Den" elseif team == "Ranger" then "RangerHQ"
-		elseif team == "Bandit" then "Den" else "Town"
+		elseif team == "Bandit" and hasDen then "Den" else "Town"
 	local wait = if team == "Ranger" and not inHollow then Constants.RANGER_RESPAWN else Constants.KO_DIZZY
 	local payload: Types.KOPayload = {
 		byUserId = if attacker then attacker.UserId else 0, dropped = dropped, respawnAt = now + wait, respawnKind = respawnKind,
