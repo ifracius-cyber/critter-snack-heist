@@ -15,3 +15,4 @@ Known issues from this run:
 | 05 | `05_assets_kit_library.jpg` | 2026-12-06 01:45 | Asset place `12062026_1` (placeId 109324765792238): graybox kit library from `tools/studio/BuildAssetsKitLibrary.luau` (Kit_Hollow, Kit_Crumbton, Kit_Zones, Kit_Den, Kit_Traps, Kit_Props, Characters). |
 | 06 | `06_showroom_props.jpg` | 2026-12-06 02:15 | Showroom: 21 detail-pass PBR props uploaded once (ids in `assets/asset_ids.json`), all textured, anchored, upright, true scale, on labeled pedestals. |
 | 07 | `07_showroom_vfx_gallery.jpg` | 2026-12-06 02:19 | VFX gallery: 8 flipbooks (tier-tinted + color variants) as live ParticleEmitters plus sheet previews, 4 single textures, charge ring + rune disc meshes. Asset place saved (version 6). |
+| 08 | `08_playtest_hud_v2.jpg` | 2026-12-06 02:25 | Play Solo with CONTRACTS v2 code: server ready (32 services, AllInOne), HUD zone timers, currency pills, bag meter, left buttons. Player uses own avatar until critter rigs exist. |
