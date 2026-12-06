@@ -29,7 +29,16 @@
 	  Dim (TextButton)
 	  Window (Frame) -> Title, Close, ReducedMotionRow -> Label, Toggle
 
+	  (Hud also has Vitals -> HealthBar (Health/MaxHealth) + HeatMeter (Heat 1-5), under CarryMeter)
+	KoOverlay (ScreenGui, DisplayOrder 25, Enabled false)                       -- FeedbackController
+	  Dim (Frame), Card (Frame) -> Stars, Title "Knocked out!", Detail, Countdown
+	TravelFade (ScreenGui, DisplayOrder 40, Enabled false)                      -- FeedbackController
+	  Fade (Frame) -> Label
+	PlayerGui.DamageNumbers (Folder) -> Dmg_<n> (BillboardGui) -> Amount       -- FeedbackController
+
 	Non-GUI client instances:
+	  Character parts: Vfx_<Slot> Attachments + pooled ParticleEmitters/Trails, VfxHighlight -- VfxController
+	  workspace.Terrain.VfxWorld_<n> (Attachment pool, max 24)                  -- VfxController
 	  PlayerScripts.CritterTheme (StyleSheet)                                   -- UiTheme
 	  PlayerScripts.InputContexts (Folder) -> Critter / Ranger / Menu (InputContext) -- InputController
 	  Snack models: GrabPrompt (ProximityPrompt), only if the server didn't provide one
@@ -46,6 +55,7 @@ local TouchButtons = require(Controllers.TouchButtons)
 local InputController = require(Controllers.InputController)
 local ShopController = require(Controllers.ShopController)
 local SettingsController = require(Controllers.SettingsController)
+local FeedbackController = require(Controllers.FeedbackController)
 
 local function start(name: string, fn: () -> ())
 	local ok, err = pcall(fn)
@@ -57,6 +67,7 @@ end
 start("UiTheme", UiTheme.init)
 start("ToastController", ToastController.init)
 start("HudController", HudController.init)
+start("FeedbackController", FeedbackController.init) -- NotifyEffect/Hit/KO/Travel + VfxController
 start("TouchButtons", TouchButtons.init)
 start("InputController", InputController.init)
 start("ShopController", ShopController.init)

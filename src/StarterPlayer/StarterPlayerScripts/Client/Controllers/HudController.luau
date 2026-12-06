@@ -15,6 +15,15 @@
 --     UIAspectRatioConstraint (9)  UICorner  UIStroke
 --     Fill (Frame, Size {ratio,0},{1,0}, $Gold -> $RobberOrange -> Danger near full)
 --     Label (TextLabel "Bag 4 / 6 · 120 crumbs")
+--   Vitals (Frame, AnchorPoint (0.5,0), Position {0.5,0},{0.142,0}, Size {0.3,0},{0.035,0}, transparent)
+--     UIAspectRatioConstraint (12)  UIListLayout (Horizontal, centered, Padding 0.02)
+--     HealthBar (Frame {0.68,0},{1,0}, $PanelDark, UICorner 0.5, UIStroke)   -- Health / MaxHealth attrs
+--       Lag (Frame, white 0.35, trails the fill after damage)
+--       Fill (Frame, Good > 50 % -> $RobberOrange > 25 % -> Danger)
+--       Label (TextLabel "85 / 100", header style)
+--     HeatMeter (Frame {0.3,0},{1,0}, $PanelDark, UICorner 0.5, UIStroke)   -- Heat 1-5, Bandits only
+--       UIScale "Punch"  Label (TextLabel "Heat")
+--       Pips (Frame) -> UIListLayout (Horizontal), Pip1..Pip5 (Frame circle, filled up to Heat)
 --   Zones (Frame, Position {0.01,0},{0.01,0}, Size {0.2,0},{0.17,0}, UIAspectRatioConstraint 2.6)
 --     UIListLayout (Vertical, Padding 0.04)
 --     Zone_<zoneId> (Frame {1,0},{0.3,0}, $PanelDark 0.2) -> Dot (state color), Label ("Bakery  Open 2:31")
@@ -240,6 +249,182 @@ local function refreshGumdrops()
 	local fromData = DataController.get({ "permanent", "gumdrops" })
 	if type(fromData) == "number" then
 		setPill(gumdropsPill, fromData)
+	end
+end
+
+------------------------------------------------------------------ health + heat
+local healthFrame: Frame
+local healthFill: Frame
+local healthLag: Frame
+local healthLabel: TextLabel
+local healthShown = -1
+local heatFrame: Frame
+local heatPunch: UIScale
+local heatPips: { Frame } = {}
+local heatShown = -1
+
+local HEAT_COLORS: { Color3 } = {
+	Color3.fromRGB(255, 214, 90),
+	Color3.fromRGB(255, 184, 64),
+	Color3.fromRGB(255, 140, 50),
+	Color3.fromRGB(245, 106, 56),
+	Color3.fromRGB(235, 70, 70),
+}
+
+local function refreshHealth()
+	local maxHp = tonumber(player:GetAttribute("MaxHealth")) or 0
+	local hp = tonumber(player:GetAttribute("Health")) or maxHp
+	healthFrame.Visible = maxHp > 0
+	if maxHp <= 0 then
+		return
+	end
+	local ratio = math.clamp(hp / maxHp, 0, 1)
+	local color = if ratio > 0.5 then C.Good elseif ratio > 0.25 then C.RobberOrange else C.Danger
+	local size = UDim2.fromScale(ratio, 1)
+	local rm = UiTheme.isReducedMotion()
+	local dropped = healthShown >= 0 and ratio < healthShown
+	healthShown = ratio
+	healthFill.BackgroundColor3 = color
+	if rm then
+		healthFill.Size = size
+		healthLag.Size = size
+	else
+		TweenService:Create(healthFill, TweenInfo.new(0.12, Enum.EasingStyle.Quad), { Size = size }):Play()
+		-- The lag bar holds briefly after damage, then drains; on heal it snaps up with the fill.
+		local lagInfo = if dropped
+			then TweenInfo.new(0.35, Enum.EasingStyle.Quad, Enum.EasingDirection.In, 0, false, 0.3)
+			else TweenInfo.new(0.12)
+		TweenService:Create(healthLag, lagInfo, { Size = size }):Play()
+	end
+	healthLabel.Text = string.format("%d / %d", math.max(0, math.ceil(hp)), math.ceil(maxHp))
+end
+
+local function refreshHeat()
+	local isBandit = player:GetAttribute("Team") == "Bandit"
+	local heat = math.clamp(math.floor(tonumber(player:GetAttribute("Heat")) or 0), 0, 5)
+	heatFrame.Visible = isBandit
+	for i, pip in heatPips do
+		local on = i <= heat
+		pip.BackgroundColor3 = if on then HEAT_COLORS[i] else C.Panel
+		pip.BackgroundTransparency = if on then 0 else 0.3
+	end
+	if heatShown >= 0 and heat > heatShown and isBandit and not UiTheme.isReducedMotion() then
+		heatPunch.Scale = 1
+		local up = TweenService:Create(heatPunch, TweenInfo.new(0.08, Enum.EasingStyle.Quad), { Scale = 1.15 })
+		up.Completed:Connect(function()
+			TweenService:Create(heatPunch, TweenInfo.new(0.15, Enum.EasingStyle.Back), { Scale = 1 }):Play()
+		end)
+		up:Play()
+	end
+	heatShown = heat
+end
+
+local function buildVitals(parent: Instance)
+	local vitals: Frame = create("Frame", {
+		Name = "Vitals",
+		AnchorPoint = Vector2.new(0.5, 0),
+		Position = UDim2.fromScale(0.5, 0.142),
+		Size = UDim2.fromScale(0.3, 0.035),
+		BackgroundTransparency = 1,
+		Parent = parent,
+	})
+	create("UIAspectRatioConstraint", { AspectRatio = 12, Parent = vitals })
+	create("UIListLayout", {
+		FillDirection = Enum.FillDirection.Horizontal,
+		HorizontalAlignment = Enum.HorizontalAlignment.Center,
+		VerticalAlignment = Enum.VerticalAlignment.Center,
+		SortOrder = Enum.SortOrder.LayoutOrder,
+		Padding = UDim.new(0.02, 0),
+		Parent = vitals,
+	})
+
+	healthFrame = create("Frame", {
+		Name = "HealthBar",
+		LayoutOrder = 1,
+		Size = UDim2.fromScale(0.68, 1),
+		BackgroundColor3 = C.PanelDark,
+		Visible = false,
+		Parent = vitals,
+	})
+	UiTheme.corner(healthFrame, UDim.new(0.5, 0))
+	UiTheme.stroke(healthFrame, 2)
+	healthLag = create("Frame", {
+		Name = "Lag",
+		Size = UDim2.fromScale(1, 1),
+		BackgroundColor3 = Color3.new(1, 1, 1),
+		BackgroundTransparency = 0.35,
+		BorderSizePixel = 0,
+		Parent = healthFrame,
+	})
+	UiTheme.corner(healthLag, UDim.new(0.5, 0))
+	healthFill = create("Frame", {
+		Name = "Fill",
+		Size = UDim2.fromScale(1, 1),
+		BackgroundColor3 = C.Good,
+		BorderSizePixel = 0,
+		ZIndex = 2,
+		Parent = healthFrame,
+	})
+	UiTheme.corner(healthFill, UDim.new(0.5, 0))
+	healthLabel = create("TextLabel", {
+		Name = "Label",
+		BackgroundTransparency = 1,
+		Position = UDim2.fromScale(0.05, 0.05),
+		Size = UDim2.fromScale(0.9, 0.9),
+		TextScaled = true,
+		ZIndex = 3,
+		Parent = healthFrame,
+	})
+	UiTheme.styleHeader(healthLabel)
+
+	heatFrame = create("Frame", {
+		Name = "HeatMeter",
+		LayoutOrder = 2,
+		Size = UDim2.fromScale(0.3, 1),
+		BackgroundColor3 = C.PanelDark,
+		Visible = false,
+		Parent = vitals,
+	})
+	UiTheme.corner(heatFrame, UDim.new(0.5, 0))
+	UiTheme.stroke(heatFrame, 2)
+	heatPunch = create("UIScale", { Name = "Punch", Scale = 1, Parent = heatFrame })
+	local heatLabel: TextLabel = create("TextLabel", {
+		Name = "Label",
+		BackgroundTransparency = 1,
+		Position = UDim2.fromScale(0.06, 0.1),
+		Size = UDim2.fromScale(0.34, 0.8),
+		Text = "Heat",
+		TextScaled = true,
+		Parent = heatFrame,
+	})
+	UiTheme.styleHeader(heatLabel)
+	local pips: Frame = create("Frame", {
+		Name = "Pips",
+		BackgroundTransparency = 1,
+		Position = UDim2.fromScale(0.42, 0.2),
+		Size = UDim2.fromScale(0.54, 0.6),
+		Parent = heatFrame,
+	})
+	create("UIListLayout", {
+		FillDirection = Enum.FillDirection.Horizontal,
+		HorizontalAlignment = Enum.HorizontalAlignment.Center,
+		VerticalAlignment = Enum.VerticalAlignment.Center,
+		SortOrder = Enum.SortOrder.LayoutOrder,
+		Padding = UDim.new(0.04, 0),
+		Parent = pips,
+	})
+	for i = 1, 5 do
+		local pip: Frame = create("Frame", {
+			Name = "Pip" .. i,
+			LayoutOrder = i,
+			Size = UDim2.fromScale(0.16, 1),
+			BackgroundColor3 = C.Panel,
+			Parent = pips,
+		})
+		create("UIAspectRatioConstraint", { AspectRatio = 1, Parent = pip })
+		UiTheme.corner(pip, UDim.new(0.5, 0))
+		UiTheme.stroke(pip, 1)
+		heatPips[i] = pip
 	end
 end
 
@@ -504,6 +689,17 @@ function HudController.init()
 		player:GetAttributeChangedSignal(attr):Connect(refreshCarry)
 	end
 	refreshCarry()
+
+	-- Health (CombatService) + Heat (HeatService); read-only mirrors of server attributes.
+	buildVitals(gui)
+	for _, attr in { "Health", "MaxHealth" } do
+		player:GetAttributeChangedSignal(attr):Connect(refreshHealth)
+	end
+	for _, attr in { "Heat", "Team" } do
+		player:GetAttributeChangedSignal(attr):Connect(refreshHeat)
+	end
+	refreshHealth()
+	refreshHeat()
 
 	-- Zones
 	seedZonesFromTags()

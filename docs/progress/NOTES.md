@@ -17,3 +17,4 @@ Known issues from this run:
 | 07 | `07_showroom_vfx_gallery.jpg` | 2026-12-06 02:19 | VFX gallery: 8 flipbooks (tier-tinted + color variants) as live ParticleEmitters plus sheet previews, 4 single textures, charge ring + rune disc meshes. Asset place saved (version 6). |
 | 08 | `08_playtest_hud_v2.jpg` | 2026-12-06 02:25 | Play Solo with CONTRACTS v2 code: server ready (32 services, AllInOne), HUD zone timers, currency pills, bag meter, left buttons. Player uses own avatar until critter rigs exist. |
 | 09 | `09_plaza_spawn_civilian.jpg` | 2026-12-06 02:50 | After playtest fixes: new players spawn as Civilian in the Hollow Gate Plaza next to the tunnel. See PLAYTEST_2026-12-06.md. |
+| 10 | `10_ko_overlay_health_heat.jpg` | 2026-12-06 03:00 | Client feedback wired: KO overlay (dizzy stars, countdown), HealthBar + Heat meter, VfxController for all server effect ids. No client errors. Copy nit: says "Heading home" even without a den (respawns in town). |
