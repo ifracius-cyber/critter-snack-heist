@@ -32,6 +32,65 @@ local plotOf: { [Player]: number } = {}
 local lockReadyAt: { [Player]: number } = {}
 local remainder: { [Player]: { boosted: number, base: number, pending: number, pendingBase: number } } = {}
 local displays: { [Instance]: Model } = {}
+-- Den discovery (owner 2026-12-06): a player only gets HUD markers for dens they have been near this session.
+local DISCOVER_RANGE = 60
+local discovered: { [Player]: { [number]: boolean } } = {}
+
+-- Den door positions for the client HUD compass (plots far away are streamed out on the client):
+-- ServerState attribute DenPos_<PlotIndex> = Vector3 (DenDoor pivot, or the plot pivot).
+local function publishDenPositions()
+	local state = Util.serverState()
+	for _, inst in Util.tagged("DenPlot") do
+		local index = Util.numAttr(inst, "PlotIndex", 0)
+		local door = DenService.doorOf(index)
+		local cf = Util.pivotOf(door or inst)
+		if index > 0 and cf then
+			state:SetAttribute("DenPos_" .. index, cf.Position)
+		end
+	end
+end
+
+-- Player attribute DiscoveredDens = comma list of PlotIndex the player has been within DISCOVER_RANGE of
+-- (server-side, per session; own den always counts). Raid bounties would also reveal a den: none exist yet.
+local function discoveryTick()
+	for _, player in game:GetService("Players"):GetPlayers() do
+		local root = Util.getRoot(player)
+		if not root then
+			continue
+		end
+		local set = discovered[player]
+		if not set then
+			set = {}
+			discovered[player] = set
+		end
+		local changed = false
+		for _, inst in Util.tagged("DenPlot") do
+			local index = Util.numAttr(inst, "PlotIndex", 0)
+			local cf = Util.pivotOf(inst)
+			if index > 0 and not set[index] and cf and (cf.Position - root.Position).Magnitude <= DISCOVER_RANGE + 20 then
+				set[index] = true
+				changed = true
+			end
+		end
+		local own = plotOf[player]
+		if own and not set[own] then
+			set[own] = true
+			changed = true
+		end
+		if changed then
+			local list: { number } = {}
+			for index in set do
+				table.insert(list, index)
+			end
+			table.sort(list)
+			local parts: { string } = {}
+			for _, index in list do
+				table.insert(parts, tostring(index))
+			end
+			player:SetAttribute("DiscoveredDens", table.concat(parts, ","))
+		end
+	end
+end
 
 function DenService.plotModel(index: number): Instance?
 	for _, inst in Util.tagged("DenPlot") do
@@ -459,6 +518,10 @@ function DenService.start()
 		Util.setAttr(inst, "DenState", "Empty")
 		Util.setAttr(inst, "ShieldReason", "None")
 	end
+	publishDenPositions()
+	game:GetService("Players").PlayerRemoving:Connect(function(player: Player)
+		discovered[player] = nil
+	end)
 	task.spawn(function()
 		local tickNo = 0
 		while true do
@@ -467,6 +530,7 @@ function DenService.start()
 			for _, player in DataService.loadedPlayers() do
 				incomeTick(player, tickNo)
 			end
+			discoveryTick()
 			local now = Util.now()
 			for index in owners do
 				local plot = DenService.plotModel(index)

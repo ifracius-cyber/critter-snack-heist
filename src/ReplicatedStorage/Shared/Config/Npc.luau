@@ -5,7 +5,7 @@ export type Skill = {
 	reaction: number,        -- s a target must be seen before a Ranger bot commits / before a bot answers a hit
 	aimErrorDeg: number,     -- random aim cone for Energy Bolt / Bubble / gadget shots
 	decision: number,        -- 0..1 chance to make the "smart" choice (sell vs bank, flee vs fight, hide)
-	aggression: number,      -- 0..1 chance to start a fight (rob a carrier, fight back a Ranger)
+	aggression: number,      -- 0..1 chance to start a fight (rob a carrier, fight back a Ranger); bot targets only
 	whistleChance: number,   -- Ranger bot: chance to Whistle at a lost target's last spot (reveals hiders)
 	carryFill: number,       -- fraction of carry capacity before heading out
 	raidChance: number,      -- chance per Hollow visit to try a den raid
@@ -40,6 +40,32 @@ local Npc = {
 	WitnessRange = 40,            -- Civilian bot sees a grab -> "!" + Heat + nearest Ranger bot dispatched
 	WitnessHeat = 4,
 	WitnessCooldown = 20,
+
+	-- Passive toward real players (owner 2026-12-06: "bots only attack if you attack them"). Bots never start a
+	-- fight with, chase, net, bubble or rob a real player; they only hit back at the real player who hit them, for
+	-- RetaliateSeconds after that player's last hit, softly. Bot-vs-bot fights, robs and raids are unchanged.
+	-- Studio dev kinds Fighter / Chaser / Raider (BotService.devSpawn) still target the dev who spawned them.
+	PassiveToPlayers = true,
+	RetaliateSeconds = 15,        -- s after a real player's last hit that the bot hits back (that attacker only)
+	RetaliateRange = 50,          -- studs; farther away the bot lets it go
+	RetaliateAimErrorDeg = 22,    -- Energy Bolt aim cone vs real players (replaces skill.aimErrorDeg)
+	RetaliateAttackGap = 1.4,     -- extra s between attacks vs real players; Paw Swipe + Bolt only (no gadget, no dash)
+	DropGraceSeconds = 8,         -- s a pickup dropped by a real player is left alone before a bot may take it
+	FleeHeat = 4,                 -- a real player with Heat >= this ...
+	FleeRange = 35,               -- ... within this many studs makes a city bot (Bandit / Civilian) walk away
+	FleeDistance = 45,            -- studs the bot walks away per flee leg
+
+	-- Long-distance navigation over TrailNode graphs (The Hollow: ~2000 x 1900 studs, dens 340+ studs apart).
+	-- Parts tagged TrailNode (workspace.Interactables.Trails), attributes NodeId (number) + Links ("3,7,12").
+	TrailTag = "TrailNode",
+	TrailNavMin = 160,            -- flat studs to the goal above which a bot routes along the trail graph (A*)
+	TrailNodeReach = 6,           -- studs: node reached, advance to the next
+	TrailStuckLimit = 2,          -- stuck hops in a row on a trail before falling back to PathfindingService
+	TrailFallbackTime = 4,        -- s of PathfindingService before the trail route is retried
+	HollowWanderChance = 0.6,     -- per Hollow visit (no raid): stroll den <-> hub along trails before leaving
+	HollowWanderLegs = 3,         -- legs per stroll (random den gate or the hub), short idle pause at each
+	HollowHubPos = Vector3.new(24, 0, 0),   -- the trail node nearest this is "the hub"
+	HollowMaxStay = 240,          -- s a bot plans in the Hollow (raid / stroll) before heading for the trolley (was 150)
 
 	-- Role mix (Rangers also respect the 30 % Ranger cap in RoleService)
 	RangerShare = 0.3,

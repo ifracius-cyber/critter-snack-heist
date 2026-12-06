@@ -269,8 +269,10 @@ function CombatService.damage(attacker: Player?, target: Player, amount: number,
 	dmg = math.max(math.floor(dmg + 0.5), 1)
 	local hp = CombatService.health(target) - dmg
 	Status.noteDamaged(target, dmg)
+	Status.noteCombat(target, attacker)   -- "in combat" window (BoundaryService swim-out rule, HUD tag)
 	if attacker then
 		Status.noteDealt(attacker)
+		Status.noteCombat(attacker, target)
 	end
 	notifyHit(attacker, target, power, dmg, at or tRoot.Position)
 	Damaged.fire({ victim = target, attacker = attacker, amount = dmg, power = power })

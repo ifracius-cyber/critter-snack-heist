@@ -10,9 +10,14 @@
 -- perceive by cone + LOS (Hidden bandits unseen unless revealed) -> chase -> bubble/bonk -> net -> search -> patrol),
 -- Civilian (ambient townsfolk: wander, witness grabs -> "!" + Heat + Ranger dispatch, later turn Bandit).
 -- Navigation: PathfindingService with a server-wide compute budget, path cache (cell -> cell), periodic recompute,
--- straight MoveTo fallback, stuck jump. NetworkOwner = server. Models under workspace.RuntimeNpcs (Atomic).
+-- straight MoveTo fallback, stuck jump; long trips (> Npc.TrailNavMin) route A* over the TrailNode graph first
+-- (The Hollow's desert trails). NetworkOwner = server. Models under workspace.RuntimeNpcs (Atomic).
+-- Passive toward real players (owner 2026-12-06, Npc.PassiveToPlayers): bots never start fights with, chase, net,
+-- bubble, rob or raid real players, wait Npc.DropGraceSeconds before taking their drops, walk away from hot (high
+-- Heat) players, and only hit back (softly, Npc.Retaliate*) at the real player who hit them. Bot vs bot unchanged.
 -- Auto-fill tops the server up to Npc.AutoFillTarget actors; Studio-only dev bots via workspace attribute DevBots
--- and DevHook BotService.devSpawn(kind, player) (kinds: Bandit, Ranger, Civilian, Fighter, Chaser, Raider).
+-- and DevHook BotService.devSpawn(kind, player) (kinds: Bandit, Ranger, Civilian, Fighter, Chaser, Raider; the last
+-- three are Studio test hooks that DO target the given player).
 local Players = game:GetService("Players")
 local RunService = game:GetService("RunService")
 local PathfindingService = game:GetService("PathfindingService")
@@ -47,6 +52,8 @@ local TelemetryService = require(script.Parent.TelemetryService)
 type Nav = {
 	goal: Vector3?, wps: { PathWaypoint }?, idx: number, pathAt: number, pending: boolean,
 	lastPos: Vector3, lastMoveT: number,
+	-- trail route (A* over TrailNodes) toward trailGoal; trailOffUntil = PathfindingService fallback after getting stuck
+	trail: { Vector3 }?, trailIdx: number, trailGoal: Vector3?, trailStuck: number, trailOffUntil: number,
 }
 type Bot = {
 	actor: Player, name: string, tier: string, skill: Npc.Skill, wantRole: string, dev: string?, devTarget: Player?,
@@ -59,10 +66,18 @@ type Bot = {
 	hitBy: Player?, hitAt: number, fightBack: boolean, robChecked: { [Player]: number },
 	civUntil: number, enlistAt: number,
 	hollowPlan: string?, upgrades: number, raidPlot: number, raidStep: number, travelAsked: boolean,
+	fleeGoal: Vector3?, wanderGoal: Vector3?, wanderLegs: number,
+	devGoal: Vector3?, devGoalT: number, devArrivedT: number,
 	spawnedAt: number, walk: AnimationTrack?, idle: AnimationTrack?, lastState: string,
 }
 
 local BotService = {}
+
+-- Hook (CONTRACTS §8d #17): may this bot start on a real player? Default false (owner: passive bots). A Ranger
+-- vision module can override it, e.g. to let a bot Ranger net a real player it SAW stealing.
+BotService.canTargetRealPlayer = function(_bot: Player, _player: Player): boolean
+	return false
+end
 
 local bots: { Bot } = {}
 local byActor: { [Player]: Bot } = {}
@@ -74,6 +89,7 @@ local pathCount, pathWindowT = 0, os.clock()
 local nextUserId = -1001
 local usedNames: { [string]: boolean } = {}
 local rewardLog: { [Player]: { number } } = {}
+local grabbedBy: { [string]: { bot: boolean, t: number } } = {}   -- pickup Uid -> last grabber was a bot (drop grace)
 local robinIndex = 1
 local brainMs = 0
 local isStudio = RunService:IsStudio()
@@ -141,6 +157,33 @@ local function chance(p: number): boolean
 	return math.random() < p
 end
 
+------------------------------------------------------------------ passive toward real players (Npc.PassiveToPlayers)
+-- Studio test hooks (devSpawn Fighter / Chaser / Raider) may still go after the dev who spawned them.
+local function devAimed(b: Bot, other: Player): boolean
+	return isStudio and b.devTarget == other and (b.dev == "Fighter" or b.dev == "Chaser" or b.dev == "Raider")
+end
+
+-- May this bot START something (fight, chase, net, bubble, rob, raid) against `other`?
+local function mayEngage(b: Bot, other: Player): boolean
+	return Actor.isBot(other) or not Npc.PassiveToPlayers or devAimed(b, other)
+		or BotService.canTargetRealPlayer(b.actor, other)
+end
+
+-- Is `other` the actor this bot is currently hitting back at? Real players: Npc.RetaliateSeconds after their
+-- last hit; bots: the old 6 s window, and only when the bot chose to fight back.
+local function retaliating(b: Bot, other: Player): boolean
+	if b.hitBy ~= other or not b.fightBack or not other.Parent then
+		return false
+	end
+	local window = if Actor.isBot(other) then 6 else Npc.RetaliateSeconds
+	return now() - b.hitAt < window
+end
+
+-- Soft mode: fighting a real player we did not pick (retaliation) uses gentler aim, gaps and powers.
+local function softVs(b: Bot, foe: Player): boolean
+	return Npc.PassiveToPlayers and not Actor.isBot(foe) and not devAimed(b, foe)
+end
+
 local function face(b: Bot, at: Vector3)
 	local p = b.root.Position
 	local d = flat(at - p)
@@ -149,14 +192,14 @@ local function face(b: Bot, at: Vector3)
 	end
 end
 
--- Unit direction to `at` with the bot's aim error (skill).
-local function aim(b: Bot, at: Vector3): Vector3
+-- Unit direction to `at` with the bot's aim error (skill, or errDeg when given).
+local function aim(b: Bot, at: Vector3, errDeg: number?): Vector3
 	local origin = b.root.Position + Vector3.new(0, 1.5, 0)
 	local dir = (at - origin)
 	if dir.Magnitude < 0.01 then
 		return b.root.CFrame.LookVector
 	end
-	local err = math.rad(b.skill.aimErrorDeg)
+	local err = math.rad(errDeg or b.skill.aimErrorDeg)
 	local cf = CFrame.lookAt(origin, origin + dir) * CFrame.Angles((math.random() * 2 - 1) * err * 0.5, (math.random() * 2 - 1) * err, 0)
 	return cf.LookVector.Unit
 end
@@ -244,7 +287,186 @@ end
 local function stop(b: Bot)
 	b.nav.goal = nil
 	b.nav.wps = nil
+	b.nav.trail = nil
 	b.hum:MoveTo(b.root.Position)
+end
+
+------------------------------------------------------------------ trail graph (long trips, The Hollow)
+-- Parts tagged Npc.TrailTag with NodeId + Links ("3,7,12"). Built lazily, rebuilt when the tagged count changes.
+-- Links are made symmetric. Routes (A*) are cached per startNode>goalNode until the next rebuild.
+type TrailNode = { id: number, pos: Vector3, links: { number } }
+local trailNodes: { [number]: TrailNode } = {}
+local trailList: { TrailNode } = {}
+local trailCount = -1
+local trailRoutes: { [string]: { Vector3 } | false } = {}
+
+local function trailGraph(): { TrailNode }
+	local tagged = Util.tagged(Npc.TrailTag)
+	if #tagged == trailCount then
+		return trailList
+	end
+	trailCount = #tagged
+	trailNodes, trailList, trailRoutes = {}, {}, {}
+	for _, inst in tagged do
+		local id = inst:GetAttribute("NodeId")
+		local pos = pivotPos(inst)
+		if type(id) == "number" and pos and not trailNodes[id] then
+			local node: TrailNode = { id = id, pos = pos, links = {} }
+			trailNodes[id] = node
+			table.insert(trailList, node)
+		end
+	end
+	for _, inst in tagged do
+		local id = inst:GetAttribute("NodeId")
+		local node = if type(id) == "number" then trailNodes[id] else nil
+		local links = inst:GetAttribute("Links")
+		if node and type(links) == "string" then
+			for _, s in string.split(links, ",") do
+				local oid = tonumber(string.match(s, "%-?[%d%.]+"))
+				local other = if oid then trailNodes[oid] else nil
+				if other and other ~= node then
+					if not table.find(node.links, other.id) then
+						table.insert(node.links, other.id)
+					end
+					if not table.find(other.links, node.id) then
+						table.insert(other.links, node.id)
+					end
+				end
+			end
+		end
+	end
+	return trailList
+end
+
+local function nearestTrailNode(from: Vector3): TrailNode?
+	local best: TrailNode? = nil
+	local bestD = math.huge
+	for _, node in trailGraph() do
+		local d = flat(node.pos - from).Magnitude
+		if d < bestD then
+			best, bestD = node, d
+		end
+	end
+	return best
+end
+
+-- A* over the trail graph (~200-400 nodes: a linear open-list scan is plenty). Node positions start -> goal, or nil.
+local function trailRoute(startId: number, goalId: number): { Vector3 }?
+	local key = startId .. ">" .. goalId
+	local cached = trailRoutes[key]
+	if cached ~= nil then
+		return if cached then cached else nil
+	end
+	local goalPos = trailNodes[goalId].pos
+	local open: { number } = { startId }
+	local inOpen: { [number]: boolean } = { [startId] = true }
+	local closed: { [number]: boolean } = {}
+	local came: { [number]: number } = {}
+	local g: { [number]: number } = { [startId] = 0 }
+	local f: { [number]: number } = { [startId] = (trailNodes[startId].pos - goalPos).Magnitude }
+	local route: { Vector3 }? = nil
+	while #open > 0 do
+		local bi, cur = 1, open[1]
+		for i = 2, #open do
+			if f[open[i]] < f[cur] then
+				bi, cur = i, open[i]
+			end
+		end
+		if cur == goalId then
+			local rev: { Vector3 } = {}
+			local id: number? = cur
+			while id do
+				table.insert(rev, trailNodes[id].pos)
+				id = came[id]
+			end
+			local out: { Vector3 } = {}
+			for i = #rev, 1, -1 do
+				table.insert(out, rev[i])
+			end
+			route = out
+			break
+		end
+		open[bi] = open[#open]
+		open[#open] = nil
+		inOpen[cur] = nil
+		closed[cur] = true
+		local node = trailNodes[cur]
+		for _, nid in node.links do
+			local nb = trailNodes[nid]
+			if nb and not closed[nid] then
+				local ng = g[cur] + (nb.pos - node.pos).Magnitude
+				if ng < (g[nid] or math.huge) then
+					came[nid], g[nid] = cur, ng
+					f[nid] = ng + (nb.pos - goalPos).Magnitude
+					if not inOpen[nid] then
+						inOpen[nid] = true
+						table.insert(open, nid)
+					end
+				end
+			end
+		end
+	end
+	trailRoutes[key] = route or false
+	return route
+end
+
+-- Shared stuck check. Returns (moved, stuck): stuck = no progress for Npc.StuckTime (the bot hops).
+local function stuckHop(b: Bot, p: Vector3): (boolean, boolean)
+	local nav = b.nav
+	if (p - nav.lastPos).Magnitude > 1 then
+		nav.lastPos = p
+		nav.lastMoveT = os.clock()
+		return true, false
+	end
+	if os.clock() - nav.lastMoveT > Npc.StuckTime and b.hum.WalkSpeed > 1 then
+		b.hum.Jump = true
+		nav.lastMoveT = os.clock()
+		return false, true
+	end
+	return false, false
+end
+
+-- Next trail node to walk to for a long trip to `goal`, or nil (no graph / no useful route / route done / fallback).
+local function trailTarget(b: Bot, goal: Vector3, dist: number): Vector3?
+	local nav = b.nav
+	if nav.trail and (not nav.trailGoal or ((nav.trailGoal :: Vector3) - goal).Magnitude > 6) then
+		nav.trail = nil   -- new goal: plan again
+	end
+	if not nav.trail then
+		if dist <= Npc.TrailNavMin or os.clock() < nav.trailOffUntil then
+			return nil
+		end
+		local p = b.root.Position
+		local s, e = nearestTrailNode(p), nearestTrailNode(goal)
+		local route = if s and e and s ~= e and flat(e.pos - goal).Magnitude < dist * 0.5 then trailRoute(s.id, e.id) else nil
+		if not route then
+			nav.trailOffUntil = os.clock() + Npc.TrailFallbackTime   -- don't re-plan every tick
+			return nil
+		end
+		nav.trail, nav.trailIdx, nav.trailGoal, nav.trailStuck = route, 1, goal, 0
+		nav.goal, nav.wps = goal, nil
+	end
+	local route = nav.trail :: { Vector3 }
+	local p = b.root.Position
+	-- Advance on reach, or when the next node is already closer (joined mid-trail / overshoot near the node;
+	-- not from far away, so hairpins around cliffs are not cut).
+	while nav.trailIdx <= #route do
+		local dCur = flat(route[nav.trailIdx] - p).Magnitude
+		local skip = dCur < Npc.TrailNodeReach
+			or (nav.trailIdx < #route and (nav.trailIdx == 1 or dCur < Npc.TrailNodeReach * 3)
+				and flat(route[nav.trailIdx + 1] - p).Magnitude < dCur)
+		if not skip then
+			break
+		end
+		nav.trailIdx += 1
+	end
+	if nav.trailIdx > #route then
+		nav.trail = nil   -- end of the trail: PathfindingService does the last stretch (fresh path, from here)
+		nav.trailOffUntil = os.clock() + Npc.TrailFallbackTime
+		nav.wps, nav.pathAt = nil, 0
+		return nil
+	end
+	return route[nav.trailIdx]
 end
 
 -- Walk toward goal (call every tick). Returns the remaining flat distance.
@@ -259,6 +481,24 @@ local function navTo(b: Bot, goal: Vector3): number
 	-- Close and in plain view: walk straight (no path detours around a block during a chase).
 	if dist < 20 and math.abs(goal.Y - p.Y) < 6 and losClear(p + Vector3.new(0, 1, 0), goal + Vector3.new(0, 1, 0)) then
 		b.hum:MoveTo(goal)
+		return dist
+	end
+	-- Long trip: follow the trail graph node by node (stuck: hop; repeated: PathfindingService for a while).
+	local node = trailTarget(b, goal, dist)
+	if node then
+		b.hum:MoveTo(node)
+		local moved, stuck = stuckHop(b, p)
+		if moved then
+			nav.trailStuck = 0
+		elseif stuck then
+			nav.trailStuck += 1
+			if nav.trailStuck >= Npc.TrailStuckLimit then
+				nav.trail = nil   -- blocked between nodes: PathfindingService for a while, then re-route from here
+				nav.trailOffUntil = os.clock() + Npc.TrailFallbackTime
+				nav.wps = nil
+				requestPath(b, goal)
+			end
+		end
 		return dist
 	end
 	if not nav.goal or (nav.goal - goal).Magnitude > 6 then
@@ -288,12 +528,8 @@ local function navTo(b: Bot, goal: Vector3): number
 	end
 	b.hum:MoveTo(target)
 	-- Stuck: hop and recompute.
-	if (p - nav.lastPos).Magnitude > 1 then
-		nav.lastPos = p
-		nav.lastMoveT = os.clock()
-	elseif os.clock() - nav.lastMoveT > Npc.StuckTime and b.hum.WalkSpeed > 1 then
-		b.hum.Jump = true
-		nav.lastMoveT = os.clock()
+	local _, stuck = stuckHop(b, p)
+	if stuck then
 		nav.wps = nil
 		pathCache[cellKey(p) .. ">" .. cellKey(goal)] = nil
 		requestPath(b, goal)
@@ -528,7 +764,7 @@ local function spawnBot(role: string?, dev: string?, devTarget: Player?): Bot?
 	end
 	local hum = model:FindFirstChildOfClass("Humanoid") :: Humanoid
 	local root = model:FindFirstChild("HumanoidRootPart") :: BasePart
-	local spawnAt = randomTaggedPos("RespawnPoint") or Vector3.new(112, 0, -180)
+	local spawnAt = randomTaggedPos("RespawnPoint") or randomTaggedPos("TunnelArrival") or Vector3.new(112, 0, -180)
 	model:PivotTo(CFrame.new(spawnAt + Vector3.new(math.random(-4, 4), 4, math.random(-4, 4))))
 	model.Parent = runtimeFolder()
 	pcall(function()
@@ -565,7 +801,8 @@ local function spawnBot(role: string?, dev: string?, devTarget: Player?): Bot?
 		actor = actor, name = name, tier = tier, skill = Npc.Skills[tier], wantRole = role or chooseRole(),
 		dev = dev, devTarget = devTarget,
 		model = model, hum = hum, root = root, path = path,
-		nav = { goal = nil, wps = nil, idx = 1, pathAt = 0, pending = false, lastPos = root.Position, lastMoveT = os.clock() },
+		nav = { goal = nil, wps = nil, idx = 1, pathAt = 0, pending = false, lastPos = root.Position, lastMoveT = os.clock(),
+			trail = nil, trailIdx = 1, trailGoal = nil, trailStuck = 0, trailOffUntil = 0 },
 		mode = "Start", modeT = now(), waitUntil = 0,
 		zoneId = nil, pickup = nil, grabPhase = 0, grabAt = 0,
 		target = nil, seenSince = 0, lastSeenPos = nil, lastSeenT = 0, searchUntil = 0, whistled = false, chaseCarrying = false,
@@ -574,6 +811,8 @@ local function spawnBot(role: string?, dev: string?, devTarget: Player?): Bot?
 		hitBy = nil, hitAt = 0, fightBack = false, robChecked = {},
 		civUntil = 0, enlistAt = 0,
 		hollowPlan = nil, upgrades = 0, raidPlot = 0, raidStep = 0, travelAsked = false,
+		fleeGoal = nil, wanderGoal = nil, wanderLegs = 0,
+		devGoal = nil, devGoalT = 0, devArrivedT = 0,
 		spawnedAt = now(), walk = nil, idle = nil, lastState = "",
 	}
 	if b.wantRole == "Civilian" then
@@ -692,7 +931,11 @@ local function fight(b: Bot, foe: Player): boolean
 	if t < b.attackReadyAt then
 		return true
 	end
-	local gadget = equippedGadget(b)
+	-- Hitting back at a real player: Paw Swipe + wide-aim Energy Bolt only, slower (Npc.Retaliate*).
+	local soft = softVs(b, foe)
+	local gap = if soft then Npc.RetaliateAttackGap else b.skill.attackGap
+	local errDeg: number? = if soft then Npc.RetaliateAimErrorDeg else nil
+	local gadget = if soft then nil else equippedGadget(b)
 	if d <= Constants.GRAB_RANGE + 1.5 then
 		face(b, fr.Position)
 		if gadget and gadget.shape == "Melee" and t >= b.gadgetReadyAt then
@@ -701,8 +944,8 @@ local function fight(b: Bot, foe: Player): boolean
 		else
 			act(b, "RequestAttack", { power = "PawSwipe", direction = b.root.CFrame.LookVector, target = foe })
 		end
-		b.attackReadyAt = t + 0.6 + b.skill.attackGap
-	elseif d <= 14 and t >= b.dashReadyAt and chance(b.skill.decision) then
+		b.attackReadyAt = t + 0.6 + gap
+	elseif not soft and d <= 14 and t >= b.dashReadyAt and chance(b.skill.decision) then
 		face(b, fr.Position)
 		act(b, "RequestAttack", { power = "ChargeDash", direction = b.root.CFrame.LookVector })
 		b.dashReadyAt = t + 8.2
@@ -714,14 +957,15 @@ local function fight(b: Bot, foe: Player): boolean
 		b.attackReadyAt = t + 0.4 + b.skill.attackGap
 	elseif d <= 45 and t >= b.boltReadyAt then
 		if b.boltChargeAt == 0 then
-			act(b, "RequestAttack", { power = "EnergyBolt", direction = aim(b, fr.Position), phase = "Tap" })
+			act(b, "RequestAttack", { power = "EnergyBolt", direction = aim(b, fr.Position, errDeg), phase = "Tap" })
 			b.boltChargeAt = t
 		elseif t - b.boltChargeAt >= 0.45 then
 			face(b, fr.Position)
-			act(b, "RequestAttack", { power = "EnergyBolt", direction = aim(b, fr.Position + fr.AssemblyLinearVelocity * 0.3), phase = "Release" })
+			local lead = if soft then Vector3.zero else fr.AssemblyLinearVelocity * 0.3   -- soft: no leading the shot
+			act(b, "RequestAttack", { power = "EnergyBolt", direction = aim(b, fr.Position + lead, errDeg), phase = "Release" })
 			b.boltChargeAt = 0
 			b.boltReadyAt = t + 3.05
-			b.attackReadyAt = t + 0.3 + b.skill.attackGap
+			b.attackReadyAt = t + 0.3 + gap
 		end
 	end
 	return true
@@ -792,7 +1036,15 @@ local function choosePickup(b: Bot): Instance?
 		if not pos or not Util.isCity(pos) or Util.inNoCombat(pos) then
 			continue
 		end
-		if not Util.boolAttr(m, "IsDropped", false) then
+		if Util.boolAttr(m, "IsDropped", false) then
+			-- Real players' drops (or unknown droppers) are left alone for Npc.DropGraceSeconds.
+			-- Drop time = DespawnAt - DROPPED_LIFETIME (PickupService); dropper = the pickup's last grabber.
+			local who = grabbedBy[Util.strAttr(m, "Uid", "")]
+			local droppedAt = Util.numAttr(m, "DespawnAt", 0) - Constants.DROPPED_LIFETIME
+			if Npc.PassiveToPlayers and not (who and who.bot) and now() - droppedAt < Npc.DropGraceSeconds then
+				continue
+			end
+		else
 			local zid = ZoneService.zoneAt(pos)
 			local def = zid and Zones[zid]
 			if not zid or not def or ZoneService.getState(zid) ~= "Open" or denLevel < def.unlockDenLevel then
@@ -807,7 +1059,8 @@ local function choosePickup(b: Bot): Instance?
 	return best
 end
 
--- Someone worth fighting right now (retaliation, rob a carrier, dev Fighter target, Ranger in our face).
+-- Someone worth fighting right now: retaliation (the real player who hit us, or a bot), dev Fighter target, or
+-- (bots only) rob a bot carrier / a bot Ranger in our face. Never starts a fight with a real player.
 local function chooseFoe(b: Bot): Player?
 	local t = now()
 	if b.dev == "Fighter" and b.devTarget and b.devTarget.Parent then
@@ -816,12 +1069,13 @@ local function chooseFoe(b: Bot): Player?
 			return b.devTarget
 		end
 	end
-	if b.hitBy and t - b.hitAt < 6 and b.fightBack and b.hitBy.Parent and dist(b, b.hitBy) < 50 then
-		return b.hitBy
+	local hitBy = b.hitBy
+	if hitBy and retaliating(b, hitBy) and dist(b, hitBy) < Npc.RetaliateRange then
+		return hitBy
 	end
 	local hp = CombatService.health(b.actor)
 	for _, other in Actor.all() do
-		if other == b.actor or dist(b, other) > 28 then
+		if other == b.actor or not mayEngage(b, other) or dist(b, other) > 28 then
 			continue
 		end
 		local team = Util.team(other)
@@ -846,6 +1100,19 @@ local function nearestRanger(b: Bot, range: number): Player?
 	for _, other in Actor.all() do
 		if other ~= b.actor and Util.team(other) == "Ranger" and dist(b, other) <= range and visible(b, other, false) then
 			return other
+		end
+	end
+	return nil
+end
+
+-- A hot (Heat >= Npc.FleeHeat) real player within Npc.FleeRange: the bot steps out of their way.
+local function hotPlayerNear(b: Bot): Player?
+	if not Npc.PassiveToPlayers then
+		return nil
+	end
+	for _, plr in Players:GetPlayers() do
+		if dist(b, plr) <= Npc.FleeRange and HeatService.level(plr) >= Npc.FleeHeat and not devAimed(b, plr) then
+			return plr
 		end
 	end
 	return nil
@@ -881,6 +1148,31 @@ local function goSellAndBank(b: Bot)
 	end
 end
 
+-- Steps away from a hot real player (hotPlayerNear). Carrying: goes to sell / bank instead. True while fleeing.
+local function fleeHot(b: Bot): boolean
+	local hot = hotPlayerNear(b)
+	local hr = hot and Util.getRoot(hot)
+	if not hr then
+		b.fleeGoal = nil
+		return false
+	end
+	if carrying(b) then
+		b.mode = "Fled"
+		goSellAndBank(b)
+		return true
+	end
+	local pos = b.root.Position
+	local fg = b.fleeGoal
+	if not fg or flat(fg - pos).Magnitude < 5 or flat(fg - hr.Position).Magnitude < Npc.FleeRange then
+		local away = flat(pos - hr.Position)
+		away = if away.Magnitude > 0.1 then away.Unit else Vector3.new(1, 0, 0)
+		fg = pos + away * Npc.FleeDistance
+		b.fleeGoal = fg
+	end
+	navTo(b, fg :: Vector3)
+	return true
+end
+
 local function banditCity(b: Bot)
 	local t = now()
 	local team = Util.team(b.actor)
@@ -894,8 +1186,13 @@ local function banditCity(b: Bot)
 		end
 	end
 
-	-- 2. A Ranger is on us while carrying: hide (smart) or run for a tunnel.
+	-- 1b. A hot real player close by: walk away (carrying: head off to sell / bank instead).
 	local isCarrying = carrying(b)
+	if fleeHot(b) then
+		return
+	end
+
+	-- 2. A Ranger is on us while carrying: hide (smart) or run for a tunnel.
 	if team == "Bandit" and isCarrying then
 		local ranger = nearestRanger(b, 30)
 		if ranger then
@@ -1020,10 +1317,11 @@ local function pickRaidPlot(b: Bot): number
 	for _, plot in Util.tagged("DenPlot") do
 		local idx = Util.numAttr(plot, "PlotIndex", 0)
 		local owner = DenService.ownerOf(idx)
-		if idx == 0 or not owner or owner == b.actor or RaidService.raidError(b.actor, idx) ~= nil then
+		-- Bots raid only other bots' dens; a real player's den only for the Studio dev Raider aimed at that player.
+		if idx == 0 or not owner or owner == b.actor or not mayEngage(b, owner) or RaidService.raidError(b.actor, idx) ~= nil then
 			continue
 		end
-		local score = math.random() + (if Actor.isBot(owner) then 0 else 1) + (if owner == b.devTarget then 10 else 0)
+		local score = math.random() + (if owner == b.devTarget then 10 else 0)
 		if score > bestScore then
 			best, bestScore = idx, score
 		end
@@ -1046,12 +1344,12 @@ local function raidTargetOf(idx: number): (Instance?, string)
 	return nil, ""
 end
 
-local function leaveHollow(b: Bot)
+local function leaveHollow(b: Bot): boolean   -- false: no Critter TrolleyPad on this map
 	local pad, padPos = nearestTaggedPos("TrolleyPad", b.root.Position, function(inst: Instance): boolean
 		return Util.strAttr(inst, "Mode", "Critter") == "Critter"
 	end)
 	if not pad or not padPos then
-		return
+		return false
 	end
 	if navTo(b, padPos) <= Constants.TROLLEY_PAD_RANGE - 3 then
 		b.hum:MoveTo(b.root.Position)
@@ -1063,6 +1361,60 @@ local function leaveHollow(b: Bot)
 			b.travelAsked = false   -- boarding failed: ask again
 		end
 	end
+	return true
+end
+
+-- Next stroll stop in the Hollow: a den gate (trail dead end) or, sometimes, the hub node. No trails: a den plot.
+local function wanderGoal(b: Bot): Vector3?
+	local nodes = trailGraph()
+	if #nodes == 0 then
+		local plots = Util.tagged("DenPlot")
+		return if #plots > 0 then pivotPos(plots[math.random(1, #plots)]) else nil
+	end
+	if chance(0.3) then
+		local hub = nearestTrailNode(Npc.HollowHubPos)
+		if hub and flat(hub.pos - b.root.Position).Magnitude > 40 then
+			return hub.pos
+		end
+	end
+	local ends: { TrailNode } = {}
+	for _, n in nodes do
+		if #n.links == 1 then
+			table.insert(ends, n)
+		end
+	end
+	local pool = if #ends > 0 then ends else nodes
+	for _ = 1, 4 do
+		local pick = pool[math.random(1, #pool)].pos
+		if flat(pick - b.root.Position).Magnitude > 40 then
+			return pick
+		end
+	end
+	return nil
+end
+
+-- Stroll den <-> hub along the trails (long trips use the trail graph via navTo), idle pause at each stop.
+local function hollowWander(b: Bot)
+	local t = now()
+	if t < b.waitUntil then
+		b.hum:MoveTo(b.root.Position)   -- idle anim plays while standing
+		return
+	end
+	if b.wanderLegs <= 0 then
+		b.hollowPlan = "Leave"
+		return
+	end
+	local g = b.wanderGoal or wanderGoal(b)
+	if not g then
+		b.wanderLegs = 0
+		return
+	end
+	b.wanderGoal = g
+	if navTo(b, g) < 6 then
+		b.wanderGoal = nil
+		b.wanderLegs -= 1
+		b.waitUntil = t + 2 + math.random() * 4
+	end
 end
 
 local function hollowBrain(b: Bot)
@@ -1070,13 +1422,24 @@ local function hollowBrain(b: Bot)
 	if not b.hollowPlan then
 		tryUpgrade(b)
 		local raid = b.dev == "Raider" or chance(b.skill.raidChance)
-		b.hollowPlan = if raid then "Raid" else "Leave"
+		local wander = not raid and #trailGraph() > 0 and chance(Npc.HollowWanderChance)
+		b.hollowPlan = if raid then "Raid" elseif wander then "Wander" else "Leave"
 		b.raidPlot, b.raidStep = 0, 0
+		b.wanderGoal, b.wanderLegs = nil, Npc.HollowWanderLegs
 		b.travelAsked = false
 		b.modeT = t
 	end
-	if t - b.modeT > 150 then
+	if t - b.modeT > Npc.HollowMaxStay then
 		b.hollowPlan = "Leave"   -- never get stuck in the Hollow
+	end
+	-- Hit back at whoever just hit us (Burrow Ring rules decide if it lands); never starts a fight here.
+	local hitBy = b.hitBy
+	if hitBy and retaliating(b, hitBy) and dist(b, hitBy) < Npc.RetaliateRange and fight(b, hitBy) then
+		return
+	end
+	if b.hollowPlan == "Wander" then
+		hollowWander(b)
+		return
 	end
 	if b.hollowPlan == "Raid" then
 		if b.raidPlot == 0 then
@@ -1153,7 +1516,10 @@ local function hollowBrain(b: Bot)
 		return
 	end
 	tryUpgrade(b)
-	leaveHollow(b)
+	if not leaveHollow(b) and #trailGraph() > 0 then
+		-- No trolley here (e.g. the Hollow place in Studio): keep strolling the trails instead of standing still.
+		b.hollowPlan, b.wanderGoal, b.wanderLegs, b.modeT = "Wander", nil, Npc.HollowWanderLegs, t
+	end
 end
 
 ------------------------------------------------------------------ Ranger brain
@@ -1195,11 +1561,19 @@ local function rangerBrain(b: Bot)
 		return
 	end
 
+	-- Hit by a real player: bonk back (soft) for a while; never Bubble / Net / chase them for it.
+	local hitBy = b.hitBy
+	if hitBy and not Actor.isBot(hitBy) and retaliating(b, hitBy) and dist(b, hitBy) < Npc.RetaliateRange
+		and fight(b, hitBy) then
+		return
+	end
+
 	-- Perception: best visible Bandit (cone + LOS); high-Heat Bandits are known through the radar.
+	-- Only bot Bandits (and the Studio Chaser's dev target): real players are never chased unprovoked.
 	local best: Player? = nil
 	local bestScore = -1
 	for _, other in Actor.all() do
-		if other == b.actor or Util.team(other) ~= "Bandit" then
+		if other == b.actor or Util.team(other) ~= "Bandit" or not mayEngage(b, other) then
 			continue
 		end
 		local r = Util.getRoot(other)
@@ -1230,7 +1604,8 @@ local function rangerBrain(b: Bot)
 		end
 	end
 	local target = b.target
-	if target and (not target.Parent or Util.team(target) ~= "Bandit" or stateOf(target) == "InPen" or stateOf(target) == "KO") then
+	if target and (not target.Parent or Util.team(target) ~= "Bandit" or not mayEngage(b, target)
+		or stateOf(target) == "InPen" or stateOf(target) == "KO") then
 		b.target = nil
 		b.chaseCarrying = false
 		target = nil
@@ -1339,6 +1714,9 @@ local function civilianBrain(b: Bot)
 		b.wantRole = "Bandit"
 		return
 	end
+	if fleeHot(b) then
+		return
+	end
 	local goal = b.nav.goal
 	if not goal or flat((goal :: Vector3) - pos).Magnitude < 5 then
 		goal = if chance(0.5) then randomTaggedPos("CartSpot") else randomTaggedPos("PatrolBeacon")
@@ -1367,6 +1745,15 @@ local function think(b: Bot)
 		b.zoneId = nil
 	end
 	local pos = b.root.Position
+	local devGoal = b.devGoal
+	if devGoal then
+		-- Studio travel-time test (BotService.devTravel): walk there (trails for long trips), log the arrival.
+		if b.devArrivedT == 0 and navTo(b, devGoal) < 6 then
+			b.devArrivedT = now()
+			stop(b)
+		end
+		return
+	end
 	if Util.isHollow(pos) then
 		if Util.team(b.actor) == "Ranger" then
 			return
@@ -1424,7 +1811,7 @@ local function devWanted(): number
 end
 
 local function autoFillWanted(): number
-	if not Npc.AutoFill then
+	if not Npc.AutoFill or PlaceRole.kind ~= "City" then
 		return 0
 	end
 	if isStudio and workspace:GetAttribute(Npc.AutoFillAttribute) == false then
@@ -1475,6 +1862,13 @@ local function adjust()
 			end
 		end
 	end
+	-- Drop-grace bookkeeping: forget grabs older than 10 min (unknown grabber = treated as a real player's drop).
+	local t = now()
+	for uid, g in grabbedBy do
+		if t - g.t > 600 then
+			grabbedBy[uid] = nil
+		end
+	end
 	local state = Util.serverState()
 	state:SetAttribute("BotCount", #bots)
 	state:SetAttribute("BotBrainMs", math.floor(brainMs * 100) / 100)
@@ -1499,7 +1893,7 @@ function BotService.devSpawn(kind: string, player: Player?): string
 	if not b then
 		return "spawn failed (cap " .. Npc.MaxBots .. ")"
 	end
-	if kind == "Raider" and PlaceRole.allInOne then
+	if kind == "Raider" and (PlaceRole.allInOne or PlaceRole.kind == "Hollow") then
 		task.delay(0.5, function()
 			local cf = CombatService.denDoorCFrame(b.actor)
 			if cf then
@@ -1526,9 +1920,49 @@ function BotService.list(): { any }
 			pos = b.root.Position, want = b.wantRole, plan = b.hollowPlan or "", target = if b.target then b.target.Name else "",
 			goal = b.nav.goal, pickup = if b.pickup then b.pickup.Name else "", dev = b.dev or "",
 			raid = b.raidPlot .. ":" .. b.raidStep,
+			trail = if b.nav.trail then b.nav.trailIdx .. "/" .. #(b.nav.trail :: { Vector3 }) else "",
+			travel = if b.devGoal and b.devArrivedT > 0 then b.devArrivedT - b.devGoalT else -1,
 		})
 	end
 	return out
+end
+
+-- Studio travel-time test: the named bot drops its brain and walks to `pos` (trail graph for long trips, then
+-- PathfindingService). Pass nil to hand the bot back to its brain. Read the result with devTravelTime(name).
+function BotService.devTravel(name: string, pos: Vector3?): boolean
+	local b = if isStudio then BotService.get(name) else nil
+	if not b then
+		return false
+	end
+	stop(b)
+	b.devGoal, b.devGoalT, b.devArrivedT = pos, now(), 0
+	return true
+end
+
+-- { started, arrived (0 = still walking), seconds (-1 = not arrived), trail = "node/total" } or nil.
+function BotService.devTravelTime(name: string): { [string]: any }?
+	local b = if isStudio then BotService.get(name) else nil
+	if not b or not b.devGoal then
+		return nil
+	end
+	return {
+		started = b.devGoalT, arrived = b.devArrivedT,
+		seconds = if b.devArrivedT > 0 then b.devArrivedT - b.devGoalT else -1,
+		trail = if b.nav.trail then b.nav.trailIdx .. "/" .. #(b.nav.trail :: { Vector3 }) else "",
+		left = flat((b.devGoal :: Vector3) - b.root.Position).Magnitude,
+	}
+end
+
+-- Trail graph stats for tests: node count, link count, dead ends (den gates).
+function BotService.trailInfo(): { [string]: number }
+	local nodes, links, ends = trailGraph(), 0, 0
+	for _, n in nodes do
+		links += #n.links
+		if #n.links == 1 then
+			ends += 1
+		end
+	end
+	return { nodes = #nodes, links = links // 2, ends = ends }
 end
 
 function BotService.get(name: string): any
@@ -1608,7 +2042,9 @@ function BotService.init()
 		if b and ev.attacker then
 			b.hitBy = ev.attacker
 			b.hitAt = now()
-			b.fightBack = chance(math.min(b.skill.aggression + 0.35, 1))
+			-- A real player who hits a bot always gets hit back (that player only, Npc.RetaliateSeconds, soft);
+			-- bot attackers keep the skill-based chance.
+			b.fightBack = if Actor.isBot(ev.attacker) then chance(math.min(b.skill.aggression + 0.35, 1)) else true
 		end
 	end)
 	CombatService.KO.connect(function(ev: CombatService.KOEvent)
@@ -1624,6 +2060,9 @@ function BotService.init()
 	-- Townsfolk witnesses: a Civilian bot that sees a grab shows "!" and "calls the Rangers".
 	PickupService.Grabbed.connect(function(ev: PickupService.PickupEvent)
 		local grabber = ev.player
+		if grabber then
+			grabbedBy[ev.item.uid] = { bot = Actor.isBot(grabber), t = now() }   -- who would drop it (drop grace)
+		end
 		if not grabber or not Util.isCity(ev.position) then
 			return
 		end
@@ -1647,11 +2086,14 @@ function BotService.init()
 						end
 					end
 				end
-				if bestR then
+				if bestR and mayEngage(bestR, grabber) then
 					bestR.target = grabber
 					bestR.lastSeenPos = ev.position
 					bestR.lastSeenT = t
 					bestR.whistled = false
+				elseif bestR then
+					bestR.nav.goal = ev.position   -- real grabber: the Ranger bot only walks over to look (patrol goal)
+					bestR.nav.wps = nil
 				end
 				TelemetryService.log("BotWitness", { bot = b.actor.UserId, grabber = grabber.UserId })
 				break
@@ -1676,7 +2118,8 @@ function BotService.init()
 end
 
 function BotService.start()
-	if not Npc.Enabled or PlaceRole.kind ~= "City" then
+	-- City always; the Hollow place only in Studio, for DevBots / devSpawn raid tests (no auto-fill there).
+	if not Npc.Enabled or not (PlaceRole.kind == "City" or (isStudio and PlaceRole.kind == "Hollow")) then
 		return
 	end
 	runtimeFolder()

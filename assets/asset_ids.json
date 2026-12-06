@@ -121,6 +121,7 @@
     "rarity_frame_legendary": 108799630399308
   },
   "ui_glyphs": {
+    "glyph_combat": 106759744671678,
     "glyph_settings": 124410211891450,
     "glyph_close": 139158936985570,
     "glyph_menu": 132821264997689,
@@ -265,5 +266,23 @@
     "hollow_scrub_Normal_image": 132110427049165,
     "hollow_scrub_Roughness_decal": 101170995066150,
     "hollow_scrub_Roughness_image": 82669539626744
+  },
+  "hollow_dressing_note": "Hollow dressing kit 2026-12-06 (build_hollow_dressing.py; 52 LOD0 FBXs merged headless into out/hollow_dressing/hollow_dressing_kit.fbx = one Model, 104 MeshParts). HollowScrub v2 atlas uploaded from the newer OneDrive copies den/textures/hollow_scrub_*-MustafasPC.png (den kit shrubs switched to v2 too). *_image = Image id for SurfaceAppearance. All Approved. Placement: tools/studio/PlaceHollowDressing.luau.",
+  "hollow_dressing": {
+    "hollow_dressing_kit": 81127111947233,
+    "hollow_props_Color_decal": 118251449920269,
+    "hollow_props_Color_image": 90147076982431,
+    "hollow_props_Normal_decal": 93943161104908,
+    "hollow_props_Normal_image": 137315691650893,
+    "hollow_props_Roughness_decal": 128912420277642,
+    "hollow_props_Roughness_image": 122389202944561,
+    "hollow_props_Metalness_decal": 84164374076671,
+    "hollow_props_Metalness_image": 98993989987171,
+    "hollow_scrub_v2_Color_decal": 85558697489082,
+    "hollow_scrub_v2_Color_image": 84811946265002,
+    "hollow_scrub_v2_Normal_decal": 91691149540087,
+    "hollow_scrub_v2_Normal_image": 83286325197268,
+    "hollow_scrub_v2_Roughness_decal": 136856948130657,
+    "hollow_scrub_v2_Roughness_image": 87046320984172
   }
 }

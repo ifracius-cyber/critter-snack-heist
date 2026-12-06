@@ -911,6 +911,12 @@ def glyph_layers(name, X, Y):
         box = U(sd_rrect(X, Y, 26, 60, 102, 106, 5), sd_rrect(X, Y, 20, 44, 108, 62, 5))
         ribbon = U(sd_rrect(X, Y, 57, 44, 71, 106, 0), sd_circle(X, Y, 50, 34, 11), sd_circle(X, Y, 78, 34, 11))
         return [(U(box, ribbon), "cream", False), (ribbon, "gold", True)]
+    if name == "glyph_combat":
+        # "In combat" HUD tag: two crossed cartoon swords, cream blades (rounded tips), gold guards + pommels
+        blades = U(cap(28, 28, 84, 84, 7), cap(100, 28, 44, 84, 7))
+        hilts = U(cap(74, 96, 96, 74, 6), cap(84, 84, 102, 102, 5), sd_circle(X, Y, 105, 105, 8),
+                  cap(54, 96, 32, 74, 6), cap(44, 84, 26, 102, 5), sd_circle(X, Y, 23, 105, 8))
+        return [(blades, "cream", False), (hilts, "gold", True)]
     if name == "glyph_tab_codes":
         ring = np.maximum(sd_circle(X, Y, 42, 48, 26), -sd_circle(X, Y, 42, 48, 11))
         shaft = cap(58, 64, 104, 106, 8)
@@ -922,7 +928,7 @@ def glyph_layers(name, X, Y):
 GLYPHS = ["glyph_settings", "glyph_close", "glyph_menu", "glyph_info", "glyph_sound_on", "glyph_sound_off",
           "glyph_back", "glyph_check", "glyph_plus", "glyph_minus", "glyph_home", "glyph_shop", "glyph_den",
           "glyph_star", "glyph_tab_passes", "glyph_tab_gumdrops", "glyph_tab_boosts", "glyph_tab_bundles",
-          "glyph_tab_codes"]
+          "glyph_tab_codes", "glyph_combat"]
 
 
 def render_glyph(name, size):
@@ -1004,4 +1010,13 @@ def main():
     print("UI_SPRITES_DONE", len(order))
 
 
-main()
+# --glyph a,b : render only those glyphs (128 + 64) into <out>/glyphs, no sprites / contact sheets
+if "--glyph" in sys.argv:
+    _names = sys.argv[sys.argv.index("--glyph") + 1].split(",")
+    for _size in (128, 64):
+        os.makedirs(os.path.join(out_root, "glyphs", str(_size)), exist_ok=True)
+        for _n in _names:
+            write_png(os.path.join(out_root, "glyphs", str(_size), _n + ".png"), render_glyph(_n, _size))
+    print("UI_GLYPHS_ONLY_DONE", _names)
+else:
+    main()

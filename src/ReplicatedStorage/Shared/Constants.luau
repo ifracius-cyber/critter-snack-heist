@@ -35,6 +35,9 @@ local Constants = {
 	ATTACK_RATE_MAX = 6, MELEE_CONE_DEG = 120, NET_HP_THRESHOLD = 40, KO_BOUNTY_FRACTION = 0.6, BOUNTY_CAP = 2000,
 	KO_FARM_WINDOW = 180, KO_FARM_MAX = 2, BOLT_HOLD = 0.4, DASH_WINDUP = 0.25, DASH_HIT_RADIUS = 3.5,
 	HOT_DAMAGE_WINDOW = 20,
+	-- island boundary (SPEC §2.10, BoundaryService): "in combat" = dealt/took damage or chased/targeted by a Ranger
+	-- (outline, water level and swim limits live in Shared/Config/Island.luau)
+	IN_COMBAT_WINDOW = 10, CHASE_RANGE = 30, CHASE_CLOSING_SPEED = 6,
 
 	-- heist depth (SPEC §3.6)
 	NIGHTLIGHT_TRIP = 0.4, NIBBLE_PERIOD = 1.6, NIBBLE_WINDOW = 60, NIBBLE_WINDOW_EASY = 90,

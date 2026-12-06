@@ -17,6 +17,9 @@
 --     UIListLayout (Horizontal, centered, Padding 0.03)
 --     HealthBar (Frame {0.62,0},{1,0}) -> Bar (bg) -> LagClip (gold fill), Clip (green fill), Label "85 / 100"
 --     HeatMeter (Frame {0.34,0},{1,0}, Bandits only) -> Punch (UIScale), Bar (gold fill = Heat/5), Label "Heat 3"
+--   CombatTag (Frame, AnchorPoint (0.5,0), Position {0.5,0},{0.215,0}, Size {0.3,0},{0.046,0} RelativeYY, hidden)
+--     Bg (currency_pill_bg, Slice)  Glyph (flat "combat" crossed swords, left end)  Label "In combat 7" (fixed size)
+--     shown while server time < player attribute InCombatUntil (BoundaryService swim-out rule, SPEC §2.10)
 --   Zones (ImageLabel panel_wood, Slice, Position {0.012,0},{0.02,0}, width 0.33-0.62 H (fits left of TopBar), height per row)
 --     UIPadding (40 px x SliceScale)  UIListLayout (Vertical)
 --     Zone_<zoneId> (TextLabel, RichText: dark-brown name + green/red/brown state + clock)
@@ -348,6 +351,54 @@ local function buildVitals(parent: Instance)
 	heatLabel = barLabel(heatBar.frame, "Heat 0")
 end
 
+------------------------------------------------------------------ in-combat tag
+local combatTag: Frame
+local combatLabel: TextLabel
+
+local function buildCombatTag(parent: Instance)
+	combatTag = create("Frame", {
+		Name = "CombatTag",
+		AnchorPoint = Vector2.new(0.5, 0),
+		Position = UDim2.fromScale(0.5, 0.215),
+		Size = UDim2.fromScale(0.3, 0.046),
+		SizeConstraint = Enum.SizeConstraint.RelativeYY,
+		BackgroundTransparency = 1,
+		Visible = false,
+		Parent = parent,
+	})
+	UiTheme.image("currency_pill_bg", { Name = "Bg", Size = UDim2.fromScale(1, 1), Parent = combatTag })
+	UiTheme.glyphImage("combat", {
+		AnchorPoint = Vector2.new(0, 0.5),
+		Position = UDim2.fromScale(0.02, 0.45),
+		Size = UDim2.fromScale(1.35, 1.35),
+		SizeConstraint = Enum.SizeConstraint.RelativeYY,
+		ZIndex = 6,
+		Parent = combatTag,
+	})
+	combatLabel = UiTheme.text({
+		Name = "Label",
+		AnchorPoint = Vector2.new(1, 0.5),
+		Position = UDim2.fromScale(0.94, 0.5),
+		Size = UDim2.fromScale(0.68, 1),
+		Text = "In combat",
+		TextWrapped = false,
+		TextXAlignment = Enum.TextXAlignment.Center,
+		ZIndex = 5,
+		Parent = combatTag,
+	}, { size = 13, font = UiTheme.HeaderFont, color = C.Cream, stroke = 1 })
+end
+
+local function refreshCombat()
+	local untilAt = tonumber(player:GetAttribute("InCombatUntil")) or 0
+	local left = untilAt - workspace:GetServerTimeNow()
+	if left > 0 then
+		combatLabel.Text = ("In combat %d"):format(math.ceil(left))
+		combatTag.Visible = true
+	else
+		combatTag.Visible = false
+	end
+end
+
 ------------------------------------------------------------------ bag bar
 local function refreshCarry()
 	local role = player:GetAttribute("Role")
@@ -621,6 +672,19 @@ function HudController.init()
 	end
 	refreshHealth()
 	refreshHeat()
+
+	-- In-combat tag + countdown (server attribute InCombatUntil; 10 Hz text refresh while shown)
+	buildCombatTag(gui)
+	player:GetAttributeChangedSignal("InCombatUntil"):Connect(refreshCombat)
+	refreshCombat()
+	task.spawn(function()
+		while gui.Parent do
+			if combatTag.Visible or (tonumber(player:GetAttribute("InCombatUntil")) or 0) > workspace:GetServerTimeNow() then
+				refreshCombat()
+			end
+			task.wait(0.1)
+		end
+	end)
 
 	-- Zones (clock text refresh 4x/s; text only, fixed-size labels)
 	seedZonesFromTags()

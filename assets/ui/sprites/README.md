@@ -102,6 +102,7 @@ natively at each size (not downscaled), transparent PNG.
 | `glyph_plus` | 111950011759948 |
 | `glyph_minus` | 73936819412964 |
 | `glyph_home` | 91044197691536 |
+| `glyph_combat` | 106759744671678 (In combat HUD tag; render alone: `-- --out <ui> --glyph glyph_combat`) |
 | `glyph_shop` | 131667840045874 |
 | `glyph_den` | 119411119708680 |
 | `glyph_star` | 85837384499334 |

@@ -90,6 +90,7 @@ local Registry: { [string]: RemoteSpec } = {
 	RequestSaveSettings = { kind = "RE", rate = 1 },
 	RequestCapShopBuy = { kind = "RF", rate = 1 },
 	RequestRedeemCode = { kind = "RF", rate = 0.5, burst = 3 }, -- §8e: {code: string} (1-20 chars)
+	RequestHoldUp = { kind = "RE", rate = 4 },            -- §8g: {phase: "Begin"|"End", target: Model?} (townsfolk)
 
 	------------------------------------------------ server -> client (CONTRACTS v2 §3.3)
 	PlayerDataChanged = { kind = "RE" },

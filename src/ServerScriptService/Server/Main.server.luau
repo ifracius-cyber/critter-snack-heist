@@ -54,6 +54,7 @@ local core: { Service } = {
 	svc("PickupService"),
 	svc("HeatService"),
 	svc("CombatService"),
+	svc("BoundaryService"),   -- island edge: shore current, swim-out loot rule, bot sea barrier (Crumbton only)
 	svc("TravelService"),
 	svc("RideService"),
 	svc("GadgetService"),
@@ -98,6 +99,10 @@ local active: { Service } = table.clone(core)
 local extra = if PlaceRole.kind == "Hollow" then hollow else city
 for _, s in extra do
 	table.insert(active, s)
+end
+-- Studio-only: the Hollow place also runs BotService for DevBots / devSpawn raid tests (CONTRACTS §8d #15).
+if PlaceRole.kind == "Hollow" and game:GetService("RunService"):IsStudio() then
+	table.insert(active, svc("BotService"))
 end
 -- Single-map Studio graybox: workspace attributes PlaceRole = "City" + AllInOne = true also run the Hollow den
 -- services on the same map (Hollow volumes decide which rules apply where).

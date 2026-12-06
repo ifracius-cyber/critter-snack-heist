@@ -36,6 +36,8 @@
 	TravelFade (ScreenGui, DisplayOrder 40, Enabled false)                      -- FeedbackController
 	  Fade (Frame) -> Label
 	Bot models (workspace.RuntimeNpcs.<Name>) -> BotTag (BillboardGui) -> Frame (Name, Bot), Alert "!"   -- BotController
+	NPC models (RuntimeNpcs + RuntimeTownsfolk) -> Awareness (BillboardGui) -> Shadow, Badge (Fill, Mark), Call, Speech, Name -- NpcAwarenessController
+	ContextActionService "CSH_HoldUp" (touch button "Hold Up") while facing townsfolk  -- HoldUpController
 	PlayerGui.DamageNumbers (Folder) -> Dmg_<n> (BillboardGui) -> Amount       -- FeedbackController
 
 	Non-GUI client instances:
@@ -61,6 +63,9 @@ local SettingsController = require(Controllers.SettingsController)
 local FeedbackController = require(Controllers.FeedbackController)
 local BotController = require(Controllers.BotController)
 local WindController = require(Controllers.WindController)
+local NpcAwarenessController = require(Controllers.NpcAwarenessController)
+local HoldUpController = require(Controllers.HoldUpController)
+local DenCompassController = require(Controllers.DenCompassController)
 
 local function start(name: string, fn: () -> ())
 	local ok, err = pcall(fn)
@@ -79,6 +84,9 @@ start("ShopController", ShopController.init)
 start("SettingsController", SettingsController.init)
 start("BotController", BotController.init) -- AI bot overhead tags ("BOT" label) + "!" bubbles
 start("WindController", WindController.init) -- foliage sway (tag WindSway) + park leaf drift; off with reduced motion
+start("NpcAwarenessController", NpcAwarenessController.init) -- "?" -> "!" sight meters, call meter, "Paws up!" (CONTRACTS §8g)
+start("HoldUpController", HoldUpController.init) -- context action "Hold Up" on townsfolk
+start("DenCompassController", DenCompassController.init) -- The Hollow: own den + discovered dens edge pips
 
 -- Left stack buttons. Shop/Settings open only from these taps (never auto-opened).
 HudController.bindButton("Shop", function()

@@ -111,6 +111,7 @@ UiAssets.Glyphs = {
 	tab_boosts = 79587110170751,
 	tab_bundles = 95297182020335,
 	tab_codes = 109657110118665,
+	combat = 106759744671678, -- "In combat" HUD tag (crossed swords), 2026-12-06
 }
 
 UiAssets.Icons = {

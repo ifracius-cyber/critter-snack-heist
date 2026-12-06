@@ -38,7 +38,8 @@ SpawnLocations.HollowSpawn, terrain inside the region). Never deletes anything e
 (default Baseplate / SpawnLocation) are moved to ServerStorage.PendingAssets.DefaultPlace.
 STEP = "all" | "geometry" | "terrain" | "lighting".
 Then run PlaceDenKit.luau and HideHollowGraybox.luau (owner rule 2026-12-06: nothing visible but desert Blender assets;
-that pass parks the graybox decor, hides markers and rewrites the terrain as a gentle base without mesas).
+that pass parks the graybox decor, hides markers and rewrites the terrain as a gentle base without mesas), then
+RelayoutHollowDens.luau (dens spread over the whole desert, trails, TrailNodes) and PlaceHollowDressing.luau.
 ]]
 local STEP = "all"
 

@@ -1,0 +1,316 @@
+{
+  "name": "crumbton_island",
+  "grid": "3x3",
+  "tiles": [
+    {
+      "tile": "crumbton_island_C1",
+      "bounds": {
+        "x": [
+          -111.0,
+          237.0
+        ],
+        "z": [
+          148.3,
+          478.0
+        ]
+      },
+      "groups": {
+        "Brick": 79,
+        "IslandGrass": 239,
+        "IslandRock": 1254,
+        "IslandSand": 514
+      },
+      "tris_lod0": 2086,
+      "tris_lod1": 1016,
+      "lod1_ratio": 0.49,
+      "meshparts": 4
+    },
+    {
+      "tile": "crumbton_island_B1",
+      "bounds": {
+        "x": [
+          -111.0,
+          237.0
+        ],
+        "z": [
+          -181.3,
+          148.3
+        ]
+      },
+      "groups": {
+        "Brick": 47,
+        "IslandAsphalt": 556,
+        "IslandDirt": 110,
+        "IslandGrass": 579,
+        "IslandPaver": 597,
+        "IslandRock": 788,
+        "IslandSand": 1004,
+        "IslandTrim": 851
+      },
+      "tris_lod0": 4532,
+      "tris_lod1": 2257,
+      "lod1_ratio": 0.5,
+      "meshparts": 8
+    },
+    {
+      "tile": "crumbton_island_A1",
+      "bounds": {
+        "x": [
+          -111.0,
+          237.0
+        ],
+        "z": [
+          -511.0,
+          -181.3
+        ]
+      },
+      "groups": {
+        "IslandAsphalt": 233,
+        "IslandDirt": 70,
+        "IslandGrass": 1802,
+        "IslandPaver": 221,
+        "IslandRock": 2900,
+        "IslandTrim": 283
+      },
+      "tris_lod0": 5509,
+      "tris_lod1": 3396,
+      "lod1_ratio": 0.62,
+      "meshparts": 6
+    },
+    {
+      "tile": "crumbton_island_C2",
+      "bounds": {
+        "x": [
+          237.0,
+          585.0
+        ],
+        "z": [
+          148.3,
+          478.0
+        ]
+      },
+      "groups": {
+        "Brick": 192,
+        "IslandAsphalt": 106,
+        "IslandDirt": 9,
+        "IslandGrass": 442,
+        "IslandPaver": 402,
+        "IslandRock": 1038,
+        "IslandSand": 840,
+        "IslandTrim": 700,
+        "IslandWood": 164
+      },
+      "tris_lod0": 3893,
+      "tris_lod1": 1956,
+      "lod1_ratio": 0.5,
+      "meshparts": 9
+    },
+    {
+      "tile": "crumbton_island_B2",
+      "bounds": {
+        "x": [
+          237.0,
+          585.0
+        ],
+        "z": [
+          -181.3,
+          148.3
+        ]
+      },
+      "groups": {
+        "IslandAsphalt": 817,
+        "IslandGrass": 252,
+        "IslandPaver": 1230,
+        "IslandSand": 472,
+        "IslandTrim": 2453,
+        "IslandWood": 188
+      },
+      "tris_lod0": 5412,
+      "tris_lod1": 2566,
+      "lod1_ratio": 0.47,
+      "meshparts": 6
+    },
+    {
+      "tile": "crumbton_island_A2",
+      "bounds": {
+        "x": [
+          237.0,
+          585.0
+        ],
+        "z": [
+          -511.0,
+          -181.3
+        ]
+      },
+      "groups": {
+        "IslandAsphalt": 379,
+        "IslandDirt": 276,
+        "IslandGrass": 590,
+        "IslandPaver": 536,
+        "IslandRock": 1322,
+        "IslandTrim": 699
+      },
+      "tris_lod0": 3802,
+      "tris_lod1": 1718,
+      "lod1_ratio": 0.45,
+      "meshparts": 6
+    },
+    {
+      "tile": "crumbton_island_C3",
+      "bounds": {
+        "x": [
+          585.0,
+          933.0
+        ],
+        "z": [
+          148.3,
+          478.0
+        ]
+      },
+      "groups": {
+        "IslandRock": 180,
+        "IslandSand": 8
+      },
+      "tris_lod0": 188,
+      "tris_lod1": 94,
+      "lod1_ratio": 0.5,
+      "meshparts": 2
+    },
+    {
+      "tile": "crumbton_island_B3",
+      "bounds": {
+        "x": [
+          585.0,
+          933.0
+        ],
+        "z": [
+          -181.3,
+          148.3
+        ]
+      },
+      "groups": {
+        "IslandAsphalt": 303,
+        "IslandDirt": 103,
+        "IslandGrass": 476,
+        "IslandPaver": 762,
+        "IslandRock": 1474,
+        "IslandSand": 766,
+        "IslandTrim": 1460,
+        "IslandWood": 258
+      },
+      "tris_lod0": 5602,
+      "tris_lod1": 2819,
+      "lod1_ratio": 0.5,
+      "meshparts": 8
+    },
+    {
+      "tile": "crumbton_island_A3",
+      "bounds": {
+        "x": [
+          585.0,
+          933.0
+        ],
+        "z": [
+          -511.0,
+          -181.3
+        ]
+      },
+      "groups": {
+        "IslandAsphalt": 76,
+        "IslandDirt": 631,
+        "IslandGrass": 911,
+        "IslandPaver": 133,
+        "IslandRock": 2346,
+        "IslandTrim": 98
+      },
+      "tris_lod0": 4195,
+      "tris_lod1": 2199,
+      "lod1_ratio": 0.52,
+      "meshparts": 6
+    }
+  ],
+  "totals": {
+    "tris_lod0": 35219,
+    "tris_lod1": 18021,
+    "meshparts": 55,
+    "collision_boxes": 2146
+  },
+  "island": {
+    "plateau_bbox_x": [
+      -95.7,
+      885.3
+    ],
+    "plateau_bbox_z": [
+      -495.8,
+      401.9
+    ],
+    "plateau_area_studs2": 576154,
+    "coast_samples": 865,
+    "waterline_bbox_x": [
+      -102.2,
+      894.3
+    ],
+    "waterline_bbox_z": [
+      -504.6,
+      452.9
+    ]
+  },
+  "ground_stats": {
+    "Centre": 90,
+    "Road": 1802,
+    "Walk": 2809,
+    "Brick": 226,
+    "Dirt": 1075,
+    "Grass": 2947,
+    "Curb": 1790
+  },
+  "textures": {
+    "new": [
+      "textures\\island_sand_Color.png",
+      "textures\\island_sand_Normal.png",
+      "textures\\island_sand_Roughness.png",
+      "textures\\island_rock_Color.png",
+      "textures\\island_rock_Normal.png",
+      "textures\\island_rock_Roughness.png",
+      "textures\\island_asphalt_Color.png",
+      "textures\\island_asphalt_Normal.png",
+      "textures\\island_asphalt_Roughness.png",
+      "textures\\island_paver_Color.png",
+      "textures\\island_paver_Normal.png",
+      "textures\\island_paver_Roughness.png",
+      "textures\\island_dirt_Color.png",
+      "textures\\island_dirt_Normal.png",
+      "textures\\island_dirt_Roughness.png",
+      "textures\\island_wood_Color.png",
+      "textures\\island_wood_Normal.png",
+      "textures\\island_wood_Roughness.png",
+      "textures\\island_trim_Color.png",
+      "textures\\island_trim_Normal.png",
+      "textures\\island_trim_Roughness.png"
+    ],
+    "reused": [
+      "../../fbx/crumbton_textures/crumbton_brick_Color.png",
+      "../../fbx/crumbton_textures/crumbton_brick_Normal.png",
+      "../../fbx/crumbton_textures/crumbton_brick_Roughness.png",
+      "../../fbx/park_kit/ground_lawn_Color.png",
+      "../../fbx/park_kit/ground_lawn_Normal.png",
+      "../../fbx/park_kit/ground_lawn_Roughness.png"
+    ]
+  },
+  "proxies": [
+    "boat (island_city agent)",
+    "cinnamon_bun (not modelled yet)",
+    "clock_tower (island_city agent)",
+    "crate_dock (not modelled yet)",
+    "culvert (not modelled yet)",
+    "drainpipe (not modelled yet)",
+    "garage (not modelled yet)",
+    "lighthouse (island_city agent)",
+    "lookout_scope (not modelled yet)",
+    "pen (not modelled yet)",
+    "pier (island_city agent)",
+    "storefront (island_city agent)",
+    "tower (island_city agent)"
+  ],
+  "errors": []
+}

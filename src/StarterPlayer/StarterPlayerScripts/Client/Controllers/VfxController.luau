@@ -296,6 +296,8 @@ local EFFECTS: { [string]: EffectDef } = {
 	},
 	bolt_fizzle = { steps = { worldBurst("ring", 1), worldBurst("motes", 6) } },
 	gadget = { steps = { burst("star", "PawR", 1), burst("motes", "PawR", 6), burst("ring", "PawR", 1) } },
+	-- Hold-up (HoldUpService): the charged paw glow "aims" at a townsfolk; no projectile, no damage.
+	holdup = { steps = { burst("ring", "PawR", 1), burst("star", "PawR", 1), burst("motes", "PawR", 6) } },
 	ko_dizzy = { steps = { burst("star", "Eyes", 1), stream("motes", "Eyes", 10, 3) } },
 	-- Critter / economy
 	hibernate = { steps = { stream("glow", "Back", 6, 1.5), stream("motes", "Back", 8, 1.5) } },
@@ -328,6 +330,8 @@ local EFFECTS: { [string]: EffectDef } = {
 	bubble_pop = { steps = { worldBurst("star", 1), worldBurst("motes", 6) } },
 	whistle = { steps = { burst("ring", "Eyes", 1), burst("ring", "Eyes", 1, 0.25), burst("motes", "Eyes", 6) } },
 	-- World / travel
+	swim_splash = { steps = { worldBurst("ring", 2), worldBurst("motes", 14) }, tint = "White" },   -- BoundaryService swim-out
+	loot_washed_ashore = { steps = { worldBurst("star", 1), worldBurst("motes", 8), worldBurst("ring", 1) } },
 	tunnel_banked = {
 		steps = { worldBurst("star_color", 1), worldBurst("ring_flat", 1), worldBurst("ring", 1, 0.1), worldBurst("motes", 16) },
 	},

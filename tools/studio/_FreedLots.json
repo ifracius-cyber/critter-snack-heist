@@ -1,0 +1,173 @@
+{
+  "_status": "PROVISIONAL (2026-12-06): owner is drawing an organic concept map (curving roads, roundabouts, boulevard, organic coast); roads and blocks will be re-laid, so these lots may change. Do not lock placements to them.",
+  "_note": "Crumbton lots freed by tools/studio/IslandParkHouses.luau (2026-12-06; 21 houses + yard dressing parked in ServerStorage.PendingAssets.Island*). 1 stud = 1 Blender unit. Ground top y = 0. cframe = lot centre on the ground, yaw in degrees about +Y; yaw 0 = building front faces +Z (same convention as PlaceHousesStreets.luau). size = [x, height cap, z]. Each lot keeps an 8-stud setback strip to the walk on its front side (HideSpot bins sit in it at z = +-228) - do not build there.",
+  "lots": [
+    {
+      "id": "Lot_N_A",
+      "x0": 128,
+      "x1": 288,
+      "z0": -320,
+      "z1": -232,
+      "size": [
+        160,
+        60,
+        88
+      ],
+      "cframe": {
+        "pos": [
+          208,
+          0,
+          -276
+        ],
+        "yaw": 0
+      },
+      "frontStreet": "North Ln (z -208)",
+      "replaces": "House_01-03"
+    },
+    {
+      "id": "Lot_N_B",
+      "x0": 320,
+      "x1": 480,
+      "z0": -320,
+      "z1": -232,
+      "size": [
+        160,
+        60,
+        88
+      ],
+      "cframe": {
+        "pos": [
+          400,
+          0,
+          -276
+        ],
+        "yaw": 0
+      },
+      "frontStreet": "North Ln (z -208)",
+      "replaces": "House_04-06"
+    },
+    {
+      "id": "Lot_N_C",
+      "x0": 512,
+      "x1": 688,
+      "z0": -320,
+      "z1": -232,
+      "size": [
+        176,
+        60,
+        88
+      ],
+      "cframe": {
+        "pos": [
+          600,
+          0,
+          -276
+        ],
+        "yaw": 0
+      },
+      "frontStreet": "North Ln (z -208)",
+      "replaces": "House_07-09",
+      "keepClear": "east edge x 688+ is East End walk + Burrow Tunnel mouth (704,-312)"
+    },
+    {
+      "id": "Lot_S_A",
+      "x0": 128,
+      "x1": 288,
+      "z0": 232,
+      "z1": 320,
+      "size": [
+        160,
+        60,
+        88
+      ],
+      "cframe": {
+        "pos": [
+          208,
+          0,
+          276
+        ],
+        "yaw": 180
+      },
+      "frontStreet": "South Ln (z 208)",
+      "replaces": "House_10-12"
+    },
+    {
+      "id": "Lot_S_B",
+      "x0": 320,
+      "x1": 480,
+      "z0": 232,
+      "z1": 320,
+      "size": [
+        160,
+        60,
+        88
+      ],
+      "cframe": {
+        "pos": [
+          400,
+          0,
+          276
+        ],
+        "yaw": 180
+      },
+      "frontStreet": "South Ln (z 208)",
+      "replaces": "House_13-15"
+    },
+    {
+      "id": "Lot_S_C",
+      "x0": 512,
+      "x1": 688,
+      "z0": 232,
+      "z1": 320,
+      "size": [
+        176,
+        60,
+        88
+      ],
+      "cframe": {
+        "pos": [
+          600,
+          0,
+          276
+        ],
+        "yaw": 180
+      },
+      "frontStreet": "South Ln (z 208)",
+      "replaces": "House_16-18",
+      "keepClear": "Burrow Tunnel mouth (704,312) just east"
+    },
+    {
+      "id": "Lot_W",
+      "x0": 148,
+      "x1": 288,
+      "z0": 40,
+      "z1": 192,
+      "size": [
+        140,
+        60,
+        152
+      ],
+      "cframe": {
+        "pos": [
+          218,
+          0,
+          116
+        ],
+        "yaw": 180
+      },
+      "frontStreet": "Gate St (z 0)",
+      "replaces": "House_19-21",
+      "keepClear": "Ride Garage (157-171, 19-37) south, Ranger Station (127-146, 49-67) west, HideSpot bushes at (224,26) and (138,150)"
+    }
+  ],
+  "coast": {
+    "_note": "PROVISIONAL island terrain from src/ReplicatedStorage/Shared/Config/Island.luau (outline points) via tools/studio/IslandTerrain.luau; regenerate after editing the outline. Water surface y = -4.",
+    "footprint": "see Config/Island.luau Island.outlines (currently the town + hub + burrow slabs traced as one polygon)",
+    "seawallBand": "0-14 studs outside the footprint, flat sand shelf top y -0.6 (seawall promenade / rocky shoreline go here; promenade deck at y 0 to meet the slab)",
+    "beach": "14-58 studs out, eased slope -0.6 -> -5.5; dry sand to ~46, waterline ~46",
+    "pierLighthouse": "east coast off x 736, around z 60-130 (Crate Dock deck at x 715-739, z 90-102 already meets the edge); shallows -5.5 at d 58, -16 at d 140",
+    "lagoons": "two coves between Hub and Town/Burrow (x -80..80, |z| 80..320): calm water, swimmable",
+    "swimLimit": "current starts 96 studs outside the footprint (50 past the waterline), reset to the beach past 150",
+    "tunnelLobbiesBelow": "TunnelLobby parts at y -41..-26 under (100,0), (704,-296), (704,296): keep coast foundations above y -20 there"
+  }
+}

@@ -26,7 +26,9 @@ local PickupService = require(script.Parent.PickupService)
 local PenService = require(script.Parent.PenService)
 local HeatService = require(script.Parent.HeatService)
 local CombatService = require(script.Parent.CombatService)
+local BoundaryService = require(script.Parent.BoundaryService)
 local Actor = require(script.Parent.Parent.Actor)
+local Status = require(script.Parent.Parent.Status)
 
 type Sample = { t: number, pos: Vector3 }
 type RangerRt = {
@@ -228,6 +230,7 @@ local function handleNet(ranger: Player, hint: Player?)
 		end
 	end
 	if best then
+		Status.noteCombat(best, ranger)   -- targeted by a Ranger: in combat (swim-out rule)
 		if arrestable(best) then
 			doCatch(ranger, best)
 		else
@@ -255,6 +258,7 @@ local function simulateBubble(ranger: Player, origin: Vector3, dir: Vector3)
 			local model = hit.Instance:FindFirstAncestorOfClass("Model")
 			local target = model and Actor.fromCharacter(model)
 			if target and catchError(ranger, target, false) == nil then
+				Status.noteCombat(target, ranger)
 				CritterService.setBubbled(target, Util.now() + Constants.BUBBLE_TIME)   -- also knocks a rider off (RideService)
 				Util.effect("bubble_hit", hit.Position, target.UserId)
 			else
@@ -324,7 +328,30 @@ local function patrolTick(ranger: Player, r: RangerRt, now: number)
 end
 
 ------------------------------------------------------------------ lifecycle
+------------------------------------------------------------------ NPC vision + townsfolk + hold-up (CONTRACTS §8g)
+-- TEMPORARY bootstrap: Main.server.luau is being edited by another task, so the three new city services are
+-- initialised from here. Move them into Main's `city` list (after RangerService, before BotService) and delete
+-- this block when Main is free. DevHook reaches them via ("RangerService", "devAi", service, fn, ...).
+local AI_SERVICES = { "VisionService", "CivilianService", "HoldUpService" }
+local aiMods: { [string]: any } = {}
+
+function RangerService.devAi(serviceName: string, fnName: string, ...: any): any
+	local mod = aiMods[serviceName]
+	assert(mod, "devAi: unknown service " .. tostring(serviceName))
+	return mod[fnName](...)
+end
+
 function RangerService.init()
+	for _, name in AI_SERVICES do
+		local ok, err = pcall(function()
+			local mod: any = require(script.Parent:FindFirstChild(name) :: ModuleScript)
+			aiMods[name] = mod
+			mod.init()
+		end)
+		if not ok then
+			warn("[RangerService] " .. name .. ".init failed: " .. tostring(err))
+		end
+	end
 	HeatService.blip = function(userId: number, pos: Vector3, radius: number, untilAt: number)
 		RangerService.addBlip(userId, pos, "Heat", untilAt, radius)
 	end
@@ -339,6 +366,31 @@ function RangerService.init()
 		if not p then
 			return
 		end
+		local r = rt(ranger)
+		local pay = Formulas.bountyPayout(ev.bounty, r.streak, p.permanent.rangerBadge, Constants.KO_BOUNTY_FRACTION)
+		if pay > 0 then
+			EconomyService.addBanked(ranger, pay, "KOBounty")
+		end
+	end)
+
+	-- Swim-out mid-fight (BoundaryService, SPEC §2.10): the Ranger who was on the Bandit is credited like a KO
+	-- (KO_BOUNTY_FRACTION of the live bounty x streak); once per Bandit per BOUNTY_REPEAT_WINDOW.
+	local swimPaid: { [string]: number } = {}
+	BoundaryService.SwamOut.connect(function(ev: BoundaryService.SwamOutEvent)
+		local ranger = ev.attacker
+		if not ranger or ev.team ~= "Bandit" or not isRanger(ranger) then
+			return
+		end
+		local p = DataService.get(ranger)
+		if not p then
+			return
+		end
+		local key = ranger.UserId .. ":" .. ev.victim.UserId
+		local now = Util.now()
+		if swimPaid[key] and now - swimPaid[key] < Constants.BOUNTY_REPEAT_WINDOW then
+			return
+		end
+		swimPaid[key] = now
 		local r = rt(ranger)
 		local pay = Formulas.bountyPayout(ev.bounty, r.streak, p.permanent.rangerBadge, Constants.KO_BOUNTY_FRACTION)
 		if pay > 0 then
@@ -480,6 +532,15 @@ function RangerService.init()
 end
 
 function RangerService.start()
+	for _, name in AI_SERVICES do
+		local mod = aiMods[name]
+		if mod then
+			local ok, err = pcall(mod.start)
+			if not ok then
+				warn("[RangerService] " .. name .. ".start failed: " .. tostring(err))
+			end
+		end
+	end
 	task.spawn(function()
 		while true do
 			task.wait(1)

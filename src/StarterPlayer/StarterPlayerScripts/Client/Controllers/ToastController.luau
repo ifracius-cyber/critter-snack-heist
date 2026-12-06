@@ -52,6 +52,11 @@ local TEXT: { [string]: string } = {
 	CodeExpired = "That code has expired.",
 	bot_outrun = "You outran the Ranger! +{crumbs} Crumbs",
 	bot_ko = "Bonked a rival Bandit! +{crumbs} Crumbs",
+	current_too_strong = "The current's too strong, head back to shore!",
+	swim_out_loot = "You swam out mid-fight, your loot washed ashore!",
+	townsfolk_called = "{name} called the Rangers on you!",
+	holdup_taken = "Someone else already has their paws up.",
+	ranger_spotted = "A Ranger spotted you!",
 }
 
 local PAYOUT_TEXT: { [string]: string } = {
