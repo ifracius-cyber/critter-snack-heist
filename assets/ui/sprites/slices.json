@@ -1,0 +1,649 @@
+{
+  "_note": "Bakery Wood UI sprites, 2x source. Use ScaleType=Slice, SliceScale=0.5 (0.75 on >800 px tall screens). sliceCenter is Rect(x0,y0,x1,y1) in source px; null = ScaleType Fit. shadowMargin = painted hard shadow below the face (px, 2x). Made by Blender (build_ui_sprites.py), not Canva.",
+  "sprites": [
+    {
+      "file": "panel_wood.png",
+      "size": [
+        256,
+        256
+      ],
+      "sliceCenter": [
+        64,
+        64,
+        192,
+        184
+      ],
+      "shadowMargin": [
+        0,
+        8
+      ],
+      "sliceScale": 0.5,
+      "use": "Modal/panel frame: wood frame + recessed light board. Nails in corners."
+    },
+    {
+      "file": "panel_inner.png",
+      "size": [
+        192,
+        192
+      ],
+      "sliceCenter": [
+        40,
+        40,
+        152,
+        152
+      ],
+      "shadowMargin": [
+        0,
+        0
+      ],
+      "sliceScale": 0.5,
+      "use": "Darker inset well inside panels: lists, stat boxes, codes box. No drop shadow."
+    },
+    {
+      "file": "header_plank.png",
+      "size": [
+        512,
+        128
+      ],
+      "sliceCenter": [
+        120,
+        0,
+        392,
+        128
+      ],
+      "shadowMargin": [
+        0,
+        8
+      ],
+      "sliceScale": 0.5,
+      "use": "Panel title plank (horizontal 3-slice). Live Fredoka title or lettered title_* on top."
+    },
+    {
+      "file": "button_gold_s_normal.png",
+      "size": [
+        160,
+        72
+      ],
+      "sliceCenter": [
+        30,
+        36,
+        130,
+        44
+      ],
+      "shadowMargin": [
+        0,
+        8
+      ],
+      "sliceScale": 0.5,
+      "use": "Gold S button (normal). Primary non-purchase action; dark-brown label."
+    },
+    {
+      "file": "button_gold_s_pressed.png",
+      "size": [
+        160,
+        72
+      ],
+      "sliceCenter": [
+        30,
+        36,
+        130,
+        44
+      ],
+      "shadowMargin": [
+        0,
+        8
+      ],
+      "sliceScale": 0.5,
+      "use": "Gold S button (pressed). Primary non-purchase action; dark-brown label."
+    },
+    {
+      "file": "button_gold_m_normal.png",
+      "size": [
+        192,
+        80
+      ],
+      "sliceCenter": [
+        32,
+        38,
+        160,
+        52
+      ],
+      "shadowMargin": [
+        0,
+        8
+      ],
+      "sliceScale": 0.5,
+      "use": "Gold M button (normal). Primary non-purchase action; dark-brown label."
+    },
+    {
+      "file": "button_gold_m_pressed.png",
+      "size": [
+        192,
+        80
+      ],
+      "sliceCenter": [
+        32,
+        38,
+        160,
+        52
+      ],
+      "shadowMargin": [
+        0,
+        8
+      ],
+      "sliceScale": 0.5,
+      "use": "Gold M button (pressed). Primary non-purchase action; dark-brown label."
+    },
+    {
+      "file": "button_gold_l_normal.png",
+      "size": [
+        256,
+        96
+      ],
+      "sliceCenter": [
+        36,
+        44,
+        220,
+        68
+      ],
+      "shadowMargin": [
+        0,
+        8
+      ],
+      "sliceScale": 0.5,
+      "use": "Gold L button (normal). Primary non-purchase action; dark-brown label."
+    },
+    {
+      "file": "button_gold_l_pressed.png",
+      "size": [
+        256,
+        96
+      ],
+      "sliceCenter": [
+        36,
+        44,
+        220,
+        68
+      ],
+      "shadowMargin": [
+        0,
+        8
+      ],
+      "sliceScale": 0.5,
+      "use": "Gold L button (pressed). Primary non-purchase action; dark-brown label."
+    },
+    {
+      "file": "button_green_normal.png",
+      "size": [
+        192,
+        80
+      ],
+      "sliceCenter": [
+        32,
+        38,
+        160,
+        52
+      ],
+      "shadowMargin": [
+        0,
+        8
+      ],
+      "sliceScale": 0.5,
+      "use": "Buy / confirm button, M size (normal). White label + dark stroke."
+    },
+    {
+      "file": "button_green_pressed.png",
+      "size": [
+        192,
+        80
+      ],
+      "sliceCenter": [
+        32,
+        38,
+        160,
+        52
+      ],
+      "shadowMargin": [
+        0,
+        8
+      ],
+      "sliceScale": 0.5,
+      "use": "Buy / confirm button, M size (pressed). White label + dark stroke."
+    },
+    {
+      "file": "button_red_normal.png",
+      "size": [
+        192,
+        80
+      ],
+      "sliceCenter": [
+        32,
+        38,
+        160,
+        52
+      ],
+      "shadowMargin": [
+        0,
+        8
+      ],
+      "sliceScale": 0.5,
+      "use": "Close / cancel / destructive button, M size (normal). White label + dark stroke."
+    },
+    {
+      "file": "button_red_pressed.png",
+      "size": [
+        192,
+        80
+      ],
+      "sliceCenter": [
+        32,
+        38,
+        160,
+        52
+      ],
+      "shadowMargin": [
+        0,
+        8
+      ],
+      "sliceScale": 0.5,
+      "use": "Close / cancel / destructive button, M size (pressed). White label + dark stroke."
+    },
+    {
+      "file": "button_pink_normal.png",
+      "size": [
+        192,
+        80
+      ],
+      "sliceCenter": [
+        32,
+        38,
+        160,
+        52
+      ],
+      "shadowMargin": [
+        0,
+        8
+      ],
+      "sliceScale": 0.5,
+      "use": "Gumdrops / premium button, M size (normal). White label + dark stroke."
+    },
+    {
+      "file": "button_pink_pressed.png",
+      "size": [
+        192,
+        80
+      ],
+      "sliceCenter": [
+        32,
+        38,
+        160,
+        52
+      ],
+      "shadowMargin": [
+        0,
+        8
+      ],
+      "sliceScale": 0.5,
+      "use": "Gumdrops / premium button, M size (pressed). White label + dark stroke."
+    },
+    {
+      "file": "button_sky_normal.png",
+      "size": [
+        192,
+        80
+      ],
+      "sliceCenter": [
+        32,
+        38,
+        160,
+        52
+      ],
+      "shadowMargin": [
+        0,
+        8
+      ],
+      "sliceScale": 0.5,
+      "use": "Info / help / Codes button, M size (normal). White label + dark stroke."
+    },
+    {
+      "file": "button_sky_pressed.png",
+      "size": [
+        192,
+        80
+      ],
+      "sliceCenter": [
+        32,
+        38,
+        160,
+        52
+      ],
+      "shadowMargin": [
+        0,
+        8
+      ],
+      "sliceScale": 0.5,
+      "use": "Info / help / Codes button, M size (pressed). White label + dark stroke."
+    },
+    {
+      "file": "tab_wood_selected.png",
+      "size": [
+        176,
+        72
+      ],
+      "sliceCenter": [
+        36,
+        36,
+        140,
+        46
+      ],
+      "shadowMargin": [
+        0,
+        8
+      ],
+      "sliceScale": 0.5,
+      "use": "Shop/inventory tab (selected). Selected is raised 8 px with gold top trim."
+    },
+    {
+      "file": "tab_wood_unselected.png",
+      "size": [
+        176,
+        72
+      ],
+      "sliceCenter": [
+        36,
+        36,
+        140,
+        46
+      ],
+      "shadowMargin": [
+        0,
+        8
+      ],
+      "sliceScale": 0.5,
+      "use": "Shop/inventory tab (unselected). Selected is raised 8 px with gold top trim."
+    },
+    {
+      "file": "price_pill_gold.png",
+      "size": [
+        160,
+        64
+      ],
+      "sliceCenter": [
+        36,
+        26,
+        124,
+        38
+      ],
+      "shadowMargin": [
+        0,
+        8
+      ],
+      "sliceScale": 0.5,
+      "use": "Price pill (Robux glyph + number, Builder Sans ExtraBold, dark-brown text)."
+    },
+    {
+      "file": "tag_best_value.png",
+      "size": [
+        256,
+        80
+      ],
+      "sliceCenter": null,
+      "shadowMargin": [
+        0,
+        8
+      ],
+      "sliceScale": null,
+      "use": "'BEST VALUE' plank tag, Fit (not sliced). Only when true (UI_STYLE 4.2)."
+    },
+    {
+      "file": "tag_most_popular.png",
+      "size": [
+        256,
+        80
+      ],
+      "sliceCenter": null,
+      "shadowMargin": [
+        0,
+        8
+      ],
+      "sliceScale": null,
+      "use": "'MOST POPULAR' plank tag, Fit (not sliced). Only when true (UI_STYLE 4.2)."
+    },
+    {
+      "file": "progress_bar_bg.png",
+      "size": [
+        128,
+        40
+      ],
+      "sliceCenter": [
+        20,
+        0,
+        108,
+        40
+      ],
+      "shadowMargin": [
+        0,
+        0
+      ],
+      "sliceScale": 0.5,
+      "use": "Bar track (recessed dark wood). Fill goes in a ClipsDescendants frame on top."
+    },
+    {
+      "file": "progress_bar_fill_gold.png",
+      "size": [
+        128,
+        40
+      ],
+      "sliceCenter": [
+        20,
+        0,
+        108,
+        40
+      ],
+      "shadowMargin": [
+        0,
+        0
+      ],
+      "sliceScale": 0.5,
+      "use": "Bar fill (gold); same size as the track, sits inside its outline. Animate the clip frame width."
+    },
+    {
+      "file": "progress_bar_fill_green.png",
+      "size": [
+        128,
+        40
+      ],
+      "sliceCenter": [
+        20,
+        0,
+        108,
+        40
+      ],
+      "shadowMargin": [
+        0,
+        0
+      ],
+      "sliceScale": 0.5,
+      "use": "Bar fill (green); same size as the track, sits inside its outline. Animate the clip frame width."
+    },
+    {
+      "file": "round_button_wood_normal.png",
+      "size": [
+        96,
+        96
+      ],
+      "sliceCenter": null,
+      "shadowMargin": [
+        0,
+        8
+      ],
+      "sliceScale": null,
+      "use": "Round wood icon button (HUD/side menu); put a 256 icon on it at ~64% size. (normal)"
+    },
+    {
+      "file": "close_button_normal.png",
+      "size": [
+        96,
+        96
+      ],
+      "sliceCenter": null,
+      "shadowMargin": [
+        0,
+        8
+      ],
+      "sliceScale": null,
+      "use": "Close button: red with cream X, top-right of every panel. Fit. (normal)"
+    },
+    {
+      "file": "round_button_wood_pressed.png",
+      "size": [
+        96,
+        96
+      ],
+      "sliceCenter": null,
+      "shadowMargin": [
+        0,
+        8
+      ],
+      "sliceScale": null,
+      "use": "Round wood icon button (HUD/side menu); put a 256 icon on it at ~64% size. (pressed)"
+    },
+    {
+      "file": "close_button_pressed.png",
+      "size": [
+        96,
+        96
+      ],
+      "sliceCenter": null,
+      "shadowMargin": [
+        0,
+        8
+      ],
+      "sliceScale": null,
+      "use": "Close button: red with cream X, top-right of every panel. Fit. (pressed)"
+    },
+    {
+      "file": "toggle_on.png",
+      "size": [
+        128,
+        68
+      ],
+      "sliceCenter": null,
+      "shadowMargin": [
+        0,
+        8
+      ],
+      "sliceScale": null,
+      "use": "Settings toggle (on), knob baked in. Fit; whole row is the hit target."
+    },
+    {
+      "file": "toggle_off.png",
+      "size": [
+        128,
+        68
+      ],
+      "sliceCenter": null,
+      "shadowMargin": [
+        0,
+        8
+      ],
+      "sliceScale": null,
+      "use": "Settings toggle (off), knob baked in. Fit; whole row is the hit target."
+    },
+    {
+      "file": "currency_pill_bg.png",
+      "size": [
+        192,
+        64
+      ],
+      "sliceCenter": [
+        40,
+        0,
+        152,
+        64
+      ],
+      "shadowMargin": [
+        0,
+        8
+      ],
+      "sliceScale": 0.5,
+      "use": "HUD currency pill; icon overlaps the left end by 25%, cream/white number text."
+    },
+    {
+      "file": "rarity_frame_common.png",
+      "size": [
+        192,
+        240
+      ],
+      "sliceCenter": [
+        48,
+        48,
+        144,
+        184
+      ],
+      "shadowMargin": [
+        0,
+        8
+      ],
+      "sliceScale": 0.5,
+      "use": "Item tile frame, common: wood frame with common inlay, cream icon plate in the middle."
+    },
+    {
+      "file": "rarity_frame_rare.png",
+      "size": [
+        192,
+        240
+      ],
+      "sliceCenter": [
+        48,
+        48,
+        144,
+        184
+      ],
+      "shadowMargin": [
+        0,
+        8
+      ],
+      "sliceScale": 0.5,
+      "use": "Item tile frame, rare: wood frame with rare inlay, cream icon plate in the middle."
+    },
+    {
+      "file": "rarity_frame_epic.png",
+      "size": [
+        192,
+        240
+      ],
+      "sliceCenter": [
+        48,
+        48,
+        144,
+        184
+      ],
+      "shadowMargin": [
+        0,
+        8
+      ],
+      "sliceScale": 0.5,
+      "use": "Item tile frame, epic: wood frame with epic inlay, cream icon plate in the middle."
+    },
+    {
+      "file": "rarity_frame_legendary.png",
+      "size": [
+        192,
+        240
+      ],
+      "sliceCenter": [
+        48,
+        48,
+        144,
+        184
+      ],
+      "shadowMargin": [
+        0,
+        8
+      ],
+      "sliceScale": 0.5,
+      "use": "Item tile frame, legendary: wood frame with legendary inlay, cream icon plate in the middle."
+    }
+  ]
+}
