@@ -1,0 +1,1378 @@
+{
+  "pivot_note": "plot pieces: offsets from the DenPlot TOP centre (plot.CFrame * (0, size.Y/2, 0)); plot-local -Z = road; dressing / arena: offsets from the asset pivot (bottom centre)",
+  "axes": "Roblox (X east, Y up, Z south), studs from the pivot",
+  "parts": [
+    {
+      "meshpart": "den_plot_base_HollowSand",
+      "centre": [
+        0.0,
+        -0.452,
+        -0.5
+      ],
+      "size": [
+        38.0,
+        1.096,
+        39.0
+      ]
+    },
+    {
+      "meshpart": "den_plot_base_HollowSandstone",
+      "centre": [
+        0.0,
+        -0.34,
+        -0.0
+      ],
+      "size": [
+        40.0,
+        1.32,
+        40.0
+      ]
+    },
+    {
+      "meshpart": "den_border_segment_Desert",
+      "centre": [
+        3.913,
+        1.6,
+        0.0
+      ],
+      "size": [
+        6.933,
+        2.3,
+        0.38
+      ]
+    },
+    {
+      "meshpart": "den_border_segment_HollowSandstone",
+      "centre": [
+        3.34,
+        1.725,
+        -0.0
+      ],
+      "size": [
+        7.92,
+        3.45,
+        1.24
+      ]
+    },
+    {
+      "meshpart": "den_border_pillar_HollowSandstone",
+      "centre": [
+        0.0,
+        1.725,
+        -0.0
+      ],
+      "size": [
+        1.24,
+        3.45,
+        1.24
+      ]
+    },
+    {
+      "meshpart": "den_gate_Bulbs",
+      "centre": [
+        0.0,
+        8.65,
+        -0.0
+      ],
+      "size": [
+        9.14,
+        0.72,
+        0.44
+      ]
+    },
+    {
+      "meshpart": "den_gate_Desert",
+      "centre": [
+        0.0,
+        5.7,
+        -0.0
+      ],
+      "size": [
+        9.4,
+        11.4,
+        0.68
+      ]
+    },
+    {
+      "meshpart": "den_gate_GateLeaf",
+      "centre": [
+        0.0,
+        1.95,
+        0.05
+      ],
+      "size": [
+        5.96,
+        3.0,
+        0.22
+      ]
+    },
+    {
+      "meshpart": "den_gate_HollowSandstone",
+      "centre": [
+        -3.9,
+        1.725,
+        -0.0
+      ],
+      "size": [
+        1.24,
+        3.45,
+        1.24
+      ]
+    },
+    {
+      "meshpart": "den_shell_a_Bulbs",
+      "centre": [
+        0.355,
+        5.5,
+        11.665
+      ],
+      "size": [
+        10.39,
+        1.7,
+        0.51
+      ]
+    },
+    {
+      "meshpart": "den_shell_a_Desert",
+      "centre": [
+        -1.646,
+        6.713,
+        14.397
+      ],
+      "size": [
+        22.891,
+        13.514,
+        8.794
+      ]
+    },
+    {
+      "meshpart": "den_shell_a_HollowAdobe",
+      "centre": [
+        0.0,
+        6.11,
+        14.8
+      ],
+      "size": [
+        16.4,
+        12.22,
+        5.6
+      ]
+    },
+    {
+      "meshpart": "den_shell_a_HollowSand",
+      "centre": [
+        0.389,
+        5.607,
+        16.188
+      ],
+      "size": [
+        28.891,
+        11.215,
+        7.731
+      ]
+    },
+    {
+      "meshpart": "den_shell_a_HollowSandstone",
+      "centre": [
+        1.142,
+        4.832,
+        14.611
+      ],
+      "size": [
+        22.239,
+        9.663,
+        7.223
+      ]
+    },
+    {
+      "meshpart": "den_shell_b_Bulbs",
+      "centre": [
+        0.0,
+        4.175,
+        12.672
+      ],
+      "size": [
+        14.7,
+        2.25,
+        1.346
+      ]
+    },
+    {
+      "meshpart": "den_shell_b_Desert",
+      "centre": [
+        0.148,
+        6.049,
+        15.75
+      ],
+      "size": [
+        28.383,
+        12.298,
+        8.4
+      ]
+    },
+    {
+      "meshpart": "den_shell_b_HollowAdobe",
+      "centre": [
+        0.0,
+        3.2,
+        13.758
+      ],
+      "size": [
+        18.0,
+        6.4,
+        3.515
+      ]
+    },
+    {
+      "meshpart": "den_shell_b_HollowSand",
+      "centre": [
+        -0.163,
+        4.082,
+        16.279
+      ],
+      "size": [
+        28.365,
+        8.164,
+        7.137
+      ]
+    },
+    {
+      "meshpart": "den_shell_b_HollowSandstone",
+      "centre": [
+        0.053,
+        0.835,
+        14.977
+      ],
+      "size": [
+        29.596,
+        1.831,
+        7.955
+      ]
+    },
+    {
+      "meshpart": "den_shell_c_Bulbs",
+      "centre": [
+        7.505,
+        3.9,
+        12.599
+      ],
+      "size": [
+        6.99,
+        3.0,
+        2.379
+      ]
+    },
+    {
+      "meshpart": "den_shell_c_Desert",
+      "centre": [
+        1.347,
+        5.15,
+        15.578
+      ],
+      "size": [
+        32.286,
+        10.5,
+        8.456
+      ]
+    },
+    {
+      "meshpart": "den_shell_c_HollowAdobe",
+      "centre": [
+        4.254,
+        4.541,
+        16.349
+      ],
+      "size": [
+        19.989,
+        9.082,
+        8.698
+      ]
+    },
+    {
+      "meshpart": "den_shell_c_HollowSand",
+      "centre": [
+        -0.192,
+        3.093,
+        18.068
+      ],
+      "size": [
+        29.547,
+        6.186,
+        4.645
+      ]
+    },
+    {
+      "meshpart": "den_shell_c_HollowSandstone",
+      "centre": [
+        -5.251,
+        0.639,
+        13.772
+      ],
+      "size": [
+        16.401,
+        1.458,
+        5.544
+      ]
+    },
+    {
+      "meshpart": "hol_rock_a_HollowSandstone",
+      "centre": [
+        0.18,
+        0.999,
+        0.05
+      ],
+      "size": [
+        7.573,
+        1.999,
+        4.721
+      ]
+    },
+    {
+      "meshpart": "hol_rock_b_HollowSandstone",
+      "centre": [
+        0.152,
+        2.791,
+        -0.254
+      ],
+      "size": [
+        4.115,
+        5.582,
+        3.741
+      ]
+    },
+    {
+      "meshpart": "hol_rock_c_HollowSandstone",
+      "centre": [
+        0.119,
+        1.476,
+        -0.374
+      ],
+      "size": [
+        5.838,
+        2.953,
+        4.111
+      ]
+    },
+    {
+      "meshpart": "hol_shrub_a_Desert",
+      "centre": [
+        0.044,
+        1.157,
+        0.228
+      ],
+      "size": [
+        4.23,
+        2.314,
+        3.946
+      ]
+    },
+    {
+      "meshpart": "hol_shrub_b_Desert",
+      "centre": [
+        0.154,
+        2.345,
+        -0.075
+      ],
+      "size": [
+        2.944,
+        4.689,
+        2.833
+      ]
+    },
+    {
+      "meshpart": "hol_tumbleweed_Desert",
+      "centre": [
+        0.026,
+        1.515,
+        -0.032
+      ],
+      "size": [
+        3.043,
+        3.163,
+        3.017
+      ]
+    },
+    {
+      "meshpart": "hol_water_tower_Desert",
+      "centre": [
+        0.481,
+        9.487,
+        0.481
+      ],
+      "size": [
+        8.76,
+        19.027,
+        8.76
+      ]
+    },
+    {
+      "meshpart": "hol_windmill_Desert",
+      "centre": [
+        0.991,
+        10.536,
+        -1.441
+      ],
+      "size": [
+        8.618,
+        21.127,
+        9.518
+      ]
+    },
+    {
+      "meshpart": "hol_windmill_Rotor",
+      "centre": [
+        0.0,
+        19.6,
+        1.75
+      ],
+      "size": [
+        8.0,
+        8.0,
+        0.7
+      ]
+    },
+    {
+      "meshpart": "hol_crate_Desert",
+      "centre": [
+        0.0,
+        1.5,
+        -0.0
+      ],
+      "size": [
+        3.02,
+        3.0,
+        3.08
+      ]
+    },
+    {
+      "meshpart": "hol_barrel_Desert",
+      "centre": [
+        0.0,
+        1.4,
+        -0.0
+      ],
+      "size": [
+        2.4,
+        2.8,
+        2.4
+      ]
+    },
+    {
+      "meshpart": "hol_supply_pile_Desert",
+      "centre": [
+        -0.301,
+        2.7,
+        -0.019
+      ],
+      "size": [
+        6.682,
+        5.4,
+        5.169
+      ]
+    },
+    {
+      "meshpart": "hol_light_pole_Bulbs",
+      "centre": [
+        0.0,
+        5.216,
+        -0.0
+      ],
+      "size": [
+        7.494,
+        8.438,
+        7.494
+      ]
+    },
+    {
+      "meshpart": "hol_light_pole_Desert",
+      "centre": [
+        0.0,
+        6.25,
+        -0.0
+      ],
+      "size": [
+        8.665,
+        12.5,
+        8.665
+      ]
+    },
+    {
+      "meshpart": "hol_succulent_agave_Desert",
+      "centre": [
+        0.077,
+        0.549,
+        0.0
+      ],
+      "size": [
+        4.96,
+        1.098,
+        5.036
+      ]
+    },
+    {
+      "meshpart": "hol_succulent_column_Desert",
+      "centre": [
+        0.0,
+        2.555,
+        -0.281
+      ],
+      "size": [
+        3.14,
+        5.11,
+        1.762
+      ]
+    },
+    {
+      "meshpart": "hol_succulent_column_HollowSandstone",
+      "centre": [
+        -0.061,
+        0.127,
+        0.543
+      ],
+      "size": [
+        2.213,
+        0.254,
+        0.826
+      ]
+    },
+    {
+      "meshpart": "hol_path_tile_HollowSand",
+      "centre": [
+        0.0,
+        0.03,
+        -0.0
+      ],
+      "size": [
+        8.0,
+        0.02,
+        8.0
+      ]
+    },
+    {
+      "meshpart": "hol_path_tile_HollowSandstone",
+      "centre": [
+        -0.131,
+        0.06,
+        -0.182
+      ],
+      "size": [
+        6.932,
+        0.12,
+        6.864
+      ]
+    },
+    {
+      "meshpart": "ring_arena_floor_HollowSand",
+      "centre": [
+        0.0,
+        0.06,
+        -0.0
+      ],
+      "size": [
+        60.0,
+        0.0,
+        60.0
+      ]
+    },
+    {
+      "meshpart": "ring_arena_floor_HollowSandstone",
+      "centre": [
+        0.0,
+        0.325,
+        0.0
+      ],
+      "size": [
+        62.104,
+        0.65,
+        62.104
+      ]
+    },
+    {
+      "meshpart": "ring_arena_boulder_a_Desert",
+      "centre": [
+        0.0,
+        3.7,
+        2.15
+      ],
+      "size": [
+        2.8,
+        3.8,
+        0.0
+      ]
+    },
+    {
+      "meshpart": "ring_arena_boulder_a_HollowSandstone",
+      "centre": [
+        -0.011,
+        4.251,
+        0.038
+      ],
+      "size": [
+        6.115,
+        8.501,
+        4.224
+      ]
+    },
+    {
+      "meshpart": "ring_arena_boulder_b_Desert",
+      "centre": [
+        -1.2,
+        3.2,
+        2.1
+      ],
+      "size": [
+        2.4,
+        3.2,
+        0.0
+      ]
+    },
+    {
+      "meshpart": "ring_arena_boulder_b_HollowSandstone",
+      "centre": [
+        0.058,
+        3.254,
+        0.011
+      ],
+      "size": [
+        7.049,
+        6.508,
+        4.177
+      ]
+    },
+    {
+      "meshpart": "ring_arena_arch_Desert",
+      "centre": [
+        0.0,
+        7.6,
+        1.75
+      ],
+      "size": [
+        3.2,
+        1.4,
+        0.0
+      ]
+    },
+    {
+      "meshpart": "ring_arena_arch_HollowSandstone",
+      "centre": [
+        -0.312,
+        4.396,
+        0.027
+      ],
+      "size": [
+        14.51,
+        8.791,
+        3.446
+      ]
+    }
+  ],
+  "lod1": {
+    "den_plot_base": [
+      {
+        "meshpart": "den_plot_base_HollowSand_LOD1",
+        "centre": [
+          0.0,
+          -0.453,
+          -0.5
+        ],
+        "size": [
+          38.0,
+          1.094,
+          39.0
+        ]
+      },
+      {
+        "meshpart": "den_plot_base_HollowSandstone_LOD1",
+        "centre": [
+          0.0,
+          -0.34,
+          -0.0
+        ],
+        "size": [
+          40.0,
+          1.32,
+          40.0
+        ]
+      }
+    ],
+    "den_border_segment": [
+      {
+        "meshpart": "den_border_segment_Desert_LOD1",
+        "centre": [
+          3.9,
+          1.6,
+          -0.0
+        ],
+        "size": [
+          6.907,
+          2.3,
+          0.3
+        ]
+      },
+      {
+        "meshpart": "den_border_segment_HollowSandstone_LOD1",
+        "centre": [
+          3.34,
+          1.575,
+          -0.0
+        ],
+        "size": [
+          7.92,
+          3.15,
+          1.24
+        ]
+      }
+    ],
+    "den_border_pillar": [
+      {
+        "meshpart": "den_border_pillar_HollowSandstone_LOD1",
+        "centre": [
+          0.0,
+          1.575,
+          -0.0
+        ],
+        "size": [
+          1.24,
+          3.15,
+          1.24
+        ]
+      }
+    ],
+    "den_gate": [
+      {
+        "meshpart": "den_gate_Bulbs_LOD1",
+        "centre": [
+          0.0,
+          8.65,
+          -0.0
+        ],
+        "size": [
+          9.14,
+          0.72,
+          0.44
+        ]
+      },
+      {
+        "meshpart": "den_gate_Desert_LOD1",
+        "centre": [
+          0.0,
+          5.7,
+          -0.0
+        ],
+        "size": [
+          9.4,
+          11.4,
+          0.66
+        ]
+      },
+      {
+        "meshpart": "den_gate_GateLeaf_LOD1",
+        "centre": [
+          0.0,
+          1.95,
+          0.04
+        ],
+        "size": [
+          5.96,
+          3.0,
+          0.2
+        ]
+      },
+      {
+        "meshpart": "den_gate_HollowSandstone_LOD1",
+        "centre": [
+          -3.9,
+          1.575,
+          -0.0
+        ],
+        "size": [
+          1.24,
+          3.15,
+          1.24
+        ]
+      }
+    ],
+    "den_shell_a": [
+      {
+        "meshpart": "den_shell_a_Bulbs_LOD1",
+        "centre": [
+          0.355,
+          5.5,
+          11.665
+        ],
+        "size": [
+          10.39,
+          1.7,
+          0.51
+        ]
+      },
+      {
+        "meshpart": "den_shell_a_Desert_LOD1",
+        "centre": [
+          -1.646,
+          6.774,
+          14.328
+        ],
+        "size": [
+          22.891,
+          13.391,
+          8.655
+        ]
+      },
+      {
+        "meshpart": "den_shell_a_HollowAdobe_LOD1",
+        "centre": [
+          0.0,
+          6.11,
+          14.746
+        ],
+        "size": [
+          16.4,
+          12.22,
+          5.493
+        ]
+      },
+      {
+        "meshpart": "den_shell_a_HollowSand_LOD1",
+        "centre": [
+          0.389,
+          5.607,
+          16.244
+        ],
+        "size": [
+          28.891,
+          11.215,
+          7.619
+        ]
+      },
+      {
+        "meshpart": "den_shell_a_HollowSandstone_LOD1",
+        "centre": [
+          1.142,
+          4.832,
+          14.576
+        ],
+        "size": [
+          22.239,
+          9.663,
+          7.152
+        ]
+      }
+    ],
+    "den_shell_b": [
+      {
+        "meshpart": "den_shell_b_Bulbs_LOD1",
+        "centre": [
+          0.0,
+          4.175,
+          12.672
+        ],
+        "size": [
+          14.7,
+          2.25,
+          1.346
+        ]
+      },
+      {
+        "meshpart": "den_shell_b_Desert_LOD1",
+        "centre": [
+          0.157,
+          6.049,
+          15.75
+        ],
+        "size": [
+          28.365,
+          12.298,
+          8.4
+        ]
+      },
+      {
+        "meshpart": "den_shell_b_HollowAdobe_LOD1",
+        "centre": [
+          0.0,
+          3.2,
+          13.758
+        ],
+        "size": [
+          18.0,
+          6.4,
+          3.515
+        ]
+      },
+      {
+        "meshpart": "den_shell_b_HollowSand_LOD1",
+        "centre": [
+          -0.163,
+          4.082,
+          16.295
+        ],
+        "size": [
+          28.365,
+          8.164,
+          6.991
+        ]
+      },
+      {
+        "meshpart": "den_shell_b_HollowSandstone_LOD1",
+        "centre": [
+          0.053,
+          0.835,
+          14.937
+        ],
+        "size": [
+          29.596,
+          1.831,
+          7.873
+        ]
+      }
+    ],
+    "den_shell_c": [
+      {
+        "meshpart": "den_shell_c_Bulbs_LOD1",
+        "centre": [
+          7.505,
+          3.9,
+          12.599
+        ],
+        "size": [
+          6.99,
+          3.0,
+          2.379
+        ]
+      },
+      {
+        "meshpart": "den_shell_c_Desert_LOD1",
+        "centre": [
+          1.347,
+          5.15,
+          15.676
+        ],
+        "size": [
+          32.286,
+          10.5,
+          8.251
+        ]
+      },
+      {
+        "meshpart": "den_shell_c_HollowAdobe_LOD1",
+        "centre": [
+          4.254,
+          4.541,
+          16.366
+        ],
+        "size": [
+          19.989,
+          9.082,
+          8.732
+        ]
+      },
+      {
+        "meshpart": "den_shell_c_HollowSand_LOD1",
+        "centre": [
+          -0.138,
+          3.093,
+          18.068
+        ],
+        "size": [
+          29.439,
+          6.186,
+          4.645
+        ]
+      },
+      {
+        "meshpart": "den_shell_c_HollowSandstone_LOD1",
+        "centre": [
+          -5.251,
+          0.639,
+          13.722
+        ],
+        "size": [
+          16.401,
+          1.458,
+          5.445
+        ]
+      }
+    ],
+    "hol_rock_a": [
+      {
+        "meshpart": "hol_rock_a_HollowSandstone_LOD1",
+        "centre": [
+          0.18,
+          0.999,
+          0.099
+        ],
+        "size": [
+          7.573,
+          1.999,
+          4.626
+        ]
+      }
+    ],
+    "hol_rock_b": [
+      {
+        "meshpart": "hol_rock_b_HollowSandstone_LOD1",
+        "centre": [
+          0.184,
+          2.791,
+          -0.276
+        ],
+        "size": [
+          4.121,
+          5.582,
+          3.686
+        ]
+      }
+    ],
+    "hol_rock_c": [
+      {
+        "meshpart": "hol_rock_c_HollowSandstone_LOD1",
+        "centre": [
+          0.177,
+          1.475,
+          -0.362
+        ],
+        "size": [
+          5.721,
+          2.95,
+          4.06
+        ]
+      }
+    ],
+    "hol_shrub_a": [
+      {
+        "meshpart": "hol_shrub_a_Desert_LOD1",
+        "centre": [
+          0.137,
+          1.037,
+          0.141
+        ],
+        "size": [
+          3.872,
+          2.073,
+          3.771
+        ]
+      }
+    ],
+    "hol_shrub_b": [
+      {
+        "meshpart": "hol_shrub_b_Desert_LOD1",
+        "centre": [
+          -0.013,
+          2.343,
+          -0.373
+        ],
+        "size": [
+          3.277,
+          4.686,
+          3.004
+        ]
+      }
+    ],
+    "hol_tumbleweed": [
+      {
+        "meshpart": "hol_tumbleweed_Desert_LOD1",
+        "centre": [
+          0.11,
+          1.604,
+          -0.032
+        ],
+        "size": [
+          2.538,
+          2.962,
+          2.966
+        ]
+      }
+    ],
+    "hol_water_tower": [
+      {
+        "meshpart": "hol_water_tower_Desert_LOD1",
+        "centre": [
+          0.464,
+          9.487,
+          0.464
+        ],
+        "size": [
+          8.726,
+          19.027,
+          8.726
+        ]
+      }
+    ],
+    "hol_windmill": [
+      {
+        "meshpart": "hol_windmill_Desert_LOD1",
+        "centre": [
+          0.991,
+          10.536,
+          -1.441
+        ],
+        "size": [
+          8.618,
+          21.127,
+          9.518
+        ]
+      },
+      {
+        "meshpart": "hol_windmill_Rotor_LOD1",
+        "centre": [
+          0.0,
+          19.6,
+          1.75
+        ],
+        "size": [
+          8.0,
+          8.0,
+          0.7
+        ]
+      }
+    ],
+    "hol_crate": [
+      {
+        "meshpart": "hol_crate_Desert_LOD1",
+        "centre": [
+          0.0,
+          1.5,
+          -0.0
+        ],
+        "size": [
+          3.0,
+          3.0,
+          3.0
+        ]
+      }
+    ],
+    "hol_barrel": [
+      {
+        "meshpart": "hol_barrel_Desert_LOD1",
+        "centre": [
+          0.0,
+          1.4,
+          -0.0
+        ],
+        "size": [
+          2.4,
+          2.8,
+          2.4
+        ]
+      }
+    ],
+    "hol_supply_pile": [
+      {
+        "meshpart": "hol_supply_pile_Desert_LOD1",
+        "centre": [
+          -0.301,
+          2.7,
+          -0.045
+        ],
+        "size": [
+          6.682,
+          5.4,
+          5.035
+        ]
+      }
+    ],
+    "hol_light_pole": [
+      {
+        "meshpart": "hol_light_pole_Bulbs_LOD1",
+        "centre": [
+          0.0,
+          5.216,
+          -0.0
+        ],
+        "size": [
+          7.494,
+          8.438,
+          7.494
+        ]
+      },
+      {
+        "meshpart": "hol_light_pole_Desert_LOD1",
+        "centre": [
+          0.0,
+          6.25,
+          -0.0
+        ],
+        "size": [
+          8.665,
+          12.5,
+          8.665
+        ]
+      }
+    ],
+    "hol_succulent_agave": [
+      {
+        "meshpart": "hol_succulent_agave_Desert_LOD1",
+        "centre": [
+          0.126,
+          0.44,
+          -0.0
+        ],
+        "size": [
+          4.832,
+          1.038,
+          4.956
+        ]
+      }
+    ],
+    "hol_succulent_column": [
+      {
+        "meshpart": "hol_succulent_column_Desert_LOD1",
+        "centre": [
+          0.007,
+          2.555,
+          -0.345
+        ],
+        "size": [
+          3.127,
+          5.11,
+          1.73
+        ]
+      }
+    ],
+    "hol_path_tile": [
+      {
+        "meshpart": "hol_path_tile_HollowSand_LOD1",
+        "centre": [
+          0.0,
+          0.04,
+          -0.0
+        ],
+        "size": [
+          8.0,
+          0.0,
+          8.0
+        ]
+      },
+      {
+        "meshpart": "hol_path_tile_HollowSandstone_LOD1",
+        "centre": [
+          0.137,
+          0.06,
+          0.499
+        ],
+        "size": [
+          6.105,
+          0.12,
+          5.492
+        ]
+      }
+    ],
+    "ring_arena_floor": [
+      {
+        "meshpart": "ring_arena_floor_HollowSand_LOD1",
+        "centre": [
+          0.0,
+          0.06,
+          -0.0
+        ],
+        "size": [
+          60.0,
+          0.0,
+          60.0
+        ]
+      },
+      {
+        "meshpart": "ring_arena_floor_HollowSandstone_LOD1",
+        "centre": [
+          0.0,
+          0.325,
+          0.0
+        ],
+        "size": [
+          63.195,
+          0.65,
+          63.195
+        ]
+      }
+    ],
+    "ring_arena_boulder_a": [
+      {
+        "meshpart": "ring_arena_boulder_a_Desert_LOD1",
+        "centre": [
+          0.0,
+          3.7,
+          2.15
+        ],
+        "size": [
+          2.8,
+          3.8,
+          0.0
+        ]
+      },
+      {
+        "meshpart": "ring_arena_boulder_a_HollowSandstone_LOD1",
+        "centre": [
+          0.006,
+          4.178,
+          0.094
+        ],
+        "size": [
+          6.148,
+          8.355,
+          4.202
+        ]
+      }
+    ],
+    "ring_arena_boulder_b": [
+      {
+        "meshpart": "ring_arena_boulder_b_Desert_LOD1",
+        "centre": [
+          -1.2,
+          3.2,
+          2.1
+        ],
+        "size": [
+          2.4,
+          3.2,
+          0.0
+        ]
+      },
+      {
+        "meshpart": "ring_arena_boulder_b_HollowSandstone_LOD1",
+        "centre": [
+          0.102,
+          3.254,
+          0.011
+        ],
+        "size": [
+          6.962,
+          6.508,
+          4.177
+        ]
+      }
+    ],
+    "ring_arena_arch": [
+      {
+        "meshpart": "ring_arena_arch_Desert_LOD1",
+        "centre": [
+          0.0,
+          7.6,
+          1.75
+        ],
+        "size": [
+          3.2,
+          1.4,
+          0.0
+        ]
+      },
+      {
+        "meshpart": "ring_arena_arch_HollowSandstone_LOD1",
+        "centre": [
+          -0.312,
+          4.396,
+          0.027
+        ],
+        "size": [
+          14.51,
+          8.791,
+          3.446
+        ]
+      }
+    ]
+  },
+  "windmill_rotor_hub_roblox": [
+    0.0,
+    19.6,
+    1.7
+  ]
+}

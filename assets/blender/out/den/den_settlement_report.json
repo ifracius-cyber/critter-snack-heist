@@ -1,0 +1,505 @@
+{
+  "name": "den_settlement",
+  "assets": {
+    "den_plot_base": {
+      "kind": "plot",
+      "budget": 1500,
+      "meshparts": 2,
+      "parts": {
+        "den_plot_base_HollowSand": 132,
+        "den_plot_base_HollowSandstone": 272
+      },
+      "tris_lod0": 404,
+      "tris_lod1": 158,
+      "size_roblox": [
+        40.0,
+        1.32,
+        40.0
+      ]
+    },
+    "den_border_segment": {
+      "kind": "plot",
+      "budget": 200,
+      "meshparts": 2,
+      "parts": {
+        "den_border_segment_Desert": 98,
+        "den_border_segment_HollowSandstone": 58
+      },
+      "tris_lod0": 156,
+      "tris_lod1": 90,
+      "size_roblox": [
+        8.0,
+        3.45,
+        1.24
+      ]
+    },
+    "den_border_pillar": {
+      "kind": "plot",
+      "budget": 80,
+      "meshparts": 1,
+      "parts": {
+        "den_border_pillar_HollowSandstone": 52
+      },
+      "tris_lod0": 52,
+      "tris_lod1": 42,
+      "size_roblox": [
+        1.24,
+        3.45,
+        1.24
+      ]
+    },
+    "den_gate": {
+      "kind": "plot",
+      "budget": 900,
+      "meshparts": 4,
+      "parts": {
+        "den_gate_Bulbs": 16,
+        "den_gate_Desert": 138,
+        "den_gate_GateLeaf": 104,
+        "den_gate_HollowSandstone": 52
+      },
+      "tris_lod0": 310,
+      "tris_lod1": 224,
+      "size_roblox": [
+        9.4,
+        11.4,
+        1.24
+      ]
+    },
+    "den_shell_a": {
+      "kind": "shell",
+      "budget": 3000,
+      "meshparts": 5,
+      "parts": {
+        "den_shell_a_Bulbs": 18,
+        "den_shell_a_Desert": 578,
+        "den_shell_a_HollowAdobe": 73,
+        "den_shell_a_HollowSand": 408,
+        "den_shell_a_HollowSandstone": 148
+      },
+      "tris_lod0": 1225,
+      "tris_lod1": 510,
+      "size_roblox": [
+        28.89,
+        13.51,
+        10.05
+      ]
+    },
+    "den_shell_b": {
+      "kind": "shell",
+      "budget": 3000,
+      "meshparts": 5,
+      "parts": {
+        "den_shell_b_Bulbs": 36,
+        "den_shell_b_Desert": 886,
+        "den_shell_b_HollowAdobe": 60,
+        "den_shell_b_HollowSand": 234,
+        "den_shell_b_HollowSandstone": 148
+      },
+      "tris_lod0": 1364,
+      "tris_lod1": 658,
+      "size_roblox": [
+        29.6,
+        12.3,
+        8.95
+      ]
+    },
+    "den_shell_c": {
+      "kind": "shell",
+      "budget": 3000,
+      "meshparts": 5,
+      "parts": {
+        "den_shell_c_Bulbs": 18,
+        "den_shell_c_Desert": 788,
+        "den_shell_c_HollowAdobe": 433,
+        "den_shell_c_HollowSand": 216,
+        "den_shell_c_HollowSandstone": 148
+      },
+      "tris_lod0": 1603,
+      "tris_lod1": 613,
+      "size_roblox": [
+        32.46,
+        10.5,
+        9.7
+      ]
+    },
+    "hol_rock_a": {
+      "kind": "dressing",
+      "budget": 600,
+      "meshparts": 1,
+      "parts": {
+        "hol_rock_a_HollowSandstone": 460
+      },
+      "tris_lod0": 460,
+      "tris_lod1": 102,
+      "size_roblox": [
+        7.58,
+        2.0,
+        4.72
+      ]
+    },
+    "hol_rock_b": {
+      "kind": "dressing",
+      "budget": 600,
+      "meshparts": 1,
+      "parts": {
+        "hol_rock_b_HollowSandstone": 411
+      },
+      "tris_lod0": 411,
+      "tris_lod1": 135,
+      "size_roblox": [
+        4.12,
+        5.58,
+        3.74
+      ]
+    },
+    "hol_rock_c": {
+      "kind": "dressing",
+      "budget": 600,
+      "meshparts": 1,
+      "parts": {
+        "hol_rock_c_HollowSandstone": 528
+      },
+      "tris_lod0": 528,
+      "tris_lod1": 135,
+      "size_roblox": [
+        5.84,
+        2.95,
+        4.11
+      ]
+    },
+    "hol_shrub_a": {
+      "kind": "dressing",
+      "budget": 600,
+      "meshparts": 1,
+      "parts": {
+        "hol_shrub_a_Desert": 324
+      },
+      "tris_lod0": 324,
+      "tris_lod1": 94,
+      "size_roblox": [
+        4.23,
+        2.31,
+        3.94
+      ]
+    },
+    "hol_shrub_b": {
+      "kind": "dressing",
+      "budget": 600,
+      "meshparts": 1,
+      "parts": {
+        "hol_shrub_b_Desert": 552
+      },
+      "tris_lod0": 552,
+      "tris_lod1": 178,
+      "size_roblox": [
+        2.95,
+        4.69,
+        2.83
+      ]
+    },
+    "hol_tumbleweed": {
+      "kind": "dressing",
+      "budget": 600,
+      "meshparts": 1,
+      "parts": {
+        "hol_tumbleweed_Desert": 540
+      },
+      "tris_lod0": 540,
+      "tris_lod1": 162,
+      "size_roblox": [
+        3.05,
+        3.17,
+        3.02
+      ]
+    },
+    "hol_water_tower": {
+      "kind": "dressing",
+      "budget": 3000,
+      "meshparts": 1,
+      "parts": {
+        "hol_water_tower_Desert": 666
+      },
+      "tris_lod0": 666,
+      "tris_lod1": 304,
+      "size_roblox": [
+        8.76,
+        19.03,
+        8.76
+      ]
+    },
+    "hol_windmill": {
+      "kind": "dressing",
+      "budget": 3500,
+      "meshparts": 2,
+      "parts": {
+        "hol_windmill_Desert": 408,
+        "hol_windmill_Rotor": 298
+      },
+      "tris_lod0": 706,
+      "tris_lod1": 339,
+      "size_roblox": [
+        9.3,
+        23.63,
+        9.52
+      ]
+    },
+    "hol_crate": {
+      "kind": "dressing",
+      "budget": 300,
+      "meshparts": 1,
+      "parts": {
+        "hol_crate_Desert": 102
+      },
+      "tris_lod0": 102,
+      "tris_lod1": 50,
+      "size_roblox": [
+        3.02,
+        3.0,
+        3.08
+      ]
+    },
+    "hol_barrel": {
+      "kind": "dressing",
+      "budget": 400,
+      "meshparts": 1,
+      "parts": {
+        "hol_barrel_Desert": 202
+      },
+      "tris_lod0": 202,
+      "tris_lod1": 102,
+      "size_roblox": [
+        2.4,
+        2.8,
+        2.4
+      ]
+    },
+    "hol_supply_pile": {
+      "kind": "dressing",
+      "budget": 1500,
+      "meshparts": 1,
+      "parts": {
+        "hol_supply_pile_Desert": 590
+      },
+      "tris_lod0": 590,
+      "tris_lod1": 308,
+      "size_roblox": [
+        6.68,
+        5.4,
+        5.17
+      ]
+    },
+    "hol_light_pole": {
+      "kind": "dressing",
+      "budget": 800,
+      "meshparts": 2,
+      "parts": {
+        "hol_light_pole_Bulbs": 256,
+        "hol_light_pole_Desert": 296
+      },
+      "tris_lod0": 552,
+      "tris_lod1": 339,
+      "size_roblox": [
+        8.66,
+        12.5,
+        8.66
+      ]
+    },
+    "hol_succulent_agave": {
+      "kind": "dressing",
+      "budget": 700,
+      "meshparts": 1,
+      "parts": {
+        "hol_succulent_agave_Desert": 572
+      },
+      "tris_lod0": 572,
+      "tris_lod1": 156,
+      "size_roblox": [
+        4.96,
+        1.1,
+        5.04
+      ]
+    },
+    "hol_succulent_column": {
+      "kind": "dressing",
+      "budget": 800,
+      "meshparts": 2,
+      "parts": {
+        "hol_succulent_column_Desert": 500,
+        "hol_succulent_column_HollowSandstone": 36
+      },
+      "tris_lod0": 536,
+      "tris_lod1": 286,
+      "size_roblox": [
+        3.14,
+        5.11,
+        2.12
+      ]
+    },
+    "hol_path_tile": {
+      "kind": "dressing",
+      "budget": 300,
+      "meshparts": 2,
+      "parts": {
+        "hol_path_tile_HollowSand": 8,
+        "hol_path_tile_HollowSandstone": 114
+      },
+      "tris_lod0": 122,
+      "tris_lod1": 54,
+      "size_roblox": [
+        8.0,
+        0.12,
+        8.0
+      ]
+    },
+    "ring_arena_floor": {
+      "kind": "arena",
+      "budget": 1500,
+      "meshparts": 2,
+      "parts": {
+        "ring_arena_floor_HollowSand": 240,
+        "ring_arena_floor_HollowSandstone": 438
+      },
+      "tris_lod0": 678,
+      "tris_lod1": 364,
+      "size_roblox": [
+        62.1,
+        0.65,
+        62.1
+      ]
+    },
+    "ring_arena_boulder_a": {
+      "kind": "arena",
+      "budget": 500,
+      "meshparts": 2,
+      "parts": {
+        "ring_arena_boulder_a_Desert": 2,
+        "ring_arena_boulder_a_HollowSandstone": 383
+      },
+      "tris_lod0": 385,
+      "tris_lod1": 115,
+      "size_roblox": [
+        6.12,
+        8.5,
+        4.22
+      ]
+    },
+    "ring_arena_boulder_b": {
+      "kind": "arena",
+      "budget": 550,
+      "meshparts": 2,
+      "parts": {
+        "ring_arena_boulder_b_Desert": 2,
+        "ring_arena_boulder_b_HollowSandstone": 454
+      },
+      "tris_lod0": 456,
+      "tris_lod1": 113,
+      "size_roblox": [
+        7.05,
+        6.51,
+        4.18
+      ]
+    },
+    "ring_arena_arch": {
+      "kind": "arena",
+      "budget": 900,
+      "meshparts": 2,
+      "parts": {
+        "ring_arena_arch_Desert": 2,
+        "ring_arena_arch_HollowSandstone": 848
+      },
+      "tris_lod0": 850,
+      "tris_lod1": 242,
+      "size_roblox": [
+        14.51,
+        8.79,
+        3.45
+      ]
+    }
+  },
+  "plot_assembled_tris": {
+    "den_shell_a": 4903,
+    "den_shell_b": 5042,
+    "den_shell_c": 5281
+  },
+  "arena_assembled_tris": 8982,
+  "budgets": {
+    "plot": 8000,
+    "arena": 10000
+  },
+  "textures": {
+    "shared": [
+      "crumbton_paint (Bulbs)",
+      "crumbton_stucco Normal/Roughness (HollowAdobe)"
+    ],
+    "new": [
+      "den\\textures\\hollow_adobe_Color.png",
+      "den\\textures\\hollow_desert_Color.png",
+      "den\\textures\\hollow_desert_Metalness.png",
+      "den\\textures\\hollow_desert_Normal.png",
+      "den\\textures\\hollow_desert_Roughness.png",
+      "den\\textures\\hollow_sand_Color.png",
+      "den\\textures\\hollow_sand_Normal.png",
+      "den\\textures\\hollow_sand_Roughness.png",
+      "den\\textures\\hollow_sandstone_Color.png",
+      "den\\textures\\hollow_sandstone_Normal.png",
+      "den\\textures\\hollow_sandstone_Roughness.png"
+    ],
+    "memory_note": "11 new 1024 maps ~ 58 MB GPU at full res (Hollow place only; Crumbton brick/tile/stucco sets are not needed there)"
+  },
+  "fbx_mb": {
+    "den_plot_base": 0.05,
+    "den_plot_base_LOD1": 0.04,
+    "den_border_segment": 0.04,
+    "den_border_segment_LOD1": 0.03,
+    "den_border_pillar": 0.02,
+    "den_border_pillar_LOD1": 0.02,
+    "den_gate": 0.05,
+    "den_gate_LOD1": 0.05,
+    "den_shell_a": 0.14,
+    "den_shell_a_LOD1": 0.09,
+    "den_shell_b": 0.15,
+    "den_shell_b_LOD1": 0.1,
+    "den_shell_c": 0.17,
+    "den_shell_c_LOD1": 0.1,
+    "hol_rock_a": 0.05,
+    "hol_rock_a_LOD1": 0.03,
+    "hol_rock_b": 0.05,
+    "hol_rock_b_LOD1": 0.03,
+    "hol_rock_c": 0.06,
+    "hol_rock_c_LOD1": 0.03,
+    "hol_shrub_a": 0.05,
+    "hol_shrub_a_LOD1": 0.03,
+    "hol_shrub_b": 0.08,
+    "hol_shrub_b_LOD1": 0.04,
+    "hol_tumbleweed": 0.07,
+    "hol_tumbleweed_LOD1": 0.04,
+    "hol_water_tower": 0.06,
+    "hol_water_tower_LOD1": 0.04,
+    "hol_windmill": 0.07,
+    "hol_windmill_LOD1": 0.05,
+    "hol_crate": 0.02,
+    "hol_crate_LOD1": 0.02,
+    "hol_barrel": 0.03,
+    "hol_barrel_LOD1": 0.03,
+    "hol_supply_pile": 0.06,
+    "hol_supply_pile_LOD1": 0.04,
+    "hol_light_pole": 0.06,
+    "hol_light_pole_LOD1": 0.05,
+    "hol_succulent_agave": 0.06,
+    "hol_succulent_agave_LOD1": 0.03,
+    "hol_succulent_column": 0.06,
+    "hol_succulent_column_LOD1": 0.04,
+    "hol_path_tile": 0.04,
+    "hol_path_tile_LOD1": 0.03,
+    "ring_arena_floor": 0.06,
+    "ring_arena_floor_LOD1": 0.05,
+    "ring_arena_boulder_a": 0.06,
+    "ring_arena_boulder_a_LOD1": 0.04,
+    "ring_arena_boulder_b": 0.06,
+    "ring_arena_boulder_b_LOD1": 0.04,
+    "ring_arena_arch": 0.09,
+    "ring_arena_arch_LOD1": 0.05
+  },
+  "errors": []
+}

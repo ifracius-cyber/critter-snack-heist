@@ -1,0 +1,744 @@
+{
+  "plot": {
+    "note": "Every DenPlot (20 per Hollow server). Offsets are plot-local Roblox studs from the plot TOP centre; CFrame = plotTop * CFrame.new(offset) * CFrame.Angles(0, math.rad(yaw), 0). Pick one den_shell_* by DenLevel/variant; ModelStreamingMode Atomic.",
+    "dims": {
+      "plot": [
+        40,
+        1,
+        40
+      ],
+      "build_volume": {
+        "size": [
+          36,
+          16,
+          30
+        ],
+        "centre_local_z": -3
+      },
+      "door_path": {
+        "size": [
+          6,
+          8,
+          30
+        ]
+      },
+      "den_door_local_z": -19.5,
+      "burrow_line_local_z": 12
+    },
+    "pieces": [
+      {
+        "mesh": "den_plot_base",
+        "offset": [
+          0.0,
+          0.0,
+          -0.0
+        ],
+        "yaw_deg": 0.0
+      },
+      {
+        "mesh": "den_border_segment",
+        "offset": [
+          -19.5,
+          0.0,
+          -19.5
+        ],
+        "yaw_deg": 0.0
+      },
+      {
+        "mesh": "den_border_segment",
+        "offset": [
+          -11.7,
+          0.0,
+          -19.5
+        ],
+        "yaw_deg": 0.0
+      },
+      {
+        "mesh": "den_gate",
+        "offset": [
+          -0.0,
+          0.0,
+          -19.5
+        ],
+        "yaw_deg": 0.0
+      },
+      {
+        "mesh": "den_border_segment",
+        "offset": [
+          3.9,
+          0.0,
+          -19.5
+        ],
+        "yaw_deg": 0.0
+      },
+      {
+        "mesh": "den_border_segment",
+        "offset": [
+          11.7,
+          0.0,
+          -19.5
+        ],
+        "yaw_deg": 0.0
+      },
+      {
+        "mesh": "den_border_segment",
+        "offset": [
+          19.5,
+          0.0,
+          -19.5
+        ],
+        "yaw_deg": -90.0
+      },
+      {
+        "mesh": "den_border_segment",
+        "offset": [
+          19.5,
+          0.0,
+          -11.7
+        ],
+        "yaw_deg": -90.0
+      },
+      {
+        "mesh": "den_border_segment",
+        "offset": [
+          19.5,
+          0.0,
+          -3.9
+        ],
+        "yaw_deg": -90.0
+      },
+      {
+        "mesh": "den_border_segment",
+        "offset": [
+          19.5,
+          0.0,
+          3.9
+        ],
+        "yaw_deg": -90.0
+      },
+      {
+        "mesh": "den_border_segment",
+        "offset": [
+          19.5,
+          0.0,
+          11.7
+        ],
+        "yaw_deg": -90.0
+      },
+      {
+        "mesh": "den_border_segment",
+        "offset": [
+          19.5,
+          0.0,
+          19.5
+        ],
+        "yaw_deg": 180.0
+      },
+      {
+        "mesh": "den_border_segment",
+        "offset": [
+          11.7,
+          0.0,
+          19.5
+        ],
+        "yaw_deg": 180.0
+      },
+      {
+        "mesh": "den_border_segment",
+        "offset": [
+          3.9,
+          0.0,
+          19.5
+        ],
+        "yaw_deg": 180.0
+      },
+      {
+        "mesh": "den_border_segment",
+        "offset": [
+          -3.9,
+          0.0,
+          19.5
+        ],
+        "yaw_deg": 180.0
+      },
+      {
+        "mesh": "den_border_segment",
+        "offset": [
+          -11.7,
+          0.0,
+          19.5
+        ],
+        "yaw_deg": 180.0
+      },
+      {
+        "mesh": "den_border_segment",
+        "offset": [
+          -19.5,
+          0.0,
+          19.5
+        ],
+        "yaw_deg": 90.0
+      },
+      {
+        "mesh": "den_border_segment",
+        "offset": [
+          -19.5,
+          0.0,
+          11.7
+        ],
+        "yaw_deg": 90.0
+      },
+      {
+        "mesh": "den_border_segment",
+        "offset": [
+          -19.5,
+          0.0,
+          3.9
+        ],
+        "yaw_deg": 90.0
+      },
+      {
+        "mesh": "den_border_segment",
+        "offset": [
+          -19.5,
+          0.0,
+          -3.9
+        ],
+        "yaw_deg": 90.0
+      },
+      {
+        "mesh": "den_border_segment",
+        "offset": [
+          -19.5,
+          0.0,
+          -11.7
+        ],
+        "yaw_deg": 90.0
+      }
+    ],
+    "shell": {
+      "choices": [
+        "den_shell_a",
+        "den_shell_b",
+        "den_shell_c"
+      ],
+      "offset": [
+        0,
+        0,
+        0
+      ],
+      "yaw_deg": 0
+    },
+    "den_door": {
+      "mesh": "den_gate",
+      "meshpart": "den_gate_GateLeaf",
+      "hinges_local_x": [
+        -2.98,
+        2.98
+      ],
+      "note": "GateLeaf is the DenDoor panel (CanCollide false); sign board top face is den_gate_Desert at local (0, 10.7, 0), front +Z->road side = local -Z"
+    },
+    "lights": {
+      "meshparts": [
+        "*_Bulbs"
+      ],
+      "light": "PointLight Range 12, Brightness 0.8, Color 255,214,150, Shadows false; <= 2 per plot (door lantern + window)"
+    },
+    "replaces": "graybox low hedges 2.5 tall on back/sides (the border is 3.15 tall, jumpable); front segments optional (BLUEPRINT: front 10 studs open)"
+  },
+  "arena": {
+    "note": "Burrow Ring centrepiece; suggested centre = Burrow Ring volume centre Roblox (-280, 0, 0) or the new Hollow place's ring centre. Offsets in Roblox studs from the arena centre at ground.",
+    "pieces": [
+      {
+        "mesh": "ring_arena_floor",
+        "offset": [
+          0.0,
+          0.0,
+          -0.0
+        ],
+        "yaw_deg": 0.0
+      },
+      {
+        "mesh": "ring_arena_arch",
+        "offset": [
+          34.5,
+          0.0,
+          -0.0
+        ],
+        "yaw_deg": 90.0
+      },
+      {
+        "mesh": "ring_arena_boulder_a",
+        "offset": [
+          31.874,
+          0.0,
+          -13.203
+        ],
+        "yaw_deg": -67.5
+      },
+      {
+        "mesh": "ring_arena_boulder_b",
+        "offset": [
+          24.395,
+          0.0,
+          -24.395
+        ],
+        "yaw_deg": -45.0
+      },
+      {
+        "mesh": "ring_arena_boulder_a",
+        "offset": [
+          13.203,
+          0.0,
+          -31.874
+        ],
+        "yaw_deg": -22.5
+      },
+      {
+        "mesh": "ring_arena_arch",
+        "offset": [
+          0.0,
+          0.0,
+          -34.5
+        ],
+        "yaw_deg": 180.0
+      },
+      {
+        "mesh": "ring_arena_boulder_a",
+        "offset": [
+          -13.203,
+          0.0,
+          -31.874
+        ],
+        "yaw_deg": 22.5
+      },
+      {
+        "mesh": "ring_arena_boulder_b",
+        "offset": [
+          -24.395,
+          0.0,
+          -24.395
+        ],
+        "yaw_deg": 45.0
+      },
+      {
+        "mesh": "ring_arena_boulder_a",
+        "offset": [
+          -31.874,
+          0.0,
+          -13.203
+        ],
+        "yaw_deg": 67.5
+      },
+      {
+        "mesh": "ring_arena_arch",
+        "offset": [
+          -34.5,
+          0.0,
+          -0.0
+        ],
+        "yaw_deg": 270.0
+      },
+      {
+        "mesh": "ring_arena_boulder_a",
+        "offset": [
+          -31.874,
+          0.0,
+          13.203
+        ],
+        "yaw_deg": 112.5
+      },
+      {
+        "mesh": "ring_arena_boulder_b",
+        "offset": [
+          -24.395,
+          0.0,
+          24.395
+        ],
+        "yaw_deg": 135.0
+      },
+      {
+        "mesh": "ring_arena_boulder_a",
+        "offset": [
+          -13.203,
+          0.0,
+          31.874
+        ],
+        "yaw_deg": 157.5
+      },
+      {
+        "mesh": "ring_arena_arch",
+        "offset": [
+          -0.0,
+          0.0,
+          34.5
+        ],
+        "yaw_deg": 360.0
+      },
+      {
+        "mesh": "ring_arena_boulder_a",
+        "offset": [
+          13.203,
+          0.0,
+          31.874
+        ],
+        "yaw_deg": 202.5
+      },
+      {
+        "mesh": "ring_arena_boulder_b",
+        "offset": [
+          24.395,
+          0.0,
+          24.395
+        ],
+        "yaw_deg": 225.0
+      },
+      {
+        "mesh": "ring_arena_boulder_a",
+        "offset": [
+          31.874,
+          0.0,
+          13.203
+        ],
+        "yaw_deg": 247.5
+      }
+    ],
+    "floor_radius": 30.0,
+    "ring_radius": 34.5,
+    "entrances": "4 arches at +X, -Z, -X, +Z (curb gaps), opening ~6.4 w x 6 h"
+  },
+  "dressing": {
+    "note": "Free placement around the settlement (outside den plots). Origin bottom centre, front local -Z... (Blender -Y = Roblox +Z).",
+    "assets": {
+      "hol_rock_a": {
+        "size": [
+          7.58,
+          2.0,
+          4.72
+        ],
+        "collision": [
+          {
+            "name": "Body",
+            "size": [
+              6.443,
+              1.9,
+              4.012
+            ],
+            "offset": [
+              0.18,
+              0.95,
+              0.05
+            ]
+          }
+        ]
+      },
+      "hol_rock_b": {
+        "size": [
+          4.12,
+          5.58,
+          3.74
+        ],
+        "collision": [
+          {
+            "name": "Body",
+            "size": [
+              3.502,
+              5.301,
+              3.179
+            ],
+            "offset": [
+              0.15,
+              2.651,
+              -0.25
+            ]
+          }
+        ]
+      },
+      "hol_rock_c": {
+        "size": [
+          5.84,
+          2.95,
+          4.11
+        ],
+        "collision": [
+          {
+            "name": "Body",
+            "size": [
+              4.964,
+              2.803,
+              3.494
+            ],
+            "offset": [
+              0.12,
+              1.401,
+              -0.375
+            ]
+          }
+        ]
+      },
+      "hol_shrub_a": {
+        "size": [
+          4.23,
+          2.31,
+          3.94
+        ],
+        "collision": [
+          {
+            "name": "Body",
+            "size": [
+              3.596,
+              2.195,
+              3.349
+            ],
+            "offset": [
+              0.045,
+              1.097,
+              0.23
+            ]
+          }
+        ]
+      },
+      "hol_shrub_b": {
+        "size": [
+          2.95,
+          4.69,
+          2.83
+        ],
+        "collision": [
+          {
+            "name": "Clump",
+            "size": [
+              1.8,
+              1.0,
+              1.8
+            ],
+            "offset": [
+              0.0,
+              0.5,
+              -0.0
+            ]
+          }
+        ]
+      },
+      "hol_tumbleweed": {
+        "size": [
+          3.05,
+          3.17,
+          3.02
+        ],
+        "collision": []
+      },
+      "hol_water_tower": {
+        "size": [
+          8.76,
+          19.03,
+          8.76
+        ],
+        "collision": [
+          {
+            "name": "Legs",
+            "size": [
+              7.2,
+              10.4,
+              7.2
+            ],
+            "offset": [
+              0.0,
+              5.2,
+              -0.0
+            ]
+          },
+          {
+            "name": "Tank",
+            "size": [
+              6.6,
+              8.3,
+              6.6
+            ],
+            "offset": [
+              0.0,
+              14.55,
+              -0.0
+            ]
+          }
+        ]
+      },
+      "hol_windmill": {
+        "size": [
+          9.3,
+          23.63,
+          9.52
+        ],
+        "collision": [
+          {
+            "name": "Tower",
+            "size": [
+              6.2,
+              18.0,
+              6.2
+            ],
+            "offset": [
+              0.0,
+              9.0,
+              -0.0
+            ]
+          }
+        ]
+      },
+      "hol_crate": {
+        "size": [
+          3.02,
+          3.0,
+          3.08
+        ],
+        "collision": [
+          {
+            "name": "Body",
+            "size": [
+              3.02,
+              3.0,
+              3.08
+            ],
+            "offset": [
+              0.0,
+              1.5,
+              -0.0
+            ]
+          }
+        ]
+      },
+      "hol_barrel": {
+        "size": [
+          2.4,
+          2.8,
+          2.4
+        ],
+        "collision": [
+          {
+            "name": "Body",
+            "size": [
+              2.4,
+              2.8,
+              2.4
+            ],
+            "offset": [
+              0.0,
+              1.4,
+              -0.0
+            ]
+          }
+        ]
+      },
+      "hol_supply_pile": {
+        "size": [
+          6.68,
+          5.4,
+          5.17
+        ],
+        "collision": [
+          {
+            "name": "Body",
+            "size": [
+              6.68,
+              5.4,
+              5.17
+            ],
+            "offset": [
+              -0.3,
+              2.7,
+              -0.015
+            ]
+          }
+        ]
+      },
+      "hol_light_pole": {
+        "size": [
+          8.66,
+          12.5,
+          8.66
+        ],
+        "collision": [
+          {
+            "name": "Pole",
+            "size": [
+              0.7,
+              12.0,
+              0.7
+            ],
+            "offset": [
+              0.0,
+              6.0,
+              -0.0
+            ]
+          }
+        ]
+      },
+      "hol_succulent_agave": {
+        "size": [
+          4.96,
+          1.1,
+          5.04
+        ],
+        "collision": [
+          {
+            "name": "Body",
+            "size": [
+              4.96,
+              1.1,
+              5.04
+            ],
+            "offset": [
+              0.08,
+              0.55,
+              -0.0
+            ]
+          }
+        ]
+      },
+      "hol_succulent_column": {
+        "size": [
+          3.14,
+          5.11,
+          2.12
+        ],
+        "collision": [
+          {
+            "name": "Body",
+            "size": [
+              3.14,
+              5.11,
+              2.12
+            ],
+            "offset": [
+              0.0,
+              2.555,
+              -0.1
+            ]
+          }
+        ]
+      },
+      "hol_path_tile": {
+        "size": [
+          8.0,
+          0.12,
+          8.0
+        ],
+        "collision": []
+      }
+    },
+    "suggestions": [
+      "hol_path_tile: lay edge-to-edge on 8-stud grid along walks",
+      "hol_tumbleweed: optional client-side roll (unanchored visual only, no collision)",
+      "hol_windmill_Rotor: client spin about the hub, 0.3 rev/s, off with reduced motion"
+    ]
+  },
+  "import_checklist": [
+    "Import each FBX (scale 0.01 FBX -> 1 stud, -Z forward, Y up, Face smoothing); LOD1 files are for custom LOD only",
+    "Upload textures/ once: HollowSand (C/N/R), HollowSandstone (C/N/R), HollowAdobe Color (+ shared crumbton_stucco Normal/Roughness), Desert atlas (C/N/R/M); one SurfaceAppearance per family, reused by ID",
+    "Visual MeshParts: Anchored, CanCollide/CanTouch/CanQuery false, CollisionFidelity Box, RenderFidelity Automatic",
+    "CastShadow false on pieces < 4 studs (crates, barrels, shrubs, succulents, tumbleweed, path tiles, border runs)",
+    "*_Bulbs: Material Neon, Color 255,214,150, no SurfaceAppearance",
+    "Collision: invisible box Parts from den_settlement_Collision.json",
+    "Clone kit pieces per placement (never re-import); Atomic per den plot / arena"
+  ]
+}

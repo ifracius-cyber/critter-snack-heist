@@ -1,0 +1,562 @@
+{
+  "pivot_note": "plot pieces: offsets from the DenPlot TOP centre (plot.CFrame * (0, size.Y/2, 0)); plot-local -Z = road; dressing / arena: offsets from the asset pivot (bottom centre)",
+  "axes": "Roblox (X, Y up, Z), studs",
+  "boxes": {
+    "den_plot_base": [],
+    "den_border_segment": [
+      {
+        "name": "Run",
+        "size": [
+          7.8,
+          3.15,
+          1.0
+        ],
+        "offset": [
+          3.4,
+          1.575,
+          -0.0
+        ]
+      }
+    ],
+    "den_border_pillar": [
+      {
+        "name": "Pillar",
+        "size": [
+          1.2,
+          3.15,
+          1.2
+        ],
+        "offset": [
+          0.0,
+          1.575,
+          -0.0
+        ]
+      }
+    ],
+    "den_gate": [
+      {
+        "name": "PillarL",
+        "size": [
+          1.2,
+          3.15,
+          1.2
+        ],
+        "offset": [
+          -3.9,
+          1.575,
+          -0.0
+        ]
+      },
+      {
+        "name": "PostL",
+        "size": [
+          0.4,
+          10.0,
+          0.6
+        ],
+        "offset": [
+          -3.2,
+          5.0,
+          -0.0
+        ]
+      },
+      {
+        "name": "PostR",
+        "size": [
+          0.4,
+          10.0,
+          0.6
+        ],
+        "offset": [
+          3.2,
+          5.0,
+          -0.0
+        ]
+      },
+      {
+        "name": "Beam",
+        "size": [
+          9.4,
+          2.2,
+          0.7
+        ],
+        "offset": [
+          0.0,
+          10.3,
+          -0.0
+        ]
+      }
+    ],
+    "den_shell_a": [
+      {
+        "name": "Facade",
+        "size": [
+          16.4,
+          10.6,
+          1.4
+        ],
+        "offset": [
+          0.0,
+          5.3,
+          12.7
+        ]
+      },
+      {
+        "name": "Hill",
+        "size": [
+          29.0,
+          9.0,
+          6.8
+        ],
+        "offset": [
+          0.0,
+          4.5,
+          16.8
+        ]
+      },
+      {
+        "name": "HillTop",
+        "size": [
+          18.0,
+          2.8,
+          5.6
+        ],
+        "offset": [
+          0.0,
+          10.4,
+          16.8
+        ]
+      },
+      {
+        "name": "Step",
+        "size": [
+          5.9,
+          0.5,
+          1.6
+        ],
+        "offset": [
+          0.0,
+          0.25,
+          11.8
+        ]
+      }
+    ],
+    "den_shell_b": [
+      {
+        "name": "Wall",
+        "size": [
+          18.0,
+          6.4,
+          2.8
+        ],
+        "offset": [
+          0.0,
+          3.2,
+          13.4
+        ]
+      },
+      {
+        "name": "Hill",
+        "size": [
+          28.0,
+          8.0,
+          5.0
+        ],
+        "offset": [
+          0.0,
+          4.0,
+          17.3
+        ]
+      },
+      {
+        "name": "Roof",
+        "size": [
+          24.0,
+          5.5,
+          7.9
+        ],
+        "offset": [
+          0.0,
+          9.15,
+          15.95
+        ]
+      },
+      {
+        "name": "Step",
+        "size": [
+          5.9,
+          0.5,
+          1.6
+        ],
+        "offset": [
+          0.0,
+          0.25,
+          11.8
+        ]
+      }
+    ],
+    "den_shell_c": [
+      {
+        "name": "BigDome",
+        "size": [
+          11.6,
+          9.2,
+          8.6
+        ],
+        "offset": [
+          0.0,
+          4.6,
+          16.5
+        ]
+      },
+      {
+        "name": "Vestibule",
+        "size": [
+          8.0,
+          7.0,
+          2.8
+        ],
+        "offset": [
+          0.0,
+          3.5,
+          13.4
+        ]
+      },
+      {
+        "name": "SmallDome",
+        "size": [
+          8.0,
+          6.4,
+          7.0
+        ],
+        "offset": [
+          10.2,
+          3.2,
+          16.9
+        ]
+      },
+      {
+        "name": "Hill",
+        "size": [
+          30.4,
+          6.0,
+          4.4
+        ],
+        "offset": [
+          0.0,
+          3.0,
+          18.0
+        ]
+      },
+      {
+        "name": "Pole",
+        "size": [
+          0.6,
+          9.2,
+          0.6
+        ],
+        "offset": [
+          16.2,
+          4.6,
+          12.7
+        ]
+      },
+      {
+        "name": "Step",
+        "size": [
+          5.9,
+          0.5,
+          1.6
+        ],
+        "offset": [
+          0.0,
+          0.25,
+          11.8
+        ]
+      }
+    ],
+    "hol_rock_a": [
+      {
+        "name": "Body",
+        "size": [
+          6.443,
+          1.9,
+          4.012
+        ],
+        "offset": [
+          0.18,
+          0.95,
+          0.05
+        ]
+      }
+    ],
+    "hol_rock_b": [
+      {
+        "name": "Body",
+        "size": [
+          3.502,
+          5.301,
+          3.179
+        ],
+        "offset": [
+          0.15,
+          2.651,
+          -0.25
+        ]
+      }
+    ],
+    "hol_rock_c": [
+      {
+        "name": "Body",
+        "size": [
+          4.964,
+          2.803,
+          3.494
+        ],
+        "offset": [
+          0.12,
+          1.401,
+          -0.375
+        ]
+      }
+    ],
+    "hol_shrub_a": [
+      {
+        "name": "Body",
+        "size": [
+          3.596,
+          2.195,
+          3.349
+        ],
+        "offset": [
+          0.045,
+          1.097,
+          0.23
+        ]
+      }
+    ],
+    "hol_shrub_b": [
+      {
+        "name": "Clump",
+        "size": [
+          1.8,
+          1.0,
+          1.8
+        ],
+        "offset": [
+          0.0,
+          0.5,
+          -0.0
+        ]
+      }
+    ],
+    "hol_tumbleweed": [],
+    "hol_water_tower": [
+      {
+        "name": "Legs",
+        "size": [
+          7.2,
+          10.4,
+          7.2
+        ],
+        "offset": [
+          0.0,
+          5.2,
+          -0.0
+        ]
+      },
+      {
+        "name": "Tank",
+        "size": [
+          6.6,
+          8.3,
+          6.6
+        ],
+        "offset": [
+          0.0,
+          14.55,
+          -0.0
+        ]
+      }
+    ],
+    "hol_windmill": [
+      {
+        "name": "Tower",
+        "size": [
+          6.2,
+          18.0,
+          6.2
+        ],
+        "offset": [
+          0.0,
+          9.0,
+          -0.0
+        ]
+      }
+    ],
+    "hol_crate": [
+      {
+        "name": "Body",
+        "size": [
+          3.02,
+          3.0,
+          3.08
+        ],
+        "offset": [
+          0.0,
+          1.5,
+          -0.0
+        ]
+      }
+    ],
+    "hol_barrel": [
+      {
+        "name": "Body",
+        "size": [
+          2.4,
+          2.8,
+          2.4
+        ],
+        "offset": [
+          0.0,
+          1.4,
+          -0.0
+        ]
+      }
+    ],
+    "hol_supply_pile": [
+      {
+        "name": "Body",
+        "size": [
+          6.68,
+          5.4,
+          5.17
+        ],
+        "offset": [
+          -0.3,
+          2.7,
+          -0.015
+        ]
+      }
+    ],
+    "hol_light_pole": [
+      {
+        "name": "Pole",
+        "size": [
+          0.7,
+          12.0,
+          0.7
+        ],
+        "offset": [
+          0.0,
+          6.0,
+          -0.0
+        ]
+      }
+    ],
+    "hol_succulent_agave": [
+      {
+        "name": "Body",
+        "size": [
+          4.96,
+          1.1,
+          5.04
+        ],
+        "offset": [
+          0.08,
+          0.55,
+          -0.0
+        ]
+      }
+    ],
+    "hol_succulent_column": [
+      {
+        "name": "Body",
+        "size": [
+          3.14,
+          5.11,
+          2.12
+        ],
+        "offset": [
+          0.0,
+          2.555,
+          -0.1
+        ]
+      }
+    ],
+    "hol_path_tile": [],
+    "ring_arena_floor": [],
+    "ring_arena_boulder_a": [
+      {
+        "name": "Body",
+        "size": [
+          5.202,
+          8.075,
+          3.587
+        ],
+        "offset": [
+          -0.01,
+          4.037,
+          0.04
+        ]
+      }
+    ],
+    "ring_arena_boulder_b": [
+      {
+        "name": "Body",
+        "size": [
+          5.993,
+          6.184,
+          3.553
+        ],
+        "offset": [
+          0.055,
+          3.092,
+          0.01
+        ]
+      }
+    ],
+    "ring_arena_arch": [
+      {
+        "name": "PillarL",
+        "size": [
+          3.2,
+          7.6,
+          3.2
+        ],
+        "offset": [
+          -5.0,
+          3.8,
+          -0.0
+        ]
+      },
+      {
+        "name": "PillarR",
+        "size": [
+          3.2,
+          7.6,
+          3.2
+        ],
+        "offset": [
+          5.0,
+          3.8,
+          -0.0
+        ]
+      },
+      {
+        "name": "Lintel",
+        "size": [
+          13.2,
+          2.5,
+          3.2
+        ],
+        "offset": [
+          0.0,
+          7.65,
+          -0.0
+        ]
+      }
+    ]
+  },
+  "rules": "invisible anchored box Parts, CanTouch false, CanQuery true only for camera/raycast blockers; none for den_plot_base / ring_arena_floor / hol_path_tile / hol_tumbleweed (walkable or loose)"
+}
