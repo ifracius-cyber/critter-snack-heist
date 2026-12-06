@@ -11,6 +11,7 @@ except the Legendary golden snacks, which are polished gold.
 | `build_prop_kit.py` | Builds 21 assets (one collection each), bevels, decimates to budget, UVs, bakes PBR maps, makes LOD1, validates, saves the .blend, renders previews. |
 | `pbr_bake.py` | Blender-only helpers: modifiers, Smart UV Project, Cycles bake, image material, LOD, Eevee previews and contact sheet. |
 | `export_fbx.py` | One FBX per asset (+ LOD1) with Roblox-friendly settings. |
+| `build_ui_kit.py` | 43 3D-rendered UI icons (currencies, Gumdrop packs, passes, shop tabs, snack/prop icons) to `assets/ui/`. See `assets/ui/README.md`. |
 
 ## Commands (PowerShell, from this folder)
 
