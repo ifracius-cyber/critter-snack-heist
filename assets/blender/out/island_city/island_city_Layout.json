@@ -1,0 +1,5217 @@
+{
+  "conventions": "1 unit = 1 stud, Z up, front = Blender -Y (Roblox +Z at yaw 0), yaw = CFrame.Angles(0, rad(yaw), 0).\n    Buildings: pivot = lot centre at ground (Roblox Y 0). Single-lot pieces fill the freed 36 x 40 house lots\n        (body x -18..18, Blender y -16..18, front overhangs <= 2 more toward the street = Roblox local z <= +20).\n        Double-lot = 84 wide (two lots + the 12-stud gap), triple-lot = 132 wide (a whole 3-lot strip block).\n    Boardwalk: pivot = deck top on the centre line at the piece start, deck z 0, 12 wide (local y -6..6), posts to\n        z -16. Straight runs local x 0..32. Curves turn left (toward +y) about (0, R); chain the next piece at the end\n        pose given in _Layout.json. A right turn = the same curve placed from its end pose with yaw + 180.\n    Pier, boats, buoys, lighthouse: pivot at the WATERLINE (Roblox Y = water level). Pier deck at +4.\n    Beach props: pivot at sand level. Horizon: pivot at sea level, front -Y faces the island.\nWindows are texture + a shallow 0.6 inset (DecoGlass tiling map, one window per 8 x 10 cell, raw UVs per bay).\nSigns are blank boards (`*_Sign` / `*_SignBlade`, Trim sign_board); _Layout.json lists every plate centre/size/face.",
+  "lots": {
+    "note": "Freed house lots (PlaceHousesStreets.luau): strip lots 36 x 40 at z +-282 (centres x 160/208/256, 352/400/448, 552/600/648, 48 pitch), B4 lots at (168, 57), (248, 57), (208, 153). Double-lot pieces sit on the midpoint of two lots, triple-lot pieces on the middle lot. Downtown tower cluster = the south-centre block. Suggested assignment:",
+    "placements": [
+      {
+        "id": "Downtown_TowerA",
+        "mesh": "isl_tower_a",
+        "position": [
+          352,
+          0,
+          -282
+        ],
+        "yaw_deg": 0,
+        "note": "House_04 lot"
+      },
+      {
+        "id": "Downtown_TowerC",
+        "mesh": "isl_tower_c",
+        "position": [
+          400,
+          0,
+          -282
+        ],
+        "yaw_deg": 0,
+        "note": "House_05 lot (tallest, centre of the cluster)"
+      },
+      {
+        "id": "Downtown_TowerB",
+        "mesh": "isl_tower_b",
+        "position": [
+          448,
+          0,
+          -282
+        ],
+        "yaw_deg": 0,
+        "note": "House_06 lot"
+      },
+      {
+        "id": "Row_South_1",
+        "mesh": "isl_shoprow_a",
+        "position": [
+          208,
+          0,
+          -282
+        ],
+        "yaw_deg": 0,
+        "note": "House_01..03 strip (one 132-wide row)"
+      },
+      {
+        "id": "Midrise_South_1",
+        "mesh": "isl_midrise_a",
+        "position": [
+          552,
+          0,
+          -282
+        ],
+        "yaw_deg": 0,
+        "note": "House_07 lot"
+      },
+      {
+        "id": "Row_South_2",
+        "mesh": "isl_shoprow_b",
+        "position": [
+          624,
+          0,
+          -282
+        ],
+        "yaw_deg": 0,
+        "note": "House_08 + 09 lots (84 wide)"
+      },
+      {
+        "id": "Midrise_North_1",
+        "mesh": "isl_midrise_b",
+        "position": [
+          160,
+          0,
+          282
+        ],
+        "yaw_deg": 180,
+        "note": "House_10 lot"
+      },
+      {
+        "id": "Midrise_North_2",
+        "mesh": "isl_midrise_c",
+        "position": [
+          232,
+          0,
+          282
+        ],
+        "yaw_deg": 180,
+        "note": "House_11 + 12 lots (84 wide)"
+      },
+      {
+        "id": "Midrise_North_3",
+        "mesh": "isl_midrise_d",
+        "position": [
+          352,
+          0,
+          282
+        ],
+        "yaw_deg": 180,
+        "note": "House_13 lot"
+      },
+      {
+        "id": "Corner_Shop_N",
+        "mesh": "isl_shoprow_c",
+        "position": [
+          400,
+          0,
+          282
+        ],
+        "yaw_deg": 180,
+        "note": "House_14 lot"
+      },
+      {
+        "id": "Midrise_North_4",
+        "mesh": "isl_midrise_a",
+        "position": [
+          448,
+          0,
+          282
+        ],
+        "yaw_deg": 180,
+        "note": "House_15 lot (colour swap Walls -> StuccoMint)"
+      },
+      {
+        "id": "Row_North_1",
+        "mesh": "isl_shoprow_a",
+        "position": [
+          600,
+          0,
+          282
+        ],
+        "yaw_deg": 180,
+        "note": "House_16..18 strip"
+      },
+      {
+        "id": "B4_1",
+        "mesh": "isl_shoprow_c",
+        "position": [
+          168,
+          0,
+          57
+        ],
+        "yaw_deg": 180,
+        "note": "House_19 lot (B4)"
+      },
+      {
+        "id": "B4_2",
+        "mesh": "isl_midrise_d",
+        "position": [
+          248,
+          0,
+          57
+        ],
+        "yaw_deg": 180,
+        "note": "House_20 lot (B4)"
+      },
+      {
+        "id": "B4_3",
+        "mesh": "isl_midrise_b",
+        "position": [
+          208,
+          0,
+          153
+        ],
+        "yaw_deg": 0,
+        "note": "House_21 lot (B4)"
+      }
+    ],
+    "wall_swap": "'*_Walls' MeshParts take StuccoCoral / StuccoMint / StuccoPink SurfaceAppearances (same Normal/Roughness), like the houses; rows keep their mixed pastel fronts."
+  },
+  "boardwalk": {
+    "width": 12.0,
+    "deck_z": 0.0,
+    "post_depth": 16.0,
+    "end_pose": {
+      "isl_boardwalk_straight": {
+        "blender_xy_heading": [
+          32.0,
+          0.0,
+          0.0
+        ],
+        "roblox_offset": [
+          32.0,
+          0.0,
+          -0.0
+        ],
+        "yaw_add_deg": 0.0
+      },
+      "isl_boardwalk_stairs": {
+        "blender_xy_heading": [
+          32.0,
+          0.0,
+          0.0
+        ],
+        "roblox_offset": [
+          32.0,
+          0.0,
+          -0.0
+        ],
+        "yaw_add_deg": 0.0
+      },
+      "isl_boardwalk_curve_22": {
+        "blender_xy_heading": [
+          18.369,
+          3.654,
+          22.5
+        ],
+        "roblox_offset": [
+          18.369,
+          0.0,
+          -3.654
+        ],
+        "yaw_add_deg": 22.5
+      },
+      "isl_boardwalk_curve_45": {
+        "blender_xy_heading": [
+          22.627,
+          9.373,
+          45.0
+        ],
+        "roblox_offset": [
+          22.627,
+          0.0,
+          -9.373
+        ],
+        "yaw_add_deg": 45.0
+      }
+    },
+    "chaining": "next.CFrame = this.CFrame * CFrame.new(roblox_offset) * CFrame.Angles(0, rad(yaw_add_deg), 0). Right turns: place a curve at the END pose of the previous piece with yaw + 180 (it runs back to its start). Stairs land 12 below the deck at local x ~-12.5, y -6..-12 (Roblox z 6..12).",
+    "lamp": "plaza lamp globe: PointLight Range 16, Brightness 1, 255,226,170, Shadows false"
+  },
+  "pier": {
+    "deck_above_waterline": 4.0,
+    "straight": "x -12..12 (24 long), chain at +24 along local X",
+    "t_end": "stem x -12..0: place at a straight pivot + (24, 0, 0)",
+    "ladder": "pivot under the deck edge; local -Y faces the water; deck edge of the straight is at local y +-5"
+  },
+  "lighthouse": {
+    "note": "pivot at the waterline; footing drum r 10 (-3..4); stand it at the end of the pier / boardwalk.",
+    "lamp": "*_Lamp MeshPart: Neon 255,236,180 + SpotLight/PointLight Range 16, Shadows false; optional slow client spin of a Beam attached at the lens centre (Roblox +4.9 above +45.7)"
+  },
+  "boats": {
+    "note": "pivot at the waterline, bow = local +Z (Blender -Y). Anchored, static; optional client bob +-0.3 / roll +-2 deg. *_Lamp parts Neon.",
+    "moored": [
+      "isl_rowboat",
+      "isl_fishing_boat",
+      "isl_motor_launch",
+      "isl_snack_ferry"
+    ]
+  },
+  "horizon": {
+    "note": "Place 1000-2000 studs out, base at sea level, -Y (Roblox +Z) toward the island. CastShadow false, SurfaceAppearance ColorMap only (haze is baked in: reads unlit), never streamed out (ModelStreamingMode Persistent) or use SLIM."
+  },
+  "text_plates": {
+    "note": "One invisible Part per plate (size w x h x 0.05) placed 0.05 out along 'normal' from 'centre' (Roblox, from the asset pivot), SurfaceGui on its outward face. Text is up to game-director (shop / snack names, SNACK FERRY, LIFEGUARD, HOTEL).",
+    "plates": {
+      "isl_midrise_a": [
+        {
+          "centre": [
+            -0.0,
+            13.05,
+            18.8
+          ],
+          "size": [
+            9.0,
+            0.9
+          ],
+          "normal": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "group": "Sign"
+        },
+        {
+          "centre": [
+            18.45,
+            11.4,
+            -4.0
+          ],
+          "size": [
+            27.0,
+            2.2
+          ],
+          "normal": [
+            1.0,
+            0.0,
+            -0.0
+          ],
+          "group": "Sign"
+        }
+      ],
+      "isl_midrise_b": [
+        {
+          "centre": [
+            0.0,
+            13.05,
+            18.8
+          ],
+          "size": [
+            9.0,
+            0.9
+          ],
+          "normal": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "group": "Sign"
+        },
+        {
+          "centre": [
+            18.45,
+            11.4,
+            7.5
+          ],
+          "size": [
+            16.0,
+            2.2
+          ],
+          "normal": [
+            1.0,
+            0.0,
+            -0.0
+          ],
+          "group": "Sign"
+        },
+        {
+          "centre": [
+            18.45,
+            11.4,
+            -9.5
+          ],
+          "size": [
+            16.0,
+            2.2
+          ],
+          "normal": [
+            1.0,
+            0.0,
+            -0.0
+          ],
+          "group": "Sign"
+        }
+      ],
+      "isl_midrise_c": [
+        {
+          "centre": [
+            0.0,
+            13.05,
+            18.8
+          ],
+          "size": [
+            9.0,
+            0.9
+          ],
+          "normal": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "group": "Sign"
+        },
+        {
+          "centre": [
+            -33.25,
+            11.4,
+            16.45
+          ],
+          "size": [
+            16.5,
+            2.2
+          ],
+          "normal": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "group": "Sign"
+        },
+        {
+          "centre": [
+            -15.75,
+            11.4,
+            16.45
+          ],
+          "size": [
+            16.5,
+            2.2
+          ],
+          "normal": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "group": "Sign"
+        },
+        {
+          "centre": [
+            15.75,
+            11.4,
+            16.45
+          ],
+          "size": [
+            16.5,
+            2.2
+          ],
+          "normal": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "group": "Sign"
+        },
+        {
+          "centre": [
+            33.25,
+            11.4,
+            16.45
+          ],
+          "size": [
+            16.5,
+            2.2
+          ],
+          "normal": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "group": "Sign"
+        },
+        {
+          "centre": [
+            42.45,
+            11.4,
+            7.5
+          ],
+          "size": [
+            16.0,
+            2.2
+          ],
+          "normal": [
+            1.0,
+            0.0,
+            -0.0
+          ],
+          "group": "Sign"
+        },
+        {
+          "centre": [
+            42.45,
+            11.4,
+            -9.5
+          ],
+          "size": [
+            16.0,
+            2.2
+          ],
+          "normal": [
+            1.0,
+            0.0,
+            -0.0
+          ],
+          "group": "Sign"
+        },
+        {
+          "centre": [
+            -42.45,
+            11.4,
+            -9.5
+          ],
+          "size": [
+            16.0,
+            2.2
+          ],
+          "normal": [
+            -1.0,
+            0.0,
+            -0.0
+          ],
+          "group": "Sign"
+        },
+        {
+          "centre": [
+            -42.45,
+            11.4,
+            7.5
+          ],
+          "size": [
+            16.0,
+            2.2
+          ],
+          "normal": [
+            -1.0,
+            0.0,
+            -0.0
+          ],
+          "group": "Sign"
+        }
+      ],
+      "isl_midrise_d": [
+        {
+          "centre": [
+            0.0,
+            13.05,
+            18.8
+          ],
+          "size": [
+            9.0,
+            0.9
+          ],
+          "normal": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "group": "Sign"
+        },
+        {
+          "centre": [
+            18.45,
+            11.4,
+            -4.0
+          ],
+          "size": [
+            27.0,
+            2.2
+          ],
+          "normal": [
+            1.0,
+            0.0,
+            -0.0
+          ],
+          "group": "Sign"
+        },
+        {
+          "centre": [
+            -16.945,
+            39.0,
+            14.379
+          ],
+          "size": [
+            2.9,
+            40.0
+          ],
+          "normal": [
+            -0.707,
+            0.0,
+            -0.707
+          ],
+          "group": "SignBlade"
+        },
+        {
+          "centre": [
+            -16.379,
+            39.0,
+            14.945
+          ],
+          "size": [
+            2.9,
+            40.0
+          ],
+          "normal": [
+            0.707,
+            0.0,
+            0.707
+          ],
+          "group": "SignBlade"
+        }
+      ],
+      "isl_tower_a": [
+        {
+          "centre": [
+            0.0,
+            13.05,
+            18.8
+          ],
+          "size": [
+            9.0,
+            0.9
+          ],
+          "normal": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "group": "Sign"
+        },
+        {
+          "centre": [
+            18.45,
+            11.4,
+            7.5
+          ],
+          "size": [
+            16.0,
+            2.2
+          ],
+          "normal": [
+            1.0,
+            0.0,
+            -0.0
+          ],
+          "group": "Sign"
+        },
+        {
+          "centre": [
+            18.45,
+            11.4,
+            -9.5
+          ],
+          "size": [
+            16.0,
+            2.2
+          ],
+          "normal": [
+            1.0,
+            0.0,
+            -0.0
+          ],
+          "group": "Sign"
+        },
+        {
+          "centre": [
+            -18.45,
+            11.4,
+            -9.5
+          ],
+          "size": [
+            16.0,
+            2.2
+          ],
+          "normal": [
+            -1.0,
+            0.0,
+            -0.0
+          ],
+          "group": "Sign"
+        },
+        {
+          "centre": [
+            -18.45,
+            11.4,
+            7.5
+          ],
+          "size": [
+            16.0,
+            2.2
+          ],
+          "normal": [
+            -1.0,
+            0.0,
+            -0.0
+          ],
+          "group": "Sign"
+        }
+      ],
+      "isl_tower_b": [
+        {
+          "centre": [
+            0.0,
+            13.05,
+            18.8
+          ],
+          "size": [
+            9.0,
+            0.9
+          ],
+          "normal": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "group": "Sign"
+        },
+        {
+          "centre": [
+            18.45,
+            11.4,
+            -1.0
+          ],
+          "size": [
+            25.0,
+            2.2
+          ],
+          "normal": [
+            1.0,
+            0.0,
+            -0.0
+          ],
+          "group": "Sign"
+        },
+        {
+          "centre": [
+            -18.45,
+            11.4,
+            -1.0
+          ],
+          "size": [
+            25.0,
+            2.2
+          ],
+          "normal": [
+            -1.0,
+            0.0,
+            -0.0
+          ],
+          "group": "Sign"
+        }
+      ],
+      "isl_tower_c": [
+        {
+          "centre": [
+            0.0,
+            13.05,
+            18.8
+          ],
+          "size": [
+            9.0,
+            0.9
+          ],
+          "normal": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "group": "Sign"
+        },
+        {
+          "centre": [
+            18.45,
+            11.4,
+            -1.0
+          ],
+          "size": [
+            21.0,
+            2.2
+          ],
+          "normal": [
+            1.0,
+            0.0,
+            -0.0
+          ],
+          "group": "Sign"
+        },
+        {
+          "centre": [
+            -18.45,
+            11.4,
+            -1.0
+          ],
+          "size": [
+            21.0,
+            2.2
+          ],
+          "normal": [
+            -1.0,
+            0.0,
+            -0.0
+          ],
+          "group": "Sign"
+        }
+      ],
+      "isl_shoprow_a": [
+        {
+          "centre": [
+            -56.0,
+            12.4,
+            14.45
+          ],
+          "size": [
+            15.0,
+            2.2
+          ],
+          "normal": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "group": "Sign"
+        },
+        {
+          "centre": [
+            -40.0,
+            12.4,
+            14.45
+          ],
+          "size": [
+            15.0,
+            2.2
+          ],
+          "normal": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "group": "Sign"
+        },
+        {
+          "centre": [
+            -24.0,
+            12.4,
+            14.45
+          ],
+          "size": [
+            15.0,
+            2.2
+          ],
+          "normal": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "group": "Sign"
+        },
+        {
+          "centre": [
+            -8.0,
+            12.4,
+            14.45
+          ],
+          "size": [
+            15.0,
+            2.2
+          ],
+          "normal": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "group": "Sign"
+        },
+        {
+          "centre": [
+            8.0,
+            12.4,
+            14.45
+          ],
+          "size": [
+            15.0,
+            2.2
+          ],
+          "normal": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "group": "Sign"
+        },
+        {
+          "centre": [
+            24.0,
+            12.4,
+            14.45
+          ],
+          "size": [
+            15.0,
+            2.2
+          ],
+          "normal": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "group": "Sign"
+        },
+        {
+          "centre": [
+            40.0,
+            12.4,
+            14.45
+          ],
+          "size": [
+            15.0,
+            2.2
+          ],
+          "normal": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "group": "Sign"
+        },
+        {
+          "centre": [
+            56.0,
+            12.4,
+            14.45
+          ],
+          "size": [
+            15.0,
+            2.2
+          ],
+          "normal": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "group": "Sign"
+        }
+      ],
+      "isl_shoprow_b": [
+        {
+          "centre": [
+            -24.0,
+            12.4,
+            14.45
+          ],
+          "size": [
+            15.0,
+            2.2
+          ],
+          "normal": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "group": "Sign"
+        },
+        {
+          "centre": [
+            -8.0,
+            12.4,
+            14.45
+          ],
+          "size": [
+            15.0,
+            2.2
+          ],
+          "normal": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "group": "Sign"
+        },
+        {
+          "centre": [
+            8.0,
+            12.4,
+            14.45
+          ],
+          "size": [
+            15.0,
+            2.2
+          ],
+          "normal": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "group": "Sign"
+        },
+        {
+          "centre": [
+            24.0,
+            12.4,
+            14.45
+          ],
+          "size": [
+            15.0,
+            2.2
+          ],
+          "normal": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "group": "Sign"
+        }
+      ],
+      "isl_shoprow_c": [
+        {
+          "centre": [
+            -8.0,
+            12.4,
+            14.45
+          ],
+          "size": [
+            15.0,
+            2.2
+          ],
+          "normal": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "group": "Sign"
+        },
+        {
+          "centre": [
+            8.0,
+            12.4,
+            14.45
+          ],
+          "size": [
+            15.0,
+            2.2
+          ],
+          "normal": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "group": "Sign"
+        },
+        {
+          "centre": [
+            18.45,
+            12.4,
+            6.0
+          ],
+          "size": [
+            15.0,
+            2.2
+          ],
+          "normal": [
+            1.0,
+            0.0,
+            -0.0
+          ],
+          "group": "Sign"
+        },
+        {
+          "centre": [
+            18.45,
+            12.4,
+            -10.0
+          ],
+          "size": [
+            15.0,
+            2.2
+          ],
+          "normal": [
+            1.0,
+            0.0,
+            -0.0
+          ],
+          "group": "Sign"
+        },
+        {
+          "centre": [
+            0.0,
+            35.05,
+            5.5
+          ],
+          "size": [
+            26.0,
+            8.5
+          ],
+          "normal": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "group": "Sign"
+        }
+      ],
+      "isl_boardwalk_straight": [
+        {
+          "centre": [
+            16.2,
+            8.957,
+            4.882
+          ],
+          "size": [
+            0.4,
+            0.11
+          ],
+          "normal": [
+            0.273,
+            -0.958,
+            -0.089
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            16.162,
+            8.957,
+            4.81
+          ],
+          "size": [
+            0.38,
+            0.11
+          ],
+          "normal": [
+            0.169,
+            -0.958,
+            -0.232
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            16.0,
+            8.957,
+            4.81
+          ],
+          "size": [
+            0.38,
+            0.11
+          ],
+          "normal": [
+            0.0,
+            -0.958,
+            -0.287
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            15.838,
+            8.957,
+            4.81
+          ],
+          "size": [
+            0.38,
+            0.11
+          ],
+          "normal": [
+            -0.169,
+            -0.958,
+            -0.232
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            15.8,
+            8.957,
+            4.882
+          ],
+          "size": [
+            0.4,
+            0.11
+          ],
+          "normal": [
+            -0.273,
+            -0.958,
+            -0.089
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            15.8,
+            8.957,
+            5.118
+          ],
+          "size": [
+            0.4,
+            0.11
+          ],
+          "normal": [
+            -0.273,
+            -0.958,
+            0.089
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            15.838,
+            8.957,
+            5.19
+          ],
+          "size": [
+            0.38,
+            0.11
+          ],
+          "normal": [
+            -0.169,
+            -0.958,
+            0.232
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            16.0,
+            8.957,
+            5.19
+          ],
+          "size": [
+            0.38,
+            0.11
+          ],
+          "normal": [
+            0.0,
+            -0.958,
+            0.287
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            16.162,
+            8.957,
+            5.19
+          ],
+          "size": [
+            0.38,
+            0.11
+          ],
+          "normal": [
+            0.169,
+            -0.958,
+            0.232
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            16.2,
+            8.957,
+            5.118
+          ],
+          "size": [
+            0.4,
+            0.11
+          ],
+          "normal": [
+            0.273,
+            -0.958,
+            0.089
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            16.508,
+            9.169,
+            4.796
+          ],
+          "size": [
+            0.41,
+            0.31
+          ],
+          "normal": [
+            0.709,
+            -0.667,
+            -0.23
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            16.342,
+            9.169,
+            4.553
+          ],
+          "size": [
+            0.44,
+            0.31
+          ],
+          "normal": [
+            0.438,
+            -0.667,
+            -0.603
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            16.0,
+            9.169,
+            4.48
+          ],
+          "size": [
+            0.43,
+            0.31
+          ],
+          "normal": [
+            0.0,
+            -0.667,
+            -0.745
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            15.658,
+            9.169,
+            4.553
+          ],
+          "size": [
+            0.44,
+            0.31
+          ],
+          "normal": [
+            -0.438,
+            -0.667,
+            -0.603
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            15.492,
+            9.169,
+            4.796
+          ],
+          "size": [
+            0.41,
+            0.31
+          ],
+          "normal": [
+            -0.709,
+            -0.667,
+            -0.23
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            15.492,
+            9.169,
+            5.204
+          ],
+          "size": [
+            0.41,
+            0.31
+          ],
+          "normal": [
+            -0.709,
+            -0.667,
+            0.23
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            15.658,
+            9.169,
+            5.447
+          ],
+          "size": [
+            0.44,
+            0.31
+          ],
+          "normal": [
+            -0.438,
+            -0.667,
+            0.603
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            16.0,
+            9.169,
+            5.52
+          ],
+          "size": [
+            0.43,
+            0.31
+          ],
+          "normal": [
+            0.0,
+            -0.667,
+            0.745
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            16.342,
+            9.169,
+            5.447
+          ],
+          "size": [
+            0.44,
+            0.31
+          ],
+          "normal": [
+            0.438,
+            -0.667,
+            0.603
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            16.508,
+            9.169,
+            5.204
+          ],
+          "size": [
+            0.41,
+            0.31
+          ],
+          "normal": [
+            0.709,
+            -0.667,
+            0.23
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            16.68,
+            9.537,
+            4.765
+          ],
+          "size": [
+            0.47,
+            0.42
+          ],
+          "normal": [
+            0.925,
+            -0.233,
+            -0.3
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            16.431,
+            9.537,
+            4.416
+          ],
+          "size": [
+            0.43,
+            0.42
+          ],
+          "normal": [
+            0.572,
+            -0.233,
+            -0.787
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            16.0,
+            9.537,
+            4.29
+          ],
+          "size": [
+            0.49,
+            0.42
+          ],
+          "normal": [
+            0.0,
+            -0.233,
+            -0.972
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            15.569,
+            9.537,
+            4.416
+          ],
+          "size": [
+            0.43,
+            0.42
+          ],
+          "normal": [
+            -0.572,
+            -0.233,
+            -0.787
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            15.32,
+            9.537,
+            4.765
+          ],
+          "size": [
+            0.47,
+            0.42
+          ],
+          "normal": [
+            -0.925,
+            -0.233,
+            -0.3
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            15.32,
+            9.537,
+            5.235
+          ],
+          "size": [
+            0.47,
+            0.42
+          ],
+          "normal": [
+            -0.925,
+            -0.233,
+            0.3
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            15.569,
+            9.537,
+            5.584
+          ],
+          "size": [
+            0.43,
+            0.42
+          ],
+          "normal": [
+            -0.572,
+            -0.233,
+            0.787
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            16.0,
+            9.537,
+            5.71
+          ],
+          "size": [
+            0.49,
+            0.42
+          ],
+          "normal": [
+            0.0,
+            -0.233,
+            0.972
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            16.431,
+            9.537,
+            5.584
+          ],
+          "size": [
+            0.43,
+            0.42
+          ],
+          "normal": [
+            0.572,
+            -0.233,
+            0.787
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            16.68,
+            9.537,
+            5.235
+          ],
+          "size": [
+            0.47,
+            0.42
+          ],
+          "normal": [
+            0.925,
+            -0.233,
+            0.3
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            16.68,
+            9.963,
+            4.765
+          ],
+          "size": [
+            0.47,
+            0.42
+          ],
+          "normal": [
+            0.925,
+            0.233,
+            -0.3
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            16.431,
+            9.963,
+            4.416
+          ],
+          "size": [
+            0.43,
+            0.42
+          ],
+          "normal": [
+            0.572,
+            0.233,
+            -0.787
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            16.0,
+            9.963,
+            4.29
+          ],
+          "size": [
+            0.49,
+            0.42
+          ],
+          "normal": [
+            0.0,
+            0.233,
+            -0.972
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            15.569,
+            9.963,
+            4.416
+          ],
+          "size": [
+            0.43,
+            0.42
+          ],
+          "normal": [
+            -0.572,
+            0.233,
+            -0.787
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            15.32,
+            9.963,
+            4.765
+          ],
+          "size": [
+            0.47,
+            0.42
+          ],
+          "normal": [
+            -0.925,
+            0.233,
+            -0.3
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            15.32,
+            9.963,
+            5.235
+          ],
+          "size": [
+            0.47,
+            0.42
+          ],
+          "normal": [
+            -0.925,
+            0.233,
+            0.3
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            15.569,
+            9.963,
+            5.584
+          ],
+          "size": [
+            0.43,
+            0.42
+          ],
+          "normal": [
+            -0.572,
+            0.233,
+            0.787
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            16.0,
+            9.963,
+            5.71
+          ],
+          "size": [
+            0.49,
+            0.42
+          ],
+          "normal": [
+            0.0,
+            0.233,
+            0.972
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            16.431,
+            9.963,
+            5.584
+          ],
+          "size": [
+            0.43,
+            0.42
+          ],
+          "normal": [
+            0.572,
+            0.233,
+            0.787
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            16.68,
+            9.963,
+            5.235
+          ],
+          "size": [
+            0.47,
+            0.42
+          ],
+          "normal": [
+            0.925,
+            0.233,
+            0.3
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            16.508,
+            10.331,
+            4.796
+          ],
+          "size": [
+            0.41,
+            0.31
+          ],
+          "normal": [
+            0.709,
+            0.667,
+            -0.23
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            16.342,
+            10.331,
+            4.553
+          ],
+          "size": [
+            0.44,
+            0.31
+          ],
+          "normal": [
+            0.438,
+            0.667,
+            -0.603
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            16.0,
+            10.331,
+            4.48
+          ],
+          "size": [
+            0.43,
+            0.31
+          ],
+          "normal": [
+            0.0,
+            0.667,
+            -0.745
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            15.658,
+            10.331,
+            4.553
+          ],
+          "size": [
+            0.44,
+            0.31
+          ],
+          "normal": [
+            -0.438,
+            0.667,
+            -0.603
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            15.492,
+            10.331,
+            4.796
+          ],
+          "size": [
+            0.41,
+            0.31
+          ],
+          "normal": [
+            -0.709,
+            0.667,
+            -0.23
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            15.492,
+            10.331,
+            5.204
+          ],
+          "size": [
+            0.41,
+            0.31
+          ],
+          "normal": [
+            -0.709,
+            0.667,
+            0.23
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            15.658,
+            10.331,
+            5.447
+          ],
+          "size": [
+            0.44,
+            0.31
+          ],
+          "normal": [
+            -0.438,
+            0.667,
+            0.603
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            16.0,
+            10.331,
+            5.52
+          ],
+          "size": [
+            0.43,
+            0.31
+          ],
+          "normal": [
+            0.0,
+            0.667,
+            0.745
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            16.342,
+            10.331,
+            5.447
+          ],
+          "size": [
+            0.44,
+            0.31
+          ],
+          "normal": [
+            0.438,
+            0.667,
+            0.603
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            16.508,
+            10.331,
+            5.204
+          ],
+          "size": [
+            0.41,
+            0.31
+          ],
+          "normal": [
+            0.709,
+            0.667,
+            0.23
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            16.2,
+            10.543,
+            4.882
+          ],
+          "size": [
+            0.4,
+            0.11
+          ],
+          "normal": [
+            0.273,
+            0.958,
+            -0.089
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            16.162,
+            10.543,
+            4.81
+          ],
+          "size": [
+            0.38,
+            0.11
+          ],
+          "normal": [
+            0.169,
+            0.958,
+            -0.232
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            16.0,
+            10.543,
+            4.81
+          ],
+          "size": [
+            0.38,
+            0.11
+          ],
+          "normal": [
+            0.0,
+            0.958,
+            -0.287
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            15.838,
+            10.543,
+            4.81
+          ],
+          "size": [
+            0.38,
+            0.11
+          ],
+          "normal": [
+            -0.169,
+            0.958,
+            -0.232
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            15.8,
+            10.543,
+            4.882
+          ],
+          "size": [
+            0.4,
+            0.11
+          ],
+          "normal": [
+            -0.273,
+            0.958,
+            -0.089
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            15.8,
+            10.543,
+            5.118
+          ],
+          "size": [
+            0.4,
+            0.11
+          ],
+          "normal": [
+            -0.273,
+            0.958,
+            0.089
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            15.838,
+            10.543,
+            5.19
+          ],
+          "size": [
+            0.38,
+            0.11
+          ],
+          "normal": [
+            -0.169,
+            0.958,
+            0.232
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            16.0,
+            10.543,
+            5.19
+          ],
+          "size": [
+            0.38,
+            0.11
+          ],
+          "normal": [
+            0.0,
+            0.958,
+            0.287
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            16.162,
+            10.543,
+            5.19
+          ],
+          "size": [
+            0.38,
+            0.11
+          ],
+          "normal": [
+            0.169,
+            0.958,
+            0.232
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            16.2,
+            10.543,
+            5.118
+          ],
+          "size": [
+            0.4,
+            0.11
+          ],
+          "normal": [
+            0.273,
+            0.958,
+            0.089
+          ],
+          "group": "Trim"
+        }
+      ],
+      "isl_boardwalk_curve_22": [
+        {
+          "centre": [
+            10.536,
+            8.957,
+            3.835
+          ],
+          "size": [
+            0.39,
+            0.11
+          ],
+          "normal": [
+            0.25,
+            -0.958,
+            -0.14
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            10.476,
+            8.957,
+            3.783
+          ],
+          "size": [
+            0.4,
+            0.11
+          ],
+          "normal": [
+            0.12,
+            -0.958,
+            -0.26
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            10.266,
+            8.957,
+            3.783
+          ],
+          "size": [
+            0.4,
+            0.11
+          ],
+          "normal": [
+            -0.056,
+            -0.958,
+            -0.281
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            10.158,
+            8.957,
+            3.807
+          ],
+          "size": [
+            0.36,
+            0.11
+          ],
+          "normal": [
+            -0.211,
+            -0.958,
+            -0.195
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            10.144,
+            8.957,
+            3.937
+          ],
+          "size": [
+            0.39,
+            0.11
+          ],
+          "normal": [
+            -0.285,
+            -0.958,
+            -0.034
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            10.144,
+            8.957,
+            4.128
+          ],
+          "size": [
+            0.39,
+            0.11
+          ],
+          "normal": [
+            -0.25,
+            -0.958,
+            0.14
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            10.204,
+            8.957,
+            4.18
+          ],
+          "size": [
+            0.4,
+            0.11
+          ],
+          "normal": [
+            -0.12,
+            -0.958,
+            0.26
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            10.414,
+            8.957,
+            4.18
+          ],
+          "size": [
+            0.4,
+            0.11
+          ],
+          "normal": [
+            0.056,
+            -0.958,
+            0.281
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            10.521,
+            8.957,
+            4.156
+          ],
+          "size": [
+            0.36,
+            0.11
+          ],
+          "normal": [
+            0.211,
+            -0.958,
+            0.195
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            10.536,
+            8.957,
+            4.026
+          ],
+          "size": [
+            0.39,
+            0.11
+          ],
+          "normal": [
+            0.285,
+            -0.958,
+            0.034
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            10.815,
+            9.169,
+            3.688
+          ],
+          "size": [
+            0.43,
+            0.31
+          ],
+          "normal": [
+            0.65,
+            -0.667,
+            -0.364
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            10.598,
+            9.169,
+            3.491
+          ],
+          "size": [
+            0.42,
+            0.31
+          ],
+          "normal": [
+            0.312,
+            -0.667,
+            -0.677
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            10.211,
+            9.169,
+            3.463
+          ],
+          "size": [
+            0.42,
+            0.31
+          ],
+          "normal": [
+            -0.145,
+            -0.667,
+            -0.731
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            9.927,
+            9.169,
+            3.596
+          ],
+          "size": [
+            0.44,
+            0.31
+          ],
+          "normal": [
+            -0.547,
+            -0.667,
+            -0.506
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            9.818,
+            9.169,
+            3.904
+          ],
+          "size": [
+            0.42,
+            0.31
+          ],
+          "normal": [
+            -0.74,
+            -0.667,
+            -0.088
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            9.864,
+            9.169,
+            4.275
+          ],
+          "size": [
+            0.43,
+            0.31
+          ],
+          "normal": [
+            -0.65,
+            -0.667,
+            0.364
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            10.081,
+            9.169,
+            4.472
+          ],
+          "size": [
+            0.42,
+            0.31
+          ],
+          "normal": [
+            -0.312,
+            -0.667,
+            0.677
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            10.468,
+            9.169,
+            4.5
+          ],
+          "size": [
+            0.42,
+            0.31
+          ],
+          "normal": [
+            0.145,
+            -0.667,
+            0.731
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            10.752,
+            9.169,
+            4.368
+          ],
+          "size": [
+            0.44,
+            0.31
+          ],
+          "normal": [
+            0.547,
+            -0.667,
+            0.506
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            10.861,
+            9.169,
+            4.059
+          ],
+          "size": [
+            0.42,
+            0.31
+          ],
+          "normal": [
+            0.74,
+            -0.667,
+            0.088
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            10.967,
+            9.537,
+            3.62
+          ],
+          "size": [
+            0.45,
+            0.42
+          ],
+          "normal": [
+            0.848,
+            -0.233,
+            -0.475
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            10.652,
+            9.537,
+            3.33
+          ],
+          "size": [
+            0.46,
+            0.42
+          ],
+          "normal": [
+            0.407,
+            -0.233,
+            -0.883
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            10.191,
+            9.537,
+            3.282
+          ],
+          "size": [
+            0.48,
+            0.42
+          ],
+          "normal": [
+            -0.19,
+            -0.233,
+            -0.954
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            9.807,
+            9.537,
+            3.488
+          ],
+          "size": [
+            0.41,
+            0.42
+          ],
+          "normal": [
+            -0.714,
+            -0.233,
+            -0.66
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            9.633,
+            9.537,
+            3.892
+          ],
+          "size": [
+            0.49,
+            0.42
+          ],
+          "normal": [
+            -0.966,
+            -0.233,
+            -0.114
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            9.712,
+            9.537,
+            4.343
+          ],
+          "size": [
+            0.45,
+            0.42
+          ],
+          "normal": [
+            -0.848,
+            -0.233,
+            0.475
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            10.028,
+            9.537,
+            4.633
+          ],
+          "size": [
+            0.46,
+            0.42
+          ],
+          "normal": [
+            -0.407,
+            -0.233,
+            0.883
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            10.488,
+            9.537,
+            4.681
+          ],
+          "size": [
+            0.48,
+            0.42
+          ],
+          "normal": [
+            0.19,
+            -0.233,
+            0.954
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            10.872,
+            9.537,
+            4.476
+          ],
+          "size": [
+            0.41,
+            0.42
+          ],
+          "normal": [
+            0.714,
+            -0.233,
+            0.66
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            11.047,
+            9.537,
+            4.071
+          ],
+          "size": [
+            0.49,
+            0.42
+          ],
+          "normal": [
+            0.966,
+            -0.233,
+            0.114
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            10.967,
+            9.963,
+            3.62
+          ],
+          "size": [
+            0.45,
+            0.42
+          ],
+          "normal": [
+            0.848,
+            0.233,
+            -0.475
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            10.652,
+            9.963,
+            3.33
+          ],
+          "size": [
+            0.46,
+            0.42
+          ],
+          "normal": [
+            0.407,
+            0.233,
+            -0.883
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            10.191,
+            9.963,
+            3.282
+          ],
+          "size": [
+            0.48,
+            0.42
+          ],
+          "normal": [
+            -0.19,
+            0.233,
+            -0.954
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            9.807,
+            9.963,
+            3.488
+          ],
+          "size": [
+            0.41,
+            0.42
+          ],
+          "normal": [
+            -0.714,
+            0.233,
+            -0.66
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            9.633,
+            9.963,
+            3.892
+          ],
+          "size": [
+            0.49,
+            0.42
+          ],
+          "normal": [
+            -0.966,
+            0.233,
+            -0.114
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            9.712,
+            9.963,
+            4.343
+          ],
+          "size": [
+            0.45,
+            0.42
+          ],
+          "normal": [
+            -0.848,
+            0.233,
+            0.475
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            10.028,
+            9.963,
+            4.633
+          ],
+          "size": [
+            0.46,
+            0.42
+          ],
+          "normal": [
+            -0.407,
+            0.233,
+            0.883
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            10.488,
+            9.963,
+            4.681
+          ],
+          "size": [
+            0.48,
+            0.42
+          ],
+          "normal": [
+            0.19,
+            0.233,
+            0.954
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            10.872,
+            9.963,
+            4.476
+          ],
+          "size": [
+            0.41,
+            0.42
+          ],
+          "normal": [
+            0.714,
+            0.233,
+            0.66
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            11.047,
+            9.963,
+            4.071
+          ],
+          "size": [
+            0.49,
+            0.42
+          ],
+          "normal": [
+            0.966,
+            0.233,
+            0.114
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            10.815,
+            10.331,
+            3.688
+          ],
+          "size": [
+            0.43,
+            0.31
+          ],
+          "normal": [
+            0.65,
+            0.667,
+            -0.364
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            10.598,
+            10.331,
+            3.491
+          ],
+          "size": [
+            0.42,
+            0.31
+          ],
+          "normal": [
+            0.312,
+            0.667,
+            -0.677
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            10.211,
+            10.331,
+            3.463
+          ],
+          "size": [
+            0.42,
+            0.31
+          ],
+          "normal": [
+            -0.145,
+            0.667,
+            -0.731
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            9.927,
+            10.331,
+            3.596
+          ],
+          "size": [
+            0.44,
+            0.31
+          ],
+          "normal": [
+            -0.547,
+            0.667,
+            -0.506
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            9.818,
+            10.331,
+            3.904
+          ],
+          "size": [
+            0.42,
+            0.31
+          ],
+          "normal": [
+            -0.74,
+            0.667,
+            -0.088
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            9.864,
+            10.331,
+            4.275
+          ],
+          "size": [
+            0.43,
+            0.31
+          ],
+          "normal": [
+            -0.65,
+            0.667,
+            0.364
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            10.081,
+            10.331,
+            4.472
+          ],
+          "size": [
+            0.42,
+            0.31
+          ],
+          "normal": [
+            -0.312,
+            0.667,
+            0.677
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            10.468,
+            10.331,
+            4.5
+          ],
+          "size": [
+            0.42,
+            0.31
+          ],
+          "normal": [
+            0.145,
+            0.667,
+            0.731
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            10.752,
+            10.331,
+            4.368
+          ],
+          "size": [
+            0.44,
+            0.31
+          ],
+          "normal": [
+            0.547,
+            0.667,
+            0.506
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            10.861,
+            10.331,
+            4.059
+          ],
+          "size": [
+            0.42,
+            0.31
+          ],
+          "normal": [
+            0.74,
+            0.667,
+            0.088
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            10.536,
+            10.543,
+            3.835
+          ],
+          "size": [
+            0.39,
+            0.11
+          ],
+          "normal": [
+            0.25,
+            0.958,
+            -0.14
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            10.476,
+            10.543,
+            3.783
+          ],
+          "size": [
+            0.4,
+            0.11
+          ],
+          "normal": [
+            0.12,
+            0.958,
+            -0.26
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            10.266,
+            10.543,
+            3.783
+          ],
+          "size": [
+            0.4,
+            0.11
+          ],
+          "normal": [
+            -0.056,
+            0.958,
+            -0.281
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            10.158,
+            10.543,
+            3.807
+          ],
+          "size": [
+            0.36,
+            0.11
+          ],
+          "normal": [
+            -0.211,
+            0.958,
+            -0.195
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            10.144,
+            10.543,
+            3.937
+          ],
+          "size": [
+            0.39,
+            0.11
+          ],
+          "normal": [
+            -0.285,
+            0.958,
+            -0.034
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            10.144,
+            10.543,
+            4.128
+          ],
+          "size": [
+            0.39,
+            0.11
+          ],
+          "normal": [
+            -0.25,
+            0.958,
+            0.14
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            10.204,
+            10.543,
+            4.18
+          ],
+          "size": [
+            0.4,
+            0.11
+          ],
+          "normal": [
+            -0.12,
+            0.958,
+            0.26
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            10.414,
+            10.543,
+            4.18
+          ],
+          "size": [
+            0.4,
+            0.11
+          ],
+          "normal": [
+            0.056,
+            0.958,
+            0.281
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            10.521,
+            10.543,
+            4.156
+          ],
+          "size": [
+            0.36,
+            0.11
+          ],
+          "normal": [
+            0.211,
+            0.958,
+            0.195
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            10.536,
+            10.543,
+            4.026
+          ],
+          "size": [
+            0.39,
+            0.11
+          ],
+          "normal": [
+            0.285,
+            0.958,
+            0.034
+          ],
+          "group": "Trim"
+        }
+      ],
+      "isl_boardwalk_curve_45": [
+        {
+          "centre": [
+            14.344,
+            8.957,
+            2.013
+          ],
+          "size": [
+            0.37,
+            0.11
+          ],
+          "normal": [
+            0.218,
+            -0.958,
+            -0.186
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            14.248,
+            8.957,
+            1.984
+          ],
+          "size": [
+            0.4,
+            0.11
+          ],
+          "normal": [
+            0.067,
+            -0.958,
+            -0.279
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            14.029,
+            8.957,
+            1.984
+          ],
+          "size": [
+            0.4,
+            0.11
+          ],
+          "normal": [
+            -0.11,
+            -0.958,
+            -0.265
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            13.965,
+            8.957,
+            2.031
+          ],
+          "size": [
+            0.39,
+            0.11
+          ],
+          "normal": [
+            -0.245,
+            -0.958,
+            -0.15
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            13.965,
+            8.957,
+            2.213
+          ],
+          "size": [
+            0.39,
+            0.11
+          ],
+          "normal": [
+            -0.286,
+            -0.958,
+            0.023
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            13.975,
+            8.957,
+            2.354
+          ],
+          "size": [
+            0.37,
+            0.11
+          ],
+          "normal": [
+            -0.218,
+            -0.958,
+            0.186
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            14.07,
+            8.957,
+            2.383
+          ],
+          "size": [
+            0.4,
+            0.11
+          ],
+          "normal": [
+            -0.067,
+            -0.958,
+            0.279
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            14.289,
+            8.957,
+            2.383
+          ],
+          "size": [
+            0.4,
+            0.11
+          ],
+          "normal": [
+            0.11,
+            -0.958,
+            0.265
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            14.354,
+            8.957,
+            2.336
+          ],
+          "size": [
+            0.39,
+            0.11
+          ],
+          "normal": [
+            0.245,
+            -0.958,
+            0.15
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            14.354,
+            8.957,
+            2.154
+          ],
+          "size": [
+            0.39,
+            0.11
+          ],
+          "normal": [
+            0.286,
+            -0.958,
+            -0.023
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            14.584,
+            9.169,
+            1.812
+          ],
+          "size": [
+            0.44,
+            0.31
+          ],
+          "normal": [
+            0.567,
+            -0.667,
+            -0.484
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            14.313,
+            9.169,
+            1.668
+          ],
+          "size": [
+            0.42,
+            0.31
+          ],
+          "normal": [
+            0.174,
+            -0.667,
+            -0.725
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            13.919,
+            9.169,
+            1.686
+          ],
+          "size": [
+            0.42,
+            0.31
+          ],
+          "normal": [
+            -0.285,
+            -0.667,
+            -0.688
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            13.693,
+            9.169,
+            1.873
+          ],
+          "size": [
+            0.43,
+            0.31
+          ],
+          "normal": [
+            -0.635,
+            -0.667,
+            -0.389
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            13.638,
+            9.169,
+            2.235
+          ],
+          "size": [
+            0.43,
+            0.31
+          ],
+          "normal": [
+            -0.743,
+            -0.667,
+            0.058
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            13.735,
+            9.169,
+            2.555
+          ],
+          "size": [
+            0.44,
+            0.31
+          ],
+          "normal": [
+            -0.567,
+            -0.667,
+            0.484
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            14.005,
+            9.169,
+            2.699
+          ],
+          "size": [
+            0.42,
+            0.31
+          ],
+          "normal": [
+            -0.174,
+            -0.667,
+            0.725
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            14.4,
+            9.169,
+            2.681
+          ],
+          "size": [
+            0.42,
+            0.31
+          ],
+          "normal": [
+            0.285,
+            -0.667,
+            0.688
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            14.626,
+            9.169,
+            2.494
+          ],
+          "size": [
+            0.43,
+            0.31
+          ],
+          "normal": [
+            0.635,
+            -0.667,
+            0.389
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            14.681,
+            9.169,
+            2.132
+          ],
+          "size": [
+            0.43,
+            0.31
+          ],
+          "normal": [
+            0.743,
+            -0.667,
+            -0.058
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            14.71,
+            9.537,
+            1.71
+          ],
+          "size": [
+            0.42,
+            0.42
+          ],
+          "normal": [
+            0.739,
+            -0.233,
+            -0.632
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            14.337,
+            9.537,
+            1.489
+          ],
+          "size": [
+            0.48,
+            0.42
+          ],
+          "normal": [
+            0.227,
+            -0.233,
+            -0.946
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            13.872,
+            9.537,
+            1.521
+          ],
+          "size": [
+            0.47,
+            0.42
+          ],
+          "normal": [
+            -0.372,
+            -0.233,
+            -0.898
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            13.545,
+            9.537,
+            1.799
+          ],
+          "size": [
+            0.45,
+            0.42
+          ],
+          "normal": [
+            -0.829,
+            -0.233,
+            -0.508
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            13.45,
+            9.537,
+            2.243
+          ],
+          "size": [
+            0.49,
+            0.42
+          ],
+          "normal": [
+            -0.969,
+            -0.233,
+            0.076
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            13.609,
+            9.537,
+            2.657
+          ],
+          "size": [
+            0.42,
+            0.42
+          ],
+          "normal": [
+            -0.739,
+            -0.233,
+            0.632
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            13.982,
+            9.537,
+            2.878
+          ],
+          "size": [
+            0.48,
+            0.42
+          ],
+          "normal": [
+            -0.227,
+            -0.233,
+            0.946
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            14.446,
+            9.537,
+            2.846
+          ],
+          "size": [
+            0.47,
+            0.42
+          ],
+          "normal": [
+            0.372,
+            -0.233,
+            0.898
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            14.773,
+            9.537,
+            2.569
+          ],
+          "size": [
+            0.45,
+            0.42
+          ],
+          "normal": [
+            0.829,
+            -0.233,
+            0.508
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            14.868,
+            9.537,
+            2.124
+          ],
+          "size": [
+            0.49,
+            0.42
+          ],
+          "normal": [
+            0.969,
+            -0.233,
+            -0.076
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            14.71,
+            9.963,
+            1.71
+          ],
+          "size": [
+            0.42,
+            0.42
+          ],
+          "normal": [
+            0.739,
+            0.233,
+            -0.632
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            14.337,
+            9.963,
+            1.489
+          ],
+          "size": [
+            0.48,
+            0.42
+          ],
+          "normal": [
+            0.227,
+            0.233,
+            -0.946
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            13.872,
+            9.963,
+            1.521
+          ],
+          "size": [
+            0.47,
+            0.42
+          ],
+          "normal": [
+            -0.372,
+            0.233,
+            -0.898
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            13.545,
+            9.963,
+            1.799
+          ],
+          "size": [
+            0.45,
+            0.42
+          ],
+          "normal": [
+            -0.829,
+            0.233,
+            -0.508
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            13.45,
+            9.963,
+            2.243
+          ],
+          "size": [
+            0.49,
+            0.42
+          ],
+          "normal": [
+            -0.969,
+            0.233,
+            0.076
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            13.609,
+            9.963,
+            2.657
+          ],
+          "size": [
+            0.42,
+            0.42
+          ],
+          "normal": [
+            -0.739,
+            0.233,
+            0.632
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            13.982,
+            9.963,
+            2.878
+          ],
+          "size": [
+            0.48,
+            0.42
+          ],
+          "normal": [
+            -0.227,
+            0.233,
+            0.946
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            14.446,
+            9.963,
+            2.846
+          ],
+          "size": [
+            0.47,
+            0.42
+          ],
+          "normal": [
+            0.372,
+            0.233,
+            0.898
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            14.773,
+            9.963,
+            2.569
+          ],
+          "size": [
+            0.45,
+            0.42
+          ],
+          "normal": [
+            0.829,
+            0.233,
+            0.508
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            14.868,
+            9.963,
+            2.124
+          ],
+          "size": [
+            0.49,
+            0.42
+          ],
+          "normal": [
+            0.969,
+            0.233,
+            -0.076
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            14.584,
+            10.331,
+            1.812
+          ],
+          "size": [
+            0.44,
+            0.31
+          ],
+          "normal": [
+            0.567,
+            0.667,
+            -0.484
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            14.313,
+            10.331,
+            1.668
+          ],
+          "size": [
+            0.42,
+            0.31
+          ],
+          "normal": [
+            0.174,
+            0.667,
+            -0.725
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            13.919,
+            10.331,
+            1.686
+          ],
+          "size": [
+            0.42,
+            0.31
+          ],
+          "normal": [
+            -0.285,
+            0.667,
+            -0.688
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            13.693,
+            10.331,
+            1.873
+          ],
+          "size": [
+            0.43,
+            0.31
+          ],
+          "normal": [
+            -0.635,
+            0.667,
+            -0.389
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            13.638,
+            10.331,
+            2.235
+          ],
+          "size": [
+            0.43,
+            0.31
+          ],
+          "normal": [
+            -0.743,
+            0.667,
+            0.058
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            13.735,
+            10.331,
+            2.555
+          ],
+          "size": [
+            0.44,
+            0.31
+          ],
+          "normal": [
+            -0.567,
+            0.667,
+            0.484
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            14.005,
+            10.331,
+            2.699
+          ],
+          "size": [
+            0.42,
+            0.31
+          ],
+          "normal": [
+            -0.174,
+            0.667,
+            0.725
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            14.4,
+            10.331,
+            2.681
+          ],
+          "size": [
+            0.42,
+            0.31
+          ],
+          "normal": [
+            0.285,
+            0.667,
+            0.688
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            14.626,
+            10.331,
+            2.494
+          ],
+          "size": [
+            0.43,
+            0.31
+          ],
+          "normal": [
+            0.635,
+            0.667,
+            0.389
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            14.681,
+            10.331,
+            2.132
+          ],
+          "size": [
+            0.43,
+            0.31
+          ],
+          "normal": [
+            0.743,
+            0.667,
+            -0.058
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            14.344,
+            10.543,
+            2.013
+          ],
+          "size": [
+            0.37,
+            0.11
+          ],
+          "normal": [
+            0.218,
+            0.958,
+            -0.186
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            14.248,
+            10.543,
+            1.984
+          ],
+          "size": [
+            0.4,
+            0.11
+          ],
+          "normal": [
+            0.067,
+            0.958,
+            -0.279
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            14.029,
+            10.543,
+            1.984
+          ],
+          "size": [
+            0.4,
+            0.11
+          ],
+          "normal": [
+            -0.11,
+            0.958,
+            -0.265
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            13.965,
+            10.543,
+            2.031
+          ],
+          "size": [
+            0.39,
+            0.11
+          ],
+          "normal": [
+            -0.245,
+            0.958,
+            -0.15
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            13.965,
+            10.543,
+            2.213
+          ],
+          "size": [
+            0.39,
+            0.11
+          ],
+          "normal": [
+            -0.286,
+            0.958,
+            0.023
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            13.975,
+            10.543,
+            2.354
+          ],
+          "size": [
+            0.37,
+            0.11
+          ],
+          "normal": [
+            -0.218,
+            0.958,
+            0.186
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            14.07,
+            10.543,
+            2.383
+          ],
+          "size": [
+            0.4,
+            0.11
+          ],
+          "normal": [
+            -0.067,
+            0.958,
+            0.279
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            14.289,
+            10.543,
+            2.383
+          ],
+          "size": [
+            0.4,
+            0.11
+          ],
+          "normal": [
+            0.11,
+            0.958,
+            0.265
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            14.354,
+            10.543,
+            2.336
+          ],
+          "size": [
+            0.39,
+            0.11
+          ],
+          "normal": [
+            0.245,
+            0.958,
+            0.15
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            14.354,
+            10.543,
+            2.154
+          ],
+          "size": [
+            0.39,
+            0.11
+          ],
+          "normal": [
+            0.286,
+            0.958,
+            -0.023
+          ],
+          "group": "Trim"
+        }
+      ],
+      "isl_boardwalk_stairs": [
+        {
+          "centre": [
+            25.8,
+            8.957,
+            4.882
+          ],
+          "size": [
+            0.4,
+            0.11
+          ],
+          "normal": [
+            0.273,
+            -0.958,
+            -0.089
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            25.762,
+            8.957,
+            4.81
+          ],
+          "size": [
+            0.38,
+            0.11
+          ],
+          "normal": [
+            0.169,
+            -0.958,
+            -0.232
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            25.6,
+            8.957,
+            4.81
+          ],
+          "size": [
+            0.38,
+            0.11
+          ],
+          "normal": [
+            0.0,
+            -0.958,
+            -0.287
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            25.438,
+            8.957,
+            4.81
+          ],
+          "size": [
+            0.38,
+            0.11
+          ],
+          "normal": [
+            -0.169,
+            -0.958,
+            -0.232
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            25.4,
+            8.957,
+            4.882
+          ],
+          "size": [
+            0.4,
+            0.11
+          ],
+          "normal": [
+            -0.273,
+            -0.958,
+            -0.089
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            25.4,
+            8.957,
+            5.118
+          ],
+          "size": [
+            0.4,
+            0.11
+          ],
+          "normal": [
+            -0.273,
+            -0.958,
+            0.089
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            25.438,
+            8.957,
+            5.19
+          ],
+          "size": [
+            0.38,
+            0.11
+          ],
+          "normal": [
+            -0.169,
+            -0.958,
+            0.232
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            25.6,
+            8.957,
+            5.19
+          ],
+          "size": [
+            0.38,
+            0.11
+          ],
+          "normal": [
+            0.0,
+            -0.958,
+            0.287
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            25.762,
+            8.957,
+            5.19
+          ],
+          "size": [
+            0.38,
+            0.11
+          ],
+          "normal": [
+            0.169,
+            -0.958,
+            0.232
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            25.8,
+            8.957,
+            5.118
+          ],
+          "size": [
+            0.4,
+            0.11
+          ],
+          "normal": [
+            0.273,
+            -0.958,
+            0.089
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            26.108,
+            9.169,
+            4.796
+          ],
+          "size": [
+            0.41,
+            0.31
+          ],
+          "normal": [
+            0.709,
+            -0.667,
+            -0.23
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            25.942,
+            9.169,
+            4.553
+          ],
+          "size": [
+            0.44,
+            0.31
+          ],
+          "normal": [
+            0.438,
+            -0.667,
+            -0.603
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            25.6,
+            9.169,
+            4.48
+          ],
+          "size": [
+            0.43,
+            0.31
+          ],
+          "normal": [
+            0.0,
+            -0.667,
+            -0.745
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            25.258,
+            9.169,
+            4.553
+          ],
+          "size": [
+            0.44,
+            0.31
+          ],
+          "normal": [
+            -0.438,
+            -0.667,
+            -0.603
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            25.092,
+            9.169,
+            4.796
+          ],
+          "size": [
+            0.41,
+            0.31
+          ],
+          "normal": [
+            -0.709,
+            -0.667,
+            -0.23
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            25.092,
+            9.169,
+            5.204
+          ],
+          "size": [
+            0.41,
+            0.31
+          ],
+          "normal": [
+            -0.709,
+            -0.667,
+            0.23
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            25.258,
+            9.169,
+            5.447
+          ],
+          "size": [
+            0.44,
+            0.31
+          ],
+          "normal": [
+            -0.438,
+            -0.667,
+            0.603
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            25.6,
+            9.169,
+            5.52
+          ],
+          "size": [
+            0.43,
+            0.31
+          ],
+          "normal": [
+            0.0,
+            -0.667,
+            0.745
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            25.942,
+            9.169,
+            5.447
+          ],
+          "size": [
+            0.44,
+            0.31
+          ],
+          "normal": [
+            0.438,
+            -0.667,
+            0.603
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            26.108,
+            9.169,
+            5.204
+          ],
+          "size": [
+            0.41,
+            0.31
+          ],
+          "normal": [
+            0.709,
+            -0.667,
+            0.23
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            26.28,
+            9.537,
+            4.765
+          ],
+          "size": [
+            0.47,
+            0.42
+          ],
+          "normal": [
+            0.925,
+            -0.233,
+            -0.3
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            26.031,
+            9.537,
+            4.416
+          ],
+          "size": [
+            0.43,
+            0.42
+          ],
+          "normal": [
+            0.572,
+            -0.233,
+            -0.787
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            25.6,
+            9.537,
+            4.29
+          ],
+          "size": [
+            0.49,
+            0.42
+          ],
+          "normal": [
+            0.0,
+            -0.233,
+            -0.972
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            25.169,
+            9.537,
+            4.416
+          ],
+          "size": [
+            0.43,
+            0.42
+          ],
+          "normal": [
+            -0.572,
+            -0.233,
+            -0.787
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            24.92,
+            9.537,
+            4.765
+          ],
+          "size": [
+            0.47,
+            0.42
+          ],
+          "normal": [
+            -0.925,
+            -0.233,
+            -0.3
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            24.92,
+            9.537,
+            5.235
+          ],
+          "size": [
+            0.47,
+            0.42
+          ],
+          "normal": [
+            -0.925,
+            -0.233,
+            0.3
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            25.169,
+            9.537,
+            5.584
+          ],
+          "size": [
+            0.43,
+            0.42
+          ],
+          "normal": [
+            -0.572,
+            -0.233,
+            0.787
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            25.6,
+            9.537,
+            5.71
+          ],
+          "size": [
+            0.49,
+            0.42
+          ],
+          "normal": [
+            0.0,
+            -0.233,
+            0.972
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            26.031,
+            9.537,
+            5.584
+          ],
+          "size": [
+            0.43,
+            0.42
+          ],
+          "normal": [
+            0.572,
+            -0.233,
+            0.787
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            26.28,
+            9.537,
+            5.235
+          ],
+          "size": [
+            0.47,
+            0.42
+          ],
+          "normal": [
+            0.925,
+            -0.233,
+            0.3
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            26.28,
+            9.963,
+            4.765
+          ],
+          "size": [
+            0.47,
+            0.42
+          ],
+          "normal": [
+            0.925,
+            0.233,
+            -0.3
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            26.031,
+            9.963,
+            4.416
+          ],
+          "size": [
+            0.43,
+            0.42
+          ],
+          "normal": [
+            0.572,
+            0.233,
+            -0.787
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            25.6,
+            9.963,
+            4.29
+          ],
+          "size": [
+            0.49,
+            0.42
+          ],
+          "normal": [
+            0.0,
+            0.233,
+            -0.972
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            25.169,
+            9.963,
+            4.416
+          ],
+          "size": [
+            0.43,
+            0.42
+          ],
+          "normal": [
+            -0.572,
+            0.233,
+            -0.787
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            24.92,
+            9.963,
+            4.765
+          ],
+          "size": [
+            0.47,
+            0.42
+          ],
+          "normal": [
+            -0.925,
+            0.233,
+            -0.3
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            24.92,
+            9.963,
+            5.235
+          ],
+          "size": [
+            0.47,
+            0.42
+          ],
+          "normal": [
+            -0.925,
+            0.233,
+            0.3
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            25.169,
+            9.963,
+            5.584
+          ],
+          "size": [
+            0.43,
+            0.42
+          ],
+          "normal": [
+            -0.572,
+            0.233,
+            0.787
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            25.6,
+            9.963,
+            5.71
+          ],
+          "size": [
+            0.49,
+            0.42
+          ],
+          "normal": [
+            0.0,
+            0.233,
+            0.972
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            26.031,
+            9.963,
+            5.584
+          ],
+          "size": [
+            0.43,
+            0.42
+          ],
+          "normal": [
+            0.572,
+            0.233,
+            0.787
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            26.28,
+            9.963,
+            5.235
+          ],
+          "size": [
+            0.47,
+            0.42
+          ],
+          "normal": [
+            0.925,
+            0.233,
+            0.3
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            26.108,
+            10.331,
+            4.796
+          ],
+          "size": [
+            0.41,
+            0.31
+          ],
+          "normal": [
+            0.709,
+            0.667,
+            -0.23
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            25.942,
+            10.331,
+            4.553
+          ],
+          "size": [
+            0.44,
+            0.31
+          ],
+          "normal": [
+            0.438,
+            0.667,
+            -0.603
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            25.6,
+            10.331,
+            4.48
+          ],
+          "size": [
+            0.43,
+            0.31
+          ],
+          "normal": [
+            0.0,
+            0.667,
+            -0.745
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            25.258,
+            10.331,
+            4.553
+          ],
+          "size": [
+            0.44,
+            0.31
+          ],
+          "normal": [
+            -0.438,
+            0.667,
+            -0.603
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            25.092,
+            10.331,
+            4.796
+          ],
+          "size": [
+            0.41,
+            0.31
+          ],
+          "normal": [
+            -0.709,
+            0.667,
+            -0.23
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            25.092,
+            10.331,
+            5.204
+          ],
+          "size": [
+            0.41,
+            0.31
+          ],
+          "normal": [
+            -0.709,
+            0.667,
+            0.23
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            25.258,
+            10.331,
+            5.447
+          ],
+          "size": [
+            0.44,
+            0.31
+          ],
+          "normal": [
+            -0.438,
+            0.667,
+            0.603
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            25.6,
+            10.331,
+            5.52
+          ],
+          "size": [
+            0.43,
+            0.31
+          ],
+          "normal": [
+            0.0,
+            0.667,
+            0.745
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            25.942,
+            10.331,
+            5.447
+          ],
+          "size": [
+            0.44,
+            0.31
+          ],
+          "normal": [
+            0.438,
+            0.667,
+            0.603
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            26.108,
+            10.331,
+            5.204
+          ],
+          "size": [
+            0.41,
+            0.31
+          ],
+          "normal": [
+            0.709,
+            0.667,
+            0.23
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            25.8,
+            10.543,
+            4.882
+          ],
+          "size": [
+            0.4,
+            0.11
+          ],
+          "normal": [
+            0.273,
+            0.958,
+            -0.089
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            25.762,
+            10.543,
+            4.81
+          ],
+          "size": [
+            0.38,
+            0.11
+          ],
+          "normal": [
+            0.169,
+            0.958,
+            -0.232
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            25.6,
+            10.543,
+            4.81
+          ],
+          "size": [
+            0.38,
+            0.11
+          ],
+          "normal": [
+            0.0,
+            0.958,
+            -0.287
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            25.438,
+            10.543,
+            4.81
+          ],
+          "size": [
+            0.38,
+            0.11
+          ],
+          "normal": [
+            -0.169,
+            0.958,
+            -0.232
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            25.4,
+            10.543,
+            4.882
+          ],
+          "size": [
+            0.4,
+            0.11
+          ],
+          "normal": [
+            -0.273,
+            0.958,
+            -0.089
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            25.4,
+            10.543,
+            5.118
+          ],
+          "size": [
+            0.4,
+            0.11
+          ],
+          "normal": [
+            -0.273,
+            0.958,
+            0.089
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            25.438,
+            10.543,
+            5.19
+          ],
+          "size": [
+            0.38,
+            0.11
+          ],
+          "normal": [
+            -0.169,
+            0.958,
+            0.232
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            25.6,
+            10.543,
+            5.19
+          ],
+          "size": [
+            0.38,
+            0.11
+          ],
+          "normal": [
+            0.0,
+            0.958,
+            0.287
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            25.762,
+            10.543,
+            5.19
+          ],
+          "size": [
+            0.38,
+            0.11
+          ],
+          "normal": [
+            0.169,
+            0.958,
+            0.232
+          ],
+          "group": "Trim"
+        },
+        {
+          "centre": [
+            25.8,
+            10.543,
+            5.118
+          ],
+          "size": [
+            0.4,
+            0.11
+          ],
+          "normal": [
+            0.273,
+            0.958,
+            0.089
+          ],
+          "group": "Trim"
+        }
+      ],
+      "isl_lifeguard_tower": [
+        {
+          "centre": [
+            0.0,
+            12.7,
+            3.05
+          ],
+          "size": [
+            4.8,
+            1.1
+          ],
+          "normal": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "group": "Sign"
+        }
+      ],
+      "isl_snack_ferry": [
+        {
+          "centre": [
+            6.4,
+            8.6,
+            -0.0
+          ],
+          "size": [
+            13.0,
+            1.8
+          ],
+          "normal": [
+            1.0,
+            0.0,
+            -0.0
+          ],
+          "group": "Sign"
+        },
+        {
+          "centre": [
+            -6.4,
+            8.6,
+            -0.0
+          ],
+          "size": [
+            13.0,
+            1.8
+          ],
+          "normal": [
+            -1.0,
+            0.0,
+            -0.0
+          ],
+          "group": "Sign"
+        }
+      ]
+    }
+  },
+  "import_checklist": [
+    "Import each FBX with the repo importer preset (FBX scale 0.01 = 1 stud, -Z forward, Y up); upload each mesh once, Clone() per placement.",
+    "Upload textures/ once; one SurfaceAppearance per material family reused by ID. DecoGlass, CoastWood, PlazaPaving are TILING maps (UVs > 1): keep them as SurfaceAppearance on the MeshPart, do not convert to Decals.",
+    "Trim / Paint / Stucco* / PlasterCream use the shared crumbton_textures uploads.",
+    "Every visual MeshPart: Anchored, CanCollide/CanTouch/CanQuery false, CollisionFidelity Box, RenderFidelity Automatic. Collision = invisible boxes from _Collision.json (<= 8 per asset).",
+    "CastShadow off: props < 4 studs, planters, paving, ladder, buoys, horizon pieces.",
+    "*_Lamp MeshParts: Material Neon, no SurfaceAppearance.",
+    "Buildings: Model.LevelOfDetail = SLIM, ModelStreamingMode Atomic per building; LOD1 FBX for far placements / SLIM fallback."
+  ],
+  "textures": "new maps: DecoGlass Color 1024 + Normal/Roughness/Metalness 512; CoastWood + PlazaPaving Color 1024 + Normal/Roughness 512; Coast atlas 4 x 1024; Horizon Color 512. Approx GPU (RGBA8 + mips): 4x5.3 (1024) + 7x1.3 (512) + 1.3 (horizon 512) + 3x5.3 = ~47 MB; shared Crumbton Trim/Paint/stucco/plaster reused."
+}

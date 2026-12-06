@@ -1,0 +1,917 @@
+{
+  "pivot_note": "offsets from each asset pivot (see conventions); Roblox axes (X east, Y up, Z south)",
+  "boxes": {
+    "isl_midrise_a": [
+      {
+        "name": "Mass0",
+        "size": [
+          36.0,
+          65.8,
+          34.0
+        ],
+        "offset": [
+          0.0,
+          32.9,
+          -1.0
+        ]
+      }
+    ],
+    "isl_midrise_b": [
+      {
+        "name": "Mass0",
+        "size": [
+          36,
+          65.8,
+          34
+        ],
+        "offset": [
+          0.0,
+          32.9,
+          -1.0
+        ]
+      },
+      {
+        "name": "Mass1",
+        "size": [
+          26,
+          21.8,
+          26
+        ],
+        "offset": [
+          0.0,
+          74.9,
+          -2.0
+        ]
+      }
+    ],
+    "isl_midrise_c": [
+      {
+        "name": "Mass0",
+        "size": [
+          84,
+          65.8,
+          34
+        ],
+        "offset": [
+          0.0,
+          32.9,
+          -1.0
+        ]
+      }
+    ],
+    "isl_midrise_d": [
+      {
+        "name": "Mass0",
+        "size": [
+          36,
+          75.8,
+          34
+        ],
+        "offset": [
+          0.0,
+          37.9,
+          -1.0
+        ]
+      }
+    ],
+    "isl_tower_a": [
+      {
+        "name": "Mass0",
+        "size": [
+          36,
+          35.8,
+          34
+        ],
+        "offset": [
+          0.0,
+          17.9,
+          -1.0
+        ]
+      },
+      {
+        "name": "Mass1",
+        "size": [
+          28,
+          101.8,
+          28
+        ],
+        "offset": [
+          0.0,
+          84.9,
+          -2.0
+        ]
+      },
+      {
+        "name": "Mass2",
+        "size": [
+          20,
+          21.8,
+          20
+        ],
+        "offset": [
+          0.0,
+          144.9,
+          -2.0
+        ]
+      }
+    ],
+    "isl_tower_b": [
+      {
+        "name": "Mass0",
+        "size": [
+          36.0,
+          15.8,
+          34.0
+        ],
+        "offset": [
+          0.0,
+          7.9,
+          -1.0
+        ]
+      },
+      {
+        "name": "Mass1",
+        "size": [
+          30.0,
+          111.8,
+          30.0
+        ],
+        "offset": [
+          0.0,
+          71.7,
+          -2.0
+        ]
+      },
+      {
+        "name": "Mass2",
+        "size": [
+          18.635,
+          11.8,
+          18.635
+        ],
+        "offset": [
+          0.0,
+          133.5,
+          -2.0
+        ]
+      },
+      {
+        "name": "Mass3",
+        "size": [
+          13.731,
+          6.8,
+          13.731
+        ],
+        "offset": [
+          0.0,
+          142.8,
+          -2.0
+        ]
+      }
+    ],
+    "isl_tower_c": [
+      {
+        "name": "Mass0",
+        "size": [
+          36,
+          25.8,
+          34
+        ],
+        "offset": [
+          0.0,
+          12.9,
+          -1.0
+        ]
+      },
+      {
+        "name": "Mass1",
+        "size": [
+          28,
+          101.8,
+          28
+        ],
+        "offset": [
+          0.0,
+          74.9,
+          -2.0
+        ]
+      },
+      {
+        "name": "Mass2",
+        "size": [
+          22,
+          31.8,
+          22
+        ],
+        "offset": [
+          0.0,
+          139.9,
+          -2.0
+        ]
+      },
+      {
+        "name": "Mass3",
+        "size": [
+          16,
+          11.8,
+          16
+        ],
+        "offset": [
+          0.0,
+          159.9,
+          -2.0
+        ]
+      }
+    ],
+    "isl_shoprow_a": [
+      {
+        "name": "Mass0",
+        "size": [
+          132.0,
+          26.8,
+          32.0
+        ],
+        "offset": [
+          0.0,
+          13.4,
+          -2.0
+        ]
+      }
+    ],
+    "isl_shoprow_b": [
+      {
+        "name": "Mass0",
+        "size": [
+          84.0,
+          36.8,
+          32.0
+        ],
+        "offset": [
+          0.0,
+          18.4,
+          -2.0
+        ]
+      }
+    ],
+    "isl_shoprow_c": [
+      {
+        "name": "Mass0",
+        "size": [
+          36.0,
+          26.8,
+          32.0
+        ],
+        "offset": [
+          0.0,
+          13.4,
+          -2.0
+        ]
+      }
+    ],
+    "isl_clock_tower": [
+      {
+        "name": "Base",
+        "size": [
+          11.0,
+          2.0,
+          11.0
+        ],
+        "offset": [
+          0.0,
+          1.0,
+          -0.0
+        ]
+      },
+      {
+        "name": "Shaft",
+        "size": [
+          8.6,
+          42.0,
+          8.6
+        ],
+        "offset": [
+          0.0,
+          23.0,
+          -0.0
+        ]
+      }
+    ],
+    "isl_planter_long": [
+      {
+        "name": "Body",
+        "size": [
+          16.5,
+          3.66,
+          6.5
+        ],
+        "offset": [
+          0.0,
+          1.83,
+          -0.0
+        ]
+      }
+    ],
+    "isl_planter_round": [
+      {
+        "name": "Body",
+        "size": [
+          7.5,
+          4.75,
+          7.5
+        ],
+        "offset": [
+          0.0,
+          2.375,
+          -0.0
+        ]
+      }
+    ],
+    "isl_paving_tile": [],
+    "isl_paving_inlay": [],
+    "isl_boardwalk_straight": [
+      {
+        "name": "Deck0",
+        "size": [
+          32.0,
+          0.9,
+          12.0
+        ],
+        "offset": [
+          16.0,
+          -0.45,
+          -0.0
+        ]
+      },
+      {
+        "name": "RailL0",
+        "size": [
+          32.0,
+          3.6,
+          0.4
+        ],
+        "offset": [
+          16.0,
+          1.8,
+          -5.8
+        ]
+      },
+      {
+        "name": "RailR0",
+        "size": [
+          32.0,
+          3.6,
+          0.4
+        ],
+        "offset": [
+          16.0,
+          1.8,
+          5.8
+        ]
+      }
+    ],
+    "isl_boardwalk_curve_22": [
+      {
+        "name": "Deck0",
+        "size": [
+          10.01,
+          0.9,
+          12.0
+        ],
+        "offset": [
+          4.682,
+          -0.45,
+          -0.461
+        ],
+        "yaw_deg": 5.625,
+        "note": "rotate the box about its own centre by yaw_deg (Roblox Y axis)"
+      },
+      {
+        "name": "RailL0",
+        "size": [
+          10.01,
+          3.6,
+          0.4
+        ],
+        "offset": [
+          4.682,
+          1.8,
+          -6.261
+        ],
+        "yaw_deg": 5.625,
+        "note": "rotate the box about its own centre by yaw_deg (Roblox Y axis)"
+      },
+      {
+        "name": "RailR0",
+        "size": [
+          10.01,
+          3.6,
+          0.4
+        ],
+        "offset": [
+          4.682,
+          1.8,
+          5.339
+        ],
+        "yaw_deg": 5.625,
+        "note": "rotate the box about its own centre by yaw_deg (Roblox Y axis)"
+      },
+      {
+        "name": "Deck1",
+        "size": [
+          10.01,
+          0.9,
+          12.0
+        ],
+        "offset": [
+          13.867,
+          -0.45,
+          -2.288
+        ],
+        "yaw_deg": 16.875,
+        "note": "rotate the box about its own centre by yaw_deg (Roblox Y axis)"
+      },
+      {
+        "name": "RailL1",
+        "size": [
+          10.01,
+          3.6,
+          0.4
+        ],
+        "offset": [
+          13.867,
+          1.8,
+          -8.088
+        ],
+        "yaw_deg": 16.875,
+        "note": "rotate the box about its own centre by yaw_deg (Roblox Y axis)"
+      },
+      {
+        "name": "RailR1",
+        "size": [
+          10.01,
+          3.6,
+          0.4
+        ],
+        "offset": [
+          13.867,
+          1.8,
+          3.512
+        ],
+        "yaw_deg": 16.875,
+        "note": "rotate the box about its own centre by yaw_deg (Roblox Y axis)"
+      }
+    ],
+    "isl_boardwalk_curve_45": [
+      {
+        "name": "Deck0",
+        "size": [
+          13.086,
+          0.9,
+          12.0
+        ],
+        "offset": [
+          6.123,
+          -0.45,
+          -1.218
+        ],
+        "yaw_deg": 11.25,
+        "note": "rotate the box about its own centre by yaw_deg (Roblox Y axis)"
+      },
+      {
+        "name": "RailL0",
+        "size": [
+          13.086,
+          3.6,
+          0.4
+        ],
+        "offset": [
+          6.123,
+          1.8,
+          -7.018
+        ],
+        "yaw_deg": 11.25,
+        "note": "rotate the box about its own centre by yaw_deg (Roblox Y axis)"
+      },
+      {
+        "name": "RailR0",
+        "size": [
+          13.086,
+          3.6,
+          0.4
+        ],
+        "offset": [
+          6.123,
+          1.8,
+          4.582
+        ],
+        "yaw_deg": 11.25,
+        "note": "rotate the box about its own centre by yaw_deg (Roblox Y axis)"
+      },
+      {
+        "name": "Deck1",
+        "size": [
+          13.086,
+          0.9,
+          12.0
+        ],
+        "offset": [
+          17.437,
+          -0.45,
+          -5.904
+        ],
+        "yaw_deg": 33.75,
+        "note": "rotate the box about its own centre by yaw_deg (Roblox Y axis)"
+      },
+      {
+        "name": "RailL1",
+        "size": [
+          13.086,
+          3.6,
+          0.4
+        ],
+        "offset": [
+          17.437,
+          1.8,
+          -11.704
+        ],
+        "yaw_deg": 33.75,
+        "note": "rotate the box about its own centre by yaw_deg (Roblox Y axis)"
+      },
+      {
+        "name": "RailR1",
+        "size": [
+          13.086,
+          3.6,
+          0.4
+        ],
+        "offset": [
+          17.437,
+          1.8,
+          -0.104
+        ],
+        "yaw_deg": 33.75,
+        "note": "rotate the box about its own centre by yaw_deg (Roblox Y axis)"
+      }
+    ],
+    "isl_boardwalk_stairs": [
+      {
+        "name": "Deck0",
+        "size": [
+          32.0,
+          0.9,
+          12.0
+        ],
+        "offset": [
+          16.0,
+          -0.45,
+          -0.0
+        ]
+      },
+      {
+        "name": "RailL0",
+        "size": [
+          32.0,
+          3.6,
+          0.4
+        ],
+        "offset": [
+          16.0,
+          1.8,
+          -5.8
+        ]
+      },
+      {
+        "name": "RailRa",
+        "size": [
+          8.5,
+          3.6,
+          0.4
+        ],
+        "offset": [
+          4.25,
+          1.8,
+          5.8
+        ]
+      },
+      {
+        "name": "RailRb",
+        "size": [
+          17.5,
+          3.6,
+          0.4
+        ],
+        "offset": [
+          23.25,
+          1.8,
+          5.8
+        ]
+      },
+      {
+        "name": "Landing",
+        "size": [
+          6.0,
+          0.9,
+          6.0
+        ],
+        "offset": [
+          11.5,
+          -0.45,
+          9.0
+        ]
+      },
+      {
+        "name": "StairRail",
+        "size": [
+          27.0,
+          15.6,
+          0.4
+        ],
+        "offset": [
+          1.0,
+          -4.2,
+          11.8
+        ]
+      }
+    ],
+    "isl_pier_straight": [
+      {
+        "name": "Deck",
+        "size": [
+          24,
+          0.8,
+          10
+        ],
+        "offset": [
+          0.0,
+          3.6,
+          0.0
+        ]
+      }
+    ],
+    "isl_pier_t_end": [
+      {
+        "name": "Stem",
+        "size": [
+          12,
+          0.8,
+          10
+        ],
+        "offset": [
+          -6.0,
+          3.6,
+          0.0
+        ]
+      },
+      {
+        "name": "Head",
+        "size": [
+          14,
+          0.8,
+          32
+        ],
+        "offset": [
+          7.0,
+          3.6,
+          0.0
+        ]
+      }
+    ],
+    "isl_pier_ladder": [],
+    "isl_beach_umbrella": [
+      {
+        "name": "Pole",
+        "size": [
+          0.6,
+          7.0,
+          0.6
+        ],
+        "offset": [
+          0.0,
+          3.5,
+          -0.0
+        ]
+      }
+    ],
+    "isl_lounger": [
+      {
+        "name": "Body",
+        "size": [
+          2.3,
+          4.14,
+          6.53
+        ],
+        "offset": [
+          0.0,
+          2.07,
+          -0.165
+        ]
+      }
+    ],
+    "isl_lifeguard_tower": [
+      {
+        "name": "Deck",
+        "size": [
+          8.4,
+          0.8,
+          7.4
+        ],
+        "offset": [
+          0.0,
+          7.0,
+          0.1
+        ]
+      },
+      {
+        "name": "Cabin",
+        "size": [
+          5.6,
+          4.7,
+          4.8
+        ],
+        "offset": [
+          0.0,
+          9.75,
+          -0.8
+        ]
+      },
+      {
+        "name": "Legs",
+        "size": [
+          7.4,
+          6.6,
+          6.4
+        ],
+        "offset": [
+          0.0,
+          3.3,
+          -0.0
+        ]
+      }
+    ],
+    "isl_lighthouse": [
+      {
+        "name": "Base",
+        "size": [
+          19.0,
+          7.0,
+          19.0
+        ],
+        "offset": [
+          0.0,
+          0.5,
+          -0.0
+        ]
+      },
+      {
+        "name": "Tower",
+        "size": [
+          10.4,
+          41.7,
+          10.4
+        ],
+        "offset": [
+          0.0,
+          24.85,
+          -0.0
+        ]
+      },
+      {
+        "name": "Gallery",
+        "size": [
+          12.4,
+          3.7,
+          12.4
+        ],
+        "offset": [
+          0.0,
+          43.85,
+          -0.0
+        ]
+      },
+      {
+        "name": "Lantern",
+        "size": [
+          7.2,
+          12.3,
+          7.2
+        ],
+        "offset": [
+          0.0,
+          51.85,
+          -0.0
+        ]
+      }
+    ],
+    "isl_rowboat": [
+      {
+        "name": "Hull",
+        "size": [
+          3.496,
+          2.4,
+          9.5
+        ],
+        "offset": [
+          0.0,
+          0.2,
+          -0.0
+        ]
+      }
+    ],
+    "isl_fishing_boat": [
+      {
+        "name": "Hull",
+        "size": [
+          7.838,
+          5.2,
+          24.842
+        ],
+        "offset": [
+          0.0,
+          0.4,
+          0.033
+        ]
+      }
+    ],
+    "isl_motor_launch": [
+      {
+        "name": "Hull",
+        "size": [
+          6.348,
+          4.4,
+          18.164
+        ],
+        "offset": [
+          0.0,
+          0.8,
+          -0.418
+        ]
+      }
+    ],
+    "isl_snack_ferry": [
+      {
+        "name": "Hull",
+        "size": [
+          13.432,
+          5.6,
+          38.133
+        ],
+        "offset": [
+          0.0,
+          0.2,
+          0.048
+        ]
+      }
+    ],
+    "isl_buoy_marker": [
+      {
+        "name": "Body",
+        "size": [
+          3.6,
+          7.0,
+          3.42
+        ],
+        "offset": [
+          0.0,
+          3.5,
+          -0.0
+        ]
+      }
+    ],
+    "isl_buoy_mooring": [
+      {
+        "name": "Body",
+        "size": [
+          2.6,
+          2.17,
+          2.48
+        ],
+        "offset": [
+          0.0,
+          1.085,
+          -0.0
+        ]
+      }
+    ],
+    "isl_far_island_a": [],
+    "isl_far_island_b": [],
+    "isl_far_island_c": [],
+    "isl_skyline_card_a": [],
+    "isl_skyline_card_b": []
+  },
+  "wedges": {
+    "isl_boardwalk_stairs": {
+      "size": [
+        21.0,
+        12.0,
+        6.0
+      ],
+      "offset": [
+        -2.0,
+        -6.0,
+        9.0
+      ],
+      "note": "WedgePart, slope rising toward local +X (rotate yaw -90 so the wedge's high end faces +X)"
+    }
+  },
+  "rules": "Box Parts: anchored, Transparency 1, CanTouch false. Visual MeshParts never collide. Horizon, paving (the ground collides), ladder: no boxes."
+}
