@@ -588,5 +588,201 @@
       "R": 136859109023115,
       "M": 126595393524463
     }
+  },
+  "characters_note": "Critter rigs (Model, one per species x outfit FBX) and their textures (Image ids; Decal id in decal). Built into ServerStorage.CritterRigs by tools/studio/BuildCritterRigs.luau. Uploaded 2026-12-06, creator 1165289534.",
+  "characters": {
+    "rigs": {
+      "Squirrel": {
+        "civilian": 88476765113513,
+        "bandit": 111729423045774,
+        "ranger": 108536830217865,
+        "baker": 78517446857979,
+        "cashier": 134595542141071,
+        "cook": 100436146503141
+      },
+      "Raccoon": {
+        "civilian": 131316226361351,
+        "bandit": 118648104607889,
+        "ranger": 72818747595395,
+        "baker": 103847858364166,
+        "cashier": 135403707353439,
+        "cook": 98744273211194
+      },
+      "Hamster": {
+        "civilian": 123771302140968,
+        "bandit": 129656435721946,
+        "ranger": 76041197040518,
+        "baker": 87842609418510,
+        "cashier": 110269216350164,
+        "cook": 74246246153432
+      },
+      "RedPanda": {
+        "civilian": 118685995011626,
+        "bandit": 115332587904231,
+        "ranger": 73101431366860,
+        "baker": 77561134281472,
+        "cashier": 75244590453252,
+        "cook": 99772425449056
+      }
+    },
+    "textures": {
+      "Squirrel": {
+        "color": 91036043484520,
+        "normal": 83592601570362,
+        "roughness": 89487871881036,
+        "decal": {
+          "color": 84286640291370,
+          "normal": 102423892836436,
+          "roughness": 106079320395240
+        }
+      },
+      "Raccoon": {
+        "color": 97363761421693,
+        "normal": 128579189462233,
+        "roughness": 136396000186882,
+        "decal": {
+          "color": 129798730669353,
+          "normal": 71880139028702,
+          "roughness": 131169788826235
+        }
+      },
+      "Hamster": {
+        "color": 112738732122901,
+        "normal": 133814421787385,
+        "roughness": 74808028076809,
+        "decal": {
+          "color": 131233788500790,
+          "normal": 79432455502591,
+          "roughness": 123783957764557
+        }
+      },
+      "RedPanda": {
+        "color": 83535461443452,
+        "normal": 106460023865657,
+        "roughness": 104628479523695,
+        "decal": {
+          "color": 114253913201367,
+          "normal": 84784920111568,
+          "roughness": 100431548436293
+        }
+      },
+      "Atlas": {
+        "color": 133608267833798,
+        "normal": 124324047032396,
+        "roughness": 127215803136984,
+        "metalness": 88384999170531,
+        "decal": {
+          "color": 86593019878837,
+          "normal": 73359002633492,
+          "roughness": 103142861171380,
+          "metalness": 81366051692873
+        }
+      }
+    }
+  },
+  "animations_note": "Critter Animation assets (KeyframeSequence from assets/blender/out/characters/anim/anim_poses.json via tools/studio/gen/write_anim_rbxmx.js). Base clips posed on the Raccoon rig; \"<clip>_<species>\" are species variants.",
+  "animations": {
+    "baker_knead": 100765177397441,
+    "baker_knead_squirrel": 106569915389671,
+    "carry_idle": 96051742335068,
+    "carry_idle_squirrel": 87748784009712,
+    "carry_run": 133478149053763,
+    "carry_run_squirrel": 73974973166959,
+    "carry_walk": 101657077874012,
+    "carry_walk_hamster": 107513172151380,
+    "carry_walk_heavy": 125386820877729,
+    "carry_walk_heavy_squirrel": 105706837657463,
+    "carry_walk_raccoon": 84358675000378,
+    "carry_walk_redpanda": 111217873670629,
+    "carry_walk_squirrel": 76963379642494,
+    "cashier_idle": 70421399925764,
+    "cashier_idle_squirrel": 116980779438442,
+    "charge_dash": 132943098808040,
+    "charge_dash_squirrel": 71692698504327,
+    "cheer": 98235693711401,
+    "cheer_squirrel": 74151963250522,
+    "climb": 92610118283145,
+    "climb_squirrel": 93863171899723,
+    "cook_flip": 103060279538261,
+    "cook_flip_squirrel": 102614672660971,
+    "dance": 78428003527563,
+    "dance_squirrel": 82962725894953,
+    "drop": 110384406028730,
+    "drop_squirrel": 88636267660111,
+    "energy_bolt": 125798991167249,
+    "energy_bolt_squirrel": 135568498192101,
+    "face_blink": 107047076583230,
+    "face_dizzy": 75717176670292,
+    "face_happy": 119013243481755,
+    "face_neutral": 135082502661608,
+    "face_surprised": 86365695085407,
+    "face_worried": 138461195674622,
+    "fall": 115112288591791,
+    "fall_squirrel": 129855786962725,
+    "get_up": 94116207645202,
+    "get_up_hamster": 129274471721085,
+    "get_up_raccoon": 94721207610472,
+    "get_up_redpanda": 74722876258578,
+    "get_up_squirrel": 134850421297049,
+    "grab": 71988873473295,
+    "grab_squirrel": 101680621663763,
+    "hit_react": 70755093220136,
+    "hit_react_squirrel": 90067595915585,
+    "idle": 78419302223829,
+    "idle2": 139662577843382,
+    "idle2_squirrel": 76388383173055,
+    "idle_hamster": 92016462501639,
+    "idle_raccoon": 98509436403481,
+    "idle_redpanda": 78762902948345,
+    "idle_squirrel": 82539863271784,
+    "jump": 139877860196608,
+    "jump_squirrel": 79362971026710,
+    "ko": 89323176415112,
+    "ko_hamster": 123241610703606,
+    "ko_loop": 79505773713470,
+    "ko_loop_hamster": 112144320244369,
+    "ko_loop_raccoon": 125899085542527,
+    "ko_loop_redpanda": 138001694227995,
+    "ko_loop_squirrel": 136470046392150,
+    "ko_raccoon": 71683478183746,
+    "ko_redpanda": 110237912899007,
+    "ko_squirrel": 138542974918552,
+    "land": 134178616511259,
+    "land_squirrel": 112570444835098,
+    "laugh": 109891439933110,
+    "laugh_squirrel": 82802874779138,
+    "paw_swipe": 120461416071404,
+    "paw_swipe_squirrel": 135897930286821,
+    "paws_up": 91766568043339,
+    "paws_up_squirrel": 91401466607186,
+    "ranger_net_throw": 99034964803184,
+    "ranger_net_throw_squirrel": 103826086310577,
+    "ranger_whistle_point": 103440210111736,
+    "ranger_whistle_point_squirrel": 139367579402665,
+    "ride_sit": 131690897169082,
+    "ride_sit_squirrel": 103724804525185,
+    "run": 88431479972485,
+    "run_hamster": 89545488327778,
+    "run_raccoon": 104987976145885,
+    "run_redpanda": 88190557402325,
+    "run_squirrel": 125543564127082,
+    "sit": 118315321799679,
+    "sit_squirrel": 79825819888816,
+    "sneak": 93756562503226,
+    "sneak_hamster": 90850759456436,
+    "sneak_raccoon": 130821932538696,
+    "sneak_redpanda": 104080881886373,
+    "sneak_squirrel": 104564005021888,
+    "swim": 104309094871493,
+    "swim_squirrel": 129265399651476,
+    "throw": 130738323366395,
+    "throw_squirrel": 113410614573216,
+    "walk": 81095108026530,
+    "walk_hamster": 94515875835007,
+    "walk_raccoon": 123935800341858,
+    "walk_redpanda": 135629025146931,
+    "walk_squirrel": 75329954803561,
+    "wave": 114774529137808,
+    "wave_squirrel": 106277885375715
   }
 }
