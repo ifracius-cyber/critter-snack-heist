@@ -61,6 +61,7 @@ end
 
 local function applyLocal(s: Settings)
 	player:SetAttribute("LocalReducedMotion", s.reducedMotion)
+	player:SetAttribute("LocalSfxVolume", s.sfxVolume) -- UiSounds group volume
 	if toggle then
 		toggle.set(s.reducedMotion)
 	end

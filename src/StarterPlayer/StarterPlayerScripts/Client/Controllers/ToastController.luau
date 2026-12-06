@@ -47,6 +47,9 @@ local TEXT: { [string]: string } = {
 	den_raided = "Someone is sneaking snacks from your den!",
 	shop_busy = "Finish your heist first, then visit the shop.",
 	coming_soon = "Coming soon!",
+	code_redeemed = "Code {code}: {reward}",
+	InvalidCode = "That code doesn't exist.",
+	CodeExpired = "That code has expired.",
 	bot_outrun = "You outran the Ranger! +{crumbs} Crumbs",
 	bot_ko = "Bonked a rival Bandit! +{crumbs} Crumbs",
 }
@@ -66,6 +69,7 @@ local PAYOUT_TEXT: { [string]: string } = {
 	Reward = "Reward claimed",
 	AdDouble = "Haul doubled!",
 	Leftovers = "Leftovers from last season",
+	Code = "Code redeemed!",
 }
 
 type QueuedToast = { text: string, icon: string }

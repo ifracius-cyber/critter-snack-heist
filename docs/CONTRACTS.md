@@ -720,6 +720,7 @@ Everything in Types §2.1. New fields and defaults:
 | `permanent.cityVisits` | 0 | +1 per City load |
 | `permanent.denUnlocked` | false | required to enter The Hollow (tunnel refuses, Hollow arrival bounces to Crumbton); set by the tutorial end (TODO) — stopgap: first cart sale |
 | `permanent.settings.easyNibble` | false | |
+| `permanent.codesRedeemed` | `{}` | `[CODE] = times redeemed` (§8e) |
 
 ### 5.3 Session lock, load order, saves
 Own UpdateAsync session lock (ProfileStore not vendored): `{lock = {jobId, at}}`, foreign lock respected until 120 s stale; load retries 15 × 2 s, then steals. Schema guard: a server never overwrites data with a higher `schemaVersion` (kick "Update available").
@@ -859,6 +860,15 @@ No new RemoteEvents/RemoteFunctions. Bots send the existing client intents serve
 | 12 | Studio DevHook functions: `BotService.devSpawn(kind, player)` (Bandit/Ranger/Civilian/Fighter/Chaser/Raider), `devProfile(name, path, value)`, `devTeleport(name, pos)`, `list()`, `clear()` | Never active on live servers (`RunService:IsStudio()`) |
 | 13 | Fix: RaidService delivery tested the 1-stud `PlotBase` slab in 3D, so a haul could never be delivered (players too). Now tests the plot footprint at slab height | Found by bot raids |
 | 14 | Graybox: `LoosePile` marker part per den (`PlotIndex`, `SizeTier`), `tools/studio/GrayboxV2Markers.luau` §5 + applied in the gameplay place | Raid "Crumb Sack" target was missing on the map |
+
+#### 8e. Redeem codes + UI sounds (2026-12-06)
+| # | Change | Why |
+|---|---|---|
+| 1 | New RF `RequestRedeemCode` `{code: string}` (1-20 chars, else BadPayload strike), rate 0.5/s burst 3 (RemoteGuard). Server upper-cases and strips spaces. Result `{ok=true, data={code, kind, amount, itemId?, text}}` or `{ok=false, err}` with err `InvalidCode` / `CodeExpired` / `AlreadyClaimed` / `RateLimited` / `DataNotLoaded` | Codes tab in the Shop |
+| 2 | Server-only table `ServerScriptService/Server/Config/Codes.luau`: `{CODE = {reward = {kind = "Crumbs"/"Gumdrops"/"Cosmetic", amount?, itemId?}, expiresAt?, maxPerAccount = 1}}` (never replicated). Starter code **CRUMBTON** = +250 Crumbs (Banked, seasonal; not counted in crumbsEarned) | Launch code |
+| 3 | Profile (additive, DataService defaults/Reconcile): `permanent.codesRedeemed: {[CODE]: count}` default `{}`. Marked before the grant in the same thread; `saveNow` after | Once per account |
+| 4 | Feedback: Crumbs via `NotifyPayout` source **`Code`** (new PayoutSource; HUD crumbs pill + toast "Code redeemed!"); Gumdrops/Cosmetic via `NotifyToast` code `code_redeemed` {code, reward}. New ErrorCodes `InvalidCode`, `CodeExpired` | |
+| 5 | Client-only: `Controllers/UiSounds.luau` (SoundService.UiSfx SoundGroup, volume = `settings.sfxVolume` via client attribute `LocalSfxVolume`); ids in `Assets/asset_ids.json` "ui_sounds". Shop ScreenGui attribute `DevOpen` (Studio only) opens a tab for device-simulator tests | |
 
 ## 9. Implementation status (2026-12-06)
 | Built | Stubbed / TODO |

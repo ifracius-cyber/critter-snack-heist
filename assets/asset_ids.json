@@ -203,5 +203,14 @@
     "SkyboxRt": 115869697935756,
     "SkyboxUp": 110648114306915,
     "SunTextureId": 85250509825802
+  },
+  "ui_sounds_note": "UI sounds 2026-12-06: free Creator Store audio from the Daily Sounds set (DailySoundsFX, synthesized originals, no samples). Inserted by id; played via Client/Controllers/UiSounds.luau (SoundService.UiSfx group, volume = settings.sfxVolume).",
+  "ui_sounds": {
+    "click": 106623224876186,
+    "hover": 138409154614452,
+    "open": 106984966606682,
+    "close": 89056149423727,
+    "success": 130378474223829,
+    "error": 91501650514390
   }
 }

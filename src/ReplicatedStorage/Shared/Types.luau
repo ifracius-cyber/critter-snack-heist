@@ -32,7 +32,7 @@ export type PingType = "GoHere" | "Snacks" | "Ranger" | "Help" | "Golden" | "Fol
 export type CosmeticSlot = "Outfit" | "Trail" | "Emote" | "NetColor" | "BubbleColor" | "RideSkin" | "Decor" | "NameTag"
 export type PayoutSource = "Sell" | "FirstHaul" | "DenJar" | "DenIncomeAuto" | "RangerSalary" | "CatchBounty"
 	| "KOBounty" | "ReturnBonus" | "PatrolBeacon" | "GoldenAssist" | "Purchase" | "Gift" | "Reward" | "AdDouble"
-	| "Leftovers" | "Banked" | "Pickup" | "Raid" | "GadgetSale" | "BuildSale" | "Safe"
+	| "Leftovers" | "Banked" | "Pickup" | "Raid" | "GadgetSale" | "BuildSale" | "Safe" | "Code"
 export type ClaimKind = "Daily" | "VipDaily" | "DenClubStipend" | "SeasonMilestone" | "InviteReward" | "SnackPass"
 export type ErrorCode = "RateLimited" | "BadPayload" | "WrongRole" | "WrongState" | "TooFar" | "OnCooldown"
 	| "NotOwner" | "NotEnoughCrumbs" | "NotEnoughCaps" | "BagFull" | "PantryFull" | "MaxLevel" | "Locked"
@@ -41,6 +41,7 @@ export type ErrorCode = "RateLimited" | "BadPayload" | "WrongRole" | "WrongState
 	| "NoCombatZone" | "WrongTeam" | "OutOfRange" | "NoLineOfSight" | "Carrying" | "NoKey" | "NoPicks"
 	| "RaidCooldown" | "RaidCap" | "OwnerNotHome" | "BuildInvalid" | "BuildCap" | "TravelFailed" | "RideCooldown"
 	| "NotEnoughGumdrops" | "InventoryFull"
+	| "InvalidCode" | "CodeExpired"
 
 export type SnackId = string      -- "snack_cookie_choc"
 export type ZoneId = string       -- "zone_bakery"
@@ -173,6 +174,7 @@ export type PermanentBlock = {        -- never reset by Season or Hibernate
 	robuxRides: { [string]: boolean },   -- rideKey -> true (mirror of pass ownership + gifts)
 	skins: { [string]: boolean },
 	cityVisits: number,
+	codesRedeemed: { [string]: number }, -- CODE -> times redeemed (CONTRACTS §8e)
 	denUnlocked: boolean,                 -- first den unlock at the end of the tutorial heist; needed to enter The Hollow
 }
 

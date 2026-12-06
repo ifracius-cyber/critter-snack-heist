@@ -35,7 +35,6 @@
 	  Dim (Frame), Card (Frame) -> Panel (panel_wood), Header "Knocked out!", Stars (glyph_star x3), Detail, Countdown
 	TravelFade (ScreenGui, DisplayOrder 40, Enabled false)                      -- FeedbackController
 	  Fade (Frame) -> Label
-	Board (ScreenGui, DisplayOrder 6) -> Panel (panel_wood) -> Header (TextButton), Rows -> Row_<n> (Name, Bot, Crumbs) -- BotController
 	Bot models (workspace.RuntimeNpcs.<Name>) -> BotTag (BillboardGui) -> Frame (Name, Bot), Alert "!"   -- BotController
 	PlayerGui.DamageNumbers (Folder) -> Dmg_<n> (BillboardGui) -> Amount       -- FeedbackController
 
@@ -78,7 +77,7 @@ start("TouchButtons", TouchButtons.init)
 start("InputController", InputController.init)
 start("ShopController", ShopController.init)
 start("SettingsController", SettingsController.init)
-start("BotController", BotController.init) -- AI bot overhead tags, "!" bubbles, Players/Bots board
+start("BotController", BotController.init) -- AI bot overhead tags ("BOT" label) + "!" bubbles
 start("WindController", WindController.init) -- foliage sway (tag WindSway) + park leaf drift; off with reduced motion
 
 -- Left stack buttons. Shop/Settings open only from these taps (never auto-opened).

@@ -281,6 +281,7 @@ local function defaultProfile(): Profile
 			robuxRides = {},
 			skins = {},
 			cityVisits = 0,
+			codesRedeemed = {},
 			denUnlocked = false,
 		},
 		carry = defaultCarry(),

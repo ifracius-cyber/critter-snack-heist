@@ -159,9 +159,9 @@ UiAssets.Icons = {
 	tab_passes = 90240573605888,
 }
 
--- Built-in Studio sound used as the soft UI "pop" until ui_click etc. are made (UI_STYLE §1.5).
+-- UI sound ids live in UiSounds (Assets/asset_ids.json "ui_sounds"); kept here for callers that read a SoundId.
 UiAssets.Sounds = {
-	click = "rbxasset://sounds/clickfast.wav",
+	click = "rbxassetid://106623224876186",
 }
 
 local function asId(n: number?): string

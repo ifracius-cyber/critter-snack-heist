@@ -89,6 +89,7 @@ local Registry: { [string]: RemoteSpec } = {
 	RequestEquipCosmetic = { kind = "RE", rate = 2 },
 	RequestSaveSettings = { kind = "RE", rate = 1 },
 	RequestCapShopBuy = { kind = "RF", rate = 1 },
+	RequestRedeemCode = { kind = "RF", rate = 0.5, burst = 3 }, -- §8e: {code: string} (1-20 chars)
 
 	------------------------------------------------ server -> client (CONTRACTS v2 §3.3)
 	PlayerDataChanged = { kind = "RE" },

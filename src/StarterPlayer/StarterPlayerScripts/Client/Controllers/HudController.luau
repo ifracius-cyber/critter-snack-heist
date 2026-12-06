@@ -45,7 +45,7 @@ local COUNT_TIME = 0.5
 local CRUMB_PAYOUT_SOURCES: { [string]: boolean } = {
 	Sell = true, FirstHaul = true, DenJar = true, DenIncomeAuto = true, RangerSalary = true,
 	CatchBounty = true, ReturnBonus = true, PatrolBeacon = true, GoldenAssist = true,
-	AdDouble = true, Leftovers = true,
+	AdDouble = true, Leftovers = true, Code = true,
 }
 
 type Pill = {
@@ -507,10 +507,13 @@ function HudController.init()
 		Name = "Hit",
 		BackgroundTransparency = 1,
 		Text = "",
+		AnchorPoint = Vector2.new(0.5, 0.5),
+		Position = UDim2.fromScale(0.5, 0.5),
 		Size = UDim2.fromScale(1, 1),
 		ZIndex = 6,
 		Parent = gumdropsPill.frame,
 	})
+	UiTheme.minTouch(hit) -- invisible hit box grows to 44 pt around the thin pill on phones
 	UiTheme.attachPress(hit, nil, nil, {})
 	hit.Activated:Connect(function()
 		fire("Gumdrops")

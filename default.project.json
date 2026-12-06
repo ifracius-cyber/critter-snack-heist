@@ -9,6 +9,9 @@
     "ServerScriptService": {
       "Server": { "$path": "src/ServerScriptService/Server" }
     },
+    "StarterGui": {
+      "$properties": { "ScreenOrientation": "LandscapeSensor" }
+    },
     "StarterPlayer": {
       "StarterPlayerScripts": {
         "Client": { "$path": "src/StarterPlayer/StarterPlayerScripts/Client" }

@@ -34,9 +34,10 @@
 
 local Players = game:GetService("Players")
 local TweenService = game:GetService("TweenService")
-local SoundService = game:GetService("SoundService")
+local UserInputService = game:GetService("UserInputService")
 
 local UiAssets = require(script.Parent.UiAssets)
+local UiSounds = require(script.Parent.UiSounds)
 
 local UiTheme = {}
 UiTheme.Assets = UiAssets
@@ -146,7 +147,8 @@ local offsetRegistry: { [GuiObject]: (number) -> () } = setmetatable({}, { __mod
 
 local function computeBreakpoints()
 	local cam = workspace.CurrentCamera
-	local h = if cam then cam.ViewportSize.Y else 720
+	-- Short side of the viewport (= height in landscape), so a rotated phone/tablet never scales the UI by its long side.
+	local h = if cam then math.min(cam.ViewportSize.X, cam.ViewportSize.Y) else 720
 	if h <= 1 then
 		h = 720
 	end
@@ -405,19 +407,10 @@ function UiTheme.Inset(props: { [string]: any }?): ImageLabel
 end
 
 ------------------------------------------------------------------ sound
-local clickSound: Sound? = nil
+-- All UI audio goes through UiSounds (ids + sfxVolume). Kept as UiTheme.click for existing callers.
+UiTheme.Sounds = UiSounds
 function UiTheme.click()
-	if not clickSound then
-		local s: Sound = create("Sound", { Name = "UiClick", SoundId = UiAssets.Sounds.click, Volume = 0.3 })
-		pcall(function()
-			s.Parent = SoundService
-		end)
-		clickSound = s
-	end
-	local s = clickSound :: Sound
-	s.PlaybackSpeed = 0.95 + math.random() * 0.1
-	s.TimePosition = 0
-	s:Play()
+	UiSounds.play("click")
 end
 
 ------------------------------------------------------------------ press / hover behaviour
@@ -487,6 +480,10 @@ function UiTheme.attachPress(btn: GuiButton, normal: string?, pressed: string?, 
 		st.hovered = true
 		if st.enabled and not st.down then
 			tweenScale(st, 1.05, 0.08, Enum.EasingStyle.Quad)
+			-- Hover tick for mouse only (touch fires MouseEnter on tap; the click covers it).
+			if st.sound and UserInputService:GetLastInputType() == Enum.UserInputType.MouseMovement then
+				UiSounds.play("hover")
+			end
 		end
 	end)
 	btn.MouseLeave:Connect(function()
@@ -983,6 +980,7 @@ end
 -- Panel open: dim 0 -> 0.45 (0.15 s), wrapper UIScale 0.85 -> 1 (0.22 s Back Out). Reduced motion: no scale.
 function UiTheme.modalOpen(gui: ScreenGui, dim: GuiObject, scale: UIScale)
 	gui.Enabled = true
+	UiSounds.play("open")
 	if UiTheme.isReducedMotion() then
 		dim.BackgroundTransparency = 0.45
 		scale.Scale = 1
@@ -996,6 +994,7 @@ end
 
 -- Panel close: always faster than open (0.12 s Quad In), then disables the ScreenGui.
 function UiTheme.modalClose(gui: ScreenGui, dim: GuiObject, scale: UIScale, isStillClosed: () -> boolean)
+	UiSounds.play("close")
 	if UiTheme.isReducedMotion() then
 		gui.Enabled = false
 		return
