@@ -246,7 +246,7 @@ local ZM = {
 	{ id = "zone_candy", c = { 392, 96 }, tier = 2, ingOdds = "C60,R30,E10", gadOdds = "C55,R35,E10,L0",
 		keys = { { "Green", -34, 10 }, { "Purple", 26, -2 } }, crates = { { 70, 0 } }, gadgets = { { -20, 26 } },
 		ingredients = { { -18, 0 }, { 16, 4 }, { -4, -20 }, { 64, -30 } },
-		pantries = { { "pantry_candy_1", "Green", 3, 6, -24.5, "S" }, { "pantry_candy_2", "Purple", 4, 33, -22, "W" } },
+		pantries = { { "pantry_candy_1", "Green", 3, 6, -24.5, "S" }, { "pantry_candy_2", "Purple", 4, 31.5, -22, "W" } }, -- lx 33 -> 31.5: closet clipped the Blender Candy Co east wall
 		lights = { { 0, -29, 8, "S" }, { 0, 29, 8, "N" } } },
 	{ id = "zone_trucks", c = { 600, -104 }, tier = 3, ingOdds = "C45,R35,E20", gadOdds = "C35,R40,E20,L5",
 		keys = { { "Purple", -64, 40 }, { "Gold", 64, -40 } }, crates = { { -66, -30 }, { 66, 30 } }, gadgets = { { 0, 30 } },
