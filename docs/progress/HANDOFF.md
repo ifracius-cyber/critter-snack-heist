@@ -3,7 +3,7 @@
 Snapshot of where the Critter Snack Heist build stands, for whoever picks up next (a fresh session of the build lead, or a teammate).
 
 ## Places (experience "Assets-RobRun", universe 10781592315)
-- **Crumbton / gameplay (start place)** placeId 105269257402040. Graybox city + v2 markers (`tools/studio/GrayboxV2Markers.luau`), `workspace.AllInOne=true` runs city + Hollow logic on one map for testing. Real Blender buildings placed: Butterbun Bakery, Sugarplum Candy Co., Food Truck Alley, Ranger Station, Hollow Gate Plaza (houses + streets in progress). Replaced graybox parts are parked in `ServerStorage.PendingAssets.*` (never deleted).
+- **Crumbton / gameplay (start place)** placeId 105269257402040. Graybox city + v2 markers (`tools/studio/GrayboxV2Markers.luau`), `workspace.AllInOne=true` runs city + Hollow logic on one map for testing. Real Blender buildings placed: Butterbun Bakery, Sugarplum Candy Co., Food Truck Alley, Ranger Station, Hollow Gate Plaza, 21 houses (3 variants) + 97 street props (lamps, traffic lights, palms, hydrants, bins, planters, benches) — `tools/studio/PlaceHousesStreets.luau`, NOTES row 18. Town is all Blender models now except small graybox street furniture/cover pieces. Replaced graybox parts are parked in `ServerStorage.PendingAssets.*` (never deleted).
 - **Assets library** "12062026_1" placeId 109324765792238: `Workspace.KitLibrary` (graybox kit) + `Workspace.Showroom` (props, VFX gallery, Kit_Buildings).
 - **The Hollow** place: not created yet (owner action). Put its id in `src/ReplicatedStorage/Shared/Config/Places.luau`.
 
