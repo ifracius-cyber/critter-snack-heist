@@ -22,5 +22,15 @@ SPEC v0.4 (owner decisions log at top), CONTRACTS v2, PLAYBOOK (owner rules: rea
 - 2-player test (owner starts Test → Clients and Servers, 2 players) for PvP, Ranger net → Pen, raids/safes.
 - Next build after houses/streets: den settlement in The Hollow.
 
+## Roadmap to completion (owner order, 2026-12-06)
+1. Foliage kit + wind + cartoon sky (in progress: build_foliage.py / PlaceFoliage.luau / WindController).
+2. Shop + HUD rebuild in Bakery Wood (in progress; sprites/glyphs/icons uploaded, ids in asset_ids.json).
+3. The Hollow split: owner made place "12062026_2"; needs it OPEN in Studio to read its placeId → Config/Places.luau, move dens + Burrow Ring there (desert-outskirts settlement), real TeleportService (works only in a published game).
+4. Den settlement build (Blender).
+5. Bots: defend dens, crack safes, use rides/keys/crates (BotService, Actor proxies; Studio toggle workspace attribute DevBots).
+6. Critter characters (4 species, R15-compatible rigs + animations) + animal rides.
+7. Tutorial / onboarding. 8. Leaderboards. 9. Monetization: owner creates passes/products → ids into Config/Monetization.luau. 10. Integration checklist + publish test.
+Also pending from owner: paste CatchingAnimalsPack into the asset place (lay out in Showroom.Characters).
+
 ## Known gaps
 Tutorial, crews, ping/emote wheels, leaderboards, traps, Nibble minigame, critter character rigs, real ride models, monetization ids (0), Server Authority, Rojo install, kitchen untested.
