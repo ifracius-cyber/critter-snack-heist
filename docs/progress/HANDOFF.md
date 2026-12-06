@@ -1,0 +1,26 @@
+# Build-lead handoff (2026-12-06 ~06:00 UTC)
+
+Snapshot of where the Critter Snack Heist build stands, for whoever picks up next (a fresh session of the build lead, or a teammate).
+
+## Places (experience "Assets-RobRun", universe 10781592315)
+- **Crumbton / gameplay (start place)** placeId 105269257402040. Graybox city + v2 markers (`tools/studio/GrayboxV2Markers.luau`), `workspace.AllInOne=true` runs city + Hollow logic on one map for testing. Real Blender buildings placed: Butterbun Bakery, Sugarplum Candy Co., Food Truck Alley, Ranger Station, Hollow Gate Plaza (houses + streets in progress). Replaced graybox parts are parked in `ServerStorage.PendingAssets.*` (never deleted).
+- **Assets library** "12062026_1" placeId 109324765792238: `Workspace.KitLibrary` (graybox kit) + `Workspace.Showroom` (props, VFX gallery, Kit_Buildings).
+- **The Hollow** place: not created yet (owner action). Put its id in `src/ReplicatedStorage/Shared/Config/Places.luau`.
+
+## Workflow that works
+- Code sync (no Rojo yet): `node tools/sync/sync_to_studio.js <outDir>` then run each `sync_N.luau` through Studio MCP `execute_luau` (Edit).
+- Studio-only test bridge: `ServerStorage.DevHook:Invoke(service, fn, ...)` and `("__profile","set",player,path,value)`. Never `require()` services from the command bar (separate module copies).
+- Blender: build scripts in `assets/blender/` (kit, heroes, props, icons); 21 shared textures; FBX ≤ 19 MB; placement from `_PartCentres.json` (importer adds random yaw + 180° flip), collision from `_Collision.json`, sign text on invisible plates ~1.2 studs proud of sign meshes.
+- Uploads: Studio MCP `open_cloud_invoke` (owner approved; folder `...\Rob Run Recreation\Assets` approved). Ids in `assets/asset_ids.json` (on disk the folder is `Assets/`; git tracks `assets/`; stage with `git add -A assets` or update-index).
+
+## Docs
+SPEC v0.4 (owner decisions log at top), CONTRACTS v2, PLAYBOOK (owner rules: realistic world + cartoon critters, Blender buildings, character-powered VFX, no UI gradients / textured hand-shaded sprites, Canva for 2D UI), `docs/art/UI_STYLE.md`, `docs/art/PERF_BUDGET.md` (mid-range phone 30 FPS), `docs/progress/` (NOTES, PLAYTEST log, CHECKLIST, screenshots).
+
+## Open with the owner
+- Q16 UI theme (4 mockups from the coordinator) → then Canva UI sprites + UI rebuild (also remove TextScaled per PERF_BUDGET).
+- Q17 icon style (board: https://claude.ai/artifact/JoXo9DLhrj3GamfVfQamFK; 43 Blender icons in `assets/ui/icons`).
+- 2-player test (owner starts Test → Clients and Servers, 2 players) for PvP, Ranger net → Pen, raids/safes.
+- Next build after houses/streets: den settlement in The Hollow.
+
+## Known gaps
+Tutorial, crews, ping/emote wheels, leaderboards, traps, Nibble minigame, critter character rigs, real ride models, monetization ids (0), Server Authority, Rojo install, kitchen untested.
