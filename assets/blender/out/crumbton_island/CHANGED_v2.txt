@@ -1,0 +1,20 @@
+# crumbton_island v2 (2026-12-06) - re-upload only these. Names, pivots and footprints unchanged.
+# CHANGED meshes (kit/, + _LOD1)
+dt_infill_a
+dt_infill_b
+dt_infill_c
+dt_infill_d
+dt_infill_e
+dt_infill_f
+# NEW meshes (kit/, + _LOD1)
+dt_roof_tank
+dt_roof_ac
+dt_roof_antenna
+dt_roof_garden
+dt_wall_mural
+# CHANGED data (re-run placement from these)
+crumbton_island_Layout.json          (new roof dressing + mural anchors; scale field: prop_street_bin 0.6, prop_plaza_lamp 1.22)
+kit/downtown_kit_PartCentres.json
+crumbton_island_report.json
+# UNCHANGED: tiles/*.fbx, tiles/*_Hulls.fbx, textures/*, _Collision.json, _PartCentres.json, _Shoreline.json, other kit pieces
+# NOT TOUCHED (island_city agent's assets): isl_tower_*, isl_midrise_*, isl_shoprow_*, isl_clock_tower
