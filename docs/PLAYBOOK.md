@@ -86,6 +86,7 @@ Prompts: neutral copy ("View Item", "Open Shop"), real non-resetting timers only
 - Settings toggle for reduced motion/flashes; never strobe.
 - Particles: FlipbookLayout Grid4x4 at 24–30 fps, burst with `:Emit(20–40)`; reward glow LightInfluence 0, Brightness 2–3. Rarity colors: Common gray, Rare blue, Epic purple, Legendary gold; Beam pillar for Epic+.
 - Avoid EditableMesh for core VFX (low client limits).
+- **Owner decision 2026-12-06: character-powered VFX, not big clouds.** No large smoke/dust clouds around characters. Abilities (Scurry, Hide, Pop, Sprint, Net, Bubble, Whistle, grab, extraction, Power Level-ups) read as the critter/Ranger *itself* channeling cute magical power: short charge-up glow building on the body (rim light / Highlight pulse), energy swirls and sparkle motes orbiting hands/feet/tail, ground rune ring under the character on charge, Beam/Trail streaks on release, tiny burst of stars on completion. Color-coded per role/species; keep bursts small (≤40 particles), no strobing, reduced-motion setting scales them down. Textures (flipbook sheets, rune ring, sparkle, swirl, streak) are made by blender-3d-artist into `assets/vfx/`; ui-gameplay-scripter wires them in `VfxController`.
 
 **Engine / world**
 - Lighting: set it explicitly in the Rojo project (Rojo places now default to Future). `LightingStyle = Soft` for the cartoon city, `PrioritizeLightingQuality = false` to keep view distance for chases.
