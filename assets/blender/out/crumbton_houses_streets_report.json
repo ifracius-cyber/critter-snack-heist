@@ -1,0 +1,144 @@
+{
+  "name": "crumbton_houses_streets",
+  "assets": {
+    "bld_house_a": {
+      "meshparts": 3,
+      "parts": {
+        "bld_house_a_PlasterCream": 842,
+        "bld_house_a_Walls": 110,
+        "bld_house_a_Trim": 840
+      },
+      "tris_lod0": 1792,
+      "tris_lod1": 1018
+    },
+    "bld_house_b": {
+      "meshparts": 4,
+      "parts": {
+        "bld_house_b_Paint": 284,
+        "bld_house_b_PlasterCream": 588,
+        "bld_house_b_Walls": 94,
+        "bld_house_b_Trim": 776
+      },
+      "tris_lod0": 1742,
+      "tris_lod1": 982
+    },
+    "bld_house_c": {
+      "meshparts": 3,
+      "parts": {
+        "bld_house_c_PlasterCream": 1008,
+        "bld_house_c_Walls": 168,
+        "bld_house_c_Trim": 1214
+      },
+      "tris_lod0": 2390,
+      "tris_lod1": 1184
+    },
+    "prop_street_lamp": {
+      "meshparts": 1,
+      "parts": {
+        "prop_street_lamp_Trim": 398
+      },
+      "tris_lod0": 398,
+      "tris_lod1": 180
+    },
+    "prop_traffic_light": {
+      "meshparts": 1,
+      "parts": {
+        "prop_traffic_light_Paint": 230
+      },
+      "tris_lod0": 230,
+      "tris_lod1": 148
+    },
+    "prop_palm": {
+      "meshparts": 1,
+      "parts": {
+        "prop_palm_Palm": 446
+      },
+      "tris_lod0": 446,
+      "tris_lod1": 229
+    },
+    "prop_hydrant": {
+      "meshparts": 1,
+      "parts": {
+        "prop_hydrant_Paint": 193
+      },
+      "tris_lod0": 193,
+      "tris_lod1": 117
+    },
+    "prop_street_bin": {
+      "meshparts": 1,
+      "parts": {
+        "prop_street_bin_Paint": 370
+      },
+      "tris_lod0": 370,
+      "tris_lod1": 144
+    },
+    "prop_loop_planter": {
+      "meshparts": 1,
+      "parts": {
+        "prop_loop_planter_Trim": 384
+      },
+      "tris_lod0": 384,
+      "tris_lod1": 54
+    }
+  },
+  "house_counts": {
+    "bld_house_a": 7,
+    "bld_house_b": 7,
+    "bld_house_c": 7
+  },
+  "prop_counts": {
+    "prop_street_lamp": 18,
+    "prop_palm": 41,
+    "prop_traffic_light": 8,
+    "prop_hydrant": 7,
+    "prop_street_bin": 7,
+    "prop_loop_planter": 11,
+    "prop_plaza_bench": 5
+  },
+  "placed_town": {
+    "tris_lod0": 78643,
+    "tris_lod1": 40242,
+    "meshpart_instances": 167,
+    "unique_meshes": 17,
+    "note": "prop_plaza_bench reused (already uploaded); bench tris 344"
+  },
+  "collision": {
+    "houses": {
+      "bld_house_a": 4,
+      "bld_house_b": 8,
+      "bld_house_c": 3
+    }
+  },
+  "textures": {
+    "shared": [
+      "StuccoCoral/Mint/Pink (Walls)",
+      "PlasterCream",
+      "Trim",
+      "Paint"
+    ],
+    "new": [
+      "crumbton_palm_Color.png 512 RGBA (embedded in prop_palm.fbx only), ~1.3 MB GPU"
+    ]
+  },
+  "fbx_mb": {
+    "bld_house_a": 0.09,
+    "bld_house_a_LOD1": 0.07,
+    "bld_house_b": 0.1,
+    "bld_house_b_LOD1": 0.08,
+    "bld_house_c": 0.13,
+    "bld_house_c_LOD1": 0.08,
+    "prop_street_lamp": 0.05,
+    "prop_street_lamp_LOD1": 0.04,
+    "prop_traffic_light": 0.03,
+    "prop_traffic_light_LOD1": 0.03,
+    "prop_palm": 0.35,
+    "prop_palm_LOD1": 0.04,
+    "prop_hydrant": 0.03,
+    "prop_hydrant_LOD1": 0.03,
+    "prop_street_bin": 0.04,
+    "prop_street_bin_LOD1": 0.03,
+    "prop_loop_planter": 0.04,
+    "prop_loop_planter_LOD1": 0.02
+  },
+  "errors": []
+}
