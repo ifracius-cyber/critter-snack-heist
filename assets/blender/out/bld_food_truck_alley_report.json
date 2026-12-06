@@ -1,0 +1,206 @@
+{
+  "name": "bld_food_truck_alley",
+  "assets": {
+    "bld_food_truck_alley": {
+      "meshparts": 6,
+      "parts": {
+        "bld_food_truck_alley_Brick": 402,
+        "bld_food_truck_alley_Bulbs": 768,
+        "bld_food_truck_alley_Paint": 12,
+        "bld_food_truck_alley_PlasterCream": 926,
+        "bld_food_truck_alley_Sign": 12,
+        "bld_food_truck_alley_Trim": 678
+      },
+      "tris_lod0": 2798,
+      "tris_lod1": 1533
+    },
+    "ftruck_chassis": {
+      "meshparts": 1,
+      "parts": {
+        "ftruck_chassis_Paint": 542
+      },
+      "tris_lod0": 542,
+      "tris_lod1": 236
+    },
+    "ftruck_taco": {
+      "meshparts": 2,
+      "parts": {
+        "ftruck_taco_Paint": 390,
+        "ftruck_taco_Sign": 16
+      },
+      "tris_lod0": 406,
+      "tris_lod1": 214,
+      "truck_total_lod0": 948,
+      "truck_total_lod1": 450
+    },
+    "ftruck_pretzel": {
+      "meshparts": 2,
+      "parts": {
+        "ftruck_pretzel_Paint": 652,
+        "ftruck_pretzel_Sign": 16
+      },
+      "tris_lod0": 668,
+      "tris_lod1": 258,
+      "truck_total_lod0": 1210,
+      "truck_total_lod1": 494
+    },
+    "ftruck_icecream": {
+      "meshparts": 2,
+      "parts": {
+        "ftruck_icecream_Paint": 510,
+        "ftruck_icecream_Sign": 16
+      },
+      "tris_lod0": 526,
+      "tris_lod1": 256,
+      "truck_total_lod0": 1068,
+      "truck_total_lod1": 492
+    },
+    "ftruck_burger": {
+      "meshparts": 2,
+      "parts": {
+        "ftruck_burger_Paint": 476,
+        "ftruck_burger_Sign": 16
+      },
+      "tris_lod0": 492,
+      "tris_lod1": 238,
+      "truck_total_lod0": 1034,
+      "truck_total_lod1": 474
+    },
+    "prop_alley_crate": {
+      "meshparts": 1,
+      "parts": {
+        "prop_alley_crate_Trim": 50
+      },
+      "tris_lod0": 50,
+      "tris_lod1": 10
+    },
+    "prop_alley_bin": {
+      "meshparts": 1,
+      "parts": {
+        "prop_alley_bin_Paint": 188
+      },
+      "tris_lod0": 188,
+      "tris_lod1": 86
+    }
+  },
+  "alley_kit_tris_lod0": 3036,
+  "placed_scene": {
+    "tris_lod0": 8132,
+    "tris_lod1": 3807,
+    "lod1_ratio": 0.47,
+    "meshpart_instances": 31,
+    "unique_meshes": 17
+  },
+  "collision": {
+    "boxes": 23,
+    "tris": 276
+  },
+  "bounds": {
+    "x": [
+      -80.8,
+      80.8
+    ],
+    "y": [
+      -80.8,
+      80.8
+    ],
+    "z": [
+      0.0,
+      19.5
+    ]
+  },
+  "gates": [
+    {
+      "side": "S",
+      "x": [
+        26.0,
+        34.0
+      ],
+      "y": [
+        -80.0,
+        -78.0
+      ],
+      "w": 8,
+      "h": 10
+    },
+    {
+      "side": "N",
+      "x": [
+        -34.0,
+        -26.0
+      ],
+      "y": [
+        78.0,
+        80.0
+      ],
+      "w": 8,
+      "h": 10
+    },
+    {
+      "side": "W",
+      "x": [
+        -80.0,
+        -78.0
+      ],
+      "y": [
+        -4.0,
+        4.0
+      ],
+      "w": 8,
+      "h": 10
+    },
+    {
+      "side": "E",
+      "x": [
+        78.0,
+        80.0
+      ],
+      "y": [
+        -4.0,
+        4.0
+      ],
+      "w": 8,
+      "h": 10
+    }
+  ],
+  "textures": [
+    "crumbton_brick_Color.png",
+    "crumbton_brick_Normal.png",
+    "crumbton_brick_Roughness.png",
+    "crumbton_paint_Color.png",
+    "crumbton_paint_Metalness.png",
+    "crumbton_paint_Roughness.png",
+    "crumbton_plaster_Normal.png",
+    "crumbton_plaster_Roughness.png",
+    "crumbton_plaster_cream_Color.png",
+    "crumbton_trim_Color.png",
+    "crumbton_trim_Metalness.png",
+    "crumbton_trim_Normal.png",
+    "crumbton_trim_Roughness.png"
+  ],
+  "new_shared_textures": [
+    "crumbton_paint_Color.png",
+    "crumbton_paint_Roughness.png",
+    "crumbton_paint_Metalness.png"
+  ],
+  "fbx_mb": {
+    "bld_food_truck_alley": 14.95,
+    "bld_food_truck_alley_LOD1": 0.11,
+    "ftruck_chassis": 0.05,
+    "ftruck_chassis_LOD1": 0.03,
+    "ftruck_taco": 0.05,
+    "ftruck_taco_LOD1": 0.04,
+    "ftruck_pretzel": 0.07,
+    "ftruck_pretzel_LOD1": 0.05,
+    "ftruck_icecream": 0.06,
+    "ftruck_icecream_LOD1": 0.05,
+    "ftruck_burger": 0.06,
+    "ftruck_burger_LOD1": 0.04,
+    "prop_alley_crate": 0.02,
+    "prop_alley_crate_LOD1": 0.02,
+    "prop_alley_bin": 0.03,
+    "prop_alley_bin_LOD1": 0.03,
+    "collision": 0.09
+  },
+  "errors": []
+}

@@ -59,8 +59,10 @@ KIT_MAX_TRIS = 1500
 TEX_DIR_NAME = "crumbton_textures"
 
 CORAL, MINT, PLASTER, BRICK, TILE = "StuccoCoral", "StuccoMint", "PlasterCream", "Brick", "Tile"
-TILING = {CORAL: 8.0, MINT: 8.0, PLASTER: 8.0, BRICK: 8.0, TILE: 8.0}
-GROUP_MAT = {"Sign": "Trim", "SignBlade": "Trim"}      # object group -> material family
+PINK = "StuccoPink"      # candy-pink stucco (Sugarplum Candy Co.); shares the stucco Normal/Roughness
+TILING = {CORAL: 8.0, MINT: 8.0, PINK: 8.0, PLASTER: 8.0, BRICK: 8.0, TILE: 8.0}
+# object group -> material family. "Bulbs" = string-light bulbs (Neon in Studio, no SurfaceAppearance).
+GROUP_MAT = {"Sign": "Trim", "SignBlade": "Trim", "Bulbs": "Paint"}
 
 REGIONS = ["glass_shop", "glass_window", "frame_bronze", "frame_mint",
            "awning_coral", "awning_mint", "wood_door", "sign_board",
@@ -68,8 +70,22 @@ REGIONS = ["glass_shop", "glass_window", "frame_bronze", "frame_mint",
            "counter_panel", "rubber_dark", "gold", "terrazzo"]
 
 
+# Vehicle / painted-metal atlas (food trucks, rides, Trolley, carts): 4x4 cells, the mural spans
+# the last two cells (512 x 256 px). Normal map is the shared plaster normal (near-flat).
+PAINT_REGIONS = ["paint_coral", "paint_cherry", "paint_butter", "paint_mint",
+                 "paint_pink", "paint_sky", "paint_cream", "paint_toast",
+                 "chrome", "tire", "lens_clear", "paint_cocoa",
+                 "diamond_plate", "menu_board", "mural", "_mural_b"]
+ATLASES = {"Trim": REGIONS, "Paint": PAINT_REGIONS}
+
+
 def T(region, group="Trim"):
     assert region in REGIONS, region
+    return "%s/%s" % (group, region)
+
+
+def P(region, group="Paint"):
+    assert region in PAINT_REGIONS and not region.startswith("_"), region
     return "%s/%s" % (group, region)
 
 
@@ -83,6 +99,8 @@ TEXSETS = {
             "Roughness": "crumbton_stucco_Roughness.png"},
     MINT: {"Color": "crumbton_stucco_mint_Color.png", "Normal": "crumbton_stucco_Normal.png",
            "Roughness": "crumbton_stucco_Roughness.png"},
+    PINK: {"Color": "crumbton_stucco_pink_Color.png", "Normal": "crumbton_stucco_Normal.png",
+           "Roughness": "crumbton_stucco_Roughness.png"},
     PLASTER: {"Color": "crumbton_plaster_cream_Color.png", "Normal": "crumbton_plaster_Normal.png",
               "Roughness": "crumbton_plaster_Roughness.png"},
     BRICK: {"Color": "crumbton_brick_Color.png", "Normal": "crumbton_brick_Normal.png",
@@ -91,6 +109,8 @@ TEXSETS = {
            "Roughness": "crumbton_tile_Roughness.png"},
     "Trim": {"Color": "crumbton_trim_Color.png", "Normal": "crumbton_trim_Normal.png",
              "Roughness": "crumbton_trim_Roughness.png", "Metalness": "crumbton_trim_Metalness.png"},
+    "Paint": {"Color": "crumbton_paint_Color.png", "Normal": "crumbton_plaster_Normal.png",
+              "Roughness": "crumbton_paint_Roughness.png", "Metalness": "crumbton_paint_Metalness.png"},
 }
 
 
@@ -899,12 +919,13 @@ def tex_trim(n):
     return col, nrm, rough, metal
 
 
-def region_rect(name):
-    i = REGIONS.index(name)
+def region_rect(name, atlas="Trim"):
+    i = ATLASES[atlas].index(name)
     s = TEX_SIZE / ATLAS_GRID
     cx, ry = i % ATLAS_GRID, ATLAS_GRID - 1 - i // ATLAS_GRID
+    span = 2 if (atlas == "Paint" and name == "mural") else 1
     return ((cx * s + ATLAS_PAD) / TEX_SIZE, (ry * s + ATLAS_PAD) / TEX_SIZE,
-            ((cx + 1) * s - ATLAS_PAD) / TEX_SIZE, ((ry + 1) * s - ATLAS_PAD) / TEX_SIZE)
+            ((cx + span) * s - ATLAS_PAD) / TEX_SIZE, ((ry + 1) * s - ATLAS_PAD) / TEX_SIZE)
 
 
 def save_png(path, arr, non_color=False):
@@ -928,38 +949,162 @@ def save_png(path, arr, non_color=False):
     bpy.data.images.remove(img)
 
 
+def _paint_region(name, s, seed):
+    """One 256 px Paint-atlas cell: col (sRGB), rough, metal."""
+    np = _np()
+    X, Y = _grid(s)
+    one = np.ones_like(X)
+    fine = pnoise(s, seed, beta=0.6, kmin=20)
+    mid = pnoise(s, seed + 1, beta=1.4, kmin=2)
+    metal = 0.0 * one
+    paints = {"paint_coral": "#E8735A", "paint_cherry": "#D23A3F", "paint_butter": "#F3C74E",
+              "paint_mint": "#6CC7A6", "paint_pink": "#F09BBE", "paint_sky": "#6DB4E0",
+              "paint_cream": "#F3EBDB", "paint_toast": "#C98A47", "paint_cocoa": "#6B4331"}
+    if name in paints:                       # glossy automotive enamel, faint orange peel + dust
+        dust = _ss(0.8, 2.4, mid)
+        col = _hex(paints[name]) * (0.985 + 0.02 * fine - 0.03 * dust)[..., None] * one[..., None]
+        rough = 0.24 + 0.05 * fine + 0.12 * dust
+        if name == "paint_cocoa":
+            rough = rough + 0.3
+    elif name == "chrome":
+        br = pnoise(s, seed + 2, beta=0.8, kmin=4, ax=14.0, ay=1.0)
+        col = _mix(_hex("#9EA6AE") * one[..., None], _hex("#E3E7EB") * one[..., None], _ss(0.2, 0.8, Y))
+        col = col * (0.95 + 0.05 * br)[..., None]
+        rough, metal = 0.14 + 0.05 * br, one
+    elif name == "tire":
+        tread = _ss(0.3, 0.5, np.abs(np.sin(X * 2 * math.pi * 12)))
+        col = _hex("#26262A") * (0.9 + 0.08 * tread + 0.04 * fine)[..., None] * one[..., None]
+        rough = 0.88 - 0.05 * tread
+    elif name == "lens_clear":
+        col = _mix(np.broadcast_to(_hex("#1E2C35"), X.shape + (3,)), np.broadcast_to(_hex("#93B8CC"), X.shape + (3,)),
+                   Y ** 1.3)
+        band = _ss(0.07, 0.0, np.abs(((X * 0.9 + Y * 0.6) * 1.6) % 1.0 - 0.35))
+        col = col + band[..., None] * 0.12
+        rough = 0.06 + 0.04 * _ss(0.5, 2.0, mid)
+    elif name == "diamond_plate":
+        u, v = (X + Y) * 6.0, (X - Y) * 6.0
+        du, dv = np.abs(u - np.round(u)), np.abs(v - np.round(v))
+        lug = _ss(0.16, 0.08, np.minimum(du, 0.5) * 0.6 + np.minimum(dv, 0.5) * 0.25)
+        col = _hex("#8F969C") * (0.9 + 0.12 * lug + 0.04 * fine)[..., None] * one[..., None]
+        rough, metal = 0.42 - 0.12 * lug, one
+    elif name == "menu_board":                # blank chalkboard (menu text is a SurfaceGui), cream frame
+        edge = np.minimum(np.minimum(X, 1 - X), np.minimum(Y, 1 - Y))
+        frame = _ss(0.075, 0.06, edge)
+        chalk = _ss(0.9, 2.6, pnoise(s, seed + 3, beta=1.0, kmin=6, ax=1.0, ay=4.0)) * 0.18
+        col = _mix(_hex("#24352F") * one[..., None], _hex("#7D8F86") * one[..., None], chalk)
+        col = _mix(col, _hex("#EADCC0") * one[..., None], frame)
+        rough = 0.86 - 0.4 * frame
+    else:
+        raise ValueError(name)
+    return np.clip(col, 0, 1), np.clip(rough * one, 0, 1), np.clip(metal * one, 0, 1)
+
+
+def _paint_mural(w, h, seed):
+    """Original kid-safe seaside mural (512 x 256): sun, sky, polka dots, waves, scalloped border."""
+    np = _np()
+    xs = (np.arange(w, dtype=np.float32) + 0.5) / w * 2.0       # 0..2 (aspect 2:1)
+    ys = (np.arange(h, dtype=np.float32) + 0.5) / h             # 0..1, row 0 = bottom
+    X, Y = np.meshgrid(xs, ys)
+    one = np.ones_like(X)
+    fine = pnoise(h, seed, beta=0.6, kmin=20)
+    fine = np.tile(fine, (1, 2))[:, :w]
+    col = np.broadcast_to(_hex("#8ED3EC"), X.shape + (3,)).copy()
+    col = _mix(col, _hex("#B9E6F3") * one[..., None], _ss(0.5, 0.95, Y) * 0.6)
+    for k, (dx, dy) in enumerate(((1.25, 0.78), (1.55, 0.62), (1.82, 0.84), (1.4, 0.92), (0.95, 0.88), (1.7, 0.7))):
+        d = np.sqrt((X - dx) ** 2 + (Y - dy) ** 2)
+        col = _mix(col, _hex("#F6B3CF" if k % 2 else "#FFFFFF") * one[..., None], _ss(0.045, 0.04, d))
+    sx, sy = 0.48, 0.62
+    d = np.sqrt((X - sx) ** 2 + (Y - sy) ** 2)
+    ang = np.arctan2(Y - sy, X - sx)
+    ray = (_ss(0.3, 0.25, d) * _ss(0.0, 0.25, np.cos(ang * 12)))
+    col = _mix(col, _hex("#F9D978") * one[..., None], np.clip(ray, 0, 1) * _ss(0.16, 0.18, d))
+    col = _mix(col, _hex("#F5BE3C") * one[..., None], _ss(0.165, 0.155, d))
+    col = _mix(col, _hex("#FBE7A0") * one[..., None], _ss(0.1, 0.09, np.sqrt((X - sx + 0.04) ** 2 + (Y - sy - 0.04) ** 2)) * 0.6)
+    for k, (base, amp, hx) in enumerate(((0.36, 0.035, "#4FB3C4"), (0.27, 0.03, "#6CC7A6"), (0.17, 0.025, "#3E97B0"))):
+        wave = base + amp * np.sin(X * math.pi * 7 + k * 1.7)
+        col = _mix(col, _hex(hx) * one[..., None], _ss(wave + 0.004, wave - 0.004, Y))
+        col = _mix(col, _hex("#F4F1E6") * one[..., None], _ss(0.007, 0.0, np.abs(Y - wave)) * 0.85)
+    scal = 0.055 + 0.02 * np.abs(np.sin(X * math.pi * 10))
+    border = (Y < scal) | (Y > 1 - scal) | (X < 0.03) | (X > 1.97)
+    col = np.where(border[..., None], _hex("#E8735A") * one[..., None], col)
+    col = col * (0.97 + 0.04 * fine)[..., None]
+    rough = 0.78 + 0.05 * fine
+    return np.clip(col, 0, 1), np.clip(rough, 0, 1), 0.0 * one
+
+
+def tex_paint(n):
+    np = _np()
+    s = n // ATLAS_GRID
+    col = np.zeros((n, n, 3), np.float32)
+    rough = np.zeros((n, n), np.float32)
+    metal = np.zeros((n, n), np.float32)
+    for i, name in enumerate(PAINT_REGIONS):
+        cx, ry = i % ATLAS_GRID, ATLAS_GRID - 1 - i // ATLAS_GRID
+        if name == "_mural_b":
+            continue
+        if name == "mural":
+            c, r, m = _paint_mural(2 * s, s, 900)
+            sl = (slice(ry * s, (ry + 1) * s), slice(cx * s, (cx + 2) * s))
+        else:
+            c, r, m = _paint_region(name, s, 700 + i * 13)
+            sl = (slice(ry * s, (ry + 1) * s), slice(cx * s, (cx + 1) * s))
+        col[sl], rough[sl], metal[sl] = c, r, m
+    return col, rough, metal
+
+
 def generate_textures(folder, reuse=False):
+    """Write the shared maps. reuse=True only writes maps that are missing (so adding a new
+    family, e.g. StuccoPink or Paint, never rewrites the maps other buildings already embed)."""
     os.makedirs(folder, exist_ok=True)
     files = unique_texture_files()
-    if reuse and all(os.path.exists(os.path.join(folder, f)) for f in files):
+    p = lambda f: os.path.join(folder, f)  # noqa: E731
+    missing = [f for f in files if not (reuse and os.path.exists(p(f)))]
+    if not missing:
         print("[tex] reusing %d maps in %s" % (len(files), folder))
         return
     np = _np()
     n = TEX_SIZE
-    p = lambda f: os.path.join(folder, f)  # noqa: E731
-    shade, dirt, nrm, rough = tex_stucco(n)
-    for fam, hx in ((CORAL, "#E5866C"), (MINT, "#97D3BB")):
-        base = _hex(hx) * shade[..., None]
-        save_png(p(TEXSETS[fam]["Color"]), _mix(base, base * 0.6, dirt))
-    save_png(p(TEXSETS[CORAL]["Normal"]), nrm, True)
-    save_png(p(TEXSETS[CORAL]["Roughness"]), rough, True)
-    shade, dirt, nrm, rough = tex_plaster(n)
-    base = _hex("#F0E3C8") * shade[..., None]
-    save_png(p(TEXSETS[PLASTER]["Color"]), _mix(base, base * 0.7, dirt))
-    save_png(p(TEXSETS[PLASTER]["Normal"]), nrm, True)
-    save_png(p(TEXSETS[PLASTER]["Roughness"]), rough, True)
+
+    def need(*fs):
+        return any(f in missing for f in fs)
+
+    def put(f, arr, nonc=False):
+        if f in missing:
+            save_png(p(f), arr, nonc)
+
+    stucco = [TEXSETS[f]["Color"] for f in (CORAL, MINT, PINK)] + [TEXSETS[CORAL]["Normal"], TEXSETS[CORAL]["Roughness"]]
+    if need(*stucco):
+        shade, dirt, nrm, rough = tex_stucco(n)
+        for fam, hx in ((CORAL, "#E5866C"), (MINT, "#97D3BB"), (PINK, "#F4A2B4")):
+            base = _hex(hx) * shade[..., None]
+            put(TEXSETS[fam]["Color"], _mix(base, base * 0.6, dirt))
+        put(TEXSETS[CORAL]["Normal"], nrm, True)
+        put(TEXSETS[CORAL]["Roughness"], rough, True)
+    if need(*TEXSETS[PLASTER].values()):
+        shade, dirt, nrm, rough = tex_plaster(n)
+        base = _hex("#F0E3C8") * shade[..., None]
+        put(TEXSETS[PLASTER]["Color"], _mix(base, base * 0.7, dirt))
+        put(TEXSETS[PLASTER]["Normal"], nrm, True)
+        put(TEXSETS[PLASTER]["Roughness"], rough, True)
     for fam, fn in ((BRICK, tex_brick), (TILE, tex_tile)):
-        c, nm, r = fn(n)
-        save_png(p(TEXSETS[fam]["Color"]), c)
-        save_png(p(TEXSETS[fam]["Normal"]), nm, True)
-        save_png(p(TEXSETS[fam]["Roughness"]), r, True)
-    c, nm, r, m = tex_trim(n)
-    save_png(p(TEXSETS["Trim"]["Color"]), c)
-    save_png(p(TEXSETS["Trim"]["Normal"]), nm, True)
-    save_png(p(TEXSETS["Trim"]["Roughness"]), r, True)
-    save_png(p(TEXSETS["Trim"]["Metalness"]), m, True)
+        if need(*TEXSETS[fam].values()):
+            c, nm, r = fn(n)
+            put(TEXSETS[fam]["Color"], c)
+            put(TEXSETS[fam]["Normal"], nm, True)
+            put(TEXSETS[fam]["Roughness"], r, True)
+    if need(*TEXSETS["Trim"].values()):
+        c, nm, r, m = tex_trim(n)
+        put(TEXSETS["Trim"]["Color"], c)
+        put(TEXSETS["Trim"]["Normal"], nm, True)
+        put(TEXSETS["Trim"]["Roughness"], r, True)
+        put(TEXSETS["Trim"]["Metalness"], m, True)
+    if need(TEXSETS["Paint"]["Color"], TEXSETS["Paint"]["Roughness"], TEXSETS["Paint"]["Metalness"]):
+        c, r, m = tex_paint(n)
+        put(TEXSETS["Paint"]["Color"], c)
+        put(TEXSETS["Paint"]["Roughness"], r, True)
+        put(TEXSETS["Paint"]["Metalness"], m, True)
     del np
-    print("[tex] wrote %d maps (%d px) to %s" % (len(files), n, folder))
+    print("[tex] wrote %d of %d maps (%d px) to %s: %s" % (len(missing), len(files), n, folder, ", ".join(missing)))
 
 
 # =============================================================== Blender objects
@@ -1028,7 +1173,7 @@ def face_uvs(pts, fam, uv):
         return [(sg * p[0] / t, p[2] / t) for p in pts]
     if matfam == "Collision":
         return [(0.0, 0.0)] * len(pts)
-    u0, v0, u1, v1 = region_rect(parts[1])
+    u0, v0, u1, v1 = region_rect(parts[1], matfam)
     if uv and uv[0] == "st":
         st = uv[1]
     else:

@@ -251,3 +251,40 @@ and doorways are exactly 8 w x 10 h. Kit FBX files do **not** embed textures (th
 Checks run by the hero script (exit 1 on failure): LOD0 <= 12,000, collision <= 300 tris,
 all triangles and identity transforms, and every doorway volume (8 x 10 through the wall)
 free of collision boxes and render geometry.
+
+## Shared texture additions (2026-12-05)
+
+The shared set is now **21 maps** (`out/fbx/crumbton_textures/`, written only if missing; `--regen-textures` rebuilds all):
+- `crumbton_stucco_pink_Color.png`: `StuccoPink` family, candy pink. Uses the stucco Normal/Roughness.
+- `crumbton_paint_{Color,Roughness,Metalness}.png`: `Paint` family, a 4x4 atlas for vehicles and props
+  (enamel coral/cherry/butter/mint/pink/sky/cream/toast/cocoa, chrome, tire, lens glass, diamond plate,
+  blank chalk menu board, and a 512x256 seaside mural). Normal = `crumbton_plaster_Normal.png`. Reuse it
+  for rides, the Trolley and carts.
+Add `StuccoPink` and `Paint` SurfaceAppearances to `ServerStorage.CrumbtonMaterials` (Paint has a MetalnessMap).
+The suffix snippet above skips `..._Bulbs` because the library has no `Bulbs` entry. **`_Bulbs` MeshParts get no
+SurfaceAppearance**. Set `Material = Neon` and `Color = 255, 214, 150` on them.
+
+`hero_common.py` holds the shared hero helpers (placement, primitives, doorway check, collision JSON, previews).
+
+## Sugarplum Corner Candy Co. (`build_candy_co.py`, `out/fbx/bld_sugarplum_candy_co/`)
+
+- Footprint 80 x 64 = v0.3 Candy shell. Doorways 8 x 10: N (x -20, sign side), W (centre), E (Roblox z +10),
+  S (x +20). Ground floor 16 (walkable, ceiling 15), one upper floor to the roof at 28, and a parapet to 32.8.
+  The rooftop sign frame reaches 40.6. A round NW corner tower rises to 40, and its peppermint finial to ~51.
+- **Pivot = footprint centre, ground-floor level, at Roblox (392, 0.5, 96), yaw 0.** The sign faces north (Roblox -Z,
+  Gate St). The `_Sign` MeshPart takes a SurfaceGui on `Face = Front` reading "Sugarplum Corner Candy Co.".
+  The tower and crown stick out of the footprint by up to 8.8 studs at the NW corner.
+- Counter 22 x 4, top 3.5 above the pivot, matches the graybox `Counter`. The gumball tower, shelves and bins stay graybox/props.
+- Files: exterior (textures embedded), `_LOD1`, `_Interior`, `_Collision.fbx/.json` (25 boxes). Remove the graybox
+  `Wall*`/`Lintel*`/`ZoneSign` of `zone_candy`. Keep the FloorPad, shutters, spawns, alarms and props.
+
+## Food Truck Alley (`build_food_truck_alley.py`, `out/fbx/bld_food_truck_alley/`)
+
+- `bld_food_truck_alley.fbx`: lot walls (brick, 12 tall, 4 gateways 8 x 10), plaster coping, piers, mural panel (N wall,
+  inside), string lights on a mast over the kiosk, and the arch sign over the S gateway (`_Sign`, SurfaceGui
+  `Face = Back`, "Food Truck Alley"). **Pivot = lot centre at Roblox (600, 0.5, -104), yaw 0.**
+- Trucks are in truck-local frames (pivot = ground centre of the 24 x 10 footprint, serving hatch on Roblox +Z):
+  `ftruck_chassis` is **one mesh shared by all four trucks**. Import it once and clone it.
+  `ftruck_taco/pretzel/icecream/burger` = body (`_Paint`) + header sign (`_Sign`, SurfaceGui `Face = Back`).
+  Placements (Roblox position + yaw) are in `bld_food_truck_alley_Layout.json`, which also covers crates and the 3 HideSpot bins.
+- Collision: walls + lintels, the 4 truck boxes (identical to graybox Truck1-4), crate stacks. Bins belong to the HideSpot system.
