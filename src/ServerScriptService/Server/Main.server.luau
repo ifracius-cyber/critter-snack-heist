@@ -139,5 +139,13 @@ run(others, "start")
 if dataStart then
 	run({ dataStart }, "start")
 end
+-- Studio-only playtest bridge to the live (already required) service modules; no-op on live servers.
+do
+	local live: { [string]: any } = {}
+	for _, s in active do
+		live[s.name] = require(Services:FindFirstChild(s.name) :: ModuleScript)
+	end
+	require(script.Parent.DevHooks).install(live)
+end
 print(string.format("[Main] %s server ready (contract v%d, %d services%s)", PlaceRole.kind, Constants.CONTRACT_VERSION,
 	#active, if PlaceRole.allInOne then ", AllInOne" else ""))
