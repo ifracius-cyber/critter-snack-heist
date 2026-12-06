@@ -1,0 +1,462 @@
+{
+  "conventions": "1 unit = 1 stud, Z up, origin bottom centre, front = Blender -Y (Roblox +Z at yaw 0); exceptions:\n    hd_cliff_*      map-edge walls, front (play side) = Blender -Y, back line at local y +1 (Roblox z -1).\n                    straight: x -16..16, tile every 32 studs along local X (profiles match at both ends).\n                    corner: inner (concave) 90 deg turn; pivot = arc centre; joins a straight piece whose pivot is\n                    (16, 19) at yaw 0 (start, along -X) and (-19, -16) at yaw 90 (end). end: x -16..0 joins a\n                    straight piece's -X end at its own x 0 (pivot (-16, 0) relative to the straight pivot), tapers out.\n    hd_lantern_hanging / hd_wind_chime: pivot = hook point at the top (hang from a beam / bracket).\nText plates (signposts): boards are blank; _Layout.json lists each board's plate centre/size/face so Studio puts the\ntext on invisible SurfaceGui plates ~0.05 proud of both faces, like the Crumbton signs.",
+  "cliffs": {
+    "tile_length": 32.0,
+    "height": 24.0,
+    "straight": "x -16..16, tile at 32-stud pitch along local X, back line local Roblox z -1",
+    "corner": "pivot = arc centre; joins straight pivots at (16, 0, -19) yaw 0 and (-19, 0, 16) yaw 90 (Roblox studs)",
+    "end": "x -16..0; place at the straight pivot + (-16, 0, 0) on its -X end (mirror with yaw 180 for the +X end)"
+  },
+  "signposts": {
+    "hd_signpost_a": [
+      {
+        "face": "Front (local +Z, Blender -Y)",
+        "centre": [
+          1.455,
+          6.6,
+          0.16
+        ],
+        "size": [
+          3.21,
+          0.85
+        ],
+        "points": "+X"
+      },
+      {
+        "face": "Back (local -Z)",
+        "centre": [
+          1.455,
+          6.6,
+          -0.16
+        ],
+        "size": [
+          3.21,
+          0.85
+        ],
+        "points": "+X"
+      }
+    ],
+    "hd_signpost_crumbton": [
+      {
+        "face": "Front (local +Z, Blender -Y)",
+        "centre": [
+          2.001,
+          6.9,
+          0.16
+        ],
+        "size": [
+          4.3,
+          1.15
+        ],
+        "points": "+X"
+      },
+      {
+        "face": "Back (local -Z)",
+        "centre": [
+          2.001,
+          6.9,
+          -0.16
+        ],
+        "size": [
+          4.3,
+          1.15
+        ],
+        "points": "+X"
+      },
+      {
+        "face": "Front (local +Z, Blender -Y)",
+        "centre": [
+          -1.377,
+          5.2,
+          0.16
+        ],
+        "size": [
+          3.05,
+          0.75
+        ],
+        "points": "-X"
+      },
+      {
+        "face": "Back (local -Z)",
+        "centre": [
+          -1.377,
+          5.2,
+          -0.16
+        ],
+        "size": [
+          3.05,
+          0.75
+        ],
+        "points": "-X"
+      }
+    ],
+    "crumbton_text": [
+      "TO CRUMBTON (top board, points +X)",
+      "blank / 'DENS' (lower board, points -X)"
+    ],
+    "plate": "invisible Part sized to 'size' x 0.05, SurfaceGui on the outward face, AlwaysOnTop false"
+  },
+  "hub": {
+    "note": "Hub gameplay spots from tools/studio/BuildHollowLayout.luau; markers stay (invisible), these are the visuals. Keep-clear: trolley pads 10 x 10 at deck centres, stall counters at the marker, gate opening 12 w x 14 h.",
+    "placements": [
+      {
+        "mesh": "hd_trolley_station_town",
+        "position": [
+          36,
+          0,
+          -60
+        ],
+        "yaw_deg": 0,
+        "note": "TrolleyPad pad_town (10 x 10) at the deck centre; rails behind at z -70"
+      },
+      {
+        "mesh": "hd_trolley_station_ranger",
+        "position": [
+          0,
+          0,
+          -60
+        ],
+        "yaw_deg": 0,
+        "note": "TrolleyPad pad_ranger at the deck centre"
+      },
+      {
+        "mesh": "hd_trolley_deck",
+        "position": [
+          -18,
+          0,
+          -60
+        ],
+        "yaw_deg": 0,
+        "note": "filler"
+      },
+      {
+        "mesh": "hd_trolley_deck",
+        "position": [
+          -14,
+          0,
+          -60
+        ],
+        "yaw_deg": 0,
+        "note": "filler"
+      },
+      {
+        "mesh": "hd_trolley_deck",
+        "position": [
+          14,
+          0,
+          -60
+        ],
+        "yaw_deg": 0,
+        "note": "filler"
+      },
+      {
+        "mesh": "hd_trolley_deck",
+        "position": [
+          18,
+          0,
+          -60
+        ],
+        "yaw_deg": 0,
+        "note": "filler"
+      },
+      {
+        "mesh": "hd_trolley_deck",
+        "position": [
+          22,
+          0,
+          -60
+        ],
+        "yaw_deg": 0,
+        "note": "filler"
+      },
+      {
+        "mesh": "hd_trolley_deck",
+        "position": [
+          50,
+          0,
+          -60
+        ],
+        "yaw_deg": 0,
+        "note": "filler"
+      },
+      {
+        "mesh": "hd_market_stall_a",
+        "position": [
+          56,
+          0,
+          -24
+        ],
+        "yaw_deg": 0,
+        "note": "HollowMarket counter (16 x 4 x 4, faces +Z lane)"
+      },
+      {
+        "mesh": "hd_market_stall_b",
+        "position": [
+          38,
+          0,
+          -24
+        ],
+        "yaw_deg": 0,
+        "note": "extra stall"
+      },
+      {
+        "mesh": "hd_market_stall_c",
+        "position": [
+          20,
+          0,
+          -24
+        ],
+        "yaw_deg": 0,
+        "note": "extra stall"
+      },
+      {
+        "mesh": "hd_notice_board",
+        "position": [
+          56,
+          0,
+          30
+        ],
+        "yaw_deg": 0,
+        "note": "UpgradeBoard (14 x 8, centre 10 high, label on +Z)"
+      },
+      {
+        "mesh": "hd_gadget_burrow",
+        "position": [
+          -56,
+          0,
+          -40
+        ],
+        "yaw_deg": 90,
+        "note": "GadgetBurrow counter faces east"
+      },
+      {
+        "mesh": "hd_workbench",
+        "position": [
+          -30,
+          0,
+          -40
+        ],
+        "yaw_deg": 0,
+        "note": "GadgetBench faces south"
+      },
+      {
+        "mesh": "hd_bench",
+        "position": [
+          -20,
+          0,
+          52
+        ],
+        "yaw_deg": 180,
+        "note": "hub bench 1"
+      },
+      {
+        "mesh": "hd_bench",
+        "position": [
+          -58,
+          0,
+          18
+        ],
+        "yaw_deg": 270,
+        "note": "hub bench 2"
+      },
+      {
+        "mesh": "hd_bench",
+        "position": [
+          30,
+          0,
+          56
+        ],
+        "yaw_deg": 180,
+        "note": "hub bench 3"
+      },
+      {
+        "mesh": "hd_bench",
+        "position": [
+          -254,
+          0,
+          24
+        ],
+        "yaw_deg": 180,
+        "note": "ring bench 4"
+      },
+      {
+        "mesh": "hd_bench",
+        "position": [
+          -254,
+          0,
+          -24
+        ],
+        "yaw_deg": 0,
+        "note": "ring bench 5"
+      },
+      {
+        "mesh": "hd_arrival_arch",
+        "position": [
+          32,
+          0,
+          0
+        ],
+        "yaw_deg": 90,
+        "note": "spawn arrival gate between the HollowSpawns (x 0..16) and TunnelArrival (48, 0)"
+      }
+    ],
+    "text_plates": [
+      {
+        "mesh": "hd_trolley_station_town",
+        "offset": [
+          0,
+          9.55,
+          6.8
+        ],
+        "size": [
+          13.6,
+          1.3
+        ],
+        "face": "+Z (front)",
+        "text": "TOWN TROLLEY - TO CRUMBTON"
+      },
+      {
+        "mesh": "hd_trolley_station_ranger",
+        "offset": [
+          0,
+          9.55,
+          6.8
+        ],
+        "size": [
+          13.6,
+          1.3
+        ],
+        "face": "+Z (front)",
+        "text": "RANGER TROLLEY"
+      },
+      {
+        "mesh": "hd_market_stall_a",
+        "offset": [
+          0,
+          12.1,
+          -9.55
+        ],
+        "size": [
+          8.6,
+          1.6
+        ],
+        "face": "+Z (front)",
+        "text": "HOLLOW MARKET"
+      },
+      {
+        "mesh": "hd_market_stall_b",
+        "offset": [
+          0,
+          7.95,
+          3.9
+        ],
+        "size": [
+          7.6,
+          0.9
+        ],
+        "face": "+Z (front)",
+        "text": "SNACK SWAP (or any)"
+      },
+      {
+        "mesh": "hd_market_stall_c",
+        "offset": [
+          0,
+          4.8,
+          2.6
+        ],
+        "size": [
+          7.6,
+          1.3
+        ],
+        "face": "+Z (front)",
+        "text": "SWEETS (or any)"
+      },
+      {
+        "mesh": "hd_notice_board",
+        "offset": [
+          0,
+          10.0,
+          0.25
+        ],
+        "size": [
+          13.6,
+          7.6
+        ],
+        "face": "+Z (front)",
+        "text": "UPGRADES (SurfaceGui board)"
+      },
+      {
+        "mesh": "hd_gadget_burrow",
+        "offset": [
+          0,
+          8.1,
+          -1.95
+        ],
+        "size": [
+          5.6,
+          1.2
+        ],
+        "face": "+Z (front, before the yaw 90 turn)",
+        "text": "GADGET BURROW"
+      },
+      {
+        "mesh": "hd_workbench",
+        "offset": [
+          0,
+          7.7,
+          -1.75
+        ],
+        "size": [
+          4.6,
+          0.8
+        ],
+        "face": "+Z (front)",
+        "text": "GADGET BENCH"
+      },
+      {
+        "mesh": "hd_arrival_arch",
+        "offset": [
+          0,
+          14.6,
+          2.4
+        ],
+        "size": [
+          8.6,
+          1.2
+        ],
+        "face": "+Z (front)",
+        "text": "THE HOLLOW"
+      }
+    ]
+  },
+  "lights": {
+    "meshparts": "*_Bulbs (lantern glass): Neon 255,214,150 + PointLight Range 12, Brightness 0.8, Shadows false"
+  },
+  "alpha": {
+    "meshparts": "*_HollowScrub (willow, ocotillo leaves, wildflowers, grass tufts): SurfaceAppearance AlphaMode Transparency with hollow_scrub_Color.png (RGBA 512), MeshPart.DoubleSided true"
+  },
+  "motion": [
+    "hd_wind_chime: client sway 2-4 deg, tubes are one MeshPart",
+    "hd_shade_sail_*: static",
+    "dunes / drift: CollisionFidelity Hull, walkable"
+  ],
+  "import_checklist": [
+    "1. Import each FBX with the importer defaults for this repo (scale 0.01 FBX = 1 stud, -Z forward, Y up).",
+    "    2. Upload the maps in textures/ once; one SurfaceAppearance per material family, reused by ID.",
+    "    3. Every visual MeshPart: Anchored, CanCollide/CanTouch/CanQuery false, CollisionFidelity Box,",
+    "       RenderFidelity Automatic, CastShadow off for pieces < 4 studs (crates, barrels, shrubs, succulents, tiles).",
+    "    4. Collision = invisible box Parts from _Collision.json (<= 8 per asset).",
+    "    5. *_Bulbs MeshParts: Material Neon, Color 255,214,150, no SurfaceAppearance.",
+    "       *_GateLeaf: CanCollide false (DenDoor panel). hol_windmill_Rotor spins about its local Z (hub centre).",
+    "    6. Upload each mesh once, Clone() per placement (_Layout.json), ModelStreamingMode Atomic per den plot."
+  ],
+  "textures": {
+    "new": [
+      "hollow_dressing/textures/hollow_props_{Color,Normal,Roughness,Metalness}.png (1024)"
+    ],
+    "shared": [
+      "den/textures: hollow_sand, hollow_sandstone, hollow_desert, hollow_scrub (updated: +grass, wildflower, willow cards)",
+      "crumbton_paint (Bulbs)"
+    ]
+  }
+}

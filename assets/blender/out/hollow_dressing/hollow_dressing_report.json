@@ -1,0 +1,897 @@
+{
+  "name": "hollow_dressing",
+  "assets": {
+    "hd_mesa_s": {
+      "category": "edge",
+      "budget": 1500,
+      "meshparts": 1,
+      "parts": {
+        "hd_mesa_s_HollowSandstone": 1066
+      },
+      "tris_lod0": 1066,
+      "tris_lod1": 202,
+      "size_roblox": [
+        16.09,
+        8.44,
+        12.66
+      ]
+    },
+    "hd_mesa_m": {
+      "category": "edge",
+      "budget": 2000,
+      "meshparts": 1,
+      "parts": {
+        "hd_mesa_m_HollowSandstone": 1048
+      },
+      "tris_lod0": 1048,
+      "tris_lod1": 190,
+      "size_roblox": [
+        29.94,
+        14.39,
+        22.61
+      ]
+    },
+    "hd_mesa_l": {
+      "category": "edge",
+      "budget": 3000,
+      "meshparts": 1,
+      "parts": {
+        "hd_mesa_l_HollowSandstone": 1060
+      },
+      "tris_lod0": 1060,
+      "tris_lod1": 200,
+      "size_roblox": [
+        40.75,
+        22.37,
+        34.66
+      ]
+    },
+    "hd_cliff_straight": {
+      "category": "edge",
+      "budget": 1500,
+      "meshparts": 1,
+      "parts": {
+        "hd_cliff_straight_HollowSandstone": 967
+      },
+      "tris_lod0": 967,
+      "tris_lod1": 248,
+      "size_roblox": [
+        32.0,
+        25.62,
+        9.21
+      ]
+    },
+    "hd_cliff_corner": {
+      "category": "edge",
+      "budget": 1500,
+      "meshparts": 1,
+      "parts": {
+        "hd_cliff_corner_HollowSandstone": 840
+      },
+      "tris_lod0": 840,
+      "tris_lod1": 216,
+      "size_roblox": [
+        20.0,
+        25.6,
+        20.0
+      ]
+    },
+    "hd_cliff_end": {
+      "category": "edge",
+      "budget": 1000,
+      "meshparts": 1,
+      "parts": {
+        "hd_cliff_end_HollowSandstone": 505
+      },
+      "tris_lod0": 505,
+      "tris_lod1": 142,
+      "size_roblox": [
+        16.0,
+        25.41,
+        7.92
+      ]
+    },
+    "hd_canyon_arch": {
+      "category": "edge",
+      "budget": 3000,
+      "meshparts": 1,
+      "parts": {
+        "hd_canyon_arch_HollowSandstone": 2000
+      },
+      "tris_lod0": 2000,
+      "tris_lod1": 474,
+      "size_roblox": [
+        23.16,
+        18.49,
+        6.1
+      ]
+    },
+    "hd_dune_a": {
+      "category": "edge",
+      "budget": 600,
+      "meshparts": 1,
+      "parts": {
+        "hd_dune_a_HollowSand": 364
+      },
+      "tris_lod0": 364,
+      "tris_lod1": 98,
+      "size_roblox": [
+        29.4,
+        4.03,
+        19.39
+      ]
+    },
+    "hd_dune_b": {
+      "category": "edge",
+      "budget": 600,
+      "meshparts": 1,
+      "parts": {
+        "hd_dune_b_HollowSand": 364
+      },
+      "tris_lod0": 364,
+      "tris_lod1": 98,
+      "size_roblox": [
+        20.82,
+        2.4,
+        14.23
+      ]
+    },
+    "hd_dune_c": {
+      "category": "edge",
+      "budget": 600,
+      "meshparts": 1,
+      "parts": {
+        "hd_dune_c_HollowSand": 364
+      },
+      "tris_lod0": 364,
+      "tris_lod1": 98,
+      "size_roblox": [
+        12.61,
+        1.8,
+        11.94
+      ]
+    },
+    "hd_sand_drift": {
+      "category": "edge",
+      "budget": 400,
+      "meshparts": 1,
+      "parts": {
+        "hd_sand_drift_HollowSand": 120
+      },
+      "tris_lod0": 120,
+      "tris_lod1": 28,
+      "size_roblox": [
+        40.0,
+        1.2,
+        9.79
+      ]
+    },
+    "hd_dead_tree": {
+      "category": "plant",
+      "budget": 1200,
+      "meshparts": 1,
+      "parts": {
+        "hd_dead_tree_HollowProps": 224
+      },
+      "tris_lod0": 224,
+      "tris_lod1": 108,
+      "size_roblox": [
+        6.36,
+        8.7,
+        5.71
+      ]
+    },
+    "hd_desert_willow": {
+      "category": "plant",
+      "budget": 1500,
+      "meshparts": 2,
+      "parts": {
+        "hd_desert_willow_HollowProps": 126,
+        "hd_desert_willow_HollowScrub": 256
+      },
+      "tris_lod0": 382,
+      "tris_lod1": 104,
+      "size_roblox": [
+        10.12,
+        9.74,
+        9.48
+      ]
+    },
+    "hd_ocotillo": {
+      "category": "plant",
+      "budget": 900,
+      "meshparts": 3,
+      "parts": {
+        "hd_ocotillo_Desert": 128,
+        "hd_ocotillo_HollowProps": 312,
+        "hd_ocotillo_HollowScrub": 28
+      },
+      "tris_lod0": 468,
+      "tris_lod1": 206,
+      "size_roblox": [
+        5.41,
+        9.15,
+        4.98
+      ]
+    },
+    "hd_prickly_pear": {
+      "category": "plant",
+      "budget": 1000,
+      "meshparts": 2,
+      "parts": {
+        "hd_prickly_pear_Desert": 32,
+        "hd_prickly_pear_HollowProps": 720
+      },
+      "tris_lod0": 752,
+      "tris_lod1": 180,
+      "size_roblox": [
+        4.56,
+        4.89,
+        1.5
+      ]
+    },
+    "hd_barrel_cactus": {
+      "category": "plant",
+      "budget": 700,
+      "meshparts": 1,
+      "parts": {
+        "hd_barrel_cactus_HollowProps": 528
+      },
+      "tris_lod0": 528,
+      "tris_lod1": 184,
+      "size_roblox": [
+        3.0,
+        2.69,
+        2.1
+      ]
+    },
+    "hd_wildflowers_a": {
+      "category": "plant",
+      "budget": 200,
+      "meshparts": 1,
+      "parts": {
+        "hd_wildflowers_a_HollowScrub": 40
+      },
+      "tris_lod0": 40,
+      "tris_lod1": 10,
+      "size_roblox": [
+        4.57,
+        2.01,
+        4.86
+      ]
+    },
+    "hd_wildflowers_b": {
+      "category": "plant",
+      "budget": 200,
+      "meshparts": 1,
+      "parts": {
+        "hd_wildflowers_b_HollowScrub": 40
+      },
+      "tris_lod0": 40,
+      "tris_lod1": 10,
+      "size_roblox": [
+        4.8,
+        1.83,
+        3.98
+      ]
+    },
+    "hd_grass_tuft": {
+      "category": "plant",
+      "budget": 60,
+      "meshparts": 1,
+      "parts": {
+        "hd_grass_tuft_HollowScrub": 10
+      },
+      "tris_lod0": 10,
+      "tris_lod1": 6,
+      "size_roblox": [
+        2.15,
+        2.08,
+        2.26
+      ]
+    },
+    "hd_driftwood": {
+      "category": "prop",
+      "budget": 500,
+      "meshparts": 1,
+      "parts": {
+        "hd_driftwood_HollowProps": 130
+      },
+      "tris_lod0": 130,
+      "tris_lod1": 88,
+      "size_roblox": [
+        7.86,
+        1.27,
+        1.92
+      ]
+    },
+    "hd_log_pile": {
+      "category": "prop",
+      "budget": 400,
+      "meshparts": 1,
+      "parts": {
+        "hd_log_pile_HollowProps": 84
+      },
+      "tris_lod0": 84,
+      "tris_lod1": 48,
+      "size_roblox": [
+        6.0,
+        1.93,
+        2.25
+      ]
+    },
+    "hd_wagon": {
+      "category": "prop",
+      "budget": 2500,
+      "meshparts": 2,
+      "parts": {
+        "hd_wagon_Desert": 96,
+        "hd_wagon_HollowProps": 1100
+      },
+      "tris_lod0": 1196,
+      "tris_lod1": 708,
+      "size_roblox": [
+        11.95,
+        5.12,
+        5.0
+      ]
+    },
+    "hd_boardwalk_straight": {
+      "category": "prop",
+      "budget": 300,
+      "meshparts": 1,
+      "parts": {
+        "hd_boardwalk_straight_Desert": 124
+      },
+      "tris_lod0": 124,
+      "tris_lod1": 84,
+      "size_roblox": [
+        8.0,
+        1.0,
+        4.0
+      ]
+    },
+    "hd_boardwalk_corner": {
+      "category": "prop",
+      "budget": 200,
+      "meshparts": 1,
+      "parts": {
+        "hd_boardwalk_corner_Desert": 84
+      },
+      "tris_lod0": 84,
+      "tris_lod1": 84,
+      "size_roblox": [
+        4.0,
+        1.0,
+        4.0
+      ]
+    },
+    "hd_boardwalk_steps": {
+      "category": "prop",
+      "budget": 200,
+      "meshparts": 1,
+      "parts": {
+        "hd_boardwalk_steps_Desert": 40
+      },
+      "tris_lod0": 40,
+      "tris_lod1": 34,
+      "size_roblox": [
+        4.0,
+        1.0,
+        3.0
+      ]
+    },
+    "hd_lantern_hanging": {
+      "category": "prop",
+      "budget": 200,
+      "meshparts": 2,
+      "parts": {
+        "hd_lantern_hanging_Bulbs": 8,
+        "hd_lantern_hanging_HollowProps": 84
+      },
+      "tris_lod0": 92,
+      "tris_lod1": 92,
+      "size_roblox": [
+        0.84,
+        2.04,
+        0.84
+      ]
+    },
+    "hd_lantern_post": {
+      "category": "prop",
+      "budget": 500,
+      "meshparts": 4,
+      "parts": {
+        "hd_lantern_post_Bulbs": 8,
+        "hd_lantern_post_Desert": 30,
+        "hd_lantern_post_HollowProps": 84,
+        "hd_lantern_post_HollowSandstone": 40
+      },
+      "tris_lod0": 162,
+      "tris_lod1": 162,
+      "size_roblox": [
+        3.08,
+        9.5,
+        1.67
+      ]
+    },
+    "hd_shade_sail_a": {
+      "category": "prop",
+      "budget": 500,
+      "meshparts": 1,
+      "parts": {
+        "hd_shade_sail_a_Desert": 200
+      },
+      "tris_lod0": 200,
+      "tris_lod1": 104,
+      "size_roblox": [
+        12.68,
+        10.3,
+        10.8
+      ]
+    },
+    "hd_shade_sail_b": {
+      "category": "prop",
+      "budget": 600,
+      "meshparts": 1,
+      "parts": {
+        "hd_shade_sail_b_Desert": 300
+      },
+      "tris_lod0": 300,
+      "tris_lod1": 144,
+      "size_roblox": [
+        12.68,
+        9.8,
+        12.68
+      ]
+    },
+    "hd_clay_pot_a": {
+      "category": "prop",
+      "budget": 400,
+      "meshparts": 1,
+      "parts": {
+        "hd_clay_pot_a_Desert": 256
+      },
+      "tris_lod0": 256,
+      "tris_lod1": 118,
+      "size_roblox": [
+        1.94,
+        2.55,
+        1.86
+      ]
+    },
+    "hd_clay_pot_b": {
+      "category": "prop",
+      "budget": 300,
+      "meshparts": 1,
+      "parts": {
+        "hd_clay_pot_b_Desert": 174
+      },
+      "tris_lod0": 174,
+      "tris_lod1": 97,
+      "size_roblox": [
+        2.6,
+        1.2,
+        2.6
+      ]
+    },
+    "hd_clay_pot_c": {
+      "category": "prop",
+      "budget": 400,
+      "meshparts": 2,
+      "parts": {
+        "hd_clay_pot_c_Desert": 180,
+        "hd_clay_pot_c_HollowProps": 28
+      },
+      "tris_lod0": 208,
+      "tris_lod1": 102,
+      "size_roblox": [
+        1.64,
+        3.2,
+        1.6
+      ]
+    },
+    "hd_wind_chime": {
+      "category": "prop",
+      "budget": 400,
+      "meshparts": 2,
+      "parts": {
+        "hd_wind_chime_Desert": 118,
+        "hd_wind_chime_HollowProps": 132
+      },
+      "tris_lod0": 250,
+      "tris_lod1": 198,
+      "size_roblox": [
+        0.96,
+        2.25,
+        1.0
+      ]
+    },
+    "hd_signpost_a": {
+      "category": "prop",
+      "budget": 300,
+      "meshparts": 4,
+      "parts": {
+        "hd_signpost_a_Desert": 18,
+        "hd_signpost_a_HollowProps": 24,
+        "hd_signpost_a_HollowSandstone": 48,
+        "hd_signpost_a_SignBoard": 16
+      },
+      "tris_lod0": 106,
+      "tris_lod1": 82,
+      "size_roblox": [
+        5.03,
+        8.4,
+        1.54
+      ]
+    },
+    "hd_signpost_crumbton": {
+      "category": "prop",
+      "budget": 400,
+      "meshparts": 4,
+      "parts": {
+        "hd_signpost_crumbton_Desert": 18,
+        "hd_signpost_crumbton_HollowProps": 48,
+        "hd_signpost_crumbton_HollowSandstone": 48,
+        "hd_signpost_crumbton_SignBoard": 32
+      },
+      "tris_lod0": 146,
+      "tris_lod1": 98,
+      "size_roblox": [
+        9.6,
+        8.4,
+        1.54
+      ]
+    },
+    "hd_cookie_crates": {
+      "category": "snack",
+      "budget": 1200,
+      "meshparts": 2,
+      "parts": {
+        "hd_cookie_crates_Desert": 306,
+        "hd_cookie_crates_HollowProps": 264
+      },
+      "tris_lod0": 570,
+      "tris_lod1": 262,
+      "size_roblox": [
+        8.43,
+        8.1,
+        3.89
+      ]
+    },
+    "hd_honey_jar": {
+      "category": "snack",
+      "budget": 900,
+      "meshparts": 2,
+      "parts": {
+        "hd_honey_jar_Desert": 157,
+        "hd_honey_jar_HollowProps": 494
+      },
+      "tris_lod0": 651,
+      "tris_lod1": 321,
+      "size_roblox": [
+        3.9,
+        5.05,
+        3.9
+      ]
+    },
+    "hd_sugar_sacks": {
+      "category": "snack",
+      "budget": 1200,
+      "meshparts": 2,
+      "parts": {
+        "hd_sugar_sacks_Desert": 48,
+        "hd_sugar_sacks_HollowProps": 502
+      },
+      "tris_lod0": 550,
+      "tris_lod1": 272,
+      "size_roblox": [
+        5.59,
+        1.71,
+        3.82
+      ]
+    },
+    "hd_trolley_station_town": {
+      "category": "hub",
+      "budget": 3000,
+      "meshparts": 5,
+      "parts": {
+        "hd_trolley_station_town_Desert": 493,
+        "hd_trolley_station_town_HollowAdobe": 30,
+        "hd_trolley_station_town_HollowSandstone": 16,
+        "hd_trolley_station_town_Paint": 2,
+        "hd_trolley_station_town_SignBoard": 12
+      },
+      "tris_lod0": 553,
+      "tris_lod1": 348,
+      "size_roblox": [
+        25.6,
+        11.55,
+        13.55
+      ]
+    },
+    "hd_trolley_station_ranger": {
+      "category": "hub",
+      "budget": 3000,
+      "meshparts": 5,
+      "parts": {
+        "hd_trolley_station_ranger_Desert": 317,
+        "hd_trolley_station_ranger_HollowAdobe": 30,
+        "hd_trolley_station_ranger_HollowProps": 10,
+        "hd_trolley_station_ranger_Paint": 2,
+        "hd_trolley_station_ranger_SignBoard": 12
+      },
+      "tris_lod0": 371,
+      "tris_lod1": 261,
+      "size_roblox": [
+        25.6,
+        14.5,
+        13.6
+      ]
+    },
+    "hd_trolley_deck": {
+      "category": "hub",
+      "budget": 150,
+      "meshparts": 2,
+      "parts": {
+        "hd_trolley_deck_Desert": 32,
+        "hd_trolley_deck_Paint": 2
+      },
+      "tris_lod0": 34,
+      "tris_lod1": 22,
+      "size_roblox": [
+        4.0,
+        1.02,
+        12.0
+      ]
+    },
+    "hd_market_stall_a": {
+      "category": "hub",
+      "budget": 2500,
+      "meshparts": 4,
+      "parts": {
+        "hd_market_stall_a_Desert": 352,
+        "hd_market_stall_a_HollowAdobe": 62,
+        "hd_market_stall_a_HollowProps": 536,
+        "hd_market_stall_a_SignBoard": 12
+      },
+      "tris_lod0": 962,
+      "tris_lod1": 244,
+      "size_roblox": [
+        17.2,
+        13.0,
+        14.81
+      ]
+    },
+    "hd_market_stall_b": {
+      "category": "hub",
+      "budget": 2500,
+      "meshparts": 4,
+      "parts": {
+        "hd_market_stall_b_Bulbs": 8,
+        "hd_market_stall_b_Desert": 332,
+        "hd_market_stall_b_HollowProps": 468,
+        "hd_market_stall_b_SignBoard": 12
+      },
+      "tris_lod0": 820,
+      "tris_lod1": 498,
+      "size_roblox": [
+        17.2,
+        11.37,
+        14.2
+      ]
+    },
+    "hd_market_stall_c": {
+      "category": "hub",
+      "budget": 2500,
+      "meshparts": 5,
+      "parts": {
+        "hd_market_stall_c_Bulbs": 10,
+        "hd_market_stall_c_Desert": 160,
+        "hd_market_stall_c_HollowAdobe": 194,
+        "hd_market_stall_c_HollowProps": 560,
+        "hd_market_stall_c_SignBoard": 10
+      },
+      "tris_lod0": 934,
+      "tris_lod1": 338,
+      "size_roblox": [
+        16.4,
+        10.2,
+        16.57
+      ]
+    },
+    "hd_notice_board": {
+      "category": "hub",
+      "budget": 800,
+      "meshparts": 5,
+      "parts": {
+        "hd_notice_board_Bulbs": 16,
+        "hd_notice_board_Desert": 101,
+        "hd_notice_board_HollowProps": 188,
+        "hd_notice_board_HollowSandstone": 80,
+        "hd_notice_board_SignBoard": 12
+      },
+      "tris_lod0": 397,
+      "tris_lod1": 381,
+      "size_roblox": [
+        17.2,
+        16.66,
+        3.8
+      ]
+    },
+    "hd_gadget_burrow": {
+      "category": "hub",
+      "budget": 4000,
+      "meshparts": 6,
+      "parts": {
+        "hd_gadget_burrow_Bulbs": 8,
+        "hd_gadget_burrow_Desert": 588,
+        "hd_gadget_burrow_HollowProps": 242,
+        "hd_gadget_burrow_HollowSand": 126,
+        "hd_gadget_burrow_HollowSandstone": 382,
+        "hd_gadget_burrow_SignBoard": 12
+      },
+      "tris_lod0": 1358,
+      "tris_lod1": 518,
+      "size_roblox": [
+        24.64,
+        14.6,
+        18.5
+      ]
+    },
+    "hd_workbench": {
+      "category": "hub",
+      "budget": 800,
+      "meshparts": 4,
+      "parts": {
+        "hd_workbench_Bulbs": 8,
+        "hd_workbench_Desert": 138,
+        "hd_workbench_HollowProps": 312,
+        "hd_workbench_SignBoard": 10
+      },
+      "tris_lod0": 468,
+      "tris_lod1": 168,
+      "size_roblox": [
+        8.0,
+        8.2,
+        4.6
+      ]
+    },
+    "hd_bench": {
+      "category": "hub",
+      "budget": 300,
+      "meshparts": 2,
+      "parts": {
+        "hd_bench_Desert": 80,
+        "hd_bench_HollowSandstone": 16
+      },
+      "tris_lod0": 96,
+      "tris_lod1": 96,
+      "size_roblox": [
+        8.0,
+        4.3,
+        2.6
+      ]
+    },
+    "hd_arrival_arch": {
+      "category": "hub",
+      "budget": 1500,
+      "meshparts": 4,
+      "parts": {
+        "hd_arrival_arch_Bulbs": 16,
+        "hd_arrival_arch_Desert": 152,
+        "hd_arrival_arch_HollowAdobe": 124,
+        "hd_arrival_arch_SignBoard": 12
+      },
+      "tris_lod0": 304,
+      "tris_lod1": 176,
+      "size_roblox": [
+        19.0,
+        17.8,
+        5.4
+      ]
+    }
+  },
+  "total_unique_lod0": 22762,
+  "fbx_mb": {
+    "hd_mesa_s": 0.11,
+    "hd_mesa_s_LOD1": 0.04,
+    "hd_mesa_m": 0.11,
+    "hd_mesa_m_LOD1": 0.04,
+    "hd_mesa_l": 0.11,
+    "hd_mesa_l_LOD1": 0.04,
+    "hd_cliff_straight": 0.1,
+    "hd_cliff_straight_LOD1": 0.04,
+    "hd_cliff_corner": 0.08,
+    "hd_cliff_corner_LOD1": 0.04,
+    "hd_cliff_end": 0.06,
+    "hd_cliff_end_LOD1": 0.03,
+    "hd_canyon_arch": 0.19,
+    "hd_canyon_arch_LOD1": 0.07,
+    "hd_dune_a": 0.04,
+    "hd_dune_a_LOD1": 0.03,
+    "hd_dune_b": 0.04,
+    "hd_dune_b_LOD1": 0.03,
+    "hd_dune_c": 0.04,
+    "hd_dune_c_LOD1": 0.03,
+    "hd_sand_drift": 0.03,
+    "hd_sand_drift_LOD1": 0.02,
+    "hd_dead_tree": 0.04,
+    "hd_dead_tree_LOD1": 0.03,
+    "hd_desert_willow": 0.07,
+    "hd_desert_willow_LOD1": 0.04,
+    "hd_ocotillo": 0.07,
+    "hd_ocotillo_LOD1": 0.05,
+    "hd_prickly_pear": 0.08,
+    "hd_prickly_pear_LOD1": 0.03,
+    "hd_barrel_cactus": 0.05,
+    "hd_barrel_cactus_LOD1": 0.03,
+    "hd_wildflowers_a": 0.02,
+    "hd_wildflowers_a_LOD1": 0.02,
+    "hd_wildflowers_b": 0.02,
+    "hd_wildflowers_b_LOD1": 0.02,
+    "hd_grass_tuft": 0.02,
+    "hd_grass_tuft_LOD1": 0.02,
+    "hd_driftwood": 0.03,
+    "hd_driftwood_LOD1": 0.03,
+    "hd_log_pile": 0.03,
+    "hd_log_pile_LOD1": 0.02,
+    "hd_wagon": 0.11,
+    "hd_wagon_LOD1": 0.07,
+    "hd_boardwalk_straight": 0.03,
+    "hd_boardwalk_straight_LOD1": 0.02,
+    "hd_boardwalk_corner": 0.02,
+    "hd_boardwalk_corner_LOD1": 0.02,
+    "hd_boardwalk_steps": 0.02,
+    "hd_boardwalk_steps_LOD1": 0.02,
+    "hd_lantern_hanging": 0.04,
+    "hd_lantern_hanging_LOD1": 0.04,
+    "hd_lantern_post": 0.06,
+    "hd_lantern_post_LOD1": 0.06,
+    "hd_shade_sail_a": 0.04,
+    "hd_shade_sail_a_LOD1": 0.03,
+    "hd_shade_sail_b": 0.04,
+    "hd_shade_sail_b_LOD1": 0.03,
+    "hd_clay_pot_a": 0.04,
+    "hd_clay_pot_a_LOD1": 0.03,
+    "hd_clay_pot_b": 0.03,
+    "hd_clay_pot_b_LOD1": 0.03,
+    "hd_clay_pot_c": 0.04,
+    "hd_clay_pot_c_LOD1": 0.03,
+    "hd_wind_chime": 0.04,
+    "hd_wind_chime_LOD1": 0.04,
+    "hd_signpost_a": 0.05,
+    "hd_signpost_a_LOD1": 0.05,
+    "hd_signpost_crumbton": 0.05,
+    "hd_signpost_crumbton_LOD1": 0.05,
+    "hd_cookie_crates": 0.07,
+    "hd_cookie_crates_LOD1": 0.05,
+    "hd_honey_jar": 0.07,
+    "hd_honey_jar_LOD1": 0.05,
+    "hd_sugar_sacks": 0.07,
+    "hd_sugar_sacks_LOD1": 0.05,
+    "hd_trolley_station_town": 0.08,
+    "hd_trolley_station_town_LOD1": 0.07,
+    "hd_trolley_station_ranger": 0.07,
+    "hd_trolley_station_ranger_LOD1": 0.06,
+    "hd_trolley_deck": 0.03,
+    "hd_trolley_deck_LOD1": 0.03,
+    "hd_market_stall_a": 0.1,
+    "hd_market_stall_a_LOD1": 0.05,
+    "hd_market_stall_b": 0.08,
+    "hd_market_stall_b_LOD1": 0.06,
+    "hd_market_stall_c": 0.11,
+    "hd_market_stall_c_LOD1": 0.07,
+    "hd_notice_board": 0.07,
+    "hd_notice_board_LOD1": 0.07,
+    "hd_gadget_burrow": 0.15,
+    "hd_gadget_burrow_LOD1": 0.1,
+    "hd_workbench": 0.07,
+    "hd_workbench_LOD1": 0.05,
+    "hd_bench": 0.03,
+    "hd_bench_LOD1": 0.03,
+    "hd_arrival_arch": 0.06,
+    "hd_arrival_arch_LOD1": 0.05
+  },
+  "errors": []
+}

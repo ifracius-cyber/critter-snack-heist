@@ -76,7 +76,7 @@ NEW_TEX = {
 }
 K.ATLASES[DES] = DESERT_REGIONS
 SCRUB = "HollowScrub"
-SCRUB_REGIONS = ["sage_a", "sage_b", "olive_a", "olive_b", "twig"] + ["_s%d" % i for i in range(11)]
+SCRUB_REGIONS = ["sage_a", "sage_b", "olive_a", "olive_b", "twig", "grass_dry", "flower_a", "flower_b", "willow"] + ["_s%d" % i for i in range(7)]
 SCRUB_SIZE = 512
 K.ATLASES[SCRUB] = SCRUB_REGIONS
 K.TILING.update({SAND: 12.0, STONE: 8.0, ADOBE: 8.0})
@@ -1540,6 +1540,58 @@ def tex_scrub(n):
             c = K._mix(c, K._hex("#C9B994"), dust * 0.25 * a)
             col[sl], alpha[sl], hgt[sl] = c, a, hh
             rough[sl] = 0.72 + 0.1 * dust
+        elif name in ("grass_dry", "flower_a", "flower_b", "willow"):
+            c = np.zeros((s, s, 3), np.float32)
+            a = np.zeros((s, s), np.float32)
+            hh = np.zeros((s, s), np.float32)
+            if name == "willow":                                     # narrow willow leaves + pink trumpet blossoms
+                leaves, Lr, Wr = 80, (0.07, 0.12), (0.012, 0.02)
+                tones = ("#7C8A4C", "#93A05A", "#66753F", "#A0A86A")
+            else:                                                    # grass blades
+                leaves, Lr, Wr = 0, (0, 0), (0, 0)
+                tones = ("#C7AE78", "#B39A64", "#D8C394", "#9E9A6A") if name == "grass_dry" else                     ("#9BA06A", "#B5A774", "#8A9160", "#C2B385")
+                for k in range(46 if name == "grass_dry" else 26):
+                    x0 = 0.5 + rng.uniform(-0.3, 0.3)
+                    x1 = x0 + rng.uniform(-0.28, 0.28)
+                    y1 = rng.uniform(0.45, 0.97)
+                    t = np.clip(Y / y1, 0, 1)
+                    xc = x0 + (x1 - x0) * t ** 1.6
+                    wdt = 0.012 * (1 - t) + 0.002
+                    m = K._ss(wdt, wdt * 0.4, np.abs(X - xc)) * (Y <= y1)
+                    tone = K._hex(tones[rng.randrange(4)]) * rng.uniform(0.85, 1.1)
+                    c = np.where(m[..., None] > 0.5, tone * (0.8 + 0.2 * t[..., None]), c)
+                    a = np.maximum(a, m)
+                    hh = np.maximum(hh, m * 0.5)
+            for k in range(leaves):
+                ang = rng.uniform(0, 2 * math.pi)
+                rr = 0.42 * math.sqrt(rng.random())
+                lx, ly = 0.5 + rr * math.cos(ang), 0.55 + rr * 0.95 * math.sin(ang)
+                th = rng.uniform(0, math.pi)
+                L, W = rng.uniform(*Lr), rng.uniform(*Wr)
+                dx, dy = X - lx, Y - ly
+                u_, v_ = dx * math.cos(th) + dy * math.sin(th), -dx * math.sin(th) + dy * math.cos(th)
+                e = (u_ / L) ** 2 + (v_ / W) ** 2
+                m = K._ss(1.0, 0.75, e)
+                c = np.where(m[..., None] > 0.5, K._hex(tones[rng.randrange(4)]) * (0.82 + 0.18 * np.clip(1 - e, 0, 1))[..., None], c)
+                a = np.maximum(a, m)
+                hh = np.maximum(hh, m * np.clip(1 - e, 0, 1))
+            if name != "grass_dry":
+                fl = {"flower_a": ("#F2C230", "#EE8A2A", "#F6E27A"), "flower_b": ("#A35FC0", "#E27AA8", "#7E6AD0"),
+                      "willow": ("#E9A3C4", "#F3C6DC", "#D987B4")}[name]
+                for k in range(18 if name != "willow" else 12):
+                    fx, fy = rng.uniform(0.18, 0.82), rng.uniform(0.45, 0.92)
+                    rr_ = rng.uniform(0.035, 0.06)
+                    dx, dy = X - fx, Y - fy
+                    th = np.arctan2(dy, dx)
+                    d = np.sqrt(dx * dx + dy * dy) / (rr_ * (0.75 + 0.25 * np.cos(th * 5)))
+                    m = K._ss(1.0, 0.8, d)
+                    tone = K._hex(fl[rng.randrange(3)])
+                    cc = np.where((d < 0.3)[..., None], K._hex("#7A4A20" if name == "flower_a" else "#F4E07A"), tone)
+                    c = np.where(m[..., None] > 0.5, cc, c)
+                    a = np.maximum(a, m)
+                    hh = np.maximum(hh, m)
+            col[sl], alpha[sl], hgt[sl] = c, a, hh
+            rough[sl] = 0.78
         elif name == "twig":
             g = K.pnoise(s, 1760, beta=0.9, kmin=3, ax=10.0, ay=1.0)
             col[sl] = K._mix(np.broadcast_to(K._hex("#6A5642"), (s, s, 3)).copy(), K._hex("#9C8A70"), K._ss(-0.5, 1.5, g))
@@ -1953,7 +2005,7 @@ def run_blender(args):
 
 
 # =============================================================== previews
-def render_contact(objs, out_png, tmp_dir, res=384, cols=6):
+def render_contact(objs, out_png, tmp_dir, res=384, cols=6, names=None):
     import bpy
     import pbr_bake
     from mathutils import Vector
@@ -1975,7 +2027,7 @@ def render_contact(objs, out_png, tmp_dir, res=384, cols=6):
     was_hidden = {o.name: o.hide_render for o in all_objs}
     os.makedirs(tmp_dir, exist_ok=True)
     paths = []
-    for n, _, _, _ in ASSETS:
+    for n in (names or [a[0] for a in ASSETS]):
         show = list(objs[n][1].values())
         for o in all_objs:
             o.hide_render = o not in show
