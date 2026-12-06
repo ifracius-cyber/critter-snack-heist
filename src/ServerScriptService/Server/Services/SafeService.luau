@@ -57,29 +57,37 @@ function SafeService.interrupt(raider: Player)
 end
 
 ------------------------------------------------------------------ owner deposit / withdraw
-local function ownSafe(player: Player, pid: number): (Types.PlayerProfile?, Types.SafeData?, Safes.SafeDef?)
+-- Returns the profile, safe and def, or an ErrorCode as the 4th value so the client can show why (playtest fix:
+-- standing too far away used to come back as a bare NotEligible).
+local function ownSafe(player: Player, pid: number): (Types.PlayerProfile?, Types.SafeData?, Safes.SafeDef?, Types.ErrorCode?)
 	local p = DataService.get(player)
 	local plot = DenService.plotIndexOf(player)
 	local part = if plot > 0 then BuildService.partOf(plot, pid) else nil
 	local root = Util.getRoot(player)
-	if not p or not part or not root or Util.team(player) ~= "Bandit" then
-		return nil, nil, nil
+	if not p or not part or not root then
+		return nil, nil, nil, "NotOwner"
+	end
+	if Util.team(player) ~= "Bandit" then
+		return nil, nil, nil, "WrongState"
 	end
 	if (part.Position - root.Position).Magnitude > Constants.SAFE_RANGE + Constants.RANGE_SLACK then
-		return nil, nil, nil
+		return nil, nil, nil, "TooFar"
 	end
 	local safe = p.season.safes[tostring(pid)]
 	local def = safe and Safes[safe.tier]
-	if not safe or not def or (p.season.denGear[def.itemId] or 0) <= 0 or beingCracked(plot, pid) then
-		return nil, nil, nil
+	if not safe or not def or (p.season.denGear[def.itemId] or 0) <= 0 then
+		return nil, nil, nil, "NotOwner"
 	end
-	return p, safe, def
+	if beingCracked(plot, pid) then
+		return nil, nil, nil, "Locked"
+	end
+	return p, safe, def, nil
 end
 
 local function handleDeposit(player: Player, payload: Types.SafeMovePayload): any
-	local p, safe, def = ownSafe(player, payload.pid)
+	local p, safe, def, err = ownSafe(player, payload.pid)
 	if not p or not safe or not def then
-		return fail("NotEligible")
+		return fail(err or "NotEligible")
 	end
 	if payload.crumbs then
 		local n = math.min(payload.crumbs, math.floor(p.season.looseCrumbs), def.capacity - safe.crumbs)
@@ -104,9 +112,9 @@ local function handleDeposit(player: Player, payload: Types.SafeMovePayload): an
 end
 
 local function handleWithdraw(player: Player, payload: Types.SafeMovePayload): any
-	local p, safe = ownSafe(player, payload.pid)
+	local p, safe, _def, err = ownSafe(player, payload.pid)
 	if not p or not safe then
-		return fail("NotEligible")
+		return fail(err or "NotEligible")
 	end
 	if payload.crumbs then
 		local n = math.min(payload.crumbs, safe.crumbs)

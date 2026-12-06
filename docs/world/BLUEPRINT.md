@@ -2,7 +2,7 @@
 name: World Blueprint (graybox v1) — Critter Snack Heist
 owner: world-builder
 status: graybox v1, 2026-12-05, not yet run in Studio
-reads-with: docs/SPEC.md (§3.3, §5, §8.1, §8.4), docs/CONTRACTS.md §4.2, tools/studio/BuildGameplayGraybox.luau, tools/studio/BuildAssetsKitLibrary.luau
+reads-with: docs/SPEC.md (§1.1, §3.3, §3.6, §3.7, §5, §8.1, §8.4), docs/CONTRACTS.md §4.2, tools/studio/BuildGameplayGraybox.luau, tools/studio/GrayboxV2Markers.luau (v2 add-on, §8), tools/studio/BuildAssetsKitLibrary.luau
 ---
 
 # World Blueprint v1
@@ -113,8 +113,51 @@ Proportion references for every item are in the assets place under `Workspace.Ki
 The bakery and candy shop are split into shell + interior kit (8,000 + 4,000 = SPEC's 12,000 each).
 
 ## 7. Open items (for game-director / lead-scripter)
-1. **Upgrade board has no tag** in SPEC §8.1. Proposal: tag `UpgradeBoard` (Model), or the UI uses a ProximityPrompt found by name.
+1. ~~Upgrade board has no tag.~~ Resolved in v2: `GrayboxV2Markers.luau` tags the existing model `UpgradeBoard` (§8).
 2. **Single gate choke.** Consider a second `HollowGate` (GateId `gate_south`) if gate camping shows up in playtests. Also, Coffee Break should treat a `HollowGate` as a "door".
 3. Shutter placeholders (`Shutter_N`, attribute `DoorSide`) are invisible and non-colliding. ZoneService decides how "exits only" works while Closing.
 4. `AlarmCount` attribute on HeistZone models is design data only. Constants.luau stays the source of truth.
 5. The tutorial path is about 100 studs from the gate, not the 120 in SPEC §3.1 (the bakery center is 122). It fits the 8–25 s beat either way.
+
+## 8. v2 markers (SPEC v0.4 / CONTRACTS v2), AllInOne map
+
+Builder: `tools/studio/GrayboxV2Markers.luau`, run **after** the v0.3 builder. It rebuilds only `Workspace.Interactables.V2Markers` (subfolders `City`, `Hollow`, `ZoneMarkers`, `Dens`) and re-applies tags/attributes on existing v0.3 instances. It never deletes or moves v0.3 geometry. It ends with a live CollectionService tag-count table (v2 and v0.3 tags) against expected counts.
+
+Placement rules taken from the code (2026-12-05 grep of `Server/Services`):
+- Every volume is read by point-in-box math (`Util.contains` / `Util.inTagged`), never by raycasts or `Touched`, so all are **Transparency 1, CanCollide false, CanQuery false, CanTouch false**. CanQuery must stay false: `PickupService.groundAt` raycasts without RespectCanCollide, and dropped loot would land on a volume's roof.
+- Point markers are read by pivot distance (`nearestTagged`): STATION_RANGE 12, SELL_RANGE 12, TROLLEY_PAD_RANGE 8, RIDE_SPAWN_RANGE 15, DOOR_RANGE 6, each + 2 slack. Models carry a PrimaryPart.
+- `BurrowTunnel` fires when a 5 Hz position sample goes from outside to inside, only where `Util.isCity` (outside the Hollow volumes). A jump larger than one dash step into the tunnel counts as a cheat, so `TunnelLobby` (the teleport-fail target) must never overlap a tunnel.
+- Zone spawns must be BaseParts with `ZoneId`. Pickups appear at the part top + 1.
+- `BuildVolume`/`DoorPath` are BaseParts matched by `PlotIndex`. Build-local coordinates use the volume frame with y measured from the volume floor. The den-door respawn is `DenDoor pivot * (0, 3, -5)`, so the door's LookVector points at the ring road.
+
+| Piece | Where (X, Z) | Size | Tag / attributes | Notes |
+|---|---|---|---|---|
+| West tunnel "Hollow Gate" | mouth (87, 0), walk in westward | trigger 24 × 10 × 6 (x 84..90) | `BurrowTunnel` TunnelId `tunnel_west` | Sits in the v0.3 gate arch, inside the Plaza (SPEC §1.1). Back plate 26 × 14 at x 83..84. |
+| North Culvert | (704, −312), walk in northward | 24 × 10 × 6 | `tunnel_north` | North end of East End St against the town hedge; the street (x 688..720) is the choke. |
+| South Drainpipe | (704, 312), walk in southward | 24 × 10 × 6 | `tunnel_south` | Mirror of the north one. |
+| Tunnel lobbies ×3 | under each mouth: (100, 0), (704, −296), (704, 296) | sealed room 28 × 14 × 28, floor top Y −40; volume 24 × 12 × 24 at Y −34 | `TunnelLobby` TunnelId | Safe room (counts as no-combat). Only `tagged("TunnelLobby")[1]` is used as the fail target today. |
+| Hollow gate blocker | (80, 9, 0) | 2 × 18 × 24, invisible, collides | none | `BLOCK_HOLLOW_GATE = true`. In AllInOne all travel goes through tunnels and trolleys; walking through the gate would skip banking. |
+| Hollow Gate Plaza | centre (114, 30), x 82..146, z −12..72 | 64 × 40 × 84 | `PlazaSafeZone`, plus `NoCombatZone` with the same footprint | Holds the West tunnel, TrolleyStop, Ranger HQ, a cart and rp_09. Rides auto-park here. |
+| Ranger HQ (town) | desk (131, 58) facing W; kiosk 16 × 14 × 12 | | `RangerHQ` QueueLength 0 | Role swap needs `isCity`, so the HQ is in town. The Ring eject lands 6 studs west of the desk. |
+| TrolleyStop ×2 | `stop_plaza` (112, 44), `stop_southln` (600, 208) | pad 12 × 8 | StopId | Random arrival point; one is in the Plaza. |
+| RespawnPoint ×9 | rp_01..09: (112,−180) (304,−260) (496,−260) (704,−150) (704,160) (496,260) (304,260) (112,250) (100,64) | 6 × 6 pad | PointId | ≥ 20 studs from zone volumes (each gets a 15-stud no-combat bubble). |
+| CartSpot ×6 | spot_plaza (138,28), spot_bakery (240,−22), spot_candy_1 (410,36), spot_candy_2 (332,120), spot_trucks_1 (516,−100), spot_trucks_2 (684,−60) | 10 × 6 | SpotId | All outside zone volumes, on grass/sidewalk strips. |
+| SnackSwapCart ×3 | cart_plaza, cart_candy, cart_trucks on spots 1 / 3 / 5 | body 8 × 4 × 4 | CartId (+ SpotId, design note) | Models are Atomic. |
+| Crate Dock | deck (727, 96), x 721..733 | 12 × 1 × 24 | `CrateDock` | East edge, about 210 / 400 from the east tunnels and 640 from the gate. |
+| RideGarage ×2 | `garage_west` (164, 28) just outside the Plaza; `garage_east` (440, 168) south of Candy | pad 12 × 16, roof at 10 | GarageId | Rides spawn within 15 studs; can't be inside the Plaza or a zone. |
+| Zone spawns | building-local, floor top 0.5 | 2 × 0.2 × 2 | `KeySpawn` (KeyColor), `CrateSpawn` (CrateTier), `IngredientSpawn` (Odds "C..,R..,E.."), `GadgetSpawn` (RarityOdds), all with ZoneId | Bakery: key G, 1 crate, 4 ingredients, 1 gadget. Candy: keys G+P, 1 crate, 4, 1. Trucks: keys P+Gold, 2 crates, 4, 1 (SPEC §3.3). |
+| PantryDoor ×5 | Bakery Green (204,−84); Candy Green (398,71), Purple (425,74); Trucks Purple (630,−177), Gold (570,−31) | closet 10 × 10 × 5 + door 6 × 8 | ZoneId, PantryId, KeyColor, OpenUntil 0, TapsNeeded 3/3/4/4/5 | The door is the PrimaryPart; `LootPoint` attachment 3 studs in front. No server reader yet (NibbleService TODO). |
+| NightLight ×6 | Bakery 1 (S wall, faces N); Candy 2 (N and S walls); Trucks 3 on 10-tall posts facing the lot centre | 1.6 cube, neon + SpotLight 30°/25 | ZoneId, Active true, SweepDeg 90, Period 4, Range 25 | Heads are visual (no collide/query). Sweep logic is a ZoneService TODO. |
+| PracticePad | Bakery back wing (158, −58) | 4 × 0.2 × 4 | ZoneId | Tutorial Squeak Pad. No server reader yet. |
+| TunnelArrival | hub (48, 0) | 8 × 8 pad | none | Used when no den door exists. |
+| TrolleyPad ×2 | `pad_town` (32, −50) Mode Critter; `pad_ranger` (−30, −10) Mode Ranger | 10 × 10 | PadId, Mode | |
+| HollowMarket | v0.3 `SnackSwap` stall (56, −28) | | tag added | Fallback counter if the v0.3 model is missing. |
+| UpgradeBoard | v0.3 board (56, 30) | | tag added | |
+| GadgetBurrow / GadgetBench | counter (−56, −40) facing E / bench (−30, −40) facing S | 12 × 4 × 4 + mound / 8 × 3.5 × 4 | tags | Inside HollowSafeZone (`isHollow` is required). |
+| Den plots ×20 | from each `PlotBase` (local −Z = road) | BuildVolume (W−4) × 16 × (D−10) = 36 × 16 × 30 at local z −3, floor = plot top; DoorPath 6 × 8 × 30 same span; DenDoor at local z −19.5 | `BuildVolume`/`DoorPath` PlotIndex; `DenDoor` PlotIndex, PicksNeeded 1, CharmGreen/Purple/Gold false, OpenUntil 0, OpenForCrewId ""; DenPlot gets District ceil(i/5), DenState Empty, RaidCooldownUntil 0, RaidsThisHour 0, RaidInProgress false | Build volume stops at the burrow entrance (z 12) and the edge hedges. The door panel doesn't collide (no open/close code yet). |
+
+Not changed on purpose:
+- **Hollow `RangerStation` is not tagged `RangerHQ`** (`RETAG_HOLLOW_RANGER_STATION = false`). A Ranger KO'd in town respawns at the *nearest* RangerHQ, and the Ring eject uses `tagged("RangerHQ")[1]`, so a hub HQ would put Rangers inside the Hollow. Turn it on only after those lookups are limited to the city.
+- The v0.3 fixed `ShelfSlot`/`TrapSlot` parts, `HollowGate`, `SnackSwap` and `RangerStation` tags and the hub `HollowSpawn` SpawnLocations are still there. SPEC §3.1 starts players in the Plaza, so either move the SpawnLocations or have the server teleport first joins to `stop_plaza`.
+
+v2 parts added: about 285. Biggest groups are 20 dens × 6, 3 tunnels × 6 and 3 lobbies × 9.
