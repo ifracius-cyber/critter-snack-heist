@@ -48,6 +48,8 @@ local RoleService = require(script.Parent.RoleService)
 local DenService = require(script.Parent.DenService)
 local RaidService = require(script.Parent.RaidService)
 local TelemetryService = require(script.Parent.TelemetryService)
+local VisionService = require(script.Parent.VisionService)
+local Vision = require(Shared.Config.Vision)
 
 type Nav = {
 	goal: Vector3?, wps: { PathWaypoint }?, idx: number, pathAt: number, pending: boolean,
@@ -1580,7 +1582,10 @@ local function rangerBrain(b: Bot)
 		if not r or not Util.isCity(r.Position) or Util.inNoCombat(r.Position) then
 			continue
 		end
-		local seen = visible(b, other, true)
+		-- Sight goes through VisionService (CONTRACTS §8g) for bot AND real Bandits: 105° cone, LOS, "?" -> "!".
+		-- Only an alerted target (a crime this Ranger SAW, or a townsfolk report) counts as seen; for real players
+		-- mayEngage above already requires that alert (canTargetRealPlayer).
+		local seen = VisionService.isAlerted(b.model, other) and VisionService.seesNow(b.model, other)
 		local radar = HeatService.level(other) >= Npc.RadarHeat and (r.Position - pos).Magnitude < 160
 			and stateOf(other) ~= "Hidden"
 		if b.dev == "Chaser" and other == b.devTarget and stateOf(other) ~= "Hidden" then
@@ -1618,6 +1623,7 @@ local function rangerBrain(b: Bot)
 			b.lastSeenPos = tr.Position
 			b.lastSeenT = t
 			b.losT = t
+			VisionService.touch(b.model, target, tr.Position)   -- chasing in plain sight keeps the "!" alert alive
 			if carrying(b) == false and CritterService.carryingAnything(target) then
 				b.chaseCarrying = true
 			end
@@ -1638,7 +1644,7 @@ local function rangerBrain(b: Bot)
 			b.chaseCarrying = false
 			reward(target, Npc.Rewards.OutrunCrumbs, Npc.Rewards.OutrunPawXp, "bot_outrun")
 		end
-		if lostFor > Npc.LoseSightAfter then
+		if lostFor > Vision.LoseSightAfter then
 			-- Search the last known spot, maybe Whistle (reveals hiders), then give up.
 			local last = b.lastSeenPos
 			if last and navTo(b, last) < 8 then
@@ -1647,11 +1653,11 @@ local function rangerBrain(b: Bot)
 					if chance(b.skill.whistleChance) then
 						act(b, "RequestWhistle", {})
 					end
-					b.searchUntil = t + Npc.SearchTime
+					b.searchUntil = t + Vision.SearchTime
 				elseif t > b.searchUntil then
 					b.target = nil
 				end
-			elseif not last or lostFor > Npc.LoseSightAfter + Npc.SearchTime + 10 then
+			elseif not last or lostFor > Vision.LoseSightAfter + Vision.SearchTime + 10 then
 				b.target = nil
 			end
 			return
@@ -1972,6 +1978,20 @@ function BotService.get(name: string): any
 		end
 	end
 	return nil
+end
+
+-- VisionService (CONTRACTS §8g): a vision alert or townsfolk report sends this free Ranger bot after `target`
+-- (last known spot `pos`). Real players only reach here when the bot is alerted on them (canTargetRealPlayer).
+function BotService.dispatchRanger(ranger: Player, target: Player, pos: Vector3)
+	local b = byActor[ranger]
+	if not b or b.target ~= nil or Util.team(ranger) ~= "Ranger" or not mayEngage(b, target) then
+		return
+	end
+	b.target = target
+	b.lastSeenPos = pos
+	b.lastSeenT = now()
+	b.whistled = false
+	b.seenSince = 0
 end
 
 -- Studio-only test helpers addressed by bot name (DevHook copies tables, so the proxy itself can't be passed).

@@ -260,6 +260,16 @@ function VisionService.seesNow(viewerModel: Model, target: Player): boolean
 	return v ~= nil and v.seen[target] == true
 end
 
+-- A brain that still sees its alerted target (e.g. a chasing bot Ranger with the target behind it) refreshes it.
+function VisionService.touch(viewerModel: Model, target: Player, pos: Vector3)
+	local v = viewers[viewerModel]
+	local a = v and v.alerts[target]
+	if a then
+		a.lastSeenT = now()
+		a.lastPos = pos
+	end
+end
+
 function VisionService.clearAlert(viewerModel: Model, target: Player)
 	local v = viewers[viewerModel]
 	if v then
@@ -523,13 +533,8 @@ local function hookBots()
 		if ev.profile ~= "Ranger" or not actor then
 			return
 		end
-		-- TODO(BotService free): replace with BotService.dispatchRanger(actor, target, pos) (patch in CONTRACTS §8g).
-		local b = if type(BotService.get) == "function" then BotService.get(actor.Name) else nil
-		if type(b) == "table" and b.target == nil then
-			b.target = ev.target
-			b.lastSeenPos = ev.position
-			b.lastSeenT = now()
-			b.whistled = false
+		if type(BotService.dispatchRanger) == "function" then
+			BotService.dispatchRanger(actor, ev.target, ev.position)
 		end
 	end)
 end

@@ -55,6 +55,7 @@ local core: { Service } = {
 	svc("HeatService"),
 	svc("CombatService"),
 	svc("BoundaryService"),   -- island edge: shore current, swim-out loot rule, bot sea barrier (Crumbton only)
+	svc("VisionService"),     -- NPC sight ("?" -> "!"): bot Rangers + townsfolk (CONTRACTS §8g); idle where no viewers
 	svc("TravelService"),
 	svc("RideService"),
 	svc("GadgetService"),
@@ -71,6 +72,8 @@ local city: { Service } = {
 	svc("GoldenService"),
 	svc("PenService"),
 	svc("RangerService"),
+	svc("CivilianService"),  -- AI townsfolk: tenants + workers, call the Rangers (CONTRACTS §8g)
+	svc("HoldUpService"),    -- kid-safe hold-up of townsfolk ("Paws up!")
 	svc("TutorialService"),
 	svc("BotService"),      -- AI players (Config/Npc.luau); last so every rule service is ready
 }

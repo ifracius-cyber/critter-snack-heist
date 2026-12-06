@@ -328,30 +328,7 @@ local function patrolTick(ranger: Player, r: RangerRt, now: number)
 end
 
 ------------------------------------------------------------------ lifecycle
------------------------------------------------------------------- NPC vision + townsfolk + hold-up (CONTRACTS §8g)
--- TEMPORARY bootstrap: Main.server.luau is being edited by another task, so the three new city services are
--- initialised from here. Move them into Main's `city` list (after RangerService, before BotService) and delete
--- this block when Main is free. DevHook reaches them via ("RangerService", "devAi", service, fn, ...).
-local AI_SERVICES = { "VisionService", "CivilianService", "HoldUpService" }
-local aiMods: { [string]: any } = {}
-
-function RangerService.devAi(serviceName: string, fnName: string, ...: any): any
-	local mod = aiMods[serviceName]
-	assert(mod, "devAi: unknown service " .. tostring(serviceName))
-	return mod[fnName](...)
-end
-
 function RangerService.init()
-	for _, name in AI_SERVICES do
-		local ok, err = pcall(function()
-			local mod: any = require(script.Parent:FindFirstChild(name) :: ModuleScript)
-			aiMods[name] = mod
-			mod.init()
-		end)
-		if not ok then
-			warn("[RangerService] " .. name .. ".init failed: " .. tostring(err))
-		end
-	end
 	HeatService.blip = function(userId: number, pos: Vector3, radius: number, untilAt: number)
 		RangerService.addBlip(userId, pos, "Heat", untilAt, radius)
 	end
@@ -532,15 +509,6 @@ function RangerService.init()
 end
 
 function RangerService.start()
-	for _, name in AI_SERVICES do
-		local mod = aiMods[name]
-		if mod then
-			local ok, err = pcall(mod.start)
-			if not ok then
-				warn("[RangerService] " .. name .. ".start failed: " .. tostring(err))
-			end
-		end
-	end
 	task.spawn(function()
 		while true do
 			task.wait(1)
