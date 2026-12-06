@@ -1,0 +1,228 @@
+--!strict
+-- RemoteGuard (CONTRACTS §3.1): loaded check, payload type checks, per-remote token buckets,
+-- 30 req/s global cap, strike log (> 200 strikes/min = friendly kick, never a ban).
+local Players = game:GetService("Players")
+local CollectionService = game:GetService("CollectionService")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+
+local Types = require(ReplicatedStorage.Shared.Types)
+local Constants = require(ReplicatedStorage.Shared.Constants)
+local Remotes = require(ReplicatedStorage.Shared.Remotes)
+local TelemetryService = require(script.Parent.TelemetryService)
+
+type Bucket = { tokens: number, last: number }
+type Guard = { buckets: { [string]: Bucket }, global: Bucket, strikes: number, windowStart: number }
+
+local RemoteGuard = {}
+
+local guards: { [Player]: Guard } = {}
+local loadedCheck: (Player) -> boolean = function(_player: Player): boolean
+	return true
+end
+
+local function guardFor(player: Player): Guard
+	local g = guards[player]
+	if not g then
+		local now = os.clock()
+		g = {
+			buckets = {},
+			global = { tokens = Constants.GLOBAL_RATE, last = now },
+			strikes = 0,
+			windowStart = now,
+		}
+		guards[player] = g
+	end
+	return g
+end
+
+local function take(bucket: Bucket, rate: number, burst: number): boolean
+	local now = os.clock()
+	bucket.tokens = math.min(burst, bucket.tokens + (now - bucket.last) * rate)
+	bucket.last = now
+	if bucket.tokens >= 1 then
+		bucket.tokens -= 1
+		return true
+	end
+	return false
+end
+
+local function fail(code: Types.ErrorCode): any
+	-- `reason` mirrors `err` so §8b/§8c result shapes ({ ok, reason }) read it too.
+	return { ok = false, err = code, reason = code }
+end
+
+function RemoteGuard.setLoadedCheck(fn: (Player) -> boolean)
+	loadedCheck = fn
+end
+
+function RemoteGuard.strike(player: Player, reason: string)
+	local g = guardFor(player)
+	local now = os.clock()
+	if now - g.windowStart > 60 then
+		g.windowStart = now
+		g.strikes = 0
+	end
+	g.strikes += 1
+	TelemetryService.log("Strike", { userId = player.UserId, reason = reason, count = g.strikes })
+	if g.strikes > Constants.STRIKE_KICK and player.Parent then
+		player:Kick("Connection hiccup! Please rejoin.")
+	end
+end
+
+local function admit(player: Player, name: string): boolean
+	local spec = Remotes.Registry[name]
+	local rate = (spec and spec.rate) or 1
+	local burst = (spec and spec.burst) or math.max(2 * rate, 1)
+	local g = guardFor(player)
+	if not take(g.global, Constants.GLOBAL_RATE, Constants.GLOBAL_RATE) then
+		RemoteGuard.strike(player, "GlobalRate")
+		return false
+	end
+	local bucket = g.buckets[name]
+	if not bucket then
+		bucket = { tokens = burst, last = os.clock() }
+		g.buckets[name] = bucket
+	end
+	if not take(bucket, rate, burst) then
+		RemoteGuard.strike(player, "Rate:" .. name)
+		return false
+	end
+	return true
+end
+
+-- RemoteEvent intent. `validate` returns the typed payload or nil (bad payload = drop + strike).
+function RemoteGuard.onEvent<T>(name: string, validate: (any) -> T?, handler: (Player, T) -> ())
+	Remotes.event(name).OnServerEvent:Connect(function(player: Player, payload: any)
+		if not loadedCheck(player) then
+			return
+		end
+		local value = validate(payload)
+		if value == nil then
+			RemoteGuard.strike(player, "BadPayload:" .. name)
+			return
+		end
+		if not admit(player, name) then
+			return
+		end
+		handler(player, value)
+	end)
+end
+
+-- RemoteFunction intent. Handler errors return Unavailable instead of hanging the client.
+function RemoteGuard.onInvoke<T>(name: string, validate: (any) -> T?, handler: (Player, T) -> any)
+	Remotes.func(name).OnServerInvoke = function(player: Player, payload: any): any
+		if not loadedCheck(player) then
+			return fail("DataNotLoaded")
+		end
+		local value = validate(payload)
+		if value == nil then
+			RemoteGuard.strike(player, "BadPayload:" .. name)
+			return fail("BadPayload")
+		end
+		if not admit(player, name) then
+			return fail("RateLimited")
+		end
+		local ok, result = pcall(handler, player, value)
+		if not ok then
+			warn(string.format("[RemoteGuard] %s handler error: %s", name, tostring(result)))
+			return fail("Unavailable")
+		end
+		return result
+	end
+end
+
+RemoteGuard.fail = fail
+
+function RemoteGuard.ok(data: any): any
+	return { ok = true, data = data }
+end
+
+------------------------------------------------------------------ validators (runtime type checks)
+local V = {}
+
+function V.table(v: any): { [any]: any }?
+	if type(v) == "table" then
+		return v
+	end
+	return nil
+end
+
+function V.num(v: any): number?
+	if type(v) == "number" and v == v and v ~= math.huge and v ~= -math.huge then
+		return v
+	end
+	return nil
+end
+
+function V.int(v: any, lo: number, hi: number): number?
+	local n = V.num(v)
+	if n and n % 1 == 0 and n >= lo and n <= hi then
+		return n
+	end
+	return nil
+end
+
+function V.bool(v: any): boolean?
+	if type(v) == "boolean" then
+		return v
+	end
+	return nil
+end
+
+function V.str(v: any, maxLen: number?): string?
+	if type(v) == "string" and #v <= (maxLen or Constants.MAX_STRING) then
+		return v
+	end
+	return nil
+end
+
+function V.enum(v: any, allowed: { string }): string?
+	if type(v) == "string" and table.find(allowed, v) ~= nil then
+		return v
+	end
+	return nil
+end
+
+function V.vec(v: any, maxMagnitude: number): Vector3?
+	if typeof(v) == "Vector3" then
+		local m = v.Magnitude
+		if m == m and m <= maxMagnitude then
+			return v
+		end
+	end
+	return nil
+end
+
+function V.tagged(v: any, className: string, tag: string): Instance?
+	if typeof(v) == "Instance" and v:IsA(className) and CollectionService:HasTag(v, tag) then
+		return v
+	end
+	return nil
+end
+
+function V.player(v: any): Player?
+	if typeof(v) == "Instance" and v:IsA("Player") and v.Parent == Players then
+		return v
+	end
+	return nil
+end
+
+-- Payload must be a table (e.g. `{}` remotes).
+function V.empty(v: any): boolean?
+	if type(v) == "table" then
+		return true
+	end
+	return nil
+end
+
+RemoteGuard.V = V
+
+function RemoteGuard.init()
+	Players.PlayerRemoving:Connect(function(player: Player)
+		guards[player] = nil
+	end)
+end
+
+function RemoteGuard.start() end
+
+return RemoteGuard

@@ -1,0 +1,203 @@
+--!strict
+-- RoleService (SPEC §2.2–2.3): Ranger cap max(1, floor(0.3 x players)), FIFO queue, swap only at a RangerStation,
+-- not while carrying or Sneaking, 3 s outfit delay, 60 s cooldown, auto-Critter on join, Rangers kept out of BurrowRing.
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+
+local Shared = ReplicatedStorage.Shared
+local Types = require(Shared.Types)
+local Constants = require(Shared.Constants)
+local Util = require(script.Parent.Parent.Util)
+local DataService = require(script.Parent.DataService)
+local RemoteGuard = require(script.Parent.RemoteGuard)
+local MovementService = require(script.Parent.MovementService)
+local CritterService = require(script.Parent.CritterService)
+
+local RoleService = {}
+
+local RoleChanged: Util.Signal<Player> = Util.signal()
+RoleService.RoleChanged = RoleChanged
+
+local queue: { Player } = {}
+local lastSwap: { [Player]: number } = {}
+local swapping: { [Player]: Types.Role } = {}
+
+local fail = RemoteGuard.fail
+local okResult = RemoteGuard.ok
+
+local function rangerCap(): number
+	return math.max(1, math.floor(Constants.RANGER_CAP_FRACTION * #Players:GetPlayers()))
+end
+
+local function rangerCount(): number
+	local n = 0
+	for _, player in Players:GetPlayers() do
+		if Util.strAttr(player, "Role", "") == "Ranger" or swapping[player] == "Ranger" then
+			n += 1
+		end
+	end
+	return n
+end
+
+local function publish()
+	local state = Util.serverState()
+	state:SetAttribute("RangerCount", rangerCount())
+	state:SetAttribute("RangerCap", rangerCap())
+	for i, player in queue do
+		Util.setAttr(player, "RangerQueuePos", i)
+	end
+	for _, station in Util.tagged("RangerStation") do
+		Util.setAttr(station, "QueueLength", #queue)
+	end
+end
+
+local function removeFromQueue(player: Player)
+	local i = table.find(queue, player)
+	if i then
+		table.remove(queue, i)
+		Util.setAttr(player, "RangerQueuePos", 0)
+	end
+end
+
+local function canSwapNow(player: Player): boolean
+	return Util.numAttr(player, "CarryWeight", 0) <= 0 and Util.strAttr(player, "CritterState", "Safe") ~= "Sneaking"
+end
+
+local function setRole(player: Player, role: Types.Role)
+	if role == "Ranger" then
+		CritterService.unhide(player)
+	end
+	player:SetAttribute("Role", role)
+	lastSwap[player] = Util.now()
+	CritterService.refresh(player)
+	MovementService.refresh(player)
+	RoleChanged.fire(player)
+end
+
+local processQueue: () -> ()
+
+local function beginSwap(player: Player, role: Types.Role)
+	swapping[player] = role
+	local root = Util.getRoot(player)
+	if root then
+		Util.effect("role_swap", root.Position, player.UserId)
+	end
+	task.delay(Constants.ROLE_SWAP_ANIM, function()
+		swapping[player] = nil
+		if player.Parent and DataService.isLoaded(player) and canSwapNow(player) then
+			setRole(player, role)
+		end
+		processQueue()
+		publish()
+	end)
+	publish()
+end
+
+processQueue = function()
+	local i = 1
+	while i <= #queue and rangerCount() < rangerCap() do
+		local player = queue[i]
+		if player.Parent and Util.strAttr(player, "Role", "") == "Critter" and canSwapNow(player) then
+			table.remove(queue, i)
+			Util.setAttr(player, "RangerQueuePos", 0)
+			beginSwap(player, "Ranger")
+		else
+			i += 1 -- keep their place until they are free
+		end
+	end
+	publish()
+end
+
+local function handleSwap(player: Player, payload: Types.RoleSwapPayload): any
+	local current = Util.strAttr(player, "Role", "Critter")
+	local to = payload.to
+	if swapping[player] then
+		return fail("WrongState")
+	end
+	if not Util.playerNearTagged(player, "RangerStation", Constants.STATION_RANGE) then
+		return fail("TooFar")
+	end
+	if to == current then
+		if to == "Critter" and table.find(queue, player) then
+			removeFromQueue(player) -- leaving the queue
+			publish()
+			local r: Types.RoleSwapResult = { role = "Critter", queuePosition = 0 }
+			return okResult(r)
+		end
+		return fail("WrongState")
+	end
+	if not canSwapNow(player) then
+		return fail("WrongState")
+	end
+	if Util.now() < (lastSwap[player] or -math.huge) + Constants.ROLE_SWAP_COOLDOWN then
+		return fail("OnCooldown")
+	end
+	if to == "Ranger" then
+		local pos = table.find(queue, player)
+		if pos then
+			local r: Types.RoleSwapResult = { role = "Critter", queuePosition = pos }
+			return okResult(r)
+		end
+		if rangerCount() >= rangerCap() or #queue > 0 then
+			table.insert(queue, player)
+			publish()
+			local r: Types.RoleSwapResult = { role = "Critter", queuePosition = #queue }
+			return okResult(r)
+		end
+	end
+	beginSwap(player, to)
+	local r: Types.RoleSwapResult = { role = to, queuePosition = 0 }
+	return okResult(r)
+end
+
+function RoleService.init()
+	Players.PlayerAdded:Connect(function(player: Player)
+		player:SetAttribute("Role", "Critter")
+		player:SetAttribute("RangerQueuePos", 0)
+		publish()
+	end)
+	for _, player in Players:GetPlayers() do
+		player:SetAttribute("Role", "Critter")
+		player:SetAttribute("RangerQueuePos", 0)
+	end
+	Players.PlayerRemoving:Connect(function(player: Player)
+		removeFromQueue(player)
+		lastSwap[player] = nil
+		swapping[player] = nil
+		task.defer(processQueue)
+	end)
+
+	RemoteGuard.onInvoke("RequestRoleSwap", function(v: any): Types.RoleSwapPayload?
+		if type(v) ~= "table" then
+			return nil
+		end
+		local to = RemoteGuard.V.enum(v.to, { "Critter", "Ranger" })
+		if not to then
+			return nil
+		end
+		return { to = to :: any }
+	end, handleSwap)
+end
+
+function RoleService.start()
+	publish()
+	task.spawn(function()
+		while true do
+			task.wait(0.5)
+			for _, player in Players:GetPlayers() do
+				if Util.strAttr(player, "Role", "") == "Ranger" then
+					local root = Util.getRoot(player)
+					if root and Util.inTagged("BurrowRing", root.Position) then
+						local station = Util.tagged("RangerStation")[1]
+						local cf = station and Util.pivotOf(station)
+						if cf then
+							MovementService.teleport(player, cf * CFrame.new(0, 3, -6))
+						end
+					end
+				end
+			end
+		end
+	end)
+end
+
+return RoleService

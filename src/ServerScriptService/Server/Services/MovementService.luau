@@ -1,0 +1,212 @@
+--!strict
+-- MovementService (CONTRACTS §7): WalkSpeed is computed only on the server from carry (SPEC §3.4),
+-- role, Scurry/Sprint boosts, trap slows and freezes; plus a simple speed/teleport audit.
+-- TODO(Q6): enable Server Authority for character movement once the exact property is pinned.
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+
+local Shared = ReplicatedStorage.Shared
+local Constants = require(Shared.Constants)
+local Formulas = require(Shared.Formulas)
+local Util = require(script.Parent.Parent.Util)
+local DataService = require(script.Parent.DataService)
+local RemoteGuard = require(script.Parent.RemoteGuard)
+local TelemetryService = require(script.Parent.TelemetryService)
+
+type MoveState = {
+	boostSpeed: number, boostUntil: number,
+	slowMult: number, slowUntil: number,
+	frozenUntil: number,
+	recentMax: number, recentMaxUntil: number,
+	lastPos: Vector3?, lastT: number, lastValid: CFrame?,
+	exemptUntil: number, violations: { number },
+}
+
+local VIOLATIONS_TO_PULLBACK = 3
+local VIOLATION_WINDOW = 5
+local RECENT_MAX_HOLD = 1.5
+
+local MovementService = {}
+local states: { [Player]: MoveState } = {}
+
+local function stateFor(player: Player): MoveState
+	local st = states[player]
+	if not st then
+		st = {
+			boostSpeed = 0, boostUntil = 0,
+			slowMult = 1, slowUntil = 0,
+			frozenUntil = 0,
+			recentMax = Constants.SCURRY_SPEED, recentMaxUntil = os.clock() + 3,
+			lastPos = nil, lastT = os.clock(), lastValid = nil,
+			exemptUntil = os.clock() + 3, violations = {},
+		}
+		states[player] = st
+	end
+	return st :: MoveState
+end
+
+local function computeSpeed(player: Player, st: MoveState, now: number): number
+	local speed: number
+	if Util.strAttr(player, "Role", "Critter") == "Ranger" then
+		speed = Constants.RANGER_WALK
+	else
+		local p = DataService.get(player)
+		local bagLevel = if p then p.season.den.bagLevel else 0
+		speed = Formulas.walkSpeed(Util.numAttr(player, "CarryWeight", 0), bagLevel)
+	end
+	if now < st.boostUntil then
+		speed = math.max(speed, st.boostSpeed)
+	end
+	if now < st.slowUntil then
+		speed *= st.slowMult
+	end
+	if now < st.frozenUntil then
+		speed = 0
+	end
+	return speed
+end
+
+function MovementService.refresh(player: Player)
+	local hum = Util.getHumanoid(player)
+	if not hum then
+		return
+	end
+	local st = stateFor(player)
+	local now = os.clock()
+	local speed = computeSpeed(player, st, now)
+	if speed >= st.recentMax or now > st.recentMaxUntil then
+		st.recentMax = math.max(speed, Constants.MIN_WALK_SPEED)
+		st.recentMaxUntil = now + RECENT_MAX_HOLD
+	end
+	if math.abs(hum.WalkSpeed - speed) > 0.01 then
+		hum.WalkSpeed = speed
+	end
+end
+
+-- Scurry (26 for 0.6 s) / Sprint (22 for 3 s). Absolute speed while active.
+function MovementService.setBoost(player: Player, speed: number, duration: number)
+	local st = stateFor(player)
+	st.boostSpeed = speed
+	st.boostUntil = os.clock() + duration
+	MovementService.refresh(player)
+end
+
+-- Trap slows (Sticky Honey 0.4 for 3 s, Sprinkler 0.7 for 4 s).
+function MovementService.setSlow(player: Player, mult: number, duration: number)
+	local st = stateFor(player)
+	st.slowMult = mult
+	st.slowUntil = os.clock() + duration
+	MovementService.refresh(player)
+end
+
+-- Bubbled / hidden: speed 0 for `duration` seconds (0 clears).
+function MovementService.setFrozen(player: Player, duration: number)
+	local st = stateFor(player)
+	st.frozenUntil = if duration > 0 then os.clock() + duration else 0
+	MovementService.refresh(player)
+end
+
+-- Server-initiated move (Pen, exits, hide spots, Ranger push-out). Exempt from the audit briefly.
+function MovementService.teleport(player: Player, cf: CFrame)
+	local char = player.Character
+	if not char then
+		return
+	end
+	local st = stateFor(player)
+	st.exemptUntil = os.clock() + 1.5
+	st.lastValid = cf
+	st.lastPos = cf.Position
+	st.violations = {}
+	char:PivotTo(cf)
+end
+
+-- Physics pushes (Sprinkler) that legitimately exceed walk speed.
+function MovementService.exempt(player: Player, seconds: number)
+	local st = stateFor(player)
+	st.exemptUntil = math.max(st.exemptUntil, os.clock() + seconds)
+end
+
+local function audit(player: Player)
+	local root = Util.getRoot(player)
+	local st = stateFor(player)
+	local now = os.clock()
+	if not root then
+		st.lastPos = nil
+		return
+	end
+	local pos = root.Position
+	local last = st.lastPos
+	if last and now >= st.exemptUntil then
+		local dt = now - st.lastT
+		local flat = Vector3.new(pos.X - last.X, 0, pos.Z - last.Z).Magnitude
+		local allowed = st.recentMax * dt * Constants.SPEED_AUDIT_TOLERANCE + Constants.SPEED_AUDIT_EXTRA
+		if flat > allowed then
+			table.insert(st.violations, now)
+			while #st.violations > 0 and now - st.violations[1] > VIOLATION_WINDOW do
+				table.remove(st.violations, 1)
+			end
+			if #st.violations >= VIOLATIONS_TO_PULLBACK then
+				local valid = st.lastValid
+				st.violations = {}
+				RemoteGuard.strike(player, "SpeedAudit")
+				TelemetryService.log("RubberBand", { userId = player.UserId, moved = flat, allowed = allowed })
+				if valid and player.Character then
+					MovementService.teleport(player, valid)
+				end
+				return
+			end
+		else
+			st.lastValid = root.CFrame
+		end
+	elseif not last then
+		st.lastValid = root.CFrame
+	end
+	st.lastPos = pos
+	st.lastT = now
+end
+
+function MovementService.init()
+	local function onCharacter(player: Player)
+		local st = stateFor(player)
+		st.exemptUntil = os.clock() + 3
+		st.lastPos = nil
+		st.violations = {}
+		st.frozenUntil = 0
+		task.defer(MovementService.refresh, player)
+	end
+	Players.PlayerAdded:Connect(function(player: Player)
+		player.CharacterAdded:Connect(function()
+			onCharacter(player)
+		end)
+	end)
+	for _, player in Players:GetPlayers() do
+		player.CharacterAdded:Connect(function()
+			onCharacter(player)
+		end)
+	end
+	Players.PlayerRemoving:Connect(function(player: Player)
+		states[player] = nil
+	end)
+end
+
+function MovementService.start()
+	task.spawn(function()
+		while true do
+			task.wait(0.1)
+			for _, player in Players:GetPlayers() do
+				MovementService.refresh(player)
+			end
+		end
+	end)
+	task.spawn(function()
+		local interval = 1 / Constants.SPEED_AUDIT_HZ
+		while true do
+			task.wait(interval)
+			for _, player in Players:GetPlayers() do
+				audit(player)
+			end
+		end
+	end)
+end
+
+return MovementService
