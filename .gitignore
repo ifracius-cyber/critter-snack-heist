@@ -26,3 +26,6 @@ assets/blender/out/crumbton_island/options/
 *.blend1
 **/_tmp*/
 assets/blender/out/sky/debug/
+
+# Blender working files: backed up outside git (scripts + exported FBX/PNG stay in git)
+*.blend
