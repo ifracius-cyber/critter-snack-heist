@@ -4,17 +4,19 @@
     "isl_midrise_a": {
       "category": "building",
       "budget": 10000,
-      "meshparts": 5,
+      "meshparts": 6,
       "parts": {
         "isl_midrise_a_DecoGlass": 136,
-        "isl_midrise_a_PlasterCream": 1398,
-        "isl_midrise_a_Sign": 28,
-        "isl_midrise_a_Walls": 368,
-        "isl_midrise_a_Trim": 427
+        "isl_midrise_a_WallsBase": 56,
+        "isl_midrise_a_IslPlaster": 1398,
+        "isl_midrise_a_IslTrim": 427,
+        "isl_midrise_a_Walls": 312,
+        "isl_midrise_a_Sign": 28
       },
       "tris_lod0": 2357,
       "tris_lod1": 378,
       "lod1_ratio": 0.16,
+      "baked_atlas": null,
       "size_roblox": [
         38.7,
         74.2,
@@ -24,18 +26,20 @@
     "isl_midrise_b": {
       "category": "building",
       "budget": 10000,
-      "meshparts": 6,
+      "meshparts": 7,
       "parts": {
         "isl_midrise_b_DecoGlass": 76,
-        "isl_midrise_b_PlasterCream": 1140,
-        "isl_midrise_b_Sign": 42,
-        "isl_midrise_b_StuccoCoral": 8,
-        "isl_midrise_b_Walls": 324,
-        "isl_midrise_b_Trim": 964
+        "isl_midrise_b_WallsBase": 62,
+        "isl_midrise_b_IslPlaster": 1140,
+        "isl_midrise_b_IslTrim": 964,
+        "isl_midrise_b_IslWallCoral": 8,
+        "isl_midrise_b_Walls": 262,
+        "isl_midrise_b_Sign": 42
       },
       "tris_lod0": 2554,
       "tris_lod1": 448,
       "lod1_ratio": 0.18,
+      "baked_atlas": null,
       "size_roblox": [
         38.7,
         96.03,
@@ -45,20 +49,24 @@
     "isl_midrise_c": {
       "category": "building",
       "budget": 10000,
-      "meshparts": 8,
+      "meshparts": 11,
       "parts": {
         "isl_midrise_c_DecoGlass": 130,
+        "isl_midrise_c_IslBaseCream": 2,
+        "isl_midrise_c_WallsBase": 116,
+        "isl_midrise_c_IslPlaster": 2056,
+        "isl_midrise_c_IslTrim": 2882,
+        "isl_midrise_c_IslWallCoral": 8,
+        "isl_midrise_c_IslWallCream": 16,
+        "isl_midrise_c_IslWallMint": 110,
+        "isl_midrise_c_Walls": 260,
         "isl_midrise_c_Paint": 4,
-        "isl_midrise_c_PlasterCream": 2074,
-        "isl_midrise_c_Sign": 126,
-        "isl_midrise_c_StuccoCoral": 8,
-        "isl_midrise_c_StuccoMint": 110,
-        "isl_midrise_c_Walls": 376,
-        "isl_midrise_c_Trim": 2882
+        "isl_midrise_c_Sign": 126
       },
       "tris_lod0": 5710,
       "tris_lod1": 630,
       "lod1_ratio": 0.11,
+      "baked_atlas": null,
       "size_roblox": [
         87.6,
         87.6,
@@ -68,19 +76,22 @@
     "isl_midrise_d": {
       "category": "building",
       "budget": 10000,
-      "meshparts": 7,
+      "meshparts": 9,
       "parts": {
         "isl_midrise_d_DecoGlass": 88,
-        "isl_midrise_d_PlasterCream": 1444,
+        "isl_midrise_d_IslBaseCream": 52,
+        "isl_midrise_d_IslPlaster": 1220,
+        "isl_midrise_d_IslTrim": 482,
+        "isl_midrise_d_IslWallCoral": 8,
+        "isl_midrise_d_IslWallCream": 172,
+        "isl_midrise_d_IslWallMint": 30,
         "isl_midrise_d_Sign": 28,
-        "isl_midrise_d_SignBlade": 76,
-        "isl_midrise_d_StuccoCoral": 8,
-        "isl_midrise_d_StuccoMint": 30,
-        "isl_midrise_d_Trim": 482
+        "isl_midrise_d_SignBlade": 76
       },
       "tris_lod0": 2156,
       "tris_lod1": 360,
       "lod1_ratio": 0.17,
+      "baked_atlas": null,
       "size_roblox": [
         38.7,
         81.43,
@@ -90,18 +101,20 @@
     "isl_tower_a": {
       "category": "tower",
       "budget": 12000,
-      "meshparts": 6,
+      "meshparts": 7,
       "parts": {
         "isl_tower_a_DecoGlass": 76,
-        "isl_tower_a_PlasterCream": 1476,
-        "isl_tower_a_Sign": 70,
-        "isl_tower_a_Walls": 424,
-        "isl_tower_a_StuccoMint": 30,
-        "isl_tower_a_Trim": 1266
+        "isl_tower_a_WallsBase": 80,
+        "isl_tower_a_IslPlaster": 1476,
+        "isl_tower_a_IslTrim": 1266,
+        "isl_tower_a_Walls": 344,
+        "isl_tower_a_IslWallMint": 30,
+        "isl_tower_a_Sign": 70
       },
       "tris_lod0": 3342,
       "tris_lod1": 552,
       "lod1_ratio": 0.17,
+      "baked_atlas": null,
       "size_roblox": [
         39.6,
         197.8,
@@ -111,19 +124,21 @@
     "isl_tower_b": {
       "category": "tower",
       "budget": 12000,
-      "meshparts": 7,
+      "meshparts": 8,
       "parts": {
         "isl_tower_b_Coast": 112,
         "isl_tower_b_DecoGlass": 400,
-        "isl_tower_b_PlasterCream": 3292,
-        "isl_tower_b_Sign": 42,
-        "isl_tower_b_StuccoMint": 32,
-        "isl_tower_b_Walls": 984,
-        "isl_tower_b_Trim": 780
+        "isl_tower_b_WallsBase": 64,
+        "isl_tower_b_IslPlaster": 3292,
+        "isl_tower_b_IslTrim": 780,
+        "isl_tower_b_IslWallMint": 32,
+        "isl_tower_b_Walls": 920,
+        "isl_tower_b_Sign": 42
       },
       "tris_lod0": 5642,
       "tris_lod1": 832,
       "lod1_ratio": 0.15,
+      "baked_atlas": null,
       "size_roblox": [
         39.6,
         178.2,
@@ -133,17 +148,20 @@
     "isl_tower_c": {
       "category": "tower",
       "budget": 12000,
-      "meshparts": 5,
+      "meshparts": 7,
       "parts": {
         "isl_tower_c_DecoGlass": 48,
-        "isl_tower_c_PlasterCream": 1178,
-        "isl_tower_c_Sign": 42,
-        "isl_tower_c_Walls": 318,
-        "isl_tower_c_Trim": 1046
+        "isl_tower_c_WallsBase": 76,
+        "isl_tower_c_IslPlaster": 1122,
+        "isl_tower_c_IslTrim": 1046,
+        "isl_tower_c_IslWallCream": 56,
+        "isl_tower_c_Walls": 242,
+        "isl_tower_c_Sign": 42
       },
       "tris_lod0": 2632,
       "tris_lod1": 716,
       "lod1_ratio": 0.27,
+      "baked_atlas": null,
       "size_roblox": [
         39.6,
         206.6,
@@ -153,19 +171,23 @@
     "isl_shoprow_a": {
       "category": "building",
       "budget": 10000,
-      "meshparts": 7,
+      "meshparts": 10,
       "parts": {
         "isl_shoprow_a_DecoGlass": 60,
-        "isl_shoprow_a_PlasterCream": 1154,
-        "isl_shoprow_a_Sign": 112,
-        "isl_shoprow_a_StuccoCoral": 220,
-        "isl_shoprow_a_StuccoMint": 194,
-        "isl_shoprow_a_StuccoPink": 46,
-        "isl_shoprow_a_Trim": 1572
+        "isl_shoprow_a_IslBaseCoral": 36,
+        "isl_shoprow_a_IslBaseMint": 30,
+        "isl_shoprow_a_IslBasePink": 20,
+        "isl_shoprow_a_IslPlaster": 1154,
+        "isl_shoprow_a_IslTrim": 1572,
+        "isl_shoprow_a_IslWallCoral": 184,
+        "isl_shoprow_a_IslWallMint": 164,
+        "isl_shoprow_a_IslWallPink": 26,
+        "isl_shoprow_a_Sign": 112
       },
       "tris_lod0": 3358,
       "tris_lod1": 636,
       "lod1_ratio": 0.19,
+      "baked_atlas": null,
       "size_roblox": [
         133.8,
         32.43,
@@ -175,19 +197,23 @@
     "isl_shoprow_b": {
       "category": "building",
       "budget": 10000,
-      "meshparts": 7,
+      "meshparts": 10,
       "parts": {
         "isl_shoprow_b_DecoGlass": 128,
-        "isl_shoprow_b_PlasterCream": 1562,
-        "isl_shoprow_b_Sign": 56,
-        "isl_shoprow_b_StuccoCoral": 38,
-        "isl_shoprow_b_StuccoMint": 80,
-        "isl_shoprow_b_StuccoPink": 338,
-        "isl_shoprow_b_Trim": 994
+        "isl_shoprow_b_IslBaseCoral": 10,
+        "isl_shoprow_b_IslBaseMint": 10,
+        "isl_shoprow_b_IslBasePink": 50,
+        "isl_shoprow_b_IslPlaster": 1562,
+        "isl_shoprow_b_IslTrim": 994,
+        "isl_shoprow_b_IslWallCoral": 28,
+        "isl_shoprow_b_IslWallMint": 70,
+        "isl_shoprow_b_IslWallPink": 288,
+        "isl_shoprow_b_Sign": 56
       },
       "tris_lod0": 3196,
       "tris_lod1": 578,
       "lod1_ratio": 0.18,
+      "baked_atlas": null,
       "size_roblox": [
         85.83,
         50.3,
@@ -197,18 +223,21 @@
     "isl_shoprow_c": {
       "category": "building",
       "budget": 10000,
-      "meshparts": 6,
+      "meshparts": 8,
       "parts": {
         "isl_shoprow_c_DecoGlass": 24,
-        "isl_shoprow_c_PlasterCream": 546,
-        "isl_shoprow_c_Sign": 70,
-        "isl_shoprow_c_StuccoCoral": 36,
-        "isl_shoprow_c_StuccoMint": 142,
-        "isl_shoprow_c_Trim": 862
+        "isl_shoprow_c_IslBaseCoral": 10,
+        "isl_shoprow_c_IslBaseMint": 34,
+        "isl_shoprow_c_IslPlaster": 546,
+        "isl_shoprow_c_IslTrim": 862,
+        "isl_shoprow_c_IslWallCoral": 26,
+        "isl_shoprow_c_IslWallMint": 108,
+        "isl_shoprow_c_Sign": 70
       },
       "tris_lod0": 1680,
       "tris_lod1": 372,
       "lod1_ratio": 0.22,
+      "baked_atlas": null,
       "size_roblox": [
         38.7,
         39.3,
@@ -218,16 +247,14 @@
     "isl_clock_tower": {
       "category": "plaza",
       "budget": 5000,
-      "meshparts": 4,
+      "meshparts": 1,
       "parts": {
-        "isl_clock_tower_Coast": 72,
-        "isl_clock_tower_PlasterCream": 224,
-        "isl_clock_tower_StuccoMint": 38,
-        "isl_clock_tower_Trim": 382
+        "isl_clock_tower_Body": 716
       },
       "tris_lod0": 716,
-      "tris_lod1": 302,
-      "lod1_ratio": 0.42,
+      "tris_lod1": 292,
+      "lod1_ratio": 0.41,
+      "baked_atlas": "island_plaza",
       "size_roblox": [
         11.0,
         54.8,
@@ -237,15 +264,14 @@
     "isl_planter_long": {
       "category": "plaza",
       "budget": 2500,
-      "meshparts": 3,
+      "meshparts": 1,
       "parts": {
-        "isl_planter_long_Coast": 112,
-        "isl_planter_long_PlasterCream": 8,
-        "isl_planter_long_Trim": 206
+        "isl_planter_long_Body": 326
       },
       "tris_lod0": 326,
-      "tris_lod1": 92,
-      "lod1_ratio": 0.28,
+      "tris_lod1": 88,
+      "lod1_ratio": 0.27,
+      "baked_atlas": "island_plaza",
       "size_roblox": [
         16.5,
         3.66,
@@ -255,15 +281,14 @@
     "isl_planter_round": {
       "category": "plaza",
       "budget": 2000,
-      "meshparts": 3,
+      "meshparts": 1,
       "parts": {
-        "isl_planter_round_Coast": 84,
-        "isl_planter_round_PlasterCream": 32,
-        "isl_planter_round_Trim": 272
+        "isl_planter_round_Body": 388
       },
       "tris_lod0": 388,
-      "tris_lod1": 114,
-      "lod1_ratio": 0.29,
+      "tris_lod1": 110,
+      "lod1_ratio": 0.28,
+      "baked_atlas": "island_plaza",
       "size_roblox": [
         7.5,
         4.75,
@@ -275,12 +300,13 @@
       "budget": 100,
       "meshparts": 2,
       "parts": {
-        "isl_paving_tile_PlasterCream": 8,
+        "isl_paving_tile_IslPlaster": 8,
         "isl_paving_tile_PlazaPaving": 2
       },
       "tris_lod0": 10,
       "tris_lod1": 10,
       "lod1_ratio": 1.0,
+      "baked_atlas": null,
       "size_roblox": [
         16.0,
         0.6,
@@ -292,13 +318,14 @@
       "budget": 500,
       "meshparts": 3,
       "parts": {
-        "isl_paving_inlay_PlasterCream": 8,
-        "isl_paving_inlay_PlazaPaving": 2,
-        "isl_paving_inlay_Trim": 80
+        "isl_paving_inlay_IslPlaster": 8,
+        "isl_paving_inlay_IslTrim": 80,
+        "isl_paving_inlay_PlazaPaving": 2
       },
       "tris_lod0": 90,
       "tris_lod1": 58,
       "lod1_ratio": 0.64,
+      "baked_atlas": null,
       "size_roblox": [
         16.0,
         0.63,
@@ -312,11 +339,12 @@
       "parts": {
         "isl_boardwalk_straight_Coast": 120,
         "isl_boardwalk_straight_CoastWood": 152,
-        "isl_boardwalk_straight_Trim": 1594
+        "isl_boardwalk_straight_IslTrim": 1594
       },
       "tris_lod0": 1866,
       "tris_lod1": 464,
       "lod1_ratio": 0.25,
+      "baked_atlas": null,
       "size_roblox": [
         33.1,
         26.75,
@@ -330,11 +358,12 @@
       "parts": {
         "isl_boardwalk_curve_22_Coast": 72,
         "isl_boardwalk_curve_22_CoastWood": 86,
-        "isl_boardwalk_curve_22_Trim": 1114
+        "isl_boardwalk_curve_22_IslTrim": 1114
       },
       "tris_lod0": 1272,
       "tris_lod1": 308,
       "lod1_ratio": 0.24,
+      "baked_atlas": null,
       "size_roblox": [
         21.71,
         26.75,
@@ -348,11 +377,12 @@
       "parts": {
         "isl_boardwalk_curve_45_Coast": 96,
         "isl_boardwalk_curve_45_CoastWood": 116,
-        "isl_boardwalk_curve_45_Trim": 1274
+        "isl_boardwalk_curve_45_IslTrim": 1274
       },
       "tris_lod0": 1486,
       "tris_lod1": 386,
       "lod1_ratio": 0.26,
+      "baked_atlas": null,
       "size_roblox": [
         27.88,
         26.75,
@@ -366,11 +396,12 @@
       "parts": {
         "isl_boardwalk_stairs_Coast": 168,
         "isl_boardwalk_stairs_CoastWood": 266,
-        "isl_boardwalk_stairs_Trim": 1498
+        "isl_boardwalk_stairs_IslTrim": 1498
       },
       "tris_lod0": 1932,
       "tris_lod1": 650,
       "lod1_ratio": 0.34,
+      "baked_atlas": null,
       "size_roblox": [
         45.2,
         26.75,
@@ -384,11 +415,12 @@
       "parts": {
         "isl_pier_straight_Coast": 96,
         "isl_pier_straight_CoastWood": 70,
-        "isl_pier_straight_Trim": 36
+        "isl_pier_straight_IslTrim": 36
       },
       "tris_lod0": 202,
       "tris_lod1": 114,
       "lod1_ratio": 0.56,
+      "baked_atlas": null,
       "size_roblox": [
         24.0,
         10.6,
@@ -402,12 +434,13 @@
       "parts": {
         "isl_pier_t_end_Coast": 416,
         "isl_pier_t_end_CoastWood": 92,
-        "isl_pier_t_end_Lamp": 24,
-        "isl_pier_t_end_Trim": 342
+        "isl_pier_t_end_IslTrim": 342,
+        "isl_pier_t_end_Lamp": 24
       },
       "tris_lod0": 874,
       "tris_lod1": 548,
       "lod1_ratio": 0.63,
+      "baked_atlas": null,
       "size_roblox": [
         26.0,
         18.95,
@@ -419,11 +452,12 @@
       "budget": 600,
       "meshparts": 1,
       "parts": {
-        "isl_pier_ladder_Paint": 176
+        "isl_pier_ladder_Body": 176
       },
       "tris_lod0": 176,
-      "tris_lod1": 104,
-      "lod1_ratio": 0.59,
+      "tris_lod1": 100,
+      "lod1_ratio": 0.57,
+      "baked_atlas": "island_beach",
       "size_roblox": [
         2.0,
         9.52,
@@ -433,15 +467,14 @@
     "isl_beach_umbrella": {
       "category": "beach",
       "budget": 800,
-      "meshparts": 3,
+      "meshparts": 1,
       "parts": {
-        "isl_beach_umbrella_Coast": 48,
-        "isl_beach_umbrella_Paint": 12,
-        "isl_beach_umbrella_Trim": 12
+        "isl_beach_umbrella_Body": 72
       },
       "tris_lod0": 72,
-      "tris_lod1": 40,
-      "lod1_ratio": 0.56,
+      "tris_lod1": 38,
+      "lod1_ratio": 0.53,
+      "baked_atlas": "island_beach",
       "size_roblox": [
         9.2,
         10.8,
@@ -451,14 +484,14 @@
     "isl_lounger": {
       "category": "beach",
       "budget": 800,
-      "meshparts": 2,
+      "meshparts": 1,
       "parts": {
-        "isl_lounger_Coast": 20,
-        "isl_lounger_Trim": 134
+        "isl_lounger_Body": 154
       },
       "tris_lod0": 154,
-      "tris_lod1": 114,
-      "lod1_ratio": 0.74,
+      "tris_lod1": 110,
+      "lod1_ratio": 0.71,
+      "baked_atlas": "island_beach",
       "size_roblox": [
         2.3,
         4.14,
@@ -468,16 +501,14 @@
     "isl_lifeguard_tower": {
       "category": "beach",
       "budget": 3000,
-      "meshparts": 4,
+      "meshparts": 1,
       "parts": {
-        "isl_lifeguard_tower_Coast": 144,
-        "isl_lifeguard_tower_CoastWood": 160,
-        "isl_lifeguard_tower_Paint": 72,
-        "isl_lifeguard_tower_Sign": 14
+        "isl_lifeguard_tower_Body": 390
       },
       "tris_lod0": 390,
-      "tris_lod1": 192,
-      "lod1_ratio": 0.49,
+      "tris_lod1": 186,
+      "lod1_ratio": 0.48,
+      "baked_atlas": "island_beach",
       "size_roblox": [
         17.28,
         19.0,
@@ -487,18 +518,15 @@
     "isl_lighthouse": {
       "category": "hero",
       "budget": 10000,
-      "meshparts": 6,
+      "meshparts": 2,
       "parts": {
-        "isl_lighthouse_Coast": 306,
-        "isl_lighthouse_Lamp": 48,
-        "isl_lighthouse_Paint": 984,
-        "isl_lighthouse_PlasterCream": 238,
-        "isl_lighthouse_PlazaPaving": 40,
-        "isl_lighthouse_Trim": 1471
+        "isl_lighthouse_Body": 3039,
+        "isl_lighthouse_Lamp": 48
       },
       "tris_lod0": 3087,
-      "tris_lod1": 1016,
-      "lod1_ratio": 0.33,
+      "tris_lod1": 985,
+      "lod1_ratio": 0.32,
+      "baked_atlas": "island_lighthouse",
       "size_roblox": [
         20.1,
         66.0,
@@ -508,16 +536,14 @@
     "isl_rowboat": {
       "category": "boat",
       "budget": 2500,
-      "meshparts": 4,
+      "meshparts": 1,
       "parts": {
-        "isl_rowboat_Coast": 310,
-        "isl_rowboat_CoastWood": 347,
-        "isl_rowboat_Paint": 115,
-        "isl_rowboat_Trim": 60
+        "isl_rowboat_Body": 832
       },
       "tris_lod0": 832,
-      "tris_lod1": 288,
-      "lod1_ratio": 0.35,
+      "tris_lod1": 282,
+      "lod1_ratio": 0.34,
+      "baked_atlas": "island_boats",
       "size_roblox": [
         3.8,
         2.4,
@@ -527,17 +553,15 @@
     "isl_fishing_boat": {
       "category": "boat",
       "budget": 5000,
-      "meshparts": 5,
+      "meshparts": 2,
       "parts": {
-        "isl_fishing_boat_Coast": 845,
-        "isl_fishing_boat_CoastWood": 27,
-        "isl_fishing_boat_Lamp": 24,
-        "isl_fishing_boat_Paint": 314,
-        "isl_fishing_boat_Trim": 30
+        "isl_fishing_boat_Body": 1216,
+        "isl_fishing_boat_Lamp": 24
       },
       "tris_lod0": 1240,
-      "tris_lod1": 532,
-      "lod1_ratio": 0.43,
+      "tris_lod1": 520,
+      "lod1_ratio": 0.42,
+      "baked_atlas": "island_boats",
       "size_roblox": [
         8.52,
         18.0,
@@ -547,15 +571,14 @@
     "isl_motor_launch": {
       "category": "boat",
       "budget": 4000,
-      "meshparts": 3,
+      "meshparts": 1,
       "parts": {
-        "isl_motor_launch_Coast": 487,
-        "isl_motor_launch_CoastWood": 27,
-        "isl_motor_launch_Paint": 414
+        "isl_motor_launch_Body": 928
       },
       "tris_lod0": 928,
-      "tris_lod1": 394,
+      "tris_lod1": 388,
       "lod1_ratio": 0.42,
+      "baked_atlas": "island_boats",
       "size_roblox": [
         6.9,
         5.7,
@@ -565,17 +588,14 @@
     "isl_snack_ferry": {
       "category": "boat",
       "budget": 10000,
-      "meshparts": 5,
+      "meshparts": 1,
       "parts": {
-        "isl_snack_ferry_Coast": 554,
-        "isl_snack_ferry_CoastWood": 27,
-        "isl_snack_ferry_Paint": 1391,
-        "isl_snack_ferry_Sign": 28,
-        "isl_snack_ferry_Trim": 896
+        "isl_snack_ferry_Body": 2896
       },
       "tris_lod0": 2896,
-      "tris_lod1": 792,
+      "tris_lod1": 771,
       "lod1_ratio": 0.27,
+      "baked_atlas": "island_ferry",
       "size_roblox": [
         14.6,
         20.31,
@@ -585,16 +605,15 @@
     "isl_buoy_marker": {
       "category": "coast",
       "budget": 800,
-      "meshparts": 4,
+      "meshparts": 2,
       "parts": {
-        "isl_buoy_marker_Coast": 68,
-        "isl_buoy_marker_Lamp": 20,
-        "isl_buoy_marker_Paint": 20,
-        "isl_buoy_marker_Trim": 36
+        "isl_buoy_marker_Body": 124,
+        "isl_buoy_marker_Lamp": 20
       },
       "tris_lod0": 144,
-      "tris_lod1": 100,
-      "lod1_ratio": 0.69,
+      "tris_lod1": 97,
+      "lod1_ratio": 0.67,
+      "baked_atlas": "island_boats",
       "size_roblox": [
         3.6,
         8.2,
@@ -606,11 +625,12 @@
       "budget": 400,
       "meshparts": 1,
       "parts": {
-        "isl_buoy_mooring_Paint": 234
+        "isl_buoy_mooring_Body": 234
       },
       "tris_lod0": 234,
-      "tris_lod1": 88,
-      "lod1_ratio": 0.38,
+      "tris_lod1": 85,
+      "lod1_ratio": 0.36,
+      "baked_atlas": "island_boats",
       "size_roblox": [
         2.6,
         3.01,
@@ -627,6 +647,7 @@
       "tris_lod0": 140,
       "tris_lod1": 48,
       "lod1_ratio": 0.34,
+      "baked_atlas": null,
       "size_roblox": [
         451.56,
         78.92,
@@ -643,6 +664,7 @@
       "tris_lod0": 140,
       "tris_lod1": 48,
       "lod1_ratio": 0.34,
+      "baked_atlas": null,
       "size_roblox": [
         620.8,
         42.14,
@@ -659,6 +681,7 @@
       "tris_lod0": 210,
       "tris_lod1": 72,
       "lod1_ratio": 0.34,
+      "baked_atlas": null,
       "size_roblox": [
         264.31,
         92.88,
@@ -675,6 +698,7 @@
       "tris_lod0": 137,
       "tris_lod1": 137,
       "lod1_ratio": 1.0,
+      "baked_atlas": null,
       "size_roblox": [
         507.74,
         146.2,
@@ -691,6 +715,7 @@
       "tris_lod0": 130,
       "tris_lod1": 130,
       "lod1_ratio": 1.0,
+      "baked_atlas": null,
       "size_roblox": [
         502.69,
         144.11,
@@ -699,34 +724,417 @@
     }
   },
   "total_unique_lod0": 52699,
-  "textures": "new maps: DecoGlass Color 1024 + Normal/Roughness/Metalness 512; CoastWood + PlazaPaving Color 1024 + Normal/Roughness 512; Coast atlas 4 x 1024; Horizon Color 512. Approx GPU (RGBA8 + mips): 4x5.3 (1024) + 7x1.3 (512) + 1.3 (horizon 512) + 3x5.3 = ~47 MB; shared Crumbton Trim/Paint/stucco/plaster reused.",
+  "textures": "Shared island maps (stylized-realism pass): 1024 Color for IslWall (tinted x4 colours), IslBase, IslPlaster, IslTrim, DecoGlass, CoastWood, PlazaPaving, Coast; 1024 Normal for IslWall, IslPlaster, IslTrim, DecoGlass, CoastWood, Coast; 512 for every other Normal / Roughness / Metalness; Horizon 512. Baked prop atlases: 5 x (Color 1024 + Normal 1024 for lighthouse/ferry, else 512 + Roughness/Metalness 512). See report texture_memory for the totals.",
+  "texture_memory": {
+    "maps": {
+      "island_base_Color.png": [
+        1024,
+        1024,
+        5.33
+      ],
+      "island_base_Normal.png": [
+        512,
+        512,
+        1.33
+      ],
+      "island_base_Roughness.png": [
+        512,
+        512,
+        1.33
+      ],
+      "island_beach_Color.png": [
+        1024,
+        1024,
+        5.33
+      ],
+      "island_beach_Metalness.png": [
+        512,
+        512,
+        1.33
+      ],
+      "island_beach_Normal.png": [
+        512,
+        512,
+        1.33
+      ],
+      "island_beach_Roughness.png": [
+        512,
+        512,
+        1.33
+      ],
+      "island_boats_Color.png": [
+        1024,
+        1024,
+        5.33
+      ],
+      "island_boats_Metalness.png": [
+        512,
+        512,
+        1.33
+      ],
+      "island_boats_Normal.png": [
+        512,
+        512,
+        1.33
+      ],
+      "island_boats_Roughness.png": [
+        512,
+        512,
+        1.33
+      ],
+      "island_coast_Color.png": [
+        1024,
+        1024,
+        5.33
+      ],
+      "island_coast_Metalness.png": [
+        512,
+        512,
+        1.33
+      ],
+      "island_coast_Normal.png": [
+        1024,
+        1024,
+        5.33
+      ],
+      "island_coast_Roughness.png": [
+        512,
+        512,
+        1.33
+      ],
+      "island_ferry_Color.png": [
+        1024,
+        1024,
+        5.33
+      ],
+      "island_ferry_Metalness.png": [
+        512,
+        512,
+        1.33
+      ],
+      "island_ferry_Normal.png": [
+        1024,
+        1024,
+        5.33
+      ],
+      "island_ferry_Roughness.png": [
+        512,
+        512,
+        1.33
+      ],
+      "island_glass_Color.png": [
+        1024,
+        1024,
+        5.33
+      ],
+      "island_glass_Metalness.png": [
+        512,
+        512,
+        1.33
+      ],
+      "island_glass_Normal.png": [
+        1024,
+        1024,
+        5.33
+      ],
+      "island_glass_Roughness.png": [
+        512,
+        512,
+        1.33
+      ],
+      "island_horizon_Color.png": [
+        512,
+        512,
+        1.33
+      ],
+      "island_lighthouse_Color.png": [
+        1024,
+        1024,
+        5.33
+      ],
+      "island_lighthouse_Metalness.png": [
+        512,
+        512,
+        1.33
+      ],
+      "island_lighthouse_Normal.png": [
+        1024,
+        1024,
+        5.33
+      ],
+      "island_lighthouse_Roughness.png": [
+        512,
+        512,
+        1.33
+      ],
+      "island_paving_Color.png": [
+        1024,
+        1024,
+        5.33
+      ],
+      "island_paving_Normal.png": [
+        512,
+        512,
+        1.33
+      ],
+      "island_paving_Roughness.png": [
+        512,
+        512,
+        1.33
+      ],
+      "island_plaster_Color.png": [
+        1024,
+        1024,
+        5.33
+      ],
+      "island_plaster_Normal.png": [
+        1024,
+        1024,
+        5.33
+      ],
+      "island_plaster_Roughness.png": [
+        512,
+        512,
+        1.33
+      ],
+      "island_plaza_Color.png": [
+        1024,
+        1024,
+        5.33
+      ],
+      "island_plaza_Metalness.png": [
+        512,
+        512,
+        1.33
+      ],
+      "island_plaza_Normal.png": [
+        512,
+        512,
+        1.33
+      ],
+      "island_plaza_Roughness.png": [
+        512,
+        512,
+        1.33
+      ],
+      "island_trim_Color.png": [
+        1024,
+        1024,
+        5.33
+      ],
+      "island_trim_Metalness.png": [
+        512,
+        512,
+        1.33
+      ],
+      "island_trim_Normal.png": [
+        1024,
+        1024,
+        5.33
+      ],
+      "island_trim_Roughness.png": [
+        512,
+        512,
+        1.33
+      ],
+      "island_wall_Color.png": [
+        1024,
+        1024,
+        5.33
+      ],
+      "island_wall_Normal.png": [
+        1024,
+        1024,
+        5.33
+      ],
+      "island_wall_Roughness.png": [
+        512,
+        512,
+        1.33
+      ],
+      "island_wood_Color.png": [
+        1024,
+        1024,
+        5.33
+      ],
+      "island_wood_Normal.png": [
+        1024,
+        1024,
+        5.33
+      ],
+      "island_wood_Roughness.png": [
+        512,
+        512,
+        1.33
+      ]
+    },
+    "rgba8_mips_mb": 148.0,
+    "compressed_est_mb": 37.0,
+    "count": 48
+  },
+  "baked_atlases": {
+    "island_lighthouse": {
+      "maps": {
+        "Color": "textures\\island_lighthouse_Color.png",
+        "Normal": "textures\\island_lighthouse_Normal.png",
+        "Roughness": "textures\\island_lighthouse_Roughness.png",
+        "Metalness": "textures\\island_lighthouse_Metalness.png"
+      },
+      "assets": {
+        "isl_lighthouse": [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    "island_ferry": {
+      "maps": {
+        "Color": "textures\\island_ferry_Color.png",
+        "Normal": "textures\\island_ferry_Normal.png",
+        "Roughness": "textures\\island_ferry_Roughness.png",
+        "Metalness": "textures\\island_ferry_Metalness.png"
+      },
+      "assets": {
+        "isl_snack_ferry": [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    "island_boats": {
+      "maps": {
+        "Color": "textures\\island_boats_Color.png",
+        "Normal": "textures\\island_boats_Normal.png",
+        "Roughness": "textures\\island_boats_Roughness.png",
+        "Metalness": "textures\\island_boats_Metalness.png"
+      },
+      "assets": {
+        "isl_fishing_boat": [
+          0.0,
+          0.0,
+          0.5642,
+          1.0
+        ],
+        "isl_motor_launch": [
+          0.5642,
+          0.0,
+          0.4358,
+          0.7201
+        ],
+        "isl_rowboat": [
+          0.5642,
+          0.7201,
+          0.2936,
+          0.2799
+        ],
+        "isl_buoy_marker": [
+          0.8578,
+          0.7201,
+          0.1422,
+          0.2044
+        ],
+        "isl_buoy_mooring": [
+          0.8578,
+          0.9245,
+          0.1422,
+          0.0755
+        ]
+      }
+    },
+    "island_beach": {
+      "maps": {
+        "Color": "textures\\island_beach_Color.png",
+        "Normal": "textures\\island_beach_Normal.png",
+        "Roughness": "textures\\island_beach_Roughness.png",
+        "Metalness": "textures\\island_beach_Metalness.png"
+      },
+      "assets": {
+        "isl_lifeguard_tower": [
+          0.0,
+          0.0,
+          0.7586,
+          1.0
+        ],
+        "isl_beach_umbrella": [
+          0.7586,
+          0.0,
+          0.2414,
+          0.5335
+        ],
+        "isl_lounger": [
+          0.7586,
+          0.5335,
+          0.2414,
+          0.3252
+        ],
+        "isl_pier_ladder": [
+          0.7586,
+          0.8588,
+          0.2414,
+          0.1412
+        ]
+      }
+    },
+    "island_plaza": {
+      "maps": {
+        "Color": "textures\\island_plaza_Color.png",
+        "Normal": "textures\\island_plaza_Normal.png",
+        "Roughness": "textures\\island_plaza_Roughness.png",
+        "Metalness": "textures\\island_plaza_Metalness.png"
+      },
+      "assets": {
+        "isl_clock_tower": [
+          0.0,
+          0.0,
+          0.8441,
+          1.0
+        ],
+        "isl_planter_long": [
+          0.8441,
+          0.0,
+          0.1559,
+          0.7486
+        ],
+        "isl_planter_round": [
+          0.8441,
+          0.7486,
+          0.1559,
+          0.2514
+        ]
+      }
+    }
+  },
   "fbx_mb": {
-    "isl_midrise_a": 0.14,
+    "isl_midrise_a": 0.15,
     "isl_midrise_a_LOD1": 0.07,
-    "isl_midrise_b": 0.14,
-    "isl_midrise_b_LOD1": 0.07,
-    "isl_midrise_c": 0.24,
-    "isl_midrise_c_LOD1": 0.08,
-    "isl_midrise_d": 0.14,
-    "isl_midrise_d_LOD1": 0.07,
+    "isl_midrise_b": 0.15,
+    "isl_midrise_b_LOD1": 0.08,
+    "isl_midrise_c": 0.25,
+    "isl_midrise_c_LOD1": 0.09,
+    "isl_midrise_d": 0.15,
+    "isl_midrise_d_LOD1": 0.08,
     "isl_tower_a": 0.17,
     "isl_tower_a_LOD1": 0.08,
-    "isl_tower_b": 0.32,
+    "isl_tower_b": 0.33,
     "isl_tower_b_LOD1": 0.11,
-    "isl_tower_c": 0.17,
-    "isl_tower_c_LOD1": 0.08,
-    "isl_shoprow_a": 0.17,
-    "isl_shoprow_a_LOD1": 0.08,
-    "isl_shoprow_b": 0.18,
-    "isl_shoprow_b_LOD1": 0.09,
-    "isl_shoprow_c": 0.11,
-    "isl_shoprow_c_LOD1": 0.07,
-    "isl_clock_tower": 0.08,
-    "isl_clock_tower_LOD1": 0.06,
-    "isl_planter_long": 0.06,
-    "isl_planter_long_LOD1": 0.04,
-    "isl_planter_round": 0.06,
-    "isl_planter_round_LOD1": 0.05,
+    "isl_tower_c": 0.18,
+    "isl_tower_c_LOD1": 0.09,
+    "isl_shoprow_a": 0.18,
+    "isl_shoprow_a_LOD1": 0.1,
+    "isl_shoprow_b": 0.19,
+    "isl_shoprow_b_LOD1": 0.1,
+    "isl_shoprow_c": 0.12,
+    "isl_shoprow_c_LOD1": 0.08,
+    "isl_clock_tower": 0.06,
+    "isl_clock_tower_LOD1": 0.05,
+    "isl_planter_long": 0.04,
+    "isl_planter_long_LOD1": 0.03,
+    "isl_planter_round": 0.05,
+    "isl_planter_round_LOD1": 0.03,
     "isl_paving_tile": 0.03,
     "isl_paving_tile_LOD1": 0.03,
     "isl_paving_inlay": 0.04,
@@ -745,24 +1153,24 @@
     "isl_pier_t_end_LOD1": 0.06,
     "isl_pier_ladder": 0.03,
     "isl_pier_ladder_LOD1": 0.03,
-    "isl_beach_umbrella": 0.05,
-    "isl_beach_umbrella_LOD1": 0.04,
-    "isl_lounger": 0.04,
-    "isl_lounger_LOD1": 0.04,
-    "isl_lifeguard_tower": 0.07,
-    "isl_lifeguard_tower_LOD1": 0.05,
-    "isl_lighthouse": 0.28,
-    "isl_lighthouse_LOD1": 0.12,
-    "isl_rowboat": 0.11,
-    "isl_rowboat_LOD1": 0.07,
-    "isl_fishing_boat": 0.13,
-    "isl_fishing_boat_LOD1": 0.08,
-    "isl_motor_launch": 0.1,
-    "isl_motor_launch_LOD1": 0.06,
-    "isl_snack_ferry": 0.24,
+    "isl_beach_umbrella": 0.03,
+    "isl_beach_umbrella_LOD1": 0.03,
+    "isl_lounger": 0.03,
+    "isl_lounger_LOD1": 0.03,
+    "isl_lifeguard_tower": 0.04,
+    "isl_lifeguard_tower_LOD1": 0.04,
+    "isl_lighthouse": 0.3,
+    "isl_lighthouse_LOD1": 0.15,
+    "isl_rowboat": 0.07,
+    "isl_rowboat_LOD1": 0.04,
+    "isl_fishing_boat": 0.12,
+    "isl_fishing_boat_LOD1": 0.07,
+    "isl_motor_launch": 0.08,
+    "isl_motor_launch_LOD1": 0.05,
+    "isl_snack_ferry": 0.25,
     "isl_snack_ferry_LOD1": 0.1,
-    "isl_buoy_marker": 0.05,
-    "isl_buoy_marker_LOD1": 0.05,
+    "isl_buoy_marker": 0.04,
+    "isl_buoy_marker_LOD1": 0.04,
     "isl_buoy_mooring": 0.04,
     "isl_buoy_mooring_LOD1": 0.03,
     "isl_far_island_a": 0.03,

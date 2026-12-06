@@ -64,8 +64,29 @@ TEXFILES = {
             "Roughness": "island_coast_Roughness.png", "Metalness": "island_coast_Metalness.png"},
     HORIZ: {"Color": "island_horizon_Color.png"},
 }
+# Stylized-realism pass (owner rule 2026-12-06): island-only weathered maps. Walls are ONE neutral stucco set tinted per
+# colour family (SurfaceAppearance.Color in Studio), floor-aligned (20-stud tile: rain streaks hang from the sill lines);
+# ground storeys use the IslBase set (z 0..16 once: street grime, splash, scuffs). Trim = island trim sheet with edge wear.
+ISLTRIM, ISLPLASTER, CREAM_W = "IslTrim", "IslPlaster", "IslWallCream"
+WALL_TINTS = {"Coral": "#E5866C", "Mint": "#97D3BB", "Pink": "#F4A2B4", "Cream": "#F0E3C8"}
+TEXFILES.update({
+    "IslWall": {"Color": "island_wall_Color.png", "Normal": "island_wall_Normal.png", "Roughness": "island_wall_Roughness.png"},
+    "IslBase": {"Color": "island_base_Color.png", "Normal": "island_base_Normal.png", "Roughness": "island_base_Roughness.png"},
+    ISLPLASTER: {"Color": "island_plaster_Color.png", "Normal": "island_plaster_Normal.png",
+                 "Roughness": "island_plaster_Roughness.png"},
+    ISLTRIM: {"Color": "island_trim_Color.png", "Normal": "island_trim_Normal.png", "Roughness": "island_trim_Roughness.png",
+              "Metalness": "island_trim_Metalness.png"},
+})
 for _f, _d in TEXFILES.items():
     K.TEXSETS[_f] = dict(_d)
+for _c in WALL_TINTS:
+    K.TEXSETS["IslWall" + _c] = K.TEXSETS["IslWall"]
+    K.TEXSETS["IslBase" + _c] = K.TEXSETS["IslBase"]
+    K.TILING["IslWall" + _c] = 20.0
+    K.TILING["IslBase" + _c] = 16.0
+K.TILING[ISLPLASTER] = 8.0
+K.ATLASES[ISLTRIM] = K.REGIONS
+K.GROUP_MAT.update({"Sign": ISLTRIM, "SignBlade": ISLTRIM})
 K.TEXSETS[HORIZ].update(Normal="crumbton_plaster_Normal.png", Roughness="crumbton_plaster_Roughness.png")
 
 
@@ -531,7 +552,7 @@ def isl_midrise_c(lod):
     front = left + [(49.0 + a, 49.0 + b) for a, b in left]
     tier(mb, poly, G, top, PINK, lod, dict(S="bays", E="bays", W="bays", N="punch"), nfl=nfl, opts=dict(S=dict(bays=front)))
     fp = rect(-7, 7, -18, -16)
-    tier(mb, fp, G, top + 8, PLASTER, lod, dict(S="bays", E="plain", W="plain", N="none"), nfl=nfl,
+    tier(mb, fp, G, top + 8, CREAM_W, lod, dict(S="bays", E="plain", W="plain", N="none"), nfl=nfl,
          opts=dict(S=dict(bays=[(2.5, 11.5)], ribs=False)), collide=False)
     zt = ziggurat(mb, 0.0, -16.0, 5.0, 2.2, top + 8 + CAP, 3, 1.6, 1.2, MINT, lod)
     H.cyl_z(mb, 0.0, -16.0, zt, zt + 9.0, 0.15, 6, IRON, st=False)
@@ -553,9 +574,9 @@ def isl_midrise_d(lod):
     mb = MB()
     nfl, top = 6, G + 60
     poly = chamfer_rect(-18, 18, -16, 18, 6, (1, 1, 0, 0))
-    tier(mb, poly, 0, G, PLASTER, lod, dict(S="lobby", D="shop", E="shop", N="gplain", W="gplain"), coping=False, roof=False)
+    tier(mb, poly, 0, G, CREAM_W, lod, dict(S="lobby", D="shop", E="shop", N="gplain", W="gplain"), coping=False, roof=False)
     belt(mb, poly, G)
-    tier(mb, poly, G, top, PLASTER, lod, dict(S="bays", D="bays", E="punch", W="punch", N="bays"), nfl=nfl)
+    tier(mb, poly, G, top, CREAM_W, lod, dict(S="bays", D="bays", E="punch", W="punch", N="bays"), nfl=nfl)
     blade = MB()
     z0, z1, ln = G + 5.0, G + 45.0, 4.4
     blade.rect_y(-0.4, 0.3, ln, z0, z1, -1, T("sign_board", "SignBlade"), "fit")
@@ -637,7 +658,7 @@ def isl_tower_c(lod):
     tier(mb, pod, G, 24, MINT, lod, dict(S="bays", D="bays", E="bays", W="bays", N="punch"), nfl=1)
     tier(mb, chamfer_rect(-14, 14, -12, 16, 5), 24, 124, MINT, lod, "bays", nfl=10)
     tier(mb, chamfer_rect(-11, 11, -9, 13, 4), 124, 154, MINT, lod, "bays", nfl=3)
-    tier(mb, chamfer_rect(-8, 8, -6, 10, 3), 154, 164, PLASTER, lod, "bays", nfl=1)
+    tier(mb, chamfer_rect(-8, 8, -6, 10, 3), 154, 164, CREAM_W, lod, "bays", nfl=1)
     z = 164 + CAP
     for (h, c, dz) in ((6.0, 2.5, 4.2), (4.0, 1.5, 3.6), (2.5, 1.0, 3.0)):
         S.prism(mb, chamfer_rect(-h, h, 2 - h, 2 + h, c), z, z + dz, PLASTER if h > 3 else MINT)
@@ -1539,21 +1560,42 @@ def split_groups(mb, limit=MESHPART_MAX_TRIS):
     return out
 
 
+WALL_COLOUR = {CORAL: "Coral", MINT: "Mint", PINK: "Pink", CREAM_W: "Cream"}
+
+
+def restyle(mb):
+    """Stylized-realism material remap: Crumbton stucco -> tinted island wall (upper) / base (ground storey, street grime),
+    PlasterCream -> island plaster, Trim atlas -> island trim sheet (same regions, edge wear)."""
+    out = MB()
+    for pts, fam, uv in mb.faces:
+        g = fam.split("/")[0]
+        rest = fam[len(g):]
+        if g in WALL_COLOUR:
+            low = max(p[2] for p in pts) <= GZ + 0.05 and min(p[2] for p in pts) >= -0.05
+            fam = ("IslBase" if low else "IslWall") + WALL_COLOUR[g]
+        elif g == PLASTER:
+            fam = ISLPLASTER
+        elif g == "Trim":
+            fam = ISLTRIM + rest
+        out.faces.append((pts, fam, uv))
+    return out
+
+
 def build(name, lod):
     del TIERS[:]
-    return split_groups(BUILDERS[name](lod))
+    return split_groups(restyle(BUILDERS[name](lod)))
 
 
 def rename_for(name, groups):
+    """'*_Walls' / '*_WallsBase' for the single-colour buildings (tint-swappable like the old houses)."""
     w = WALL_RENAME.get(name)
     if not w:
         return None
     out = {}
     for g in groups:
-        if g == w:
-            out[g] = "Walls"
-        elif g.startswith(w + "Up"):
-            out[g] = "Walls" + g[len(w):]
+        for pre, new in (("IslWall" + WALL_COLOUR[w], "Walls"), ("IslBase" + WALL_COLOUR[w], "WallsBase")):
+            if g == pre or g.startswith(pre + "Up"):
+                out[g] = new + g[len(pre):]
     return out
 
 
@@ -1688,115 +1730,6 @@ def end_pose(path):
 
 
 # =============================================================== textures
-def tex_glass(n):
-    np = K._np()
-    X, Y = K._grid(n)
-    hx, mix, ss = K._hex, K._mix, K._ss
-    one = np.ones_like(X)
-    cx, cy = (X * 2) % 1.0, (Y * 2) % 1.0
-    cell = (np.floor(X * 2) + 2 * np.floor(Y * 2)).astype(np.int32)
-    fine = K.pnoise(n, 3001, beta=0.6, kmin=40)
-    mid = K.pnoise(n, 3002, beta=1.4, kmin=3)
-    col = hx("#E9DDC4") * (1 + 0.03 * fine)[..., None] * one[..., None]
-    h, rough, metal = 0.0 * one, 0.8 + 0.04 * fine, 0.0 * one
-    spand = (cy < 0.27) & (cx > 0.06) & (cx < 0.94)
-    sc = hx("#D9C8A6") * (1 + 0.03 * mid + 0.02 * fine)[..., None]
-    chev = ss(0.035, 0.0, np.abs(((cy * 3.0 + np.abs(cx - 0.5) * 1.6) % 0.33) - 0.165) - 0.0) * ss(0.25, 0.2, cy) * ss(0.02, 0.06, cy)
-    sc = mix(sc, hx("#8A6A45") * one[..., None], chev * 0.85)
-    flute = ss(0.008, 0.0, np.abs(cx % 0.1 - 0.05)) * 0.0
-    col = np.where(spand[..., None], sc, col)
-    h = np.where(spand, 0.4 + 0.6 * chev - flute, h)
-    rough = np.where(spand, 0.55 - 0.25 * chev, rough)
-    metal = np.where(spand, chev, metal)
-    sill = (cy >= 0.27) & (cy < 0.3) & (cx > 0.04) & (cx < 0.96)
-    col = np.where(sill[..., None], hx("#F4ECDA") * one[..., None], col)
-    h = np.where(sill, 1.0, h)
-    win = (cy >= 0.3) & (cy < 0.935) & (cx > 0.08) & (cx < 0.92)
-    wy = (cy - 0.3) / 0.635
-    wx = (cx - 0.08) / 0.84
-    sky = mix(np.broadcast_to(hx("#2C4A58"), X.shape + (3,)), np.broadcast_to(hx("#A7C9D8"), X.shape + (3,)), np.clip(wy, 0, 1) ** 1.3)
-    sheen = ss(0.06, 0.0, np.abs(((wx * 0.8 + wy * 0.6) * 1.7) % 1.0 - 0.4)) * 0.12
-    g = sky + sheen[..., None]
-    warm = ss(0.55, 0.0, wy) * 0.35
-    g = mix(g, hx("#7B5539") * one[..., None], warm)
-    cur_side = (ss(0.2, 0.15, wx) + ss(0.8, 0.85, wx)) * (cell == 0)
-    folds = 0.86 + 0.14 * np.sin(wx * 2 * math.pi * 14)
-    g = mix(g, hx("#EADBBD") * folds[..., None], np.clip(cur_side, 0, 1) * 0.95)
-    blinds = ss(0.6, 0.62, wy) * (cell == 1)
-    slat = 0.85 + 0.15 * np.sin(wy * 2 * math.pi * 40)
-    g = mix(g, hx("#EFE7D6") * slat[..., None], blinds)
-    roller = ss(0.42, 0.44, wy) * (cell == 3)
-    g = mix(g, hx("#E9B79F") * (0.95 + 0.05 * mid)[..., None], roller)
-    lamp = ss(0.12, 0.0, np.sqrt((wx - 0.3) ** 2 + (wy - 0.45) ** 2)) * (cell == 2) * 0.5
-    g = mix(g, hx("#FFD9A0") * one[..., None], lamp)
-    col = np.where(win[..., None], g, col)
-    gr = 0.06 + 0.1 * ss(0.4, 2.0, mid) + 0.7 * np.clip(cur_side + blinds + roller, 0, 1)
-    rough = np.where(win, gr, rough)
-    h = np.where(win, -0.4, h)
-    fw = 0.022
-    frame = win & ((np.abs(cx - 0.08) < fw) | (np.abs(cx - 0.92) < fw) | (np.abs(cy - 0.3) < fw) | (np.abs(cy - 0.935) < fw * 0.9)
-                   | (np.abs(cx - 0.5) < fw * 0.6) | (np.abs(wy - 0.78) < 0.02))
-    fc = hx("#5FB69C") * (0.95 + 0.05 * fine)[..., None]
-    col = np.where(frame[..., None], fc, col)
-    h = np.where(frame, 0.6, h)
-    rough = np.where(frame, 0.42, rough)
-    head = (cy >= 0.935) & (cx > 0.04) & (cx < 0.96)
-    col = np.where(head[..., None], hx("#EFE4CF") * (1 - 0.25 * ss(0.95, 0.935, cy))[..., None], col)
-    return np.clip(col, 0, 1), K.normal_map(h, 0.2), np.clip(rough, 0, 1), np.clip(metal, 0, 1)
-
-
-def tex_wood(n):
-    np = K._np()
-    X, Y = K._grid(n)
-    hx, mix, ss = K._hex, K._mix, K._ss
-    one = np.ones_like(X)
-    rows = 8
-    r = np.floor(Y * rows).astype(np.int32)
-    fy = Y * rows - r
-    rng = np.random.default_rng(3101)
-    off = rng.random(rows)
-    xs = (X + off[r % rows]) % 1.0
-    seam = ss(0.006, 0.0, np.abs(xs - 0.5)) + ss(0.006, 0.0, np.minimum(xs, 1 - xs))
-    tone = (0.82 + 0.3 * rng.random(rows * 2))[(r % rows) * 2 + (xs > 0.5)]
-    grain = K.pnoise(n, 3102, beta=1.0, kmin=2, ax=12.0, ay=1.0)
-    fineg = K.pnoise(n, 3103, beta=0.6, kmin=30, ax=6.0, ay=1.0)
-    gap = ss(0.07, 0.03, np.minimum(fy, 1 - fy))
-    col = mix(hx("#9A8F80") * one[..., None], hx("#7B6450") * one[..., None], ss(-1.0, 1.5, grain)) * \
-        (tone * (1 + 0.06 * fineg))[..., None]
-    nails = ss(0.02, 0.012, np.sqrt(((np.minimum(np.abs(xs - 0.5), np.minimum(xs, 1 - xs)) - 0.02) * 8) ** 2 + (fy - 0.5) ** 2 * 0.25 * 0 +
-                                    (np.abs(fy - 0.28) * np.abs(fy - 0.72)) * 0.0)) * 0
-    col = mix(col, hx("#2E2620") * one[..., None], np.clip(gap + seam * 0.8, 0, 1))
-    h = 0.5 * grain * 0.2 + 0.15 * fineg - gap - 0.6 * seam
-    rough = np.clip(0.82 + 0.05 * fineg + 0.1 * gap, 0, 1) + 0 * nails
-    return np.clip(col, 0, 1), K.normal_map(h, 0.22), rough
-
-
-def tex_paving(n):
-    np = K._np()
-    X, Y = K._grid(n)
-    hx, mix, ss = K._hex, K._mix, K._ss
-    k = 4
-    ix, iy = np.floor(X * k).astype(np.int32), np.floor(Y * k).astype(np.int32)
-    fx, fy = X * k - ix, Y * k - iy
-    d = np.minimum(np.minimum(fx, 1 - fx), np.minimum(fy, 1 - fy)) * 4.0
-    face = ss(0.04, 0.1, d)
-    rng = np.random.default_rng(3201)
-    ids = (iy % k) * k + (ix % k)
-    pick = ((ix + iy) % 2).astype(np.float32)
-    tone = (0.95 + 0.08 * rng.random(k * k))[ids]
-    mid = K.pnoise(n, 3202, beta=1.3, kmin=3)
-    fine = K.pnoise(n, 3203, beta=0.4, kmin=70)
-    pores = ss(1.8, 2.6, K.pnoise(n, 3204, beta=0.2, kmin=90))
-    base = mix(np.broadcast_to(hx("#E9DFCB"), X.shape + (3,)), np.broadcast_to(hx("#D8C7A9"), X.shape + (3,)), pick)
-    col = base * (tone * (1 + 0.03 * mid + 0.025 * fine - 0.08 * pores))[..., None]
-    stain = ss(1.2, 2.4, K.pnoise(n, 3205, beta=1.6, kmin=1)) * 0.12
-    col = col * (1 - stain)[..., None]
-    col = mix(hx("#9A9283") * np.ones_like(col), col, face)
-    h = face * (1 + 0.05 * mid + 0.04 * fine - 0.2 * pores)
-    rough = np.clip(face * (0.72 + 0.05 * mid) + (1 - face) * 0.9, 0, 1)
-    return np.clip(col, 0, 1), K.normal_map(h, 0.25), rough
-
-
 def _coast_region(name, s, seed):
     np = K._np()
     X, Y = K._grid(s)
@@ -1931,29 +1864,363 @@ def _horizon_region(name, s, seed):
     return np.clip(col, 0, 1), 0.0 * one, 0.8 * one, 0.0 * one, 0.02
 
 
+def _grime_fields(n, seed):
+    """Shared noise stack: macro / mid / fine / speck, all seamless (periodic)."""
+    return (K.pnoise(n, seed, beta=1.8, kmin=1), K.pnoise(n, seed + 1, beta=1.1, kmin=5),
+            K.pnoise(n, seed + 2, beta=0.55, kmin=60), K.pnoise(n, seed + 3, beta=0.2, kmin=90))
+
+
+def _streaks(n, seed, starts, length=0.2, density=0.9):
+    """Rain streaks hanging below horizontal lines at v in `starts` (texture v, row 0 = bottom = low z)."""
+    np = K._np()
+    X, Y = K._grid(n)
+    col = K.pnoise(n, seed, beta=1.0, kmin=6, ax=1.0, ay=40.0)          # smooth along v, varies across u
+    wob = K.pnoise(n, seed + 1, beta=1.2, kmin=3, ax=1.0, ay=8.0)
+    out = np.zeros_like(X)
+    for s0 in starts:
+        dy = (s0 - Y) % 1.0
+        ln = length * (0.6 + 0.5 * K._ss(-1.0, 1.5, wob))
+        out = np.maximum(out, np.exp(-dy / np.maximum(ln, 1e-3)) * (dy < 0.55) * K._ss(1.4 - density, 2.2 - density, col))
+    return np.clip(out, 0, 1)
+
+
+def tex_isl_wall(n):
+    """Neutral warm-white troweled stucco, tinted per colour family. Tile = 20 x 20 studs aligned to floors (v = z / 20):
+    repainted panel patches, rain streaks under the sill lines (z 16.75 / 26.75 ...) and the coping, hairline cracks,
+    chipped spots showing grey render, strong trowel / grain normal."""
+    np = K._np()
+    hx, mix, ss = K._hex, K._mix, K._ss
+    X, Y = K._grid(n)
+    one = np.ones_like(X)
+    macro, mid, fine, speck = _grime_fields(n, 5001)
+    trowel = np.clip(K.pnoise(n, 5005, beta=1.3, kmin=4, ax=1.0, ay=2.5) - 0.3, 0, None)
+    warp = 0.03 * K.pnoise(n, 5006, beta=1.6, kmin=2)
+    bx, by = np.floor((X + warp) * 4) % 4, np.floor((Y + warp) * 2) % 2
+    rng = np.random.default_rng(5007)
+    tone = (0.955 + 0.075 * rng.random(8))[(by * 4 + bx).astype(np.int32)]
+    streak = _streaks(n, 5010, (0.3375, 0.8375, 0.39, 0.89), length=0.16) * 0.9
+    streak = np.maximum(streak, _streaks(n, 5013, (0.999,), length=0.35, density=0.6) * 0.6)
+    crack = ss(0.012, 0.0, np.abs(K.pnoise(n, 5020, beta=1.25, kmin=3))) * ss(1.0, 2.0, K.pnoise(n, 5021, beta=1.5, kmin=2))
+    chip = ss(2.25, 2.7, K.pnoise(n, 5030, beta=0.55, kmin=18))
+    shade = (1.0 + 0.04 * macro + 0.03 * mid + 0.035 * fine + 0.03 * trowel) * tone
+    col = hx("#F7F2EA") * shade[..., None]
+    col = mix(col, col * hx("#B5AA98"), streak * 0.55)
+    col = mix(col, hx("#857C70") * one[..., None], crack * 0.55)
+    col = mix(col, hx("#BEB6AA") * (1 + 0.05 * fine)[..., None], chip)
+    col = mix(col, hx("#8C8276") * one[..., None], ss(1.9, 2.7, speck) * 0.25)
+    h = 0.35 * mid + 0.35 * fine + 0.6 * trowel - 0.9 * chip - 0.8 * crack
+    rough = np.clip(0.86 + 0.04 * mid - 0.07 * trowel + 0.05 * streak + 0.05 * chip, 0, 1)
+    return np.clip(col, 0, 1), K.normal_map(h, 0.24), rough
+
+
+def tex_isl_base(n):
+    """Ground storey (v = z / 16, used once from the pavement up): same stucco + street grime at the foot, rain splash
+    specks, knee-height scuffs, a drip line under the belt course; tinted like the walls."""
+    np = K._np()
+    hx, mix, ss = K._hex, K._mix, K._ss
+    X, Y = K._grid(n)
+    one = np.ones_like(X)
+    macro, mid, fine, speck = _grime_fields(n, 5101)
+    trowel = np.clip(K.pnoise(n, 5105, beta=1.3, kmin=4, ax=1.0, ay=2.5) - 0.3, 0, None)
+    edge = 0.03 * K.pnoise(n, 5106, beta=1.2, kmin=3)
+    foot = ss(0.11, 0.0, Y + edge) * (0.75 + 0.25 * ss(-1, 1.5, mid))
+    splash = ss(1.5, 2.3, speck) * ss(0.3, 0.04, Y)
+    scuff = ss(0.9, 2.1, K.pnoise(n, 5107, beta=1.1, kmin=3, ax=9.0, ay=1.0)) * ss(0.03, 0.1, Y) * ss(0.4, 0.22, Y)
+    drip = _streaks(n, 5110, (0.84,), length=0.12) * ss(0.5, 0.75, Y)
+    chip = ss(2.2, 2.7, K.pnoise(n, 5130, beta=0.55, kmin=18)) * ss(0.45, 0.1, Y)
+    shade = 1.0 + 0.04 * macro + 0.03 * mid + 0.035 * fine + 0.03 * trowel
+    col = hx("#F5EFE5") * shade[..., None]
+    col = mix(col, hx("#6F665A") * one[..., None], foot * 0.7)
+    col = mix(col, hx("#7F766A") * one[..., None], splash * 0.55)
+    col = mix(col, col * 0.78, scuff * 0.6)
+    col = mix(col, col * hx("#B5AA98"), drip * 0.5)
+    col = mix(col, hx("#BEB6AA") * one[..., None], chip)
+    h = 0.35 * mid + 0.35 * fine + 0.6 * trowel - 0.9 * chip + 0.3 * splash
+    rough = np.clip(0.87 + 0.04 * mid + 0.06 * foot - 0.08 * trowel, 0, 1)
+    return np.clip(col, 0, 1), K.normal_map(h, 0.24), rough
+
+
+def tex_isl_plaster(n):
+    """Cream cast plaster for copings, belts, sills, ribs, reveals (8-stud tile): pitted grain, chipped spots, grime
+    blotches and short drips (vertical faces)."""
+    np = K._np()
+    hx, mix, ss = K._hex, K._mix, K._ss
+    X, Y = K._grid(n)
+    one = np.ones_like(X)
+    macro, mid, fine, speck = _grime_fields(n, 5201)
+    pores = ss(1.7, 2.6, speck)
+    chip = ss(2.3, 2.75, K.pnoise(n, 5230, beta=0.6, kmin=14))
+    blot = ss(0.6, 2.2, K.pnoise(n, 5231, beta=1.6, kmin=2))
+    drip = _streaks(n, 5210, (0.999, 0.5), length=0.25, density=0.7) * 0.6
+    col = hx("#F0E3C8") * (1 + 0.035 * macro + 0.02 * mid + 0.03 * fine - 0.12 * pores)[..., None]
+    col = mix(col, col * hx("#B3A58C"), np.clip(blot * 0.35 + drip * 0.5, 0, 1))
+    col = mix(col, hx("#B8AD9A") * one[..., None], chip)
+    h = 0.25 * mid + 0.4 * fine - 0.5 * pores - 1.0 * chip
+    rough = np.clip(0.66 + 0.05 * mid + 0.12 * blot + 0.12 * chip, 0, 1)
+    return np.clip(col, 0, 1), K.normal_map(h, 0.18), rough
+
+
+def _border(s, seed, width=0.075):
+    """Broken edge-wear mask along a trim-sheet cell border (thin trim faces map edge-to-border)."""
+    np = K._np()
+    X, Y = K._grid(s)
+    d = np.minimum(np.minimum(X, 1 - X), np.minimum(Y, 1 - Y))
+    nz = K.pnoise(s, seed, beta=0.9, kmin=5)
+    return K._ss(width, width * 0.25, d + 0.025 * nz) * K._ss(-0.4, 0.7, nz), d
+
+
+def _isl_trim_region(name, s, seed):
+    """Crumbton trim cell + stylized-realism wear: chipped paint at the cell borders (= trim edges), tarnished metal,
+    grime in pores, smudged glass with a dirty bottom edge, gravel on the roofing."""
+    np = K._np()
+    hx, mix, ss = K._hex, K._mix, K._ss
+    col, h, rough, metal, tgt = K._region(name, s, seed)
+    X, Y = K._grid(s)
+    one = np.ones_like(X)
+    wear, d = _border(s, seed + 50)
+    grime = ss(0.5, 2.2, K.pnoise(s, seed + 51, beta=1.3, kmin=2))
+    speck = ss(2.0, 2.6, K.pnoise(s, seed + 52, beta=0.2, kmin=50))
+    scratch = ss(0.02, 0.0, np.abs(K.pnoise(s, seed + 53, beta=1.0, kmin=4, ax=6.0, ay=1.0))) * ss(0.6, 1.8,
+                                                                                                    K.pnoise(s, seed + 54, beta=1.4, kmin=2))
+    under = {"frame_mint": "#8C9094", "counter_panel": "#8C9094", "awning_coral": "#D9CDB8", "awning_mint": "#D9CDB8",
+             "wood_door": "#C2955F", "sign_board": "#C9BB9C", "tank_wood": "#A48A6C"}
+    if name in under:
+        col = mix(col, hx(under[name]) * one[..., None], wear * 0.9)
+        h = h - 0.6 * wear - 0.3 * scratch
+        rough = rough + 0.18 * wear
+        if name in ("frame_mint", "counter_panel"):
+            metal = np.maximum(metal, wear * 0.7)
+        col = mix(col, col * 0.82, grime * 0.25 + scratch * 0.4)
+    elif name in ("gold", "frame_bronze", "iron_black"):
+        tarn = ss(0.16, 0.0, d) * (0.6 + 0.4 * grime)
+        col = col * (1 - 0.35 * tarn)[..., None]
+        rough = rough + 0.15 * tarn + 0.1 * scratch
+        col = mix(col, col * 1.15, scratch * 0.4)
+        if name == "iron_black":
+            rust = ss(1.6, 2.5, K.pnoise(s, seed + 55, beta=0.9, kmin=6)) * (0.4 + 0.6 * ss(0.12, 0.0, d))
+            col = mix(col, hx("#7A4A2E") * one[..., None], rust * 0.7)
+            rough, metal = rough + 0.3 * rust, metal * (1 - rust)
+        if name == "gold":
+            pat = ss(0.85, 0.35, grime) * ss(0.12, 0.0, d)
+            col = mix(col, hx("#6E9F84") * one[..., None], pat * 0.35)
+    elif name in ("glass_shop", "glass_window"):
+        smudge = ss(0.3, 1.9, K.pnoise(s, seed + 56, beta=1.5, kmin=2))
+        spots = ss(1.9, 2.5, K.pnoise(s, seed + 57, beta=0.3, kmin=40))
+        dirt = ss(0.14, 0.0, Y + 0.02 * grime)
+        rough = rough + 0.18 * smudge + 0.3 * spots + 0.35 * dirt
+        col = mix(col, hx("#8E887B") * one[..., None], dirt * 0.55)
+        col = col * (1 - 0.05 * spots)[..., None]
+    elif name in ("cast_stone", "marble", "terrazzo"):
+        col = mix(col, hx("#7D7466") * one[..., None], speck * 0.5 + grime * 0.12)
+        col = mix(col, col * 1.06, wear * 0.6)
+        h = h - 0.5 * speck - 0.4 * wear
+        rough = rough + 0.1 * grime
+    elif name == "rubber_dark":
+        grav = ss(1.3, 2.2, K.pnoise(s, seed + 58, beta=0.15, kmin=70))
+        patch = ss(0.8, 1.6, K.pnoise(s, seed + 59, beta=1.6, kmin=2))
+        col = mix(col, hx("#8A867E") * one[..., None], grav * 0.6)
+        col = mix(col, hx("#1E1E20") * one[..., None], patch * 0.4)
+        h = h + grav
+        tgt = 0.3
+    return np.clip(col, 0, 1), h, np.clip(rough, 0, 1), np.clip(metal, 0, 1), max(tgt, 0.16)
+
+
+def tex_glass(n):
+    """DecoGlass v2 (2 x 2 window cells, one per 8 x 10 floor bay): sky + cloud + neighbour-skyline reflection,
+    interiors (curtains, blinds, lamp + furniture, plant), smudges / water spots / rain trails in roughness, chipped
+    mint frames, painted reveal AO, grimy sill and streaks down the bronze-chevron spandrel."""
+    np = K._np()
+    hx, mix, ss = K._hex, K._mix, K._ss
+    X, Y = K._grid(n)
+    one = np.ones_like(X)
+    cx, cy = (X * 2) % 1.0, (Y * 2) % 1.0
+    cell = (np.floor(X * 2) + 2 * np.floor(Y * 2)).astype(np.int32)
+    fine = K.pnoise(n, 3001, beta=0.6, kmin=40)
+    mid = K.pnoise(n, 3002, beta=1.4, kmin=3)
+    grime = ss(0.4, 2.2, K.pnoise(n, 3003, beta=1.3, kmin=2))
+    col = hx("#E9DDC4") * (1 + 0.04 * fine + 0.03 * mid)[..., None] * one[..., None]
+    h, rough, metal = 0.2 * fine, 0.8 + 0.05 * fine, 0.0 * one
+    ao_x = ss(0.0, 0.06, np.minimum(np.abs(cx - 0.08), np.abs(cx - 0.92)))
+    col = col * (0.62 + 0.38 * ao_x)[..., None]
+    spand = (cy < 0.27) & (cx > 0.06) & (cx < 0.94)
+    sc = hx("#D9C8A6") * (1 + 0.04 * mid + 0.03 * fine)[..., None]
+    chev = ss(0.035, 0.0, np.abs(((cy * 3.0 + np.abs(cx - 0.5) * 1.6) % 0.33) - 0.165)) * ss(0.25, 0.2, cy) * ss(0.02, 0.06, cy)
+    tarn = ss(0.6, 2.0, mid) * 0.4
+    sc = mix(sc, hx("#8A6A45") * (1 - tarn)[..., None], chev * 0.85)
+    streak = _streaks(n, 3010, (0.135, 0.635), length=0.07) * ((cx > 0.1) & (cx < 0.9))
+    sc = mix(sc, sc * hx("#9A8C76"), streak * 0.6)
+    col = np.where(spand[..., None], sc, col)
+    h = np.where(spand, 0.4 + 0.7 * chev, h)
+    rough = np.where(spand, 0.55 - 0.25 * chev + 0.1 * streak, rough)
+    metal = np.where(spand, chev * (1 - tarn), metal)
+    sill = (cy >= 0.27) & (cy < 0.3) & (cx > 0.04) & (cx < 0.96)
+    col = np.where(sill[..., None], mix(hx("#F4ECDA") * one[..., None], hx("#8D8170") * one[..., None], grime * 0.5), col)
+    h = np.where(sill, 1.0, h)
+    win = (cy >= 0.3) & (cy < 0.935) & (cx > 0.08) & (cx < 0.92)
+    wy = np.clip((cy - 0.3) / 0.635, 0, 1)
+    wx = np.clip((cx - 0.08) / 0.84, 0, 1)
+    sky = mix(np.broadcast_to(hx("#3A5D6E"), X.shape + (3,)), np.broadcast_to(hx("#B9D6E3"), X.shape + (3,)), wy ** 1.2)
+    cloud = ss(0.2, 1.6, K.pnoise(n, 3020, beta=1.6, kmin=2, ax=0.4, ay=1.6)) * ss(0.35, 0.8, wy)
+    sky = mix(sky, hx("#F3F6F7") * one[..., None], cloud * 0.55)
+    skyline = 0.22 + 0.12 * ss(-1.0, 1.5, K.pnoise(n, 3021, beta=0.3, kmin=8, ax=0.1, ay=3.0))
+    sky = mix(sky, hx("#4B5960") * one[..., None], ss(skyline + 0.01, skyline - 0.01, wy) * 0.75)
+    sheen = ss(0.05, 0.0, np.abs(((wx * 0.8 + wy * 0.6) * 1.7) % 1.0 - 0.4)) * 0.14
+    refl = sky + sheen[..., None]
+    room = mix(hx("#4B3A2E") * one[..., None], hx("#B99B78") * one[..., None], ss(0.0, 0.9, wy))
+    ceil = ss(0.88, 0.94, wy) * ss(1.0, 0.96, wy)
+    room = mix(room, hx("#FFE2B0") * one[..., None], ceil * 0.7)
+    furn = ((np.abs(wx - 0.35 - 0.2 * (cell % 2)) < 0.14) & (wy < 0.32)) | ((np.abs(wx - 0.75) < 0.06) & (wy < 0.5) & (cell == 2))
+    room = np.where(furn[..., None], hx("#2E2620") * one[..., None], room)
+    plant = ss(0.12, 0.08, np.sqrt((wx - 0.82) ** 2 + ((wy - 0.3) * 1.4) ** 2) + 0.03 * fine) * (cell == 3)
+    room = mix(room, hx("#3F6A38") * one[..., None], plant)
+    lamp = ss(0.1, 0.0, np.sqrt((wx - 0.28) ** 2 + (wy - 0.5) ** 2)) * (cell == 2)
+    room = mix(room, hx("#FFD9A0") * one[..., None], lamp * 0.8)
+    see = 0.35 + 0.3 * ss(0.8, 0.0, wy)
+    g = mix(refl, room, see)
+    cur_side = (ss(0.2, 0.15, wx) + ss(0.8, 0.85, wx)) * (cell == 0)
+    g = mix(g, hx("#EADBBD") * (0.84 + 0.16 * np.sin(wx * 2 * math.pi * 14))[..., None], np.clip(cur_side, 0, 1) * 0.95)
+    blinds = ss(0.6, 0.62, wy) * (cell == 1)
+    g = mix(g, hx("#EFE7D6") * (0.82 + 0.18 * np.sin(wy * 2 * math.pi * 40))[..., None], blinds)
+    roller = ss(0.42, 0.44, wy) * (cell == 3)
+    g = mix(g, hx("#E9B79F") * (0.95 + 0.05 * mid)[..., None], roller)
+    dirt = ss(0.12, 0.0, wy + 0.03 * mid)
+    g = mix(g, hx("#7E7769") * one[..., None], dirt * 0.45)
+    col = np.where(win[..., None], g, col)
+    smudge = ss(0.3, 1.9, K.pnoise(n, 3030, beta=1.5, kmin=2))
+    spots = ss(1.9, 2.5, K.pnoise(n, 3031, beta=0.3, kmin=50))
+    trail = _streaks(n, 3032, (0.97, 0.47), length=0.3, density=0.5)
+    gr = 0.04 + 0.16 * smudge + 0.3 * spots + 0.12 * trail + 0.35 * dirt + 0.7 * np.clip(cur_side + blinds + roller, 0, 1)
+    rough = np.where(win, gr, rough)
+    h = np.where(win, -0.4 + 0.15 * spots, h)
+    fw = 0.022
+    frame = win & ((np.abs(cx - 0.08) < fw) | (np.abs(cx - 0.92) < fw) | (np.abs(cy - 0.3) < fw) | (np.abs(cy - 0.935) < fw * 0.9)
+                   | (np.abs(cx - 0.5) < fw * 0.6) | (np.abs(wy - 0.78) < 0.02))
+    fchip = ss(1.4, 2.2, K.pnoise(n, 3040, beta=0.5, kmin=30))
+    fc = mix(hx("#5FB69C") * (0.95 + 0.05 * fine)[..., None], hx("#8C9094") * one[..., None], fchip)
+    col = np.where(frame[..., None], fc, col)
+    h = np.where(frame, 0.6 - 0.4 * fchip, h)
+    rough = np.where(frame, 0.42 + 0.2 * fchip, rough)
+    metal = np.where(frame, fchip * 0.7, metal)
+    head = (cy >= 0.935) & (cx > 0.04) & (cx < 0.96)
+    col = np.where(head[..., None], hx("#EFE4CF") * (1 - 0.35 * ss(0.96, 0.935, cy))[..., None], col)
+    return np.clip(col, 0, 1), K.normal_map(h, 0.22), np.clip(rough, 0, 1), np.clip(metal, 0, 1)
+
+
+def tex_wood(n):
+    """CoastWood v2: 8 weathered boards per 8-stud tile (along u), staggered butt joints, nail-head pairs over the joists
+    every 2 studs (rust halos), knots, grain checks, worn lighter centre lines, dark gaps."""
+    np = K._np()
+    hx, mix, ss = K._hex, K._mix, K._ss
+    X, Y = K._grid(n)
+    one = np.ones_like(X)
+    rows = 8
+    r = np.floor(Y * rows).astype(np.int32)
+    fy = Y * rows - r
+    rng = np.random.default_rng(3101)
+    off = rng.random(rows)
+    xs = (X + off[r % rows]) % 1.0
+    seamd = np.minimum(np.abs(xs - 0.5), np.minimum(xs, 1 - xs))
+    seam = ss(0.006, 0.0, seamd)
+    tone = (0.8 + 0.32 * rng.random(rows * 2))[(r % rows) * 2 + (xs > 0.5)]
+    grain = K.pnoise(n, 3102, beta=1.0, kmin=2, ax=12.0, ay=1.0)
+    fineg = K.pnoise(n, 3103, beta=0.6, kmin=30, ax=6.0, ay=1.0)
+    check = ss(0.018, 0.0, np.abs(K.pnoise(n, 3104, beta=1.0, kmin=3, ax=14.0, ay=1.0))) * ss(0.8, 1.8, K.pnoise(n, 3105, beta=1.5, kmin=2))
+    knot_n = K.pnoise(n, 3106, beta=0.4, kmin=24, ax=2.0, ay=1.0)
+    knot = ss(2.3, 2.7, knot_n)
+    ring = ss(2.0, 2.3, knot_n) * (1 - knot) * (0.5 + 0.5 * np.sin(knot_n * 30))
+    gap = ss(0.07, 0.03, np.minimum(fy, 1 - fy))
+    jx = (X * 4) % 1.0
+    nd = np.minimum(np.sqrt((np.minimum(jx, 1 - jx) * 2.0) ** 2 + ((fy - 0.3) * 1.0) ** 2),
+                    np.sqrt((np.minimum(jx, 1 - jx) * 2.0) ** 2 + ((fy - 0.7) * 1.0) ** 2))
+    nail = ss(0.045, 0.03, nd)
+    halo = ss(0.13, 0.04, nd) * (1 - nail)
+    wearc = ss(0.25, 0.0, np.abs(fy - 0.5)) * 0.08
+    col = mix(hx("#A3998A") * one[..., None], hx("#77614D") * one[..., None], ss(-1.0, 1.5, grain)) * \
+        (tone * (1 + 0.07 * fineg + wearc))[..., None]
+    col = mix(col, hx("#4A3A2C") * one[..., None], knot * 0.8 + ring * 0.35)
+    col = mix(col, hx("#3A3029") * one[..., None], check * 0.7)
+    col = mix(col, hx("#7A4A2E") * one[..., None], halo * 0.35)
+    col = mix(col, hx("#3B3936") * one[..., None], nail)
+    col = mix(col, hx("#2A231D") * one[..., None], np.clip(gap + seam * 0.85, 0, 1))
+    h = 0.15 * grain + 0.25 * fineg - 1.2 * gap - 0.8 * seam - 0.5 * check + 0.5 * nail - 0.3 * knot
+    rough = np.clip(0.84 + 0.05 * fineg + 0.08 * gap - 0.35 * nail, 0, 1)
+    return np.clip(col, 0, 1), K.normal_map(h, 0.3), rough
+
+
+def tex_paving(n):
+    """PlazaPaving v2: 4 x 4 limestone slabs per 16 studs, chipped corners, grimy joints, foot-polished patches,
+    stains, pores."""
+    np = K._np()
+    hx, mix, ss = K._hex, K._mix, K._ss
+    X, Y = K._grid(n)
+    k = 4
+    ix, iy = np.floor(X * k).astype(np.int32), np.floor(Y * k).astype(np.int32)
+    fx, fy = X * k - ix, Y * k - iy
+    d = np.minimum(np.minimum(fx, 1 - fx), np.minimum(fy, 1 - fy)) * 4.0
+    cd = np.sqrt(np.minimum(fx, 1 - fx) ** 2 + np.minimum(fy, 1 - fy) ** 2) * 4.0
+    nz = K.pnoise(n, 3206, beta=0.8, kmin=10)
+    chip = ss(0.34, 0.22, cd + 0.08 * nz) * ss(-0.3, 0.6, K.pnoise(n, 3207, beta=1.5, kmin=3))
+    face = ss(0.04, 0.1, d) * (1 - chip)
+    rng = np.random.default_rng(3201)
+    pick = ((ix + iy) % 2).astype(np.float32)
+    tone = (0.94 + 0.09 * rng.random(k * k))[(iy % k) * k + (ix % k)]
+    mid = K.pnoise(n, 3202, beta=1.3, kmin=3)
+    fine = K.pnoise(n, 3203, beta=0.4, kmin=70)
+    pores = ss(1.8, 2.6, K.pnoise(n, 3204, beta=0.2, kmin=90))
+    stain = ss(1.2, 2.4, K.pnoise(n, 3205, beta=1.6, kmin=1)) * 0.15
+    polish = ss(0.0, 1.5, K.pnoise(n, 3208, beta=1.8, kmin=1))
+    base = mix(np.broadcast_to(hx("#E9DFCB"), X.shape + (3,)), np.broadcast_to(hx("#D8C7A9"), X.shape + (3,)), pick)
+    col = base * (tone * (1 + 0.03 * mid + 0.03 * fine - 0.1 * pores) * (1 - stain))[..., None]
+    joint = hx("#6F675A") * (1 + 0.1 * fine)[..., None] * np.ones_like(col)
+    col = mix(joint, col, face)
+    h = face * (1 + 0.05 * mid + 0.05 * fine - 0.25 * pores)
+    rough = np.clip(face * (0.74 + 0.05 * mid - 0.18 * polish) + (1 - face) * 0.93, 0, 1)
+    return np.clip(col, 0, 1), K.normal_map(h, 0.28), rough
+
+
+def _coast_region_v2(name, s, seed):
+    """Coast atlas cell + wear: chipped / scuffed painted cells, stronger normal detail on rope and pilings."""
+    np = K._np()
+    hx, mix, ss = K._hex, K._mix, K._ss
+    col, h, rough, metal, tgt = _coast_region(name, s, seed)
+    wear, d = _border(s, seed + 60)
+    scuff = ss(1.0, 2.2, K.pnoise(s, seed + 61, beta=1.0, kmin=4, ax=5.0, ay=1.0))
+    one = np.ones_like(rough)
+    if name in ("hull_white", "hull_navy", "life_ring", "buoy_stripe", "fabric_coral", "stripe_teal", "canvas"):
+        col = mix(col, col * 0.8, scuff * 0.35)
+        col = mix(col, hx("#CFC7B6") * one[..., None], wear * 0.6)
+        rough = rough + 0.15 * scuff
+        h = h - 0.3 * wear
+    if name in ("rope", "piling", "wet_stone", "hedge"):
+        tgt = tgt * 1.6
+    return col, h, rough, metal, max(tgt, 0.16)
+
+
 def generate_textures(tex, regen=False):
     p = lambda f: os.path.join(tex, f)  # noqa: E731
     need = lambda fam: regen or any(not os.path.exists(p(f)) for f in TEXFILES[fam].values())  # noqa: E731
     half = lambda a: a[::2, ::2]  # noqa: E731
     wrote = []
     n = K.TEX_SIZE
-    if need(GLASSF):
-        c, nm, r, m = tex_glass(n)
-        for key, a, nc in (("Color", c, False), ("Normal", half(nm), True), ("Roughness", half(r), True), ("Metalness", half(m), True)):
-            K.save_png(p(TEXFILES[GLASSF][key]), a, nc)
-        wrote.append(GLASSF)
-    for fam, fn in ((CWOOD, tex_wood), (PAVE, tex_paving)):
+    for fam, fn, nfull in (("IslWall", tex_isl_wall, True), ("IslBase", tex_isl_base, False), (ISLPLASTER, tex_isl_plaster, True),
+                           (CWOOD, tex_wood, True), (PAVE, tex_paving, False)):
         if need(fam):
             c, nm, r = fn(n)
             K.save_png(p(TEXFILES[fam]["Color"]), c)
-            K.save_png(p(TEXFILES[fam]["Normal"]), half(nm), True)
+            K.save_png(p(TEXFILES[fam]["Normal"]), nm if nfull else half(nm), True)
             K.save_png(p(TEXFILES[fam]["Roughness"]), half(r), True)
             wrote.append(fam)
-    if need(COAST):
-        c, nm, r, m = tex_atlas(n, COAST_REGIONS, _coast_region, 4100)
-        for key, a, nc in (("Color", c, False), ("Normal", nm, True), ("Roughness", r, True), ("Metalness", m, True)):
-            K.save_png(p(TEXFILES[COAST][key]), a, nc)
-        wrote.append(COAST)
+    if need(GLASSF):
+        c, nm, r, m = tex_glass(n)
+        for key, a, nc in (("Color", c, False), ("Normal", nm, True), ("Roughness", half(r), True), ("Metalness", half(m), True)):
+            K.save_png(p(TEXFILES[GLASSF][key]), a, nc)
+        wrote.append(GLASSF)
+    for fam, regions, fn, s0 in ((ISLTRIM, K.REGIONS, _isl_trim_region, 500), (COAST, COAST_REGIONS, _coast_region_v2, 4100)):
+        if need(fam):
+            c, nm, r, m = tex_atlas(n, regions, fn, s0)
+            for key, a, nc in (("Color", c, False), ("Normal", nm, True), ("Roughness", half(r), True), ("Metalness", half(m), True)):
+                K.save_png(p(TEXFILES[fam][key]), a, nc)
+            wrote.append(fam)
     if need(HORIZ):
         c, _, _, _ = tex_atlas(512, HORIZON_REGIONS, _horizon_region, 4300)
         K.save_png(p(TEXFILES[HORIZ]["Color"]), c)
@@ -1961,9 +2228,11 @@ def generate_textures(tex, regen=False):
     print("[tex] island textures written: %s" % (", ".join(wrote) or "none (reused)"))
 
 
-TEX_MEMORY_NOTE = ("new maps: DecoGlass Color 1024 + Normal/Roughness/Metalness 512; CoastWood + PlazaPaving Color 1024 + "
-                   "Normal/Roughness 512; Coast atlas 4 x 1024; Horizon Color 512. Approx GPU (RGBA8 + mips): "
-                   "4x5.3 (1024) + 7x1.3 (512) + 1.3 (horizon 512) + 3x5.3 = ~47 MB; shared Crumbton Trim/Paint/stucco/plaster reused.")
+TEX_MEMORY_NOTE = ("Shared island maps (stylized-realism pass): 1024 Color for IslWall (tinted x4 colours), IslBase, IslPlaster, "
+                   "IslTrim, DecoGlass, CoastWood, PlazaPaving, Coast; 1024 Normal for IslWall, IslPlaster, IslTrim, DecoGlass, "
+                   "CoastWood, Coast; 512 for every other Normal / Roughness / Metalness; Horizon 512. Baked prop atlases: "
+                   "5 x (Color 1024 + Normal 1024 for lighthouse/ferry, else 512 + Roughness/Metalness 512). See report "
+                   "texture_memory for the totals.")
 
 
 # =============================================================== run
@@ -1981,6 +2250,500 @@ def run_dry():
     print("  total unique LOD0 %d" % sum(m.tris() for m in m0.values()))
     print("  checks:", "; ".join(errs) or "all ok")
     return bool(errs)
+
+
+# =============================================================== baked props (AO + curvature wear + painted weathering)
+# Props and boats are small enough for a unique bake: each asset is joined into ONE mesh with its own UVs packed into a
+# shared 1024 atlas per family (instancing still works: one SurfaceAppearance per atlas). Cycles bakes base colour,
+# roughness, metalness, height, convex-edge mask (Bevel-node curvature), AO, and the tangent normal (from a beveled
+# high-poly copy where useful); numpy then paints AO, chipped edges, cavity grime, scuffs and per-family weathering
+# (waterline algae + salt line + drips on boats, rust streaks and salt on the lighthouse, sand dust on beach props,
+# street grime on plaza pieces). Lamp parts stay separate (Neon in Studio).
+BAKE_SETS = [("island_lighthouse", ["isl_lighthouse"]), ("island_ferry", ["isl_snack_ferry"]),
+             ("island_boats", ["isl_fishing_boat", "isl_motor_launch", "isl_rowboat", "isl_buoy_marker", "isl_buoy_mooring"]),
+             ("island_beach", ["isl_lifeguard_tower", "isl_beach_umbrella", "isl_lounger", "isl_pier_ladder"]),
+             ("island_plaza", ["isl_clock_tower", "isl_planter_long", "isl_planter_round"])]
+BAKED = {n: s for s, ns in BAKE_SETS for n in ns}
+BAKE_NORMAL_1024 = {"island_lighthouse", "island_ferry"}
+HIGH_POLY = {"isl_lighthouse", "isl_snack_ferry", "isl_fishing_boat", "isl_motor_launch", "isl_rowboat", "isl_clock_tower",
+             "isl_lifeguard_tower"}
+WEAR_KIND = {"isl_lighthouse": "lighthouse", "isl_snack_ferry": "boat", "isl_fishing_boat": "boat", "isl_motor_launch": "boat",
+             "isl_rowboat": "boat", "isl_buoy_marker": "boat", "isl_buoy_mooring": "boat", "isl_lifeguard_tower": "beach",
+             "isl_beach_umbrella": "beach", "isl_lounger": "beach", "isl_pier_ladder": "metal", "isl_clock_tower": "plaza",
+             "isl_planter_long": "plaza", "isl_planter_round": "plaza"}
+KEEP_GROUPS = {"Lamp"}
+BAKE_N = 1024
+Z_ENC = (20.0, 100.0)            # baked height = (z + 20) / 100
+
+
+def bake_mesh(mb, name, coll, tex_dir):
+    """All non-Lamp faces of an asset as ONE object: per-face material slots (source maps on 'UVMap')."""
+    import bpy
+    import bmesh
+    import pbr_bake
+    verts, polys, uvs, midx, mats = [], [], [], [], []
+    for pts, fam, uv in mb.faces:
+        g = fam.split("/")[0]
+        if g in KEEP_GROUPS:
+            continue
+        mf = K.GROUP_MAT.get(g, g)
+        if mf not in mats:
+            mats.append(mf)
+        i0 = len(verts)
+        verts.extend(pts)
+        polys.append(list(range(i0, i0 + len(pts))))
+        uvs.extend(K.face_uvs(pts, fam, uv))
+        midx.append(mats.index(mf))
+    me = bpy.data.meshes.new(name + "_Body")
+    me.from_pydata(verts, [], polys)
+    uvl = me.uv_layers.new(name="UVMap")
+    uvl.data.foreach_set("uv", [c for p in uvs for c in p])
+    me.polygons.foreach_set("material_index", midx)
+    for mf in mats:
+        me.materials.append(K.ensure_material(mf, tex_dir))
+    bm = bmesh.new()
+    bm.from_mesh(me)
+    bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=1e-4)
+    bmesh.ops.triangulate(bm, faces=bm.faces[:], quad_method="BEAUTY", ngon_method="BEAUTY")
+    bm.to_mesh(me)
+    bm.free()
+    me.update()
+    obj = bpy.data.objects.new(name + "_Body", me)
+    coll.objects.link(obj)
+    pbr_bake.shade(obj, 35.0)
+    return obj
+
+
+def pack_rects(items):
+    """items [(name, area)] -> {name: (x, y, w, h)} in the unit square (area-proportional guillotine split)."""
+    def rec(its, x, y, w, h):
+        if len(its) == 1:
+            return {its[0][0]: (x, y, w, h)}
+        its = sorted(its, key=lambda t: -t[1])
+        g1, g2, s1, s2 = [], [], 0.0, 0.0
+        for it in its:
+            if s1 <= s2:
+                g1.append(it)
+                s1 += it[1]
+            else:
+                g2.append(it)
+                s2 += it[1]
+        f = s1 / (s1 + s2)
+        out = {}
+        if w >= h:
+            out.update(rec(g1, x, y, w * f, h))
+            out.update(rec(g2, x + w * f, y, w * (1 - f), h))
+        else:
+            out.update(rec(g1, x, y, w, h * f))
+            out.update(rec(g2, x, y + h * f, w, h * (1 - f)))
+        return out
+    return rec(list(items), 0.0, 0.0, 1.0, 1.0)
+
+
+def mesh_area(obj):
+    return sum(p.area for p in obj.data.polygons)
+
+
+def unwrap_into(obj, rect):
+    import pbr_bake
+    np = K._np()
+    me = obj.data
+    bk = me.uv_layers.new(name="BakeUV")
+    me.uv_layers.active = bk
+    me.uv_layers["UVMap"].active_render = True
+    pbr_bake.smart_uv(obj, margin=0.012)
+    me = obj.data                                   # edit-mode toggle invalidates layer pointers: re-fetch
+    bk = me.uv_layers["BakeUV"]
+    a = np.empty(len(bk.data) * 2, np.float32)
+    bk.data.foreach_get("uv", a)
+    a = a.reshape(-1, 2)
+    lo, hi = a.min(0), a.max(0)
+    x, y, w, h = rect
+    pad = 4.0 / BAKE_N
+    s = min((w - 2 * pad) / max(hi[0] - lo[0], 1e-6), (h - 2 * pad) / max(hi[1] - lo[1], 1e-6))
+    a = (a - lo) * s + [x + pad, y + pad]
+    bk.data.foreach_set("uv", a.ravel())
+    me.update()
+
+
+def _mat_prep(mat, target):
+    nt = mat.node_tree
+    nodes = nt.nodes
+    uvn = nodes.get("ISL_UV") or nodes.new("ShaderNodeUVMap")
+    uvn.name = "ISL_UV"
+    uvn.uv_map = "UVMap"
+    for nd in list(nodes):
+        if nd.type == "TEX_IMAGE" and nd.name != "ISL_TGT" and not nd.inputs["Vector"].is_linked:
+            nt.links.new(uvn.outputs["UV"], nd.inputs["Vector"])
+    tgt = nodes.get("ISL_TGT") or nodes.new("ShaderNodeTexImage")
+    tgt.name = "ISL_TGT"
+    tgt.image = target
+    for nd in nodes:
+        nd.select = False
+    tgt.select = True
+    nodes.active = tgt
+    if nodes.get("ISL_EMIT") is None:
+        em = nodes.new("ShaderNodeEmission")
+        em.name = "ISL_EMIT"
+        bev = nodes.new("ShaderNodeBevel")
+        bev.name = "ISL_BEVEL"
+        bev.samples = 8
+        bev.inputs["Radius"].default_value = 0.12
+        geo = nodes.new("ShaderNodeNewGeometry")
+        geo.name = "ISL_GEO"
+        dot = nodes.new("ShaderNodeVectorMath")
+        dot.name = "ISL_DOT"
+        dot.operation = "DOT_PRODUCT"
+        nt.links.new(bev.outputs["Normal"], dot.inputs[0])
+        nt.links.new(geo.outputs["Normal"], dot.inputs[1])
+        inv = nodes.new("ShaderNodeMath")
+        inv.name = "ISL_EDGE"
+        inv.operation = "SUBTRACT"
+        inv.inputs[0].default_value = 1.0
+        nt.links.new(dot.outputs["Value"], inv.inputs[1])
+        mul = nodes.new("ShaderNodeMath")
+        mul.name = "ISL_EDGEM"
+        mul.operation = "MULTIPLY"
+        mul.use_clamp = True
+        mul.inputs[1].default_value = 6.0
+        nt.links.new(inv.outputs["Value"], mul.inputs[0])
+        sep = nodes.new("ShaderNodeSeparateXYZ")
+        sep.name = "ISL_SEP"
+        nt.links.new(geo.outputs["Position"], sep.inputs[0])
+        enc = nodes.new("ShaderNodeMath")
+        enc.name = "ISL_ZENC"
+        enc.operation = "MULTIPLY_ADD"
+        enc.inputs[1].default_value = 1.0 / Z_ENC[1]
+        enc.inputs[2].default_value = Z_ENC[0] / Z_ENC[1]
+        nt.links.new(sep.outputs["Z"], enc.inputs[0])
+
+
+def _route(mat, ch):
+    nt = mat.node_tree
+    nodes = nt.nodes
+    out = next(nd for nd in nodes if nd.type == "OUTPUT_MATERIAL")
+    bsdf = next((nd for nd in nodes if nd.type == "BSDF_PRINCIPLED"), None)
+    em = nodes["ISL_EMIT"]
+    for ln in list(em.inputs["Color"].links):
+        nt.links.remove(ln)
+    if ch is None:
+        if bsdf is not None:
+            nt.links.new(bsdf.outputs["BSDF"], out.inputs["Surface"])
+        return
+    em.inputs["Strength"].default_value = 1.0
+    if ch in ("Base Color", "Roughness", "Metallic"):
+        sock = bsdf.inputs[ch]
+        if sock.is_linked:
+            nt.links.new(sock.links[0].from_socket, em.inputs["Color"])
+        else:
+            v = sock.default_value
+            em.inputs["Color"].default_value = tuple(v) if ch == "Base Color" else (v, v, v, 1.0)
+    elif ch == "Edge":
+        nt.links.new(nodes["ISL_EDGEM"].outputs["Value"], em.inputs["Color"])
+    elif ch == "Height":
+        nt.links.new(nodes["ISL_ZENC"].outputs["Value"], em.inputs["Color"])
+    nt.links.new(em.outputs["Emission"], out.inputs["Surface"])
+
+
+def enable_gpu():
+    import bpy
+    scene = bpy.context.scene
+    scene.render.engine = "CYCLES"
+    try:
+        prefs = bpy.context.preferences.addons["cycles"].preferences
+        for dt in ("OPTIX", "CUDA"):
+            try:
+                prefs.compute_device_type = dt
+                break
+            except TypeError:
+                continue
+        prefs.get_devices()
+        for d in prefs.devices:
+            d.use = True
+        scene.cycles.device = "GPU"
+        print("[bake] Cycles device:", prefs.compute_device_type)
+    except Exception as exc:                       # noqa: BLE001
+        print("[bake] GPU unavailable (%s); baking on CPU" % exc)
+
+
+def _fimg(name):
+    import bpy
+    img = bpy.data.images.get(name)
+    if img is not None:
+        bpy.data.images.remove(img)
+    img = bpy.data.images.new(name, BAKE_N, BAKE_N, alpha=False, float_buffer=True)
+    img.colorspace_settings.name = "Non-Color"
+    return img
+
+
+def _read(img):
+    np = K._np()
+    a = np.empty(BAKE_N * BAKE_N * 4, np.float32)
+    img.pixels.foreach_get(a)
+    return a.reshape(BAKE_N, BAKE_N, 4)
+
+
+def _bake(obj, kind, samples, high=None):
+    import bpy
+    import pbr_bake
+    scene = bpy.context.scene
+    scene.cycles.samples = samples
+    kw = dict(margin=6, use_clear=True, uv_layer="BakeUV")
+    if kind == "NORMAL":
+        kw.update(type="NORMAL", normal_space="TANGENT")
+    elif kind == "AO":
+        kw.update(type="AO")
+    else:
+        kw.update(type="EMIT")
+    if high is not None:
+        pbr_bake._activate(obj)
+        high.select_set(True)
+        kw.update(use_selected_to_active=True, cage_extrusion=0.06, max_ray_distance=0.3)
+    else:
+        pbr_bake._activate(obj)
+    bpy.ops.object.bake(**kw)
+
+
+def bake_set(set_name, objs_by_name, tex):
+    """Bake one atlas family. Returns ({map: path}, {asset: rect}, detail notes)."""
+    import bpy
+    import pbr_bake
+    np = K._np()
+    hx, mix, ss = K._hex, K._mix, K._ss
+    names = [n for n in objs_by_name]
+    rects = pack_rects([(n, mesh_area(objs_by_name[n])) for n in names])
+    N = BAKE_N
+    acc = {k: np.zeros((N, N, 3 if k in ("col", "nrm") else 1), np.float32) for k in ("col", "nrm", "rough", "metal", "ao", "edge", "z")}
+    acc["nrm"][...] = (0.5, 0.5, 1.0)
+    acc["ao"][...] = 1.0
+    kind_px = np.full((N, N), "", dtype=object)
+    tmp = _fimg("_isl_bake_tmp")
+    scene = bpy.context.scene
+    if scene.world is None:
+        scene.world = bpy.data.worlds.new("World")
+    scene.world.light_settings.distance = 1.6
+    for n in names:
+        obj = objs_by_name[n]
+        print("[bake] unwrap", n)
+        unwrap_into(obj, rects[n])
+        print("[bake] unwrapped", n)
+        mats = [s.material for s in obj.material_slots if s.material]
+        for m in mats:
+            _mat_prep(m, tmp)
+        x, y, w, h = rects[n]
+        sl = (slice(int(y * N), int(math.ceil((y + h) * N))), slice(int(x * N), int(math.ceil((x + w) * N))))
+        high = None
+        if n in HIGH_POLY:
+            high = obj.copy()
+            high.data = obj.data.copy()
+            high.name = obj.name + "_HIGH"
+            obj.users_collection[0].objects.link(high)
+            try:
+                pbr_bake.bevel(high, 0.07)
+            except Exception as exc:               # noqa: BLE001
+                print("[bake] high-poly bevel failed for %s (%s)" % (n, exc))
+                bpy.data.objects.remove(high, do_unlink=True)
+                high = None
+        for key, ch, kind, smp in (("col", "Base Color", "EMIT", 4), ("rough", "Roughness", "EMIT", 2),
+                                   ("metal", "Metallic", "EMIT", 1), ("z", "Height", "EMIT", 1), ("edge", "Edge", "EMIT", 24),
+                                   ("ao", None, "AO", 48), ("nrm", None, "NORMAL", 8)):
+            for m in mats:
+                _route(m, ch)
+            print("[bake]  pass", n, key)
+            _bake(obj, kind, smp, high if kind == "NORMAL" else None)
+            px = _read(tmp)[sl]
+            acc[key][sl] = px[..., :3] if acc[key].shape[-1] == 3 else px[..., :1]
+        for m in mats:
+            _route(m, None)
+        kind_px[sl] = WEAR_KIND[n]
+        if high is not None:
+            bpy.data.objects.remove(high, do_unlink=True)
+        print("[bake] %s baked into %s rect %s" % (n, set_name, [round(v, 3) for v in rects[n]]))
+    bpy.data.images.remove(tmp)
+    lin = np.clip(acc["col"], 0, 1)
+    col = np.where(lin <= 0.0031308, lin * 12.92, 1.055 * np.power(lin, 1 / 2.4) - 0.055)
+    rough, metal = acc["rough"][..., 0], acc["metal"][..., 0]
+    ao, edge = np.clip(acc["ao"][..., 0], 0, 1), np.clip(acc["edge"][..., 0], 0, 1)
+    z = acc["z"][..., 0] * Z_ENC[1] - Z_ENC[0]
+    one = np.ones_like(rough)
+    seed = 7000 + sum(ord(c) for c in set_name)
+    mid = K.pnoise(N, seed, beta=1.3, kmin=3)
+    chipn = K.pnoise(N, seed + 1, beta=0.7, kmin=12)
+    scr = ss(0.02, 0.0, np.abs(K.pnoise(N, seed + 2, beta=1.0, kmin=6, ax=5.0, ay=1.0))) * ss(0.4, 1.8, K.pnoise(N, seed + 3, beta=1.4, kmin=2))
+    drip = ss(0.5, 1.9, K.pnoise(N, seed + 4, beta=1.0, kmin=6, ax=1.0, ay=30.0))
+    speck = ss(1.8, 2.6, K.pnoise(N, seed + 5, beta=0.2, kmin=80))
+    kinds = {k: (kind_px == k) for k in ("boat", "lighthouse", "beach", "plaza", "metal")}
+    # 1. baked AO (contact shadow) + cavity grime
+    col = col * (0.42 + 0.58 * ao)[..., None]
+    cav = ss(0.85, 0.35, ao) * ss(-0.4, 1.2, mid)
+    col = mix(col, hx("#4A4238") * one[..., None], cav * 0.3)
+    rough = rough + 0.12 * cav
+    # 2. curvature edge wear: chipped paint on convex edges (unoccluded), lighter primer / bare metal
+    wear = np.clip(edge * 1.4, 0, 1) * ss(0.55, 0.9, ao) * ss(-0.2, 0.9, chipn)
+    wear = wear * np.where(kinds["lighthouse"], 1.3, 1.0)
+    painted = metal < 0.5
+    col = np.where(painted[..., None], mix(col, hx("#DCD5C6") * one[..., None], np.clip(wear, 0, 1) * 0.75),
+                   mix(col, col * 1.25, np.clip(wear, 0, 1) * 0.6))
+    rough = rough + np.where(painted, 0.2, -0.1) * wear
+    # 3. scuffs / scratches
+    col = col * (1 - 0.12 * scr)[..., None]
+    rough = rough + 0.1 * scr
+    # 4. family weathering from the baked height (studs above the pivot)
+    b = kinds["boat"]
+    band = ss(-0.7, -0.15, z) * ss(0.9, 0.25, z) * b
+    col = mix(col, hx("#4C5A36") * (0.85 + 0.3 * ss(-1, 1.5, mid))[..., None], band * 0.6)
+    salt = ss(0.09, 0.0, np.abs(z - 1.05 - 0.15 * mid)) * b
+    col = mix(col, hx("#ECE8DE") * one[..., None], salt * 0.45)
+    hulld = drip * ss(0.4, 1.2, z) * ss(4.5, 2.0, z) * b
+    col = mix(col, hx("#6E5A48") * one[..., None], hulld * 0.3)
+    rough = rough - 0.3 * band
+    lh = kinds["lighthouse"]
+    rust = drip * ss(28.0, 38.0, z) * ss(46.5, 44.0, z) * lh
+    col = mix(col, hx("#8A5A3C") * one[..., None], rust * 0.55)
+    lband = ss(-1.0, -0.3, z) * ss(2.2, 0.8, z) * lh
+    col = mix(col, hx("#3F5530") * one[..., None], lband * 0.55)
+    col = mix(col, hx("#F2EFE8") * one[..., None], ss(14.0, 4.0, z) * ss(1.5, 4.0, z) * lh * speck * 0.6)
+    rough = rough + 0.15 * rust - 0.25 * lband
+    be = kinds["beach"]
+    sand = ss(1.6, 0.0, z) * ss(-0.5, 1.2, mid) * be + speck * 0.35 * be
+    col = mix(col, hx("#D8C59C") * one[..., None], np.clip(sand, 0, 1) * 0.55)
+    rough = rough + 0.15 * sand
+    pl = kinds["plaza"]
+    gr = ss(1.6, 0.0, z) * pl
+    col = mix(col, hx("#6E665A") * one[..., None], gr * 0.45)
+    col = mix(col, hx("#7E7466") * one[..., None], drip * ss(2.0, 12.0, z) * pl * 0.18)
+    me_ = kinds["metal"]
+    rustm = ss(1.0, -0.5, z) * me_ + speck * me_ * 0.4
+    col = mix(col, hx("#7A4A2E") * one[..., None], np.clip(rustm, 0, 1) * 0.6)
+    rough = rough + 0.3 * rustm
+    metal = metal * (1 - np.clip(rustm, 0, 1))
+    # 5. normal: baked (high-poly bevels + source maps) + chip dents and scratches
+    det = -0.9 * wear - 0.4 * scr + 0.2 * speck * (be + pl)
+    dn = K.normal_map(det, 0.12) * 2.0 - 1.0
+    bn = acc["nrm"] * 2.0 - 1.0
+    nn = np.stack([bn[..., 0] + dn[..., 0], bn[..., 1] + dn[..., 1], bn[..., 2]], -1)
+    nn = nn / np.maximum(np.linalg.norm(nn, axis=-1, keepdims=True), 1e-6)
+    nrm = nn * 0.5 + 0.5
+    half = lambda a: a[::2, ::2]  # noqa: E731
+    paths = {k: os.path.join(tex, "%s_%s.png" % (set_name, k)) for k in ("Color", "Normal", "Roughness", "Metalness")}
+    K.save_png(paths["Color"], np.clip(col, 0, 1))
+    K.save_png(paths["Normal"], nrm if set_name in BAKE_NORMAL_1024 else half(nrm), True)
+    K.save_png(paths["Roughness"], half(np.clip(rough, 0.03, 1)), True)
+    K.save_png(paths["Metalness"], half(np.clip(metal, 0, 1)), True)
+    return paths, rects
+
+
+def finish_baked(obj, set_mat, lod1_target, coll):
+    """Drop the source UVs (Roblox reads UV channel 0), single atlas material, LOD1 = decimated copy (same UVs)."""
+    import pbr_bake
+    me = obj.data
+    me.uv_layers.remove(me.uv_layers["UVMap"])
+    me.uv_layers.active = me.uv_layers["BakeUV"]
+    me.uv_layers["BakeUV"].active_render = True
+    me.uv_layers["BakeUV"].name = "UVMap"
+    pbr_bake.use_single_material(obj, set_mat)
+    lod = obj.copy()
+    lod.data = obj.data.copy()
+    lod.name = lod.data.name = obj.name + "_LOD1"
+    coll.objects.link(lod)
+    pbr_bake.decimate_to(lod, max(lod1_target, 12))
+    pbr_bake.triangulate(lod)
+    return lod
+
+
+def tint_wall_materials(tex_dir):
+    """Preview: IslWall* / IslBase* share one neutral map set; multiply by the family tint (Studio: SurfaceAppearance.Color)."""
+    for c, hexc in WALL_TINTS.items():
+        rgb = [((v / 255.0 + 0.055) / 1.055) ** 2.4 for v in (int(hexc[1:3], 16), int(hexc[3:5], 16), int(hexc[5:7], 16))]
+        for fam in ("IslWall" + c, "IslBase" + c):
+            mat = K.ensure_material(fam, tex_dir)
+            nt = mat.node_tree
+            if nt.nodes.get("ISL_TINT"):
+                continue
+            bsdf = next(nd for nd in nt.nodes if nd.type == "BSDF_PRINCIPLED")
+            src = bsdf.inputs["Base Color"].links[0].from_socket
+            mixn = nt.nodes.new("ShaderNodeMix")
+            mixn.name = "ISL_TINT"
+            mixn.data_type = "RGBA"
+            mixn.blend_type = "MULTIPLY"
+            mixn.inputs["Factor"].default_value = 1.0
+            nt.links.new(src, mixn.inputs[6])
+            mixn.inputs[7].default_value = (rgb[0], rgb[1], rgb[2], 1.0)
+            nt.links.new(mixn.outputs[2], bsdf.inputs["Base Color"])
+
+
+def obj_entry(obj, label):
+    np = K._np()
+    a = np.empty(len(obj.data.vertices) * 3, np.float32)
+    obj.data.vertices.foreach_get("co", a)
+    a = a.reshape(-1, 3)
+    c, s = H.roblox_box([float(v) for v in a.min(0)], [float(v) for v in a.max(0)])
+    return dict(meshpart=label, centre=c, size=s)
+
+
+CLOSEUPS = [  # (label, camera, target, lens)
+    ("midrise_street", (12, -44, 6), (0, -16, 8), 32), ("midrise_windows", (-8, -36, 36), (0, -16, 34), 55),
+    ("shoprow_front", (68, -40, 9), (58, -14, 9), 30), ("tower_crown", (152, -52, 186), (120, 2, 170), 40),
+    ("boardwalk_deck", (-30, -84, 5), (-44, -60, 0), 30), ("lighthouse_base", (40, -186, -6), (40, -150, -6), 32),
+    ("lighthouse_gallery", (58, -172, 40), (40, -150, 34), 45), ("ferry_hull", (-48, -176, -8), (-20, -150, -9), 30),
+    ("fishing_boat", (112, -162, -2), (90, -140, -10), 32), ("lifeguard_tower", (-86, 14, 8), (-100, 40, 8), 32),
+    ("clock_dial", (-162, -14, 34), (-160, 20, 33), 45), ("plaza_planters", (-136, -22, 9), (-150, 4, 1), 30),
+]
+
+
+def render_closeups(out, crumb_tex, objs):
+    """Close-up sheet (4 x 3, 512 px tiles): materials at street / deck distance."""
+    import bpy
+    import pbr_bake
+    for c, o0 in objs.values():
+        for o in o0.values():
+            o.hide_render = True
+    cam, text, stage = H.setup_preview(crumb_tex, (-200, 200, -40, 100), sidewalk_fam=PAVE)
+    for ob in list(stage.objects):
+        if ob.name.startswith("_asphalt"):
+            bpy.data.objects.remove(ob, do_unlink=True)
+    wm = bpy.data.materials.new("_water_c")
+    wm.use_nodes = True
+    bs = wm.node_tree.nodes.get("Principled BSDF")
+    bs.inputs["Base Color"].default_value = (0.05, 0.3, 0.38, 1)
+    bs.inputs["Roughness"].default_value = 0.1
+    me = bpy.data.meshes.new("_water_c")
+    me.from_pydata([(-3000, -3000, -12.0), (3000, -3000, -12.0), (3000, 3000, -12.0), (-3000, 3000, -12.0)], [], [(0, 1, 2, 3)])
+    me.materials.append(wm)
+    stage.objects.link(bpy.data.objects.new("_water_c", me))
+
+    def inst(name, x, y, z=0.0, yaw=0.0):
+        for o in objs[name][1].values():
+            ob = bpy.data.objects.new(o.name + "_c", o.data)
+            ob.location = (x, y, z)
+            ob.rotation_euler = (0, 0, math.radians(yaw))
+            stage.objects.link(ob)
+    for m, x, y, z, yaw in (("isl_midrise_a", 0, 0, 0, 0), ("isl_shoprow_c", 58, 0, 0, 0), ("isl_tower_c", 120, 0, 0, 0),
+                            ("isl_boardwalk_straight", -60, -60, 0, 0), ("isl_boardwalk_straight", -28, -60, 0, 0),
+                            ("isl_lighthouse", 40, -150, -12, 0), ("isl_snack_ferry", -20, -150, -12, 90),
+                            ("isl_fishing_boat", 90, -140, -12, -70), ("isl_lifeguard_tower", -100, 40, 0, 0),
+                            ("isl_beach_umbrella", -110, 30, 0, 0), ("isl_lounger", -108, 27, 0, 90),
+                            ("isl_clock_tower", -160, 20, 0, 0), ("isl_paving_inlay", -160, 20, 0.01, 0),
+                            ("isl_planter_long", -150, 2, 0, 0), ("isl_planter_round", -138, 8, 0, 0)):
+        inst(m, x, y, z, yaw)
+    bpy.context.scene.view_settings.exposure = -0.9      # the preview sky is bright: keep the weathering readable
+    prev = os.path.join(out, "previews")
+    tmp = os.path.join(prev, "_closeup_tmp")
+    os.makedirs(tmp, exist_ok=True)
+    paths = []
+    for label, loc, tgt, lens in CLOSEUPS:
+        paths.append(H.render_view(cam, loc, tgt, lens, os.path.join(tmp, label + ".png"), res=(512, 512)))
+    pbr_bake.contact_sheet(paths, os.path.join(prev, NAME + "_closeups.png"), tile=512, cols=4)
+    for pth in paths:
+        try:
+            os.remove(pth)
+        except OSError:
+            pass
+    try:
+        os.rmdir(tmp)
+    except OSError:
+        pass
+
 
 
 def run_blender(args):
@@ -2005,12 +2768,46 @@ def run_blender(args):
         tiers[n] = list(TIERS)
         m1[n] = build(n, 1)
     errs += checks(m0, m1)
+    tint_wall_materials(crumb_tex)
+    pending, lod1c, centres1 = {}, {}, {}
     for n, _, bud, cat in ASSETS:
         coll = H.make_collection(n)
+        if n in BAKED:
+            body = bake_mesh(m0[n], n, coll, crumb_tex)
+            lamp0 = K.build_objects(m0[n], n, coll, crumb_tex, only_groups=KEEP_GROUPS)
+            lamp1 = K.build_objects(m1[n], n, coll, crumb_tex, suffix="_LOD1", only_groups=KEEP_GROUPS)
+            H.hide(list(lamp1.values()))
+            pending[n] = (coll, body, lamp0, lamp1)
+            lod1c[n] = sum(len(f[0]) - 2 for f in m1[n].faces if f[1].split("/")[0] not in KEEP_GROUPS)
+            continue
         rn = rename_for(n, K.groups_of(m0[n]))
         o0 = K.build_objects(m0[n], n, coll, crumb_tex, rename=rn)
         o1 = K.build_objects(m1[n], n, coll, crumb_tex, suffix="_LOD1", rename=rename_for(n, K.groups_of(m1[n])))
         H.hide(list(o1.values()))
+        objs[n] = (coll, o0, o1)
+        ents = H.part_entries(m0[n], n)
+        for e in ents:
+            g = e["meshpart"][len(n) + 1:]
+            e["meshpart"] = "%s_%s" % (n, (rn or {}).get(g, g))
+        centres[n] = ents
+    enable_gpu()
+    baked_maps = {}
+    for set_name, names in BAKE_SETS:
+        pths, rects = bake_set(set_name, {n: pending[n][1] for n in names}, tex)
+        mat = pbr_bake.final_material(set_name, pths)
+        baked_maps[set_name] = dict(maps={k: os.path.relpath(v, folder) for k, v in pths.items()},
+                                    assets={n: [round(v, 4) for v in rects[n]] for n in names})
+        for n in names:
+            coll, body, lamp0, lamp1 = pending[n]
+            lod = finish_baked(body, mat, lod1c[n], coll)
+            H.hide([lod])
+            o0 = dict(Body=body, **lamp0)
+            o1 = dict(Body=lod, **lamp1)
+            objs[n] = (coll, o0, o1)
+            centres[n] = [obj_entry(o, o.name) for o in o0.values()]
+            centres1[n] = [obj_entry(o, o.name) for o in o1.values()]
+    for n, _, bud, cat in ASSETS:
+        coll, o0, o1 = objs[n]
         for o in list(o0.values()) + list(o1.values()):
             errs.extend("%s: %s" % (o.name, e) for e in K.check_obj(o))
         p0, p1 = os.path.join(folder, n + ".fbx"), os.path.join(folder, n + "_LOD1.fbx")
@@ -2020,14 +2817,12 @@ def run_blender(args):
         bb = H.bounds(m0[n])
         rows[n] = dict(category=cat, budget=bud, meshparts=len(o0), parts={o.name: K.tri_count(o) for o in o0.values()},
                        tris_lod0=t(o0), tris_lod1=t(o1), lod1_ratio=round(t(o1) / float(max(1, t(o0))), 2),
+                       baked_atlas=BAKED.get(n),
                        size_roblox=[round(bb["x"][1] - bb["x"][0], 2), round(bb["z"][1] - bb["z"][0], 2),
                                     round(bb["y"][1] - bb["y"][0], 2)])
+        if t(o0) > bud:
+            errs.append("%s LOD0 %d > %d" % (n, t(o0), bud))
         objs[n] = (coll, o0)
-        ents = H.part_entries(m0[n], n)
-        for e in ents:
-            g = e["meshpart"][len(n) + 1:]
-            e["meshpart"] = "%s_%s" % (n, (rn or {}).get(g, g))
-        centres[n] = ents
         boxes = collision_boxes(n, m0[n], tiers[n])
         if len(boxes) > 8:
             errs.append("%s collision %d > 8" % (n, len(boxes)))
@@ -2045,7 +2840,7 @@ def run_blender(args):
                        rules="Box Parts: anchored, Transparency 1, CanTouch false. Visual MeshParts never collide. Horizon, "
                              "paving (the ground collides), ladder: no boxes."), fh, indent=2)
     H.part_centres_json(os.path.join(folder, NAME + "_PartCentres.json"), [e for v in centres.values() for e in v], note,
-                        lod1={n: H.part_entries(m1[n], n, "_LOD1") for n in BUILDERS})
+                        lod1={n: centres1.get(n) or H.part_entries(m1[n], n, "_LOD1") for n in BUILDERS})
     layout = dict(
         conventions=__doc__.split("Conventions:")[1].split("Outputs")[0].strip(),
         lots=dict(note="Freed house lots (PlaceHousesStreets.luau): strip lots 36 x 40 at z +-282 (centres x 160/208/256, "
@@ -2053,8 +2848,11 @@ def run_blender(args):
                        "pieces sit on the midpoint of two lots, triple-lot pieces on the middle lot. Downtown tower "
                        "cluster = the south-centre block. Suggested assignment:",
                   placements=[dict(id=i, mesh=m, position=list(p_), yaw_deg=y, note=nt) for i, m, p_, y, nt in LOTS],
-                  wall_swap="'*_Walls' MeshParts take StuccoCoral / StuccoMint / StuccoPink SurfaceAppearances (same "
-                            "Normal/Roughness), like the houses; rows keep their mixed pastel fronts."),
+                  wall_swap="Walls are one neutral weathered stucco map set (island_wall_* upper floors, island_base_* "
+                            "ground storey with street grime) tinted per family with SurfaceAppearance.Color: "
+                            + ", ".join("%s %s" % (k, v) for k, v in WALL_TINTS.items()) + ". '*_Walls' + '*_WallsBase' "
+                            "on single-colour buildings: change both tints to recolour; rows keep their mixed pastel fronts "
+                            "(IslWall<Colour> / IslBase<Colour> MeshParts)."),
         boardwalk=dict(width=BW_W, deck_z=0.0, post_depth=BW_DEPTH,
                        end_pose={"isl_boardwalk_straight": end_pose(Straight(32.0)), "isl_boardwalk_stairs": end_pose(Straight(32.0)),
                                  "isl_boardwalk_curve_22": end_pose(Arc(48.0, 22.5)), "isl_boardwalk_curve_45": end_pose(Arc(32.0, 45.0))},
@@ -2082,7 +2880,11 @@ def run_blender(args):
             "Clone() per placement.",
             "Upload textures/ once; one SurfaceAppearance per material family reused by ID. DecoGlass, CoastWood, PlazaPaving are "
             "TILING maps (UVs > 1): keep them as SurfaceAppearance on the MeshPart, do not convert to Decals.",
-            "Trim / Paint / Stucco* / PlasterCream use the shared crumbton_textures uploads.",
+            "Buildings / boardwalk / pier use the island maps: IslWall*, IslBase* (one upload, tinted), IslPlaster, IslTrim "
+            "(island trim sheet with edge wear), DecoGlass, CoastWood, PlazaPaving, Coast. Paint (boat-free leftovers) uses "
+            "the shared crumbton_paint upload.",
+            "Baked props: one SurfaceAppearance per atlas (island_lighthouse / island_ferry / island_boats / island_beach / "
+            "island_plaza _Color/_Normal/_Roughness/_Metalness), shared by every MeshPart '<asset>_Body' of that atlas.",
             "Every visual MeshPart: Anchored, CanCollide/CanTouch/CanQuery false, CollisionFidelity Box, RenderFidelity "
             "Automatic. Collision = invisible boxes from _Collision.json (<= 8 per asset).",
             "CastShadow off: props < 4 studs, planters, paving, ladder, buoys, horizon pieces.",
@@ -2099,7 +2901,8 @@ def run_blender(args):
         if v and v > 19.0:
             errs.append("%s FBX %.1f MB > 19 MB" % (k, v))
     report = dict(name=NAME, assets=rows, total_unique_lod0=sum(r["tris_lod0"] for r in rows.values()),
-                  textures=TEX_MEMORY_NOTE, fbx_mb=sizes, errors=errs)
+                  textures=TEX_MEMORY_NOTE, texture_memory=texture_memory(tex), baked_atlases=baked_maps,
+                  fbx_mb=sizes, errors=errs)
     with open(os.path.join(folder, NAME + "_report.json"), "w") as fh:
         json.dump(report, fh, indent=2)
     bpy.ops.wm.save_as_mainfile(filepath=os.path.join(folder, NAME + ".blend"))
@@ -2116,7 +2919,24 @@ def run_blender(args):
         S.render_contact(objs, os.path.join(prev, NAME + ".png"), os.path.join(folder, "_tmp_contact"), res=320, cols=8,
                          names=[n for n, _, _, _ in ASSETS])
         render_scene(out, crumb_tex, objs)
+        render_closeups(out, crumb_tex, objs)
     return bool(errs)
+
+
+def texture_memory(tex):
+    """GPU estimate per map (RGBA8 + mips = w*h*4*4/3) and block-compressed estimate (~1 B/px incl. mips)."""
+    import struct
+    rows, tot, comp = {}, 0.0, 0.0
+    for f in sorted(os.listdir(tex)):
+        if not f.endswith(".png"):
+            continue
+        with open(os.path.join(tex, f), "rb") as fh:
+            w, h = struct.unpack(">II", fh.read(24)[16:24])
+        mb = w * h * 4 * 4 / 3.0 / 2 ** 20
+        rows[f] = [w, h, round(mb, 2)]
+        tot += mb
+        comp += w * h * 4 / 3.0 / 2 ** 20
+    return dict(maps=rows, rgba8_mips_mb=round(tot, 1), compressed_est_mb=round(comp, 1), count=len(rows))
 
 
 def lamp_glow():
@@ -2182,6 +3002,10 @@ def render_scene(out, crumb_tex, objs):
 
 
 def main():
+    try:
+        sys.stdout.reconfigure(line_buffering=True)
+    except AttributeError:
+        pass
     argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else sys.argv[1:]
     args = H.parse_args(argv, "Build the Crumbton island city kit.")
     try:

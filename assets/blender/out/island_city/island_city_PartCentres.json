@@ -16,7 +16,20 @@
       ]
     },
     {
-      "meshpart": "isl_midrise_a_PlasterCream",
+      "meshpart": "isl_midrise_a_WallsBase",
+      "centre": [
+        0.0,
+        7.0,
+        -1.0
+      ],
+      "size": [
+        36.0,
+        14.0,
+        34.0
+      ]
+    },
+    {
+      "meshpart": "isl_midrise_a_IslPlaster",
       "centre": [
         0.0,
         35.5,
@@ -26,6 +39,32 @@
         37.8,
         71.0,
         37.9
+      ]
+    },
+    {
+      "meshpart": "isl_midrise_a_IslTrim",
+      "centre": [
+        1.15,
+        37.1,
+        0.8
+      ],
+      "size": [
+        37.3,
+        74.2,
+        36.6
+      ]
+    },
+    {
+      "meshpart": "isl_midrise_a_Walls",
+      "centre": [
+        0.0,
+        41.515,
+        -1.0
+      ],
+      "size": [
+        36.0,
+        55.03,
+        34.0
       ]
     },
     {
@@ -42,32 +81,6 @@
       ]
     },
     {
-      "meshpart": "isl_midrise_a_Walls",
-      "centre": [
-        0.0,
-        34.515,
-        -1.0
-      ],
-      "size": [
-        36.0,
-        69.03,
-        34.0
-      ]
-    },
-    {
-      "meshpart": "isl_midrise_a_Trim",
-      "centre": [
-        1.15,
-        37.1,
-        0.8
-      ],
-      "size": [
-        37.3,
-        74.2,
-        36.6
-      ]
-    },
-    {
       "meshpart": "isl_midrise_b_DecoGlass",
       "centre": [
         0.0,
@@ -81,7 +94,20 @@
       ]
     },
     {
-      "meshpart": "isl_midrise_b_PlasterCream",
+      "meshpart": "isl_midrise_b_WallsBase",
+      "centre": [
+        0.0,
+        7.0,
+        -1.0
+      ],
+      "size": [
+        36.0,
+        14.0,
+        34.0
+      ]
+    },
+    {
+      "meshpart": "isl_midrise_b_IslPlaster",
       "centre": [
         0.0,
         45.425,
@@ -91,6 +117,45 @@
         37.8,
         90.85,
         37.9
+      ]
+    },
+    {
+      "meshpart": "isl_midrise_b_IslTrim",
+      "centre": [
+        0.65,
+        48.015,
+        0.8
+      ],
+      "size": [
+        38.3,
+        96.03,
+        36.6
+      ]
+    },
+    {
+      "meshpart": "isl_midrise_b_IslWallCoral",
+      "centre": [
+        -11.0,
+        66.53,
+        -12.5
+      ],
+      "size": [
+        6.0,
+        5.0,
+        5.0
+      ]
+    },
+    {
+      "meshpart": "isl_midrise_b_Walls",
+      "centre": [
+        0.0,
+        52.3,
+        -1.0
+      ],
+      "size": [
+        36.0,
+        76.6,
+        34.0
       ]
     },
     {
@@ -107,45 +172,6 @@
       ]
     },
     {
-      "meshpart": "isl_midrise_b_StuccoCoral",
-      "centre": [
-        -11.0,
-        66.53,
-        -12.5
-      ],
-      "size": [
-        6.0,
-        5.0,
-        5.0
-      ]
-    },
-    {
-      "meshpart": "isl_midrise_b_Walls",
-      "centre": [
-        0.0,
-        45.3,
-        -1.0
-      ],
-      "size": [
-        36.0,
-        90.6,
-        34.0
-      ]
-    },
-    {
-      "meshpart": "isl_midrise_b_Trim",
-      "centre": [
-        0.65,
-        48.015,
-        0.8
-      ],
-      "size": [
-        38.3,
-        96.03,
-        36.6
-      ]
-    },
-    {
       "meshpart": "isl_midrise_c_DecoGlass",
       "centre": [
         0.0,
@@ -156,6 +182,110 @@
         82.8,
         50.0,
         34.9
+      ]
+    },
+    {
+      "meshpart": "isl_midrise_c_IslBaseCream",
+      "centre": [
+        0.0,
+        14.0,
+        17.7
+      ],
+      "size": [
+        9.0,
+        0.0,
+        0.6
+      ]
+    },
+    {
+      "meshpart": "isl_midrise_c_WallsBase",
+      "centre": [
+        0.0,
+        7.0,
+        -1.0
+      ],
+      "size": [
+        84.0,
+        14.0,
+        34.0
+      ]
+    },
+    {
+      "meshpart": "isl_midrise_c_IslPlaster",
+      "centre": [
+        0.0,
+        36.9,
+        0.05
+      ],
+      "size": [
+        85.8,
+        73.8,
+        37.9
+      ]
+    },
+    {
+      "meshpart": "isl_midrise_c_IslTrim",
+      "centre": [
+        0.0,
+        43.8,
+        1.05
+      ],
+      "size": [
+        87.6,
+        87.6,
+        37.1
+      ]
+    },
+    {
+      "meshpart": "isl_midrise_c_IslWallCoral",
+      "centre": [
+        -27.0,
+        66.53,
+        -8.5
+      ],
+      "size": [
+        6.0,
+        5.0,
+        5.0
+      ]
+    },
+    {
+      "meshpart": "isl_midrise_c_IslWallCream",
+      "centre": [
+        0.0,
+        43.0,
+        17.0
+      ],
+      "size": [
+        14.0,
+        58.0,
+        2.0
+      ]
+    },
+    {
+      "meshpart": "isl_midrise_c_IslWallMint",
+      "centre": [
+        -4.0,
+        52.3,
+        16.0
+      ],
+      "size": [
+        70.4,
+        52.6,
+        4.4
+      ]
+    },
+    {
+      "meshpart": "isl_midrise_c_Walls",
+      "centre": [
+        0.0,
+        39.0,
+        -1.0
+      ],
+      "size": [
+        84.0,
+        50.0,
+        34.0
       ]
     },
     {
@@ -172,19 +302,6 @@
       ]
     },
     {
-      "meshpart": "isl_midrise_c_PlasterCream",
-      "centre": [
-        0.0,
-        36.9,
-        0.05
-      ],
-      "size": [
-        85.8,
-        73.8,
-        37.9
-      ]
-    },
-    {
       "meshpart": "isl_midrise_c_Sign",
       "centre": [
         0.0,
@@ -195,58 +312,6 @@
         84.92,
         3.2,
         36.31
-      ]
-    },
-    {
-      "meshpart": "isl_midrise_c_StuccoCoral",
-      "centre": [
-        -27.0,
-        66.53,
-        -8.5
-      ],
-      "size": [
-        6.0,
-        5.0,
-        5.0
-      ]
-    },
-    {
-      "meshpart": "isl_midrise_c_StuccoMint",
-      "centre": [
-        -4.0,
-        52.3,
-        16.0
-      ],
-      "size": [
-        70.4,
-        52.6,
-        4.4
-      ]
-    },
-    {
-      "meshpart": "isl_midrise_c_Walls",
-      "centre": [
-        0.0,
-        32.0,
-        -1.0
-      ],
-      "size": [
-        84.0,
-        64.0,
-        34.0
-      ]
-    },
-    {
-      "meshpart": "isl_midrise_c_Trim",
-      "centre": [
-        0.0,
-        43.8,
-        1.05
-      ],
-      "size": [
-        87.6,
-        87.6,
-        37.1
       ]
     },
     {
@@ -263,7 +328,20 @@
       ]
     },
     {
-      "meshpart": "isl_midrise_d_PlasterCream",
+      "meshpart": "isl_midrise_d_IslBaseCream",
+      "centre": [
+        0.0,
+        7.0,
+        -1.0
+      ],
+      "size": [
+        36.0,
+        14.0,
+        34.0
+      ]
+    },
+    {
+      "meshpart": "isl_midrise_d_IslPlaster",
       "centre": [
         0.0,
         40.425,
@@ -273,6 +351,58 @@
         37.8,
         80.85,
         37.9
+      ]
+    },
+    {
+      "meshpart": "isl_midrise_d_IslTrim",
+      "centre": [
+        1.15,
+        40.715,
+        0.8
+      ],
+      "size": [
+        37.3,
+        81.43,
+        36.6
+      ]
+    },
+    {
+      "meshpart": "isl_midrise_d_IslWallCoral",
+      "centre": [
+        0.0,
+        76.53,
+        -10.5
+      ],
+      "size": [
+        6.0,
+        5.0,
+        5.0
+      ]
+    },
+    {
+      "meshpart": "isl_midrise_d_IslWallCream",
+      "centre": [
+        0.0,
+        44.0,
+        -1.0
+      ],
+      "size": [
+        36.0,
+        60.0,
+        34.0
+      ]
+    },
+    {
+      "meshpart": "isl_midrise_d_IslWallMint",
+      "centre": [
+        0.0,
+        78.2,
+        15.25
+      ],
+      "size": [
+        20.0,
+        4.8,
+        1.2
       ]
     },
     {
@@ -302,45 +432,6 @@
       ]
     },
     {
-      "meshpart": "isl_midrise_d_StuccoCoral",
-      "centre": [
-        0.0,
-        76.53,
-        -10.5
-      ],
-      "size": [
-        6.0,
-        5.0,
-        5.0
-      ]
-    },
-    {
-      "meshpart": "isl_midrise_d_StuccoMint",
-      "centre": [
-        0.0,
-        78.2,
-        15.25
-      ],
-      "size": [
-        20.0,
-        4.8,
-        1.2
-      ]
-    },
-    {
-      "meshpart": "isl_midrise_d_Trim",
-      "centre": [
-        1.15,
-        40.715,
-        0.8
-      ],
-      "size": [
-        37.3,
-        81.43,
-        36.6
-      ]
-    },
-    {
       "meshpart": "isl_tower_a_DecoGlass",
       "centre": [
         0.0,
@@ -354,7 +445,20 @@
       ]
     },
     {
-      "meshpart": "isl_tower_a_PlasterCream",
+      "meshpart": "isl_tower_a_WallsBase",
+      "centre": [
+        0.0,
+        7.0,
+        -1.0
+      ],
+      "size": [
+        36.0,
+        14.0,
+        34.0
+      ]
+    },
+    {
+      "meshpart": "isl_tower_a_IslPlaster",
       "centre": [
         0.0,
         77.9,
@@ -364,6 +468,45 @@
         37.8,
         155.8,
         37.9
+      ]
+    },
+    {
+      "meshpart": "isl_tower_a_IslTrim",
+      "centre": [
+        0.0,
+        98.9,
+        0.8
+      ],
+      "size": [
+        39.6,
+        197.8,
+        36.6
+      ]
+    },
+    {
+      "meshpart": "isl_tower_a_Walls",
+      "centre": [
+        0.0,
+        84.0,
+        -1.0
+      ],
+      "size": [
+        36.0,
+        140.0,
+        34.0
+      ]
+    },
+    {
+      "meshpart": "isl_tower_a_IslWallMint",
+      "centre": [
+        0.0,
+        161.8,
+        -2.0
+      ],
+      "size": [
+        16.0,
+        12.0,
+        16.0
       ]
     },
     {
@@ -377,45 +520,6 @@
         36.92,
         3.2,
         36.31
-      ]
-    },
-    {
-      "meshpart": "isl_tower_a_Walls",
-      "centre": [
-        0.0,
-        77.0,
-        -1.0
-      ],
-      "size": [
-        36.0,
-        154.0,
-        34.0
-      ]
-    },
-    {
-      "meshpart": "isl_tower_a_StuccoMint",
-      "centre": [
-        0.0,
-        161.8,
-        -2.0
-      ],
-      "size": [
-        16.0,
-        12.0,
-        16.0
-      ]
-    },
-    {
-      "meshpart": "isl_tower_a_Trim",
-      "centre": [
-        0.0,
-        98.9,
-        0.8
-      ],
-      "size": [
-        39.6,
-        197.8,
-        36.6
       ]
     },
     {
@@ -445,7 +549,20 @@
       ]
     },
     {
-      "meshpart": "isl_tower_b_PlasterCream",
+      "meshpart": "isl_tower_b_WallsBase",
+      "centre": [
+        0.0,
+        7.0,
+        -1.0
+      ],
+      "size": [
+        36.0,
+        14.0,
+        34.0
+      ]
+    },
+    {
+      "meshpart": "isl_tower_b_IslPlaster",
       "centre": [
         0.0,
         73.1,
@@ -455,6 +572,45 @@
         37.2,
         146.2,
         37.6
+      ]
+    },
+    {
+      "meshpart": "isl_tower_b_IslTrim",
+      "centre": [
+        0.0,
+        89.1,
+        0.8
+      ],
+      "size": [
+        39.6,
+        178.2,
+        36.6
+      ]
+    },
+    {
+      "meshpart": "isl_tower_b_IslWallMint",
+      "centre": [
+        0.0,
+        141.9,
+        -2.0
+      ],
+      "size": [
+        13.731,
+        5.0,
+        13.731
+      ]
+    },
+    {
+      "meshpart": "isl_tower_b_Walls",
+      "centre": [
+        0.0,
+        76.7,
+        -2.0
+      ],
+      "size": [
+        30.0,
+        121.8,
+        30.0
       ]
     },
     {
@@ -471,45 +627,6 @@
       ]
     },
     {
-      "meshpart": "isl_tower_b_StuccoMint",
-      "centre": [
-        0.0,
-        141.9,
-        -2.0
-      ],
-      "size": [
-        13.731,
-        5.0,
-        13.731
-      ]
-    },
-    {
-      "meshpart": "isl_tower_b_Walls",
-      "centre": [
-        0.0,
-        68.8,
-        -1.0
-      ],
-      "size": [
-        36.0,
-        137.6,
-        34.0
-      ]
-    },
-    {
-      "meshpart": "isl_tower_b_Trim",
-      "centre": [
-        0.0,
-        89.1,
-        0.8
-      ],
-      "size": [
-        39.6,
-        178.2,
-        36.6
-      ]
-    },
-    {
       "meshpart": "isl_tower_c_DecoGlass",
       "centre": [
         0.0,
@@ -523,7 +640,20 @@
       ]
     },
     {
-      "meshpart": "isl_tower_c_PlasterCream",
+      "meshpart": "isl_tower_c_WallsBase",
+      "centre": [
+        0.0,
+        7.0,
+        -1.0
+      ],
+      "size": [
+        36.0,
+        14.0,
+        34.0
+      ]
+    },
+    {
+      "meshpart": "isl_tower_c_IslPlaster",
       "centre": [
         0.0,
         86.8,
@@ -533,6 +663,45 @@
         37.8,
         173.6,
         37.9
+      ]
+    },
+    {
+      "meshpart": "isl_tower_c_IslTrim",
+      "centre": [
+        0.0,
+        103.3,
+        0.8
+      ],
+      "size": [
+        39.6,
+        206.6,
+        36.6
+      ]
+    },
+    {
+      "meshpart": "isl_tower_c_IslWallCream",
+      "centre": [
+        0.0,
+        159.0,
+        -2.0
+      ],
+      "size": [
+        16.0,
+        10.0,
+        16.0
+      ]
+    },
+    {
+      "meshpart": "isl_tower_c_Walls",
+      "centre": [
+        0.0,
+        95.3,
+        -1.0
+      ],
+      "size": [
+        36.0,
+        162.6,
+        34.0
       ]
     },
     {
@@ -549,32 +718,6 @@
       ]
     },
     {
-      "meshpart": "isl_tower_c_Walls",
-      "centre": [
-        0.0,
-        88.3,
-        -1.0
-      ],
-      "size": [
-        36.0,
-        176.6,
-        34.0
-      ]
-    },
-    {
-      "meshpart": "isl_tower_c_Trim",
-      "centre": [
-        0.0,
-        103.3,
-        0.8
-      ],
-      "size": [
-        39.6,
-        206.6,
-        36.6
-      ]
-    },
-    {
       "meshpart": "isl_shoprow_a_DecoGlass",
       "centre": [
         0.0,
@@ -588,7 +731,46 @@
       ]
     },
     {
-      "meshpart": "isl_shoprow_a_PlasterCream",
+      "meshpart": "isl_shoprow_a_IslBaseCoral",
+      "centre": [
+        0.0,
+        7.5,
+        -2.0
+      ],
+      "size": [
+        132.0,
+        15.0,
+        32.0
+      ]
+    },
+    {
+      "meshpart": "isl_shoprow_a_IslBaseMint",
+      "centre": [
+        8.0,
+        7.5,
+        14.0
+      ],
+      "size": [
+        112.0,
+        15.0,
+        0.0
+      ]
+    },
+    {
+      "meshpart": "isl_shoprow_a_IslBasePink",
+      "centre": [
+        0.0,
+        7.5,
+        14.0
+      ],
+      "size": [
+        64.0,
+        15.0,
+        0.0
+      ]
+    },
+    {
+      "meshpart": "isl_shoprow_a_IslPlaster",
       "centre": [
         0.0,
         15.925,
@@ -598,6 +780,58 @@
         133.8,
         31.85,
         33.8
+      ]
+    },
+    {
+      "meshpart": "isl_shoprow_a_IslTrim",
+      "centre": [
+        0.0,
+        16.215,
+        0.05
+      ],
+      "size": [
+        131.0,
+        32.43,
+        35.1
+      ]
+    },
+    {
+      "meshpart": "isl_shoprow_a_IslWallCoral",
+      "centre": [
+        0.0,
+        15.015,
+        -1.775
+      ],
+      "size": [
+        132.0,
+        30.03,
+        32.45
+      ]
+    },
+    {
+      "meshpart": "isl_shoprow_a_IslWallMint",
+      "centre": [
+        1.0,
+        23.3,
+        13.55
+      ],
+      "size": [
+        126.0,
+        16.6,
+        1.8
+      ]
+    },
+    {
+      "meshpart": "isl_shoprow_a_IslWallPink",
+      "centre": [
+        0.0,
+        22.0,
+        13.925
+      ],
+      "size": [
+        64.0,
+        14.0,
+        1.05
       ]
     },
     {
@@ -614,58 +848,6 @@
       ]
     },
     {
-      "meshpart": "isl_shoprow_a_StuccoCoral",
-      "centre": [
-        0.0,
-        15.015,
-        -1.775
-      ],
-      "size": [
-        132.0,
-        30.03,
-        32.45
-      ]
-    },
-    {
-      "meshpart": "isl_shoprow_a_StuccoMint",
-      "centre": [
-        1.0,
-        15.8,
-        13.55
-      ],
-      "size": [
-        126.0,
-        31.6,
-        1.8
-      ]
-    },
-    {
-      "meshpart": "isl_shoprow_a_StuccoPink",
-      "centre": [
-        0.0,
-        14.5,
-        13.925
-      ],
-      "size": [
-        64.0,
-        29.0,
-        1.05
-      ]
-    },
-    {
-      "meshpart": "isl_shoprow_a_Trim",
-      "centre": [
-        0.0,
-        16.215,
-        0.05
-      ],
-      "size": [
-        131.0,
-        32.43,
-        35.1
-      ]
-    },
-    {
       "meshpart": "isl_shoprow_b_DecoGlass",
       "centre": [
         -0.22,
@@ -679,7 +861,46 @@
       ]
     },
     {
-      "meshpart": "isl_shoprow_b_PlasterCream",
+      "meshpart": "isl_shoprow_b_IslBaseCoral",
+      "centre": [
+        -8.0,
+        7.5,
+        14.0
+      ],
+      "size": [
+        16.0,
+        15.0,
+        0.0
+      ]
+    },
+    {
+      "meshpart": "isl_shoprow_b_IslBaseMint",
+      "centre": [
+        8.0,
+        7.5,
+        14.0
+      ],
+      "size": [
+        16.0,
+        15.0,
+        0.0
+      ]
+    },
+    {
+      "meshpart": "isl_shoprow_b_IslBasePink",
+      "centre": [
+        -0.165,
+        7.5,
+        -1.085
+      ],
+      "size": [
+        84.33,
+        15.0,
+        33.83
+      ]
+    },
+    {
+      "meshpart": "isl_shoprow_b_IslPlaster",
       "centre": [
         -0.015,
         21.4,
@@ -689,6 +910,58 @@
         85.83,
         42.8,
         35.33
+      ]
+    },
+    {
+      "meshpart": "isl_shoprow_b_IslTrim",
+      "centre": [
+        -0.187,
+        25.15,
+        0.05
+      ],
+      "size": [
+        83.375,
+        50.3,
+        35.1
+      ]
+    },
+    {
+      "meshpart": "isl_shoprow_b_IslWallCoral",
+      "centre": [
+        3.4,
+        27.515,
+        0.725
+      ],
+      "size": [
+        38.8,
+        25.03,
+        27.45
+      ]
+    },
+    {
+      "meshpart": "isl_shoprow_b_IslWallMint",
+      "centre": [
+        -7.0,
+        28.3,
+        13.325
+      ],
+      "size": [
+        46.0,
+        26.6,
+        1.35
+      ]
+    },
+    {
+      "meshpart": "isl_shoprow_b_IslWallPink",
+      "centre": [
+        -0.165,
+        20.5,
+        -1.085
+      ],
+      "size": [
+        84.33,
+        41.0,
+        33.83
       ]
     },
     {
@@ -705,58 +978,6 @@
       ]
     },
     {
-      "meshpart": "isl_shoprow_b_StuccoCoral",
-      "centre": [
-        3.4,
-        20.015,
-        0.725
-      ],
-      "size": [
-        38.8,
-        40.03,
-        27.45
-      ]
-    },
-    {
-      "meshpart": "isl_shoprow_b_StuccoMint",
-      "centre": [
-        -7.0,
-        20.8,
-        13.325
-      ],
-      "size": [
-        46.0,
-        41.6,
-        1.35
-      ]
-    },
-    {
-      "meshpart": "isl_shoprow_b_StuccoPink",
-      "centre": [
-        -0.165,
-        20.5,
-        -1.085
-      ],
-      "size": [
-        84.33,
-        41.0,
-        33.83
-      ]
-    },
-    {
-      "meshpart": "isl_shoprow_b_Trim",
-      "centre": [
-        -0.187,
-        25.15,
-        0.05
-      ],
-      "size": [
-        83.375,
-        50.3,
-        35.1
-      ]
-    },
-    {
       "meshpart": "isl_shoprow_c_DecoGlass",
       "centre": [
         0.0,
@@ -770,7 +991,33 @@
       ]
     },
     {
-      "meshpart": "isl_shoprow_c_PlasterCream",
+      "meshpart": "isl_shoprow_c_IslBaseCoral",
+      "centre": [
+        8.0,
+        7.5,
+        14.0
+      ],
+      "size": [
+        16.0,
+        15.0,
+        0.0
+      ]
+    },
+    {
+      "meshpart": "isl_shoprow_c_IslBaseMint",
+      "centre": [
+        0.0,
+        7.5,
+        -2.0
+      ],
+      "size": [
+        36.0,
+        15.0,
+        32.0
+      ]
+    },
+    {
+      "meshpart": "isl_shoprow_c_IslPlaster",
       "centre": [
         0.0,
         15.925,
@@ -780,6 +1027,45 @@
         37.8,
         31.85,
         33.8
+      ]
+    },
+    {
+      "meshpart": "isl_shoprow_c_IslTrim",
+      "centre": [
+        1.15,
+        19.4,
+        0.05
+      ],
+      "size": [
+        37.3,
+        38.8,
+        35.1
+      ]
+    },
+    {
+      "meshpart": "isl_shoprow_c_IslWallCoral",
+      "centre": [
+        8.0,
+        22.515,
+        0.725
+      ],
+      "size": [
+        16.0,
+        15.03,
+        27.45
+      ]
+    },
+    {
+      "meshpart": "isl_shoprow_c_IslWallMint",
+      "centre": [
+        0.0,
+        15.8,
+        -2.0
+      ],
+      "size": [
+        36.0,
+        31.6,
+        32.0
       ]
     },
     {
@@ -796,176 +1082,7 @@
       ]
     },
     {
-      "meshpart": "isl_shoprow_c_StuccoCoral",
-      "centre": [
-        8.0,
-        15.015,
-        0.725
-      ],
-      "size": [
-        16.0,
-        30.03,
-        27.45
-      ]
-    },
-    {
-      "meshpart": "isl_shoprow_c_StuccoMint",
-      "centre": [
-        0.0,
-        15.8,
-        -2.0
-      ],
-      "size": [
-        36.0,
-        31.6,
-        32.0
-      ]
-    },
-    {
-      "meshpart": "isl_shoprow_c_Trim",
-      "centre": [
-        1.15,
-        19.4,
-        0.05
-      ],
-      "size": [
-        37.3,
-        38.8,
-        35.1
-      ]
-    },
-    {
-      "meshpart": "isl_clock_tower_Coast",
-      "centre": [
-        -0.0,
-        34.0,
-        -0.0
-      ],
-      "size": [
-        8.64,
-        5.8,
-        8.64
-      ]
-    },
-    {
-      "meshpart": "isl_clock_tower_PlasterCream",
-      "centre": [
-        0.0,
-        22.9,
-        -0.0
-      ],
-      "size": [
-        11.0,
-        45.8,
-        11.0
-      ]
-    },
-    {
-      "meshpart": "isl_clock_tower_StuccoMint",
-      "centre": [
-        0.0,
-        22.4,
-        -0.0
-      ],
-      "size": [
-        9.2,
-        40.8,
-        9.2
-      ]
-    },
-    {
-      "meshpart": "isl_clock_tower_Trim",
-      "centre": [
-        0.0,
-        28.9,
-        -0.0
-      ],
-      "size": [
-        9.5,
-        51.8,
-        9.5
-      ]
-    },
-    {
-      "meshpart": "isl_planter_long_Coast",
-      "centre": [
-        0.39,
-        2.903,
-        -0.049
-      ],
-      "size": [
-        15.335,
-        1.505,
-        3.158
-      ]
-    },
-    {
-      "meshpart": "isl_planter_long_PlasterCream",
-      "centre": [
-        0.0,
-        1.0,
-        -0.0
-      ],
-      "size": [
-        16.0,
-        2.0,
-        4.0
-      ]
-    },
-    {
-      "meshpart": "isl_planter_long_Trim",
-      "centre": [
-        0.0,
-        1.425,
-        -0.0
-      ],
-      "size": [
-        16.5,
-        2.85,
-        6.5
-      ]
-    },
-    {
-      "meshpart": "isl_planter_round_Coast",
-      "centre": [
-        0.044,
-        3.502,
-        -0.006
-      ],
-      "size": [
-        5.92,
-        2.503,
-        5.775
-      ]
-    },
-    {
-      "meshpart": "isl_planter_round_PlasterCream",
-      "centre": [
-        0.0,
-        1.15,
-        -0.0
-      ],
-      "size": [
-        7.0,
-        2.3,
-        7.0
-      ]
-    },
-    {
-      "meshpart": "isl_planter_round_Trim",
-      "centre": [
-        0.0,
-        1.805,
-        -0.0
-      ],
-      "size": [
-        7.5,
-        2.41,
-        7.5
-      ]
-    },
-    {
-      "meshpart": "isl_paving_tile_PlasterCream",
+      "meshpart": "isl_paving_tile_IslPlaster",
       "centre": [
         0.0,
         -0.3,
@@ -991,7 +1108,7 @@
       ]
     },
     {
-      "meshpart": "isl_paving_inlay_PlasterCream",
+      "meshpart": "isl_paving_inlay_IslPlaster",
       "centre": [
         0.0,
         -0.3,
@@ -1001,6 +1118,19 @@
         16.0,
         0.6,
         16.0
+      ]
+    },
+    {
+      "meshpart": "isl_paving_inlay_IslTrim",
+      "centre": [
+        0.0,
+        0.025,
+        -0.0
+      ],
+      "size": [
+        14.4,
+        0.01,
+        14.4
       ]
     },
     {
@@ -1014,19 +1144,6 @@
         16.0,
         0.0,
         16.0
-      ]
-    },
-    {
-      "meshpart": "isl_paving_inlay_Trim",
-      "centre": [
-        0.0,
-        0.025,
-        -0.0
-      ],
-      "size": [
-        14.4,
-        0.01,
-        14.4
       ]
     },
     {
@@ -1056,7 +1173,7 @@
       ]
     },
     {
-      "meshpart": "isl_boardwalk_straight_Trim",
+      "meshpart": "isl_boardwalk_straight_IslTrim",
       "centre": [
         16.0,
         5.375,
@@ -1095,7 +1212,7 @@
       ]
     },
     {
-      "meshpart": "isl_boardwalk_curve_22_Trim",
+      "meshpart": "isl_boardwalk_curve_22_IslTrim",
       "centre": [
         10.256,
         5.375,
@@ -1134,7 +1251,7 @@
       ]
     },
     {
-      "meshpart": "isl_boardwalk_curve_45_Trim",
+      "meshpart": "isl_boardwalk_curve_45_IslTrim",
       "centre": [
         13.294,
         5.375,
@@ -1173,7 +1290,7 @@
       ]
     },
     {
-      "meshpart": "isl_boardwalk_stairs_Trim",
+      "meshpart": "isl_boardwalk_stairs_IslTrim",
       "centre": [
         9.765,
         -0.625,
@@ -1212,7 +1329,7 @@
       ]
     },
     {
-      "meshpart": "isl_pier_straight_Trim",
+      "meshpart": "isl_pier_straight_IslTrim",
       "centre": [
         0.0,
         4.475,
@@ -1251,20 +1368,7 @@
       ]
     },
     {
-      "meshpart": "isl_pier_t_end_Lamp",
-      "centre": [
-        13.2,
-        11.95,
-        -0.0
-      ],
-      "size": [
-        0.9,
-        1.2,
-        31.179
-      ]
-    },
-    {
-      "meshpart": "isl_pier_t_end_Trim",
+      "meshpart": "isl_pier_t_end_IslTrim",
       "centre": [
         8.6,
         8.475,
@@ -1277,497 +1381,16 @@
       ]
     },
     {
-      "meshpart": "isl_pier_ladder_Paint",
+      "meshpart": "isl_pier_t_end_Lamp",
       "centre": [
-        0.0,
-        1.76,
-        -0.127
-      ],
-      "size": [
-        2.008,
-        9.519,
-        1.885
-      ]
-    },
-    {
-      "meshpart": "isl_beach_umbrella_Coast",
-      "centre": [
-        0.0,
-        7.595,
-        -0.0
-      ],
-      "size": [
-        9.2,
-        2.21,
-        9.2
-      ]
-    },
-    {
-      "meshpart": "isl_beach_umbrella_Paint",
-      "centre": [
-        0.0,
-        3.65,
-        -0.0
-      ],
-      "size": [
-        0.26,
-        10.3,
-        0.225
-      ]
-    },
-    {
-      "meshpart": "isl_beach_umbrella_Trim",
-      "centre": [
-        0.0,
-        9.05,
-        -0.0
-      ],
-      "size": [
-        0.5,
-        0.5,
-        0.433
-      ]
-    },
-    {
-      "meshpart": "isl_lounger_Coast",
-      "centre": [
-        0.0,
-        2.871,
-        -0.13
-      ],
-      "size": [
-        1.9,
-        2.543,
-        6.161
-      ]
-    },
-    {
-      "meshpart": "isl_lounger_Trim",
-      "centre": [
-        0.0,
-        2.013,
-        -0.164
-      ],
-      "size": [
-        2.3,
-        4.027,
-        6.528
-      ]
-    },
-    {
-      "meshpart": "isl_lifeguard_tower_Coast",
-      "centre": [
-        2.897,
-        10.4,
-        3.0
-      ],
-      "size": [
-        1.806,
-        1.812,
-        0.36
-      ]
-    },
-    {
-      "meshpart": "isl_lifeguard_tower_CoastWood",
-      "centre": [
-        4.438,
-        4.65,
-        0.1
-      ],
-      "size": [
-        17.276,
-        11.3,
-        7.4
-      ]
-    },
-    {
-      "meshpart": "isl_lifeguard_tower_Paint",
-      "centre": [
-        0.0,
-        12.7,
-        -1.8
-      ],
-      "size": [
-        7.2,
-        10.6,
-        9.2
-      ]
-    },
-    {
-      "meshpart": "isl_lifeguard_tower_Sign",
-      "centre": [
-        0.0,
-        12.7,
-        2.955
-      ],
-      "size": [
-        4.8,
-        1.1,
-        0.21
-      ]
-    },
-    {
-      "meshpart": "isl_lighthouse_Coast",
-      "centre": [
-        0.0,
-        27.4,
-        -0.0
-      ],
-      "size": [
-        20.0,
-        60.8,
-        20.0
-      ]
-    },
-    {
-      "meshpart": "isl_lighthouse_Lamp",
-      "centre": [
-        0.0,
-        49.8,
-        -0.0
-      ],
-      "size": [
-        4.0,
-        5.2,
-        4.0
-      ]
-    },
-    {
-      "meshpart": "isl_lighthouse_Paint",
-      "centre": [
-        0.0,
-        24.0,
-        -0.0
-      ],
-      "size": [
-        10.8,
-        40.0,
-        10.8
-      ]
-    },
-    {
-      "meshpart": "isl_lighthouse_PlasterCream",
-      "centre": [
-        0.0,
-        23.75,
-        -0.0
-      ],
-      "size": [
-        20.0,
-        43.9,
-        20.0
-      ]
-    },
-    {
-      "meshpart": "isl_lighthouse_PlazaPaving",
-      "centre": [
-        0.0,
-        24.85,
-        -0.0
-      ],
-      "size": [
-        20.0,
-        41.7,
-        20.0
-      ]
-    },
-    {
-      "meshpart": "isl_lighthouse_Trim",
-      "centre": [
-        0.0,
-        33.1,
-        -0.0
-      ],
-      "size": [
-        20.1,
-        59.8,
-        20.1
-      ]
-    },
-    {
-      "meshpart": "isl_rowboat_Coast",
-      "centre": [
-        0.0,
-        0.2,
-        -0.0
-      ],
-      "size": [
-        3.796,
-        2.4,
-        10.0
-      ]
-    },
-    {
-      "meshpart": "isl_rowboat_CoastWood",
-      "centre": [
-        0.0,
-        0.29,
-        -0.0
-      ],
-      "size": [
-        3.436,
-        2.22,
-        10.0
-      ]
-    },
-    {
-      "meshpart": "isl_rowboat_Paint",
-      "centre": [
-        0.0,
-        0.2,
-        -0.0
-      ],
-      "size": [
-        3.796,
-        2.4,
-        10.0
-      ]
-    },
-    {
-      "meshpart": "isl_rowboat_Trim",
-      "centre": [
-        0.0,
-        0.885,
-        0.597
-      ],
-      "size": [
-        3.6,
-        0.73,
-        8.006
-      ]
-    },
-    {
-      "meshpart": "isl_fishing_boat_Coast",
-      "centre": [
-        0.0,
-        1.674,
-        0.036
-      ],
-      "size": [
-        8.513,
-        7.747,
-        26.147
-      ]
-    },
-    {
-      "meshpart": "isl_fishing_boat_CoastWood",
-      "centre": [
-        0.0,
-        1.7,
-        -0.0
-      ],
-      "size": [
-        7.492,
-        0.0,
-        26.0
-      ]
-    },
-    {
-      "meshpart": "isl_fishing_boat_Lamp",
-      "centre": [
-        0.0,
-        15.4,
-        3.0
-      ],
-      "size": [
-        0.693,
-        0.8,
-        0.6
-      ]
-    },
-    {
-      "meshpart": "isl_fishing_boat_Paint",
-      "centre": [
-        0.0,
-        7.7,
-        -3.02
-      ],
-      "size": [
-        8.5,
-        14.6,
-        14.56
-      ]
-    },
-    {
-      "meshpart": "isl_fishing_boat_Trim",
-      "centre": [
-        0.3,
-        2.1,
-        6.1
-      ],
-      "size": [
-        5.0,
-        0.8,
-        2.2
-      ]
-    },
-    {
-      "meshpart": "isl_motor_launch_Coast",
-      "centre": [
-        0.0,
-        0.4,
-        -0.0
-      ],
-      "size": [
-        6.396,
-        3.6,
-        18.0
-      ]
-    },
-    {
-      "meshpart": "isl_motor_launch_CoastWood",
-      "centre": [
-        0.0,
-        1.1,
-        -0.0
-      ],
-      "size": [
-        5.896,
-        0.0,
-        18.0
-      ]
-    },
-    {
-      "meshpart": "isl_motor_launch_Paint",
-      "centre": [
-        0.0,
-        2.685,
-        -0.44
-      ],
-      "size": [
-        6.892,
-        3.229,
-        19.121
-      ]
-    },
-    {
-      "meshpart": "isl_snack_ferry_Coast",
-      "centre": [
-        0.0,
-        3.415,
-        -0.0
-      ],
-      "size": [
-        13.992,
-        12.03,
-        40.0
-      ]
-    },
-    {
-      "meshpart": "isl_snack_ferry_CoastWood",
-      "centre": [
-        0.0,
-        2.4,
-        -0.0
-      ],
-      "size": [
-        13.492,
-        0.0,
-        40.0
-      ]
-    },
-    {
-      "meshpart": "isl_snack_ferry_Paint",
-      "centre": [
-        0.0,
-        7.556,
-        0.048
-      ],
-      "size": [
-        14.603,
-        20.313,
-        40.144
-      ]
-    },
-    {
-      "meshpart": "isl_snack_ferry_Sign",
-      "centre": [
-        0.0,
-        8.6,
-        -0.0
-      ],
-      "size": [
-        12.82,
-        1.8,
-        13.0
-      ]
-    },
-    {
-      "meshpart": "isl_snack_ferry_Trim",
-      "centre": [
-        0.0,
-        5.315,
-        1.005
-      ],
-      "size": [
-        14.14,
-        8.77,
-        27.531
-      ]
-    },
-    {
-      "meshpart": "isl_buoy_marker_Coast",
-      "centre": [
-        0.0,
-        0.0,
-        -0.0
-      ],
-      "size": [
-        3.6,
-        2.4,
-        3.424
-      ]
-    },
-    {
-      "meshpart": "isl_buoy_marker_Lamp",
-      "centre": [
-        0.0,
-        5.6,
+        13.2,
+        11.95,
         -0.0
       ],
       "size": [
         0.9,
-        0.8,
-        0.856
-      ]
-    },
-    {
-      "meshpart": "isl_buoy_marker_Paint",
-      "centre": [
-        0.0,
-        6.5,
-        -0.0
-      ],
-      "size": [
         1.2,
-        1.0,
-        1.141
-      ]
-    },
-    {
-      "meshpart": "isl_buoy_marker_Trim",
-      "centre": [
-        0.149,
-        3.148,
-        -0.0
-      ],
-      "size": [
-        2.099,
-        4.13,
-        2.103
-      ]
-    },
-    {
-      "meshpart": "isl_buoy_mooring_Paint",
-      "centre": [
-        0.0,
-        0.665,
-        -0.0
-      ],
-      "size": [
-        2.6,
-        3.009,
-        2.473
+        31.179
       ]
     },
     {
@@ -1834,6 +1457,227 @@
         144.109,
         11.0
       ]
+    },
+    {
+      "meshpart": "isl_lighthouse_Body",
+      "centre": [
+        0.0,
+        30.0,
+        -0.0
+      ],
+      "size": [
+        20.1,
+        66.0,
+        20.1
+      ]
+    },
+    {
+      "meshpart": "isl_lighthouse_Lamp",
+      "centre": [
+        0.0,
+        49.8,
+        -0.0
+      ],
+      "size": [
+        4.0,
+        5.2,
+        4.0
+      ]
+    },
+    {
+      "meshpart": "isl_snack_ferry_Body",
+      "centre": [
+        0.0,
+        7.556,
+        0.048
+      ],
+      "size": [
+        14.603,
+        20.313,
+        40.144
+      ]
+    },
+    {
+      "meshpart": "isl_fishing_boat_Body",
+      "centre": [
+        0.0,
+        6.4,
+        0.036
+      ],
+      "size": [
+        8.513,
+        17.2,
+        26.147
+      ]
+    },
+    {
+      "meshpart": "isl_fishing_boat_Lamp",
+      "centre": [
+        0.0,
+        15.4,
+        3.0
+      ],
+      "size": [
+        0.693,
+        0.8,
+        0.6
+      ]
+    },
+    {
+      "meshpart": "isl_motor_launch_Body",
+      "centre": [
+        0.0,
+        1.45,
+        -0.44
+      ],
+      "size": [
+        6.892,
+        5.7,
+        19.121
+      ]
+    },
+    {
+      "meshpart": "isl_rowboat_Body",
+      "centre": [
+        0.0,
+        0.2,
+        -0.0
+      ],
+      "size": [
+        3.796,
+        2.4,
+        10.0
+      ]
+    },
+    {
+      "meshpart": "isl_buoy_marker_Body",
+      "centre": [
+        0.0,
+        2.9,
+        -0.0
+      ],
+      "size": [
+        3.6,
+        8.2,
+        3.424
+      ]
+    },
+    {
+      "meshpart": "isl_buoy_marker_Lamp",
+      "centre": [
+        0.0,
+        5.6,
+        -0.0
+      ],
+      "size": [
+        0.9,
+        0.8,
+        0.856
+      ]
+    },
+    {
+      "meshpart": "isl_buoy_mooring_Body",
+      "centre": [
+        0.0,
+        0.665,
+        -0.0
+      ],
+      "size": [
+        2.6,
+        3.009,
+        2.473
+      ]
+    },
+    {
+      "meshpart": "isl_lifeguard_tower_Body",
+      "centre": [
+        4.438,
+        8.5,
+        -1.3
+      ],
+      "size": [
+        17.276,
+        19.0,
+        10.2
+      ]
+    },
+    {
+      "meshpart": "isl_beach_umbrella_Body",
+      "centre": [
+        0.0,
+        3.9,
+        -0.0
+      ],
+      "size": [
+        9.2,
+        10.8,
+        9.2
+      ]
+    },
+    {
+      "meshpart": "isl_lounger_Body",
+      "centre": [
+        0.0,
+        2.071,
+        -0.164
+      ],
+      "size": [
+        2.3,
+        4.143,
+        6.528
+      ]
+    },
+    {
+      "meshpart": "isl_pier_ladder_Body",
+      "centre": [
+        0.0,
+        1.76,
+        -0.127
+      ],
+      "size": [
+        2.008,
+        9.519,
+        1.885
+      ]
+    },
+    {
+      "meshpart": "isl_clock_tower_Body",
+      "centre": [
+        0.0,
+        27.4,
+        -0.0
+      ],
+      "size": [
+        11.0,
+        54.8,
+        11.0
+      ]
+    },
+    {
+      "meshpart": "isl_planter_long_Body",
+      "centre": [
+        0.0,
+        1.828,
+        -0.0
+      ],
+      "size": [
+        16.5,
+        3.655,
+        6.5
+      ]
+    },
+    {
+      "meshpart": "isl_planter_round_Body",
+      "centre": [
+        0.0,
+        2.377,
+        -0.0
+      ],
+      "size": [
+        7.5,
+        4.753,
+        7.5
+      ]
     }
   ],
   "lod1": {
@@ -1852,7 +1696,20 @@
         ]
       },
       {
-        "meshpart": "isl_midrise_a_PlasterCream_LOD1",
+        "meshpart": "isl_midrise_a_IslBaseCoral_LOD1",
+        "centre": [
+          0.0,
+          7.0,
+          -1.0
+        ],
+        "size": [
+          36.0,
+          14.0,
+          34.0
+        ]
+      },
+      {
+        "meshpart": "isl_midrise_a_IslPlaster_LOD1",
         "centre": [
           0.0,
           41.45,
@@ -1862,6 +1719,32 @@
           37.8,
           59.1,
           37.9
+        ]
+      },
+      {
+        "meshpart": "isl_midrise_a_IslTrim_LOD1",
+        "centre": [
+          1.15,
+          35.8,
+          -0.15
+        ],
+        "size": [
+          37.3,
+          71.6,
+          34.7
+        ]
+      },
+      {
+        "meshpart": "isl_midrise_a_IslWallCoral_LOD1",
+        "centre": [
+          0.0,
+          41.515,
+          -1.0
+        ],
+        "size": [
+          36.0,
+          55.03,
+          34.0
         ]
       },
       {
@@ -1875,32 +1758,6 @@
           22.95,
           3.2,
           36.3
-        ]
-      },
-      {
-        "meshpart": "isl_midrise_a_StuccoCoral_LOD1",
-        "centre": [
-          0.0,
-          34.515,
-          -1.0
-        ],
-        "size": [
-          36.0,
-          69.03,
-          34.0
-        ]
-      },
-      {
-        "meshpart": "isl_midrise_a_Trim_LOD1",
-        "centre": [
-          1.15,
-          35.8,
-          -0.15
-        ],
-        "size": [
-          37.3,
-          71.6,
-          34.7
         ]
       }
     ],
@@ -1919,7 +1776,20 @@
         ]
       },
       {
-        "meshpart": "isl_midrise_b_PlasterCream_LOD1",
+        "meshpart": "isl_midrise_b_IslBaseMint_LOD1",
+        "centre": [
+          0.0,
+          7.0,
+          -1.0
+        ],
+        "size": [
+          36.0,
+          14.0,
+          34.0
+        ]
+      },
+      {
+        "meshpart": "isl_midrise_b_IslPlaster_LOD1",
         "centre": [
           0.0,
           48.85,
@@ -1929,6 +1799,45 @@
           37.8,
           73.9,
           37.9
+        ]
+      },
+      {
+        "meshpart": "isl_midrise_b_IslTrim_LOD1",
+        "centre": [
+          1.15,
+          47.715,
+          -0.725
+        ],
+        "size": [
+          37.3,
+          95.43,
+          33.55
+        ]
+      },
+      {
+        "meshpart": "isl_midrise_b_IslWallCoral_LOD1",
+        "centre": [
+          -11.0,
+          66.53,
+          -12.5
+        ],
+        "size": [
+          6.0,
+          5.0,
+          5.0
+        ]
+      },
+      {
+        "meshpart": "isl_midrise_b_IslWallMint_LOD1",
+        "centre": [
+          0.0,
+          52.3,
+          -1.0
+        ],
+        "size": [
+          36.0,
+          76.6,
+          34.0
         ]
       },
       {
@@ -1942,45 +1851,6 @@
           22.95,
           3.2,
           36.3
-        ]
-      },
-      {
-        "meshpart": "isl_midrise_b_StuccoCoral_LOD1",
-        "centre": [
-          -11.0,
-          66.53,
-          -12.5
-        ],
-        "size": [
-          6.0,
-          5.0,
-          5.0
-        ]
-      },
-      {
-        "meshpart": "isl_midrise_b_StuccoMint_LOD1",
-        "centre": [
-          0.0,
-          45.3,
-          -1.0
-        ],
-        "size": [
-          36.0,
-          90.6,
-          34.0
-        ]
-      },
-      {
-        "meshpart": "isl_midrise_b_Trim_LOD1",
-        "centre": [
-          1.15,
-          47.715,
-          -0.725
-        ],
-        "size": [
-          37.3,
-          95.43,
-          33.55
         ]
       }
     ],
@@ -1999,7 +1869,20 @@
         ]
       },
       {
-        "meshpart": "isl_midrise_c_PlasterCream_LOD1",
+        "meshpart": "isl_midrise_c_IslBasePink_LOD1",
+        "centre": [
+          0.0,
+          7.0,
+          -1.0
+        ],
+        "size": [
+          84.0,
+          14.0,
+          34.0
+        ]
+      },
+      {
+        "meshpart": "isl_midrise_c_IslPlaster_LOD1",
         "centre": [
           0.0,
           42.85,
@@ -2009,6 +1892,71 @@
           85.8,
           61.9,
           37.9
+        ]
+      },
+      {
+        "meshpart": "isl_midrise_c_IslTrim_LOD1",
+        "centre": [
+          0.0,
+          43.8,
+          1.05
+        ],
+        "size": [
+          87.6,
+          87.6,
+          37.1
+        ]
+      },
+      {
+        "meshpart": "isl_midrise_c_IslWallCoral_LOD1",
+        "centre": [
+          -27.0,
+          66.53,
+          -8.5
+        ],
+        "size": [
+          6.0,
+          5.0,
+          5.0
+        ]
+      },
+      {
+        "meshpart": "isl_midrise_c_IslWallCream_LOD1",
+        "centre": [
+          0.0,
+          43.0,
+          17.0
+        ],
+        "size": [
+          14.0,
+          58.0,
+          2.0
+        ]
+      },
+      {
+        "meshpart": "isl_midrise_c_IslWallMint_LOD1",
+        "centre": [
+          0.0,
+          76.2,
+          16.0
+        ],
+        "size": [
+          10.0,
+          4.8,
+          4.4
+        ]
+      },
+      {
+        "meshpart": "isl_midrise_c_IslWallPink_LOD1",
+        "centre": [
+          0.0,
+          39.0,
+          -1.0
+        ],
+        "size": [
+          84.0,
+          50.0,
+          34.0
         ]
       },
       {
@@ -2022,58 +1970,6 @@
           84.9,
           3.2,
           36.3
-        ]
-      },
-      {
-        "meshpart": "isl_midrise_c_StuccoCoral_LOD1",
-        "centre": [
-          -27.0,
-          66.53,
-          -8.5
-        ],
-        "size": [
-          6.0,
-          5.0,
-          5.0
-        ]
-      },
-      {
-        "meshpart": "isl_midrise_c_StuccoMint_LOD1",
-        "centre": [
-          0.0,
-          76.2,
-          16.0
-        ],
-        "size": [
-          10.0,
-          4.8,
-          4.4
-        ]
-      },
-      {
-        "meshpart": "isl_midrise_c_StuccoPink_LOD1",
-        "centre": [
-          0.0,
-          32.0,
-          -1.0
-        ],
-        "size": [
-          84.0,
-          64.0,
-          34.0
-        ]
-      },
-      {
-        "meshpart": "isl_midrise_c_Trim_LOD1",
-        "centre": [
-          0.0,
-          43.8,
-          1.05
-        ],
-        "size": [
-          87.6,
-          87.6,
-          37.1
         ]
       }
     ],
@@ -2092,16 +1988,81 @@
         ]
       },
       {
-        "meshpart": "isl_midrise_d_PlasterCream_LOD1",
+        "meshpart": "isl_midrise_d_IslBaseCream_LOD1",
         "centre": [
           0.0,
-          39.74,
+          7.0,
+          -1.0
+        ],
+        "size": [
+          36.0,
+          14.0,
+          34.0
+        ]
+      },
+      {
+        "meshpart": "isl_midrise_d_IslPlaster_LOD1",
+        "centre": [
+          0.0,
+          45.69,
           0.05
         ],
         "size": [
           37.8,
-          79.48,
+          67.58,
           37.9
+        ]
+      },
+      {
+        "meshpart": "isl_midrise_d_IslTrim_LOD1",
+        "centre": [
+          1.15,
+          40.115,
+          -0.725
+        ],
+        "size": [
+          37.3,
+          80.23,
+          33.55
+        ]
+      },
+      {
+        "meshpart": "isl_midrise_d_IslWallCoral_LOD1",
+        "centre": [
+          0.0,
+          76.53,
+          -10.5
+        ],
+        "size": [
+          6.0,
+          5.0,
+          5.0
+        ]
+      },
+      {
+        "meshpart": "isl_midrise_d_IslWallCream_LOD1",
+        "centre": [
+          0.0,
+          44.0,
+          -1.0
+        ],
+        "size": [
+          36.0,
+          60.0,
+          34.0
+        ]
+      },
+      {
+        "meshpart": "isl_midrise_d_IslWallMint_LOD1",
+        "centre": [
+          0.0,
+          78.2,
+          15.25
+        ],
+        "size": [
+          20.0,
+          4.8,
+          1.2
         ]
       },
       {
@@ -2129,45 +2090,6 @@
           42.0,
           3.571
         ]
-      },
-      {
-        "meshpart": "isl_midrise_d_StuccoCoral_LOD1",
-        "centre": [
-          0.0,
-          76.53,
-          -10.5
-        ],
-        "size": [
-          6.0,
-          5.0,
-          5.0
-        ]
-      },
-      {
-        "meshpart": "isl_midrise_d_StuccoMint_LOD1",
-        "centre": [
-          0.0,
-          78.2,
-          15.25
-        ],
-        "size": [
-          20.0,
-          4.8,
-          1.2
-        ]
-      },
-      {
-        "meshpart": "isl_midrise_d_Trim_LOD1",
-        "centre": [
-          1.15,
-          40.115,
-          -0.725
-        ],
-        "size": [
-          37.3,
-          80.23,
-          33.55
-        ]
       }
     ],
     "isl_tower_a": [
@@ -2185,7 +2107,20 @@
         ]
       },
       {
-        "meshpart": "isl_tower_a_PlasterCream_LOD1",
+        "meshpart": "isl_tower_a_IslBaseCoral_LOD1",
+        "centre": [
+          0.0,
+          7.0,
+          -1.0
+        ],
+        "size": [
+          36.0,
+          14.0,
+          34.0
+        ]
+      },
+      {
+        "meshpart": "isl_tower_a_IslPlaster_LOD1",
         "centre": [
           0.0,
           83.85,
@@ -2195,6 +2130,45 @@
           37.8,
           143.9,
           37.9
+        ]
+      },
+      {
+        "meshpart": "isl_tower_a_IslTrim_LOD1",
+        "centre": [
+          0.0,
+          98.9,
+          -0.725
+        ],
+        "size": [
+          39.6,
+          197.8,
+          33.55
+        ]
+      },
+      {
+        "meshpart": "isl_tower_a_IslWallCoral_LOD1",
+        "centre": [
+          0.0,
+          84.0,
+          -1.0
+        ],
+        "size": [
+          36.0,
+          140.0,
+          34.0
+        ]
+      },
+      {
+        "meshpart": "isl_tower_a_IslWallMint_LOD1",
+        "centre": [
+          0.0,
+          161.8,
+          -2.0
+        ],
+        "size": [
+          16.0,
+          12.0,
+          16.0
         ]
       },
       {
@@ -2208,45 +2182,6 @@
           36.9,
           3.2,
           36.3
-        ]
-      },
-      {
-        "meshpart": "isl_tower_a_StuccoCoral_LOD1",
-        "centre": [
-          0.0,
-          77.0,
-          -1.0
-        ],
-        "size": [
-          36.0,
-          154.0,
-          34.0
-        ]
-      },
-      {
-        "meshpart": "isl_tower_a_StuccoMint_LOD1",
-        "centre": [
-          0.0,
-          161.8,
-          -2.0
-        ],
-        "size": [
-          16.0,
-          12.0,
-          16.0
-        ]
-      },
-      {
-        "meshpart": "isl_tower_a_Trim_LOD1",
-        "centre": [
-          0.0,
-          98.9,
-          -0.725
-        ],
-        "size": [
-          39.6,
-          197.8,
-          33.55
         ]
       }
     ],
@@ -2278,7 +2213,20 @@
         ]
       },
       {
-        "meshpart": "isl_tower_b_PlasterCream_LOD1",
+        "meshpart": "isl_tower_b_IslBasePink_LOD1",
+        "centre": [
+          0.0,
+          7.0,
+          -1.0
+        ],
+        "size": [
+          36.0,
+          14.0,
+          34.0
+        ]
+      },
+      {
+        "meshpart": "isl_tower_b_IslPlaster_LOD1",
         "centre": [
           0.0,
           79.05,
@@ -2288,6 +2236,45 @@
           36.9,
           134.3,
           37.45
+        ]
+      },
+      {
+        "meshpart": "isl_tower_b_IslTrim_LOD1",
+        "centre": [
+          0.0,
+          89.1,
+          -0.725
+        ],
+        "size": [
+          39.6,
+          178.2,
+          33.55
+        ]
+      },
+      {
+        "meshpart": "isl_tower_b_IslWallMint_LOD1",
+        "centre": [
+          -0.0,
+          141.9,
+          -2.0
+        ],
+        "size": [
+          12.934,
+          5.0,
+          12.934
+        ]
+      },
+      {
+        "meshpart": "isl_tower_b_IslWallPink_LOD1",
+        "centre": [
+          0.0,
+          76.7,
+          -2.0
+        ],
+        "size": [
+          30.0,
+          121.8,
+          30.0
         ]
       },
       {
@@ -2301,45 +2288,6 @@
           36.9,
           3.2,
           32.3
-        ]
-      },
-      {
-        "meshpart": "isl_tower_b_StuccoMint_LOD1",
-        "centre": [
-          -0.0,
-          141.9,
-          -2.0
-        ],
-        "size": [
-          12.934,
-          5.0,
-          12.934
-        ]
-      },
-      {
-        "meshpart": "isl_tower_b_StuccoPink_LOD1",
-        "centre": [
-          0.0,
-          68.8,
-          -1.0
-        ],
-        "size": [
-          36.0,
-          137.6,
-          34.0
-        ]
-      },
-      {
-        "meshpart": "isl_tower_b_Trim_LOD1",
-        "centre": [
-          0.0,
-          89.1,
-          -0.725
-        ],
-        "size": [
-          39.6,
-          178.2,
-          33.55
         ]
       }
     ],
@@ -2358,7 +2306,20 @@
         ]
       },
       {
-        "meshpart": "isl_tower_c_PlasterCream_LOD1",
+        "meshpart": "isl_tower_c_IslBaseMint_LOD1",
+        "centre": [
+          0.0,
+          7.0,
+          -1.0
+        ],
+        "size": [
+          36.0,
+          14.0,
+          34.0
+        ]
+      },
+      {
+        "meshpart": "isl_tower_c_IslPlaster_LOD1",
         "centre": [
           0.0,
           92.75,
@@ -2368,6 +2329,45 @@
           37.8,
           161.7,
           37.9
+        ]
+      },
+      {
+        "meshpart": "isl_tower_c_IslTrim_LOD1",
+        "centre": [
+          0.0,
+          103.3,
+          -0.725
+        ],
+        "size": [
+          39.6,
+          206.6,
+          33.55
+        ]
+      },
+      {
+        "meshpart": "isl_tower_c_IslWallCream_LOD1",
+        "centre": [
+          0.0,
+          159.0,
+          -2.0
+        ],
+        "size": [
+          16.0,
+          10.0,
+          16.0
+        ]
+      },
+      {
+        "meshpart": "isl_tower_c_IslWallMint_LOD1",
+        "centre": [
+          0.0,
+          95.3,
+          -1.0
+        ],
+        "size": [
+          36.0,
+          162.6,
+          34.0
         ]
       },
       {
@@ -2381,32 +2381,6 @@
           36.9,
           3.2,
           30.3
-        ]
-      },
-      {
-        "meshpart": "isl_tower_c_StuccoMint_LOD1",
-        "centre": [
-          0.0,
-          88.3,
-          -1.0
-        ],
-        "size": [
-          36.0,
-          176.6,
-          34.0
-        ]
-      },
-      {
-        "meshpart": "isl_tower_c_Trim_LOD1",
-        "centre": [
-          0.0,
-          103.3,
-          -0.725
-        ],
-        "size": [
-          39.6,
-          206.6,
-          33.55
         ]
       }
     ],
@@ -2425,7 +2399,46 @@
         ]
       },
       {
-        "meshpart": "isl_shoprow_a_PlasterCream_LOD1",
+        "meshpart": "isl_shoprow_a_IslBaseCoral_LOD1",
+        "centre": [
+          0.0,
+          7.5,
+          -2.0
+        ],
+        "size": [
+          132.0,
+          15.0,
+          32.0
+        ]
+      },
+      {
+        "meshpart": "isl_shoprow_a_IslBaseMint_LOD1",
+        "centre": [
+          8.0,
+          7.5,
+          14.0
+        ],
+        "size": [
+          112.0,
+          15.0,
+          0.0
+        ]
+      },
+      {
+        "meshpart": "isl_shoprow_a_IslBasePink_LOD1",
+        "centre": [
+          0.0,
+          7.5,
+          14.0
+        ],
+        "size": [
+          64.0,
+          15.0,
+          0.0
+        ]
+      },
+      {
+        "meshpart": "isl_shoprow_a_IslPlaster_LOD1",
         "centre": [
           0.0,
           22.34,
@@ -2435,6 +2448,58 @@
           133.8,
           16.28,
           33.8
+        ]
+      },
+      {
+        "meshpart": "isl_shoprow_a_IslTrim_LOD1",
+        "centre": [
+          0.0,
+          15.615,
+          0.05
+        ],
+        "size": [
+          131.0,
+          31.23,
+          35.1
+        ]
+      },
+      {
+        "meshpart": "isl_shoprow_a_IslWallCoral_LOD1",
+        "centre": [
+          0.0,
+          15.015,
+          -1.775
+        ],
+        "size": [
+          132.0,
+          30.03,
+          32.45
+        ]
+      },
+      {
+        "meshpart": "isl_shoprow_a_IslWallMint_LOD1",
+        "centre": [
+          1.0,
+          23.3,
+          13.55
+        ],
+        "size": [
+          126.0,
+          16.6,
+          1.8
+        ]
+      },
+      {
+        "meshpart": "isl_shoprow_a_IslWallPink_LOD1",
+        "centre": [
+          0.0,
+          22.0,
+          13.925
+        ],
+        "size": [
+          64.0,
+          14.0,
+          1.05
         ]
       },
       {
@@ -2448,58 +2513,6 @@
           127.0,
           2.2,
           0.45
-        ]
-      },
-      {
-        "meshpart": "isl_shoprow_a_StuccoCoral_LOD1",
-        "centre": [
-          0.0,
-          15.015,
-          -1.775
-        ],
-        "size": [
-          132.0,
-          30.03,
-          32.45
-        ]
-      },
-      {
-        "meshpart": "isl_shoprow_a_StuccoMint_LOD1",
-        "centre": [
-          1.0,
-          15.8,
-          13.55
-        ],
-        "size": [
-          126.0,
-          31.6,
-          1.8
-        ]
-      },
-      {
-        "meshpart": "isl_shoprow_a_StuccoPink_LOD1",
-        "centre": [
-          0.0,
-          14.5,
-          13.925
-        ],
-        "size": [
-          64.0,
-          29.0,
-          1.05
-        ]
-      },
-      {
-        "meshpart": "isl_shoprow_a_Trim_LOD1",
-        "centre": [
-          0.0,
-          15.615,
-          0.05
-        ],
-        "size": [
-          131.0,
-          31.23,
-          35.1
         ]
       }
     ],
@@ -2518,7 +2531,46 @@
         ]
       },
       {
-        "meshpart": "isl_shoprow_b_PlasterCream_LOD1",
+        "meshpart": "isl_shoprow_b_IslBaseCoral_LOD1",
+        "centre": [
+          -8.0,
+          7.5,
+          14.0
+        ],
+        "size": [
+          16.0,
+          15.0,
+          0.0
+        ]
+      },
+      {
+        "meshpart": "isl_shoprow_b_IslBaseMint_LOD1",
+        "centre": [
+          8.0,
+          7.5,
+          14.0
+        ],
+        "size": [
+          16.0,
+          15.0,
+          0.0
+        ]
+      },
+      {
+        "meshpart": "isl_shoprow_b_IslBasePink_LOD1",
+        "centre": [
+          -0.165,
+          7.5,
+          -1.085
+        ],
+        "size": [
+          84.33,
+          15.0,
+          33.83
+        ]
+      },
+      {
+        "meshpart": "isl_shoprow_b_IslPlaster_LOD1",
         "centre": [
           0.0,
           28.5,
@@ -2528,6 +2580,58 @@
           85.8,
           28.6,
           35.232
+        ]
+      },
+      {
+        "meshpart": "isl_shoprow_b_IslTrim_LOD1",
+        "centre": [
+          -0.136,
+          25.15,
+          0.05
+        ],
+        "size": [
+          83.272,
+          50.3,
+          35.1
+        ]
+      },
+      {
+        "meshpart": "isl_shoprow_b_IslWallCoral_LOD1",
+        "centre": [
+          3.4,
+          27.515,
+          0.725
+        ],
+        "size": [
+          38.8,
+          25.03,
+          27.45
+        ]
+      },
+      {
+        "meshpart": "isl_shoprow_b_IslWallMint_LOD1",
+        "centre": [
+          -7.0,
+          28.3,
+          13.325
+        ],
+        "size": [
+          46.0,
+          26.6,
+          1.35
+        ]
+      },
+      {
+        "meshpart": "isl_shoprow_b_IslWallPink_LOD1",
+        "centre": [
+          -0.165,
+          20.5,
+          -1.085
+        ],
+        "size": [
+          84.33,
+          41.0,
+          33.83
         ]
       },
       {
@@ -2541,58 +2645,6 @@
           63.0,
           2.2,
           0.45
-        ]
-      },
-      {
-        "meshpart": "isl_shoprow_b_StuccoCoral_LOD1",
-        "centre": [
-          3.4,
-          20.015,
-          0.725
-        ],
-        "size": [
-          38.8,
-          40.03,
-          27.45
-        ]
-      },
-      {
-        "meshpart": "isl_shoprow_b_StuccoMint_LOD1",
-        "centre": [
-          -7.0,
-          20.8,
-          13.325
-        ],
-        "size": [
-          46.0,
-          41.6,
-          1.35
-        ]
-      },
-      {
-        "meshpart": "isl_shoprow_b_StuccoPink_LOD1",
-        "centre": [
-          -0.165,
-          20.5,
-          -1.085
-        ],
-        "size": [
-          84.33,
-          41.0,
-          33.83
-        ]
-      },
-      {
-        "meshpart": "isl_shoprow_b_Trim_LOD1",
-        "centre": [
-          -0.136,
-          25.15,
-          0.05
-        ],
-        "size": [
-          83.272,
-          50.3,
-          35.1
         ]
       }
     ],
@@ -2611,7 +2663,33 @@
         ]
       },
       {
-        "meshpart": "isl_shoprow_c_PlasterCream_LOD1",
+        "meshpart": "isl_shoprow_c_IslBaseCoral_LOD1",
+        "centre": [
+          8.0,
+          7.5,
+          14.0
+        ],
+        "size": [
+          16.0,
+          15.0,
+          0.0
+        ]
+      },
+      {
+        "meshpart": "isl_shoprow_c_IslBaseMint_LOD1",
+        "centre": [
+          0.0,
+          7.5,
+          -2.0
+        ],
+        "size": [
+          36.0,
+          15.0,
+          32.0
+        ]
+      },
+      {
+        "meshpart": "isl_shoprow_c_IslPlaster_LOD1",
         "centre": [
           0.0,
           22.34,
@@ -2621,6 +2699,45 @@
           37.8,
           16.28,
           33.8
+        ]
+      },
+      {
+        "meshpart": "isl_shoprow_c_IslTrim_LOD1",
+        "centre": [
+          1.15,
+          19.4,
+          0.05
+        ],
+        "size": [
+          37.3,
+          38.8,
+          35.1
+        ]
+      },
+      {
+        "meshpart": "isl_shoprow_c_IslWallCoral_LOD1",
+        "centre": [
+          8.0,
+          22.515,
+          0.725
+        ],
+        "size": [
+          16.0,
+          15.03,
+          27.45
+        ]
+      },
+      {
+        "meshpart": "isl_shoprow_c_IslWallMint_LOD1",
+        "centre": [
+          0.0,
+          15.8,
+          -2.0
+        ],
+        "size": [
+          36.0,
+          31.6,
+          32.0
         ]
       },
       {
@@ -2635,186 +2752,56 @@
           28.0,
           31.95
         ]
-      },
-      {
-        "meshpart": "isl_shoprow_c_StuccoCoral_LOD1",
-        "centre": [
-          8.0,
-          15.015,
-          0.725
-        ],
-        "size": [
-          16.0,
-          30.03,
-          27.45
-        ]
-      },
-      {
-        "meshpart": "isl_shoprow_c_StuccoMint_LOD1",
-        "centre": [
-          0.0,
-          15.8,
-          -2.0
-        ],
-        "size": [
-          36.0,
-          31.6,
-          32.0
-        ]
-      },
-      {
-        "meshpart": "isl_shoprow_c_Trim_LOD1",
-        "centre": [
-          1.15,
-          19.4,
-          0.05
-        ],
-        "size": [
-          37.3,
-          38.8,
-          35.1
-        ]
       }
     ],
     "isl_clock_tower": [
       {
-        "meshpart": "isl_clock_tower_Coast_LOD1",
-        "centre": [
-          -0.0,
-          34.0,
-          -0.0
-        ],
-        "size": [
-          8.64,
-          5.516,
-          8.64
-        ]
-      },
-      {
-        "meshpart": "isl_clock_tower_PlasterCream_LOD1",
+        "meshpart": "isl_clock_tower_Body_LOD1",
         "centre": [
           0.0,
-          22.9,
+          27.402,
           -0.0
         ],
         "size": [
           11.0,
-          45.8,
+          54.796,
           11.0
-        ]
-      },
-      {
-        "meshpart": "isl_clock_tower_StuccoMint_LOD1",
-        "centre": [
-          0.0,
-          22.4,
-          -0.0
-        ],
-        "size": [
-          9.2,
-          40.8,
-          9.2
-        ]
-      },
-      {
-        "meshpart": "isl_clock_tower_Trim_LOD1",
-        "centre": [
-          -0.0,
-          42.807,
-          -0.0
-        ],
-        "size": [
-          8.94,
-          23.986,
-          8.94
         ]
       }
     ],
     "isl_planter_long": [
       {
-        "meshpart": "isl_planter_long_Coast_LOD1",
-        "centre": [
-          0.182,
-          2.903,
-          0.004
-        ],
-        "size": [
-          13.326,
-          1.505,
-          2.803
-        ]
-      },
-      {
-        "meshpart": "isl_planter_long_PlasterCream_LOD1",
+        "meshpart": "isl_planter_long_Body_LOD1",
         "centre": [
           0.0,
-          1.0,
-          -0.0
-        ],
-        "size": [
-          16.0,
-          2.0,
-          4.0
-        ]
-      },
-      {
-        "meshpart": "isl_planter_long_Trim_LOD1",
-        "centre": [
-          0.0,
-          1.175,
+          1.86,
           -0.0
         ],
         "size": [
           16.5,
-          2.35,
+          3.72,
           6.5
         ]
       }
     ],
     "isl_planter_round": [
       {
-        "meshpart": "isl_planter_round_Coast_LOD1",
+        "meshpart": "isl_planter_round_Body_LOD1",
         "centre": [
-          0.036,
-          3.502,
-          0.008
-        ],
-        "size": [
-          5.105,
-          2.503,
-          4.337
-        ]
-      },
-      {
-        "meshpart": "isl_planter_round_PlasterCream_LOD1",
-        "centre": [
-          0.0,
-          1.15,
+          -0.034,
+          2.373,
           -0.0
         ],
         "size": [
-          7.0,
-          2.3,
-          7.0
-        ]
-      },
-      {
-        "meshpart": "isl_planter_round_Trim_LOD1",
-        "centre": [
-          0.0,
-          1.6,
-          -0.0
-        ],
-        "size": [
-          7.5,
-          2.0,
-          7.5
+          7.391,
+          4.746,
+          7.459
         ]
       }
     ],
     "isl_paving_tile": [
       {
-        "meshpart": "isl_paving_tile_PlasterCream_LOD1",
+        "meshpart": "isl_paving_tile_IslPlaster_LOD1",
         "centre": [
           0.0,
           -0.3,
@@ -2842,7 +2829,7 @@
     ],
     "isl_paving_inlay": [
       {
-        "meshpart": "isl_paving_inlay_PlasterCream_LOD1",
+        "meshpart": "isl_paving_inlay_IslPlaster_LOD1",
         "centre": [
           0.0,
           -0.3,
@@ -2852,6 +2839,19 @@
           16.0,
           0.6,
           16.0
+        ]
+      },
+      {
+        "meshpart": "isl_paving_inlay_IslTrim_LOD1",
+        "centre": [
+          0.0,
+          0.025,
+          -0.0
+        ],
+        "size": [
+          14.4,
+          0.01,
+          14.4
         ]
       },
       {
@@ -2865,19 +2865,6 @@
           16.0,
           0.0,
           16.0
-        ]
-      },
-      {
-        "meshpart": "isl_paving_inlay_Trim_LOD1",
-        "centre": [
-          0.0,
-          0.025,
-          -0.0
-        ],
-        "size": [
-          14.4,
-          0.01,
-          14.4
         ]
       }
     ],
@@ -2909,7 +2896,7 @@
         ]
       },
       {
-        "meshpart": "isl_boardwalk_straight_Trim_LOD1",
+        "meshpart": "isl_boardwalk_straight_IslTrim_LOD1",
         "centre": [
           16.0,
           5.375,
@@ -2950,7 +2937,7 @@
         ]
       },
       {
-        "meshpart": "isl_boardwalk_curve_22_Trim_LOD1",
+        "meshpart": "isl_boardwalk_curve_22_IslTrim_LOD1",
         "centre": [
           10.256,
           5.375,
@@ -2991,7 +2978,7 @@
         ]
       },
       {
-        "meshpart": "isl_boardwalk_curve_45_Trim_LOD1",
+        "meshpart": "isl_boardwalk_curve_45_IslTrim_LOD1",
         "centre": [
           13.294,
           5.375,
@@ -3032,7 +3019,7 @@
         ]
       },
       {
-        "meshpart": "isl_boardwalk_stairs_Trim_LOD1",
+        "meshpart": "isl_boardwalk_stairs_IslTrim_LOD1",
         "centre": [
           9.765,
           -0.625,
@@ -3101,6 +3088,19 @@
         ]
       },
       {
+        "meshpart": "isl_pier_t_end_IslTrim_LOD1",
+        "centre": [
+          8.9,
+          8.475,
+          -0.0
+        ],
+        "size": [
+          9.8,
+          8.95,
+          31.439
+        ]
+      },
+      {
         "meshpart": "isl_pier_t_end_Lamp_LOD1",
         "centre": [
           13.2,
@@ -3112,158 +3112,80 @@
           1.2,
           31.179
         ]
-      },
-      {
-        "meshpart": "isl_pier_t_end_Trim_LOD1",
-        "centre": [
-          8.9,
-          8.475,
-          -0.0
-        ],
-        "size": [
-          9.8,
-          8.95,
-          31.439
-        ]
       }
     ],
     "isl_pier_ladder": [
       {
-        "meshpart": "isl_pier_ladder_Paint_LOD1",
+        "meshpart": "isl_pier_ladder_Body_LOD1",
         "centre": [
           0.0,
           1.76,
-          -0.248
+          -0.132
         ],
         "size": [
-          2.04,
-          9.52,
-          1.635
+          2.046,
+          9.519,
+          1.86
         ]
       }
     ],
     "isl_beach_umbrella": [
       {
-        "meshpart": "isl_beach_umbrella_Coast_LOD1",
+        "meshpart": "isl_beach_umbrella_Body_LOD1",
         "centre": [
           0.0,
-          7.875,
+          4.391,
           -0.0
         ],
         "size": [
           9.2,
-          1.65,
+          11.782,
           9.2
-        ]
-      },
-      {
-        "meshpart": "isl_beach_umbrella_Paint_LOD1",
-        "centre": [
-          0.0,
-          3.65,
-          -0.0
-        ],
-        "size": [
-          0.26,
-          10.3,
-          0.225
-        ]
-      },
-      {
-        "meshpart": "isl_beach_umbrella_Trim_LOD1",
-        "centre": [
-          0.0,
-          9.05,
-          -0.0
-        ],
-        "size": [
-          0.5,
-          0.5,
-          0.433
         ]
       }
     ],
     "isl_lounger": [
       {
-        "meshpart": "isl_lounger_Coast_LOD1",
+        "meshpart": "isl_lounger_Body_LOD1",
         "centre": [
           0.0,
-          2.871,
-          -0.13
-        ],
-        "size": [
-          1.9,
-          2.543,
-          6.161
-        ]
-      },
-      {
-        "meshpart": "isl_lounger_Trim_LOD1",
-        "centre": [
-          0.0,
-          2.013,
+          2.071,
           -0.164
         ],
         "size": [
           2.3,
-          4.027,
+          4.143,
           6.528
         ]
       }
     ],
     "isl_lifeguard_tower": [
       {
-        "meshpart": "isl_lifeguard_tower_CoastWood_LOD1",
+        "meshpart": "isl_lifeguard_tower_Body_LOD1",
         "centre": [
           4.438,
-          4.646,
-          0.1
+          8.5,
+          -1.3
         ],
         "size": [
           17.276,
-          11.293,
-          7.4
-        ]
-      },
-      {
-        "meshpart": "isl_lifeguard_tower_Paint_LOD1",
-        "centre": [
-          0.0,
-          12.7,
-          -1.8
-        ],
-        "size": [
-          7.2,
-          10.6,
-          9.2
-        ]
-      },
-      {
-        "meshpart": "isl_lifeguard_tower_Sign_LOD1",
-        "centre": [
-          0.0,
-          12.7,
-          2.95
-        ],
-        "size": [
-          4.8,
-          1.1,
-          0.2
+          19.0,
+          10.2
         ]
       }
     ],
     "isl_lighthouse": [
       {
-        "meshpart": "isl_lighthouse_Coast_LOD1",
+        "meshpart": "isl_lighthouse_Body_LOD1",
         "centre": [
           0.0,
-          27.4,
+          30.0,
           -0.0
         ],
         "size": [
-          20.0,
-          60.8,
-          20.0
+          20.516,
+          66.0,
+          20.516
         ]
       },
       {
@@ -3278,139 +3200,35 @@
           5.2,
           3.464
         ]
-      },
-      {
-        "meshpart": "isl_lighthouse_Paint_LOD1",
-        "centre": [
-          0.0,
-          24.0,
-          0.037
-        ],
-        "size": [
-          10.8,
-          40.0,
-          10.365
-        ]
-      },
-      {
-        "meshpart": "isl_lighthouse_PlasterCream_LOD1",
-        "centre": [
-          0.0,
-          23.75,
-          -0.0
-        ],
-        "size": [
-          20.0,
-          43.9,
-          20.0
-        ]
-      },
-      {
-        "meshpart": "isl_lighthouse_PlazaPaving_LOD1",
-        "centre": [
-          0.0,
-          24.85,
-          -0.0
-        ],
-        "size": [
-          20.0,
-          41.7,
-          20.0
-        ]
-      },
-      {
-        "meshpart": "isl_lighthouse_Trim_LOD1",
-        "centre": [
-          0.0,
-          33.1,
-          -0.0
-        ],
-        "size": [
-          20.1,
-          59.8,
-          20.1
-        ]
       }
     ],
     "isl_rowboat": [
       {
-        "meshpart": "isl_rowboat_Coast_LOD1",
+        "meshpart": "isl_rowboat_Body_LOD1",
         "centre": [
           0.0,
-          0.2,
-          -0.0
+          0.202,
+          -0.001
         ],
         "size": [
-          3.796,
-          2.4,
-          10.0
-        ]
-      },
-      {
-        "meshpart": "isl_rowboat_CoastWood_LOD1",
-        "centre": [
-          0.0,
-          0.29,
-          -0.0
-        ],
-        "size": [
-          3.436,
-          2.22,
-          10.0
-        ]
-      },
-      {
-        "meshpart": "isl_rowboat_Paint_LOD1",
-        "centre": [
-          0.0,
-          0.2,
-          -0.0
-        ],
-        "size": [
-          3.796,
-          2.4,
-          10.0
-        ]
-      },
-      {
-        "meshpart": "isl_rowboat_Trim_LOD1",
-        "centre": [
-          0.0,
-          0.885,
-          0.597
-        ],
-        "size": [
-          3.6,
-          0.73,
-          8.006
+          3.832,
+          2.397,
+          10.001
         ]
       }
     ],
     "isl_fishing_boat": [
       {
-        "meshpart": "isl_fishing_boat_Coast_LOD1",
+        "meshpart": "isl_fishing_boat_Body_LOD1",
         "centre": [
           0.0,
-          1.685,
-          0.03
+          6.404,
+          0.036
         ],
         "size": [
-          8.513,
-          7.77,
-          26.131
-        ]
-      },
-      {
-        "meshpart": "isl_fishing_boat_CoastWood_LOD1",
-        "centre": [
-          0.0,
-          1.7,
-          -0.0
-        ],
-        "size": [
-          7.492,
-          0.0,
-          26.0
+          8.503,
+          17.192,
+          26.147
         ]
       },
       {
@@ -3425,154 +3243,50 @@
           0.8,
           0.6
         ]
-      },
-      {
-        "meshpart": "isl_fishing_boat_Paint_LOD1",
-        "centre": [
-          0.0,
-          8.35,
-          -3.555
-        ],
-        "size": [
-          6.2,
-          13.3,
-          13.491
-        ]
-      },
-      {
-        "meshpart": "isl_fishing_boat_Trim_LOD1",
-        "centre": [
-          0.3,
-          2.1,
-          6.1
-        ],
-        "size": [
-          5.0,
-          0.8,
-          2.2
-        ]
       }
     ],
     "isl_motor_launch": [
       {
-        "meshpart": "isl_motor_launch_Coast_LOD1",
+        "meshpart": "isl_motor_launch_Body_LOD1",
         "centre": [
           0.0,
-          0.4,
-          -0.0
+          1.452,
+          -0.44
         ],
         "size": [
-          6.396,
-          3.6,
-          18.0
-        ]
-      },
-      {
-        "meshpart": "isl_motor_launch_CoastWood_LOD1",
-        "centre": [
-          0.0,
-          1.1,
-          -0.0
-        ],
-        "size": [
-          5.896,
-          0.0,
-          18.0
-        ]
-      },
-      {
-        "meshpart": "isl_motor_launch_Paint_LOD1",
-        "centre": [
-          0.0,
-          2.685,
-          0.038
-        ],
-        "size": [
-          6.892,
-          3.229,
-          18.136
+          6.944,
+          5.696,
+          19.121
         ]
       }
     ],
     "isl_snack_ferry": [
       {
-        "meshpart": "isl_snack_ferry_Coast_LOD1",
+        "meshpart": "isl_snack_ferry_Body_LOD1",
         "centre": [
           0.0,
-          0.7,
-          -0.0
+          7.569,
+          0.854
         ],
         "size": [
-          13.992,
-          6.6,
-          40.0
-        ]
-      },
-      {
-        "meshpart": "isl_snack_ferry_CoastWood_LOD1",
-        "centre": [
-          0.0,
-          2.4,
-          -0.0
-        ],
-        "size": [
-          13.492,
-          0.0,
-          40.0
-        ]
-      },
-      {
-        "meshpart": "isl_snack_ferry_Paint_LOD1",
-        "centre": [
-          0.0,
-          7.556,
-          0.041
-        ],
-        "size": [
-          14.603,
-          20.313,
-          40.129
-        ]
-      },
-      {
-        "meshpart": "isl_snack_ferry_Sign_LOD1",
-        "centre": [
-          0.0,
-          8.6,
-          -0.0
-        ],
-        "size": [
-          12.8,
-          1.8,
-          13.0
-        ]
-      },
-      {
-        "meshpart": "isl_snack_ferry_Trim_LOD1",
-        "centre": [
-          0.0,
-          8.5,
-          -0.0
-        ],
-        "size": [
-          12.0,
-          2.4,
-          22.8
+          14.629,
+          20.287,
+          41.809
         ]
       }
     ],
     "isl_buoy_marker": [
       {
-        "meshpart": "isl_buoy_marker_Coast_LOD1",
+        "meshpart": "isl_buoy_marker_Body_LOD1",
         "centre": [
-          0.0,
-          0.0,
+          -0.018,
+          2.896,
           -0.0
         ],
         "size": [
-          3.6,
-          2.4,
-          3.118
+          3.564,
+          8.192,
+          3.424
         ]
       },
       {
@@ -3587,46 +3301,20 @@
           0.8,
           0.779
         ]
-      },
-      {
-        "meshpart": "isl_buoy_marker_Paint_LOD1",
-        "centre": [
-          0.0,
-          6.5,
-          -0.0
-        ],
-        "size": [
-          1.2,
-          1.0,
-          1.039
-        ]
-      },
-      {
-        "meshpart": "isl_buoy_marker_Trim_LOD1",
-        "centre": [
-          0.149,
-          3.148,
-          -0.0
-        ],
-        "size": [
-          2.099,
-          4.13,
-          2.103
-        ]
       }
     ],
     "isl_buoy_mooring": [
       {
-        "meshpart": "isl_buoy_mooring_Paint_LOD1",
+        "meshpart": "isl_buoy_mooring_Body_LOD1",
         "centre": [
           0.0,
-          0.59,
+          0.621,
           -0.0
         ],
         "size": [
-          2.252,
-          3.18,
-          1.95
+          2.582,
+          2.921,
+          2.454
         ]
       }
     ],
