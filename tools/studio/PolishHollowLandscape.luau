@@ -40,6 +40,9 @@ call  require(ServerStorage.PolishHollowLandscape:Clone())(STEP, ARG)  for each 
   "remesh"      forces Studio to rebuild cached terrain meshes after the colour change (editor-only cosmetic)
   "checks"      keep-clear overlaps, trail-link rays (a hull on a trail is nudged away, parked if that fails),
                 sightlines, totals
+Pass 2 (review of 29_hollow_after_den04; place v28): "cliffsv2" (v2 Blender cliffs/mesas swapped in place with random
+mirror/yaw/non-uniform scale; rim end pieces -> shortened straights), "oases", "floors", then "trim" {4404} and
+"checks" (one formation mesa was widened x1.12-1.48 on X/Z so den pair 5-19 stays blocked: 61/67).
 Result 2026-12-06 (place v26): 20 formations (largest range 24 nodes) + 2 sightline buttes, 61/67 den pairs blocked
 at eye 5 (v2 layout measured the same way: 60/67; v2 offline figure 55/67), 59/67 at eye 12; rim 192 inner (14
 colliding corner pieces) + 111 outer + 51 horizon; 5 nooks 86 pieces; 180 plants; lights 120 -> 20; BaseParts
@@ -936,6 +939,218 @@ function STEPS.remesh() -- Studio keeps cached terrain meshes after a colour cha
 		end
 	end
 	say("remesh done")
+end
+
+---------------------------------------------------------------------------------------------- pass 2 (review of 29_after_den04)
+-- v2 cliffs/mesas: build_hollow_dressing.py --cliffs-v2 -> hollow_cliffs_v2_kit 75604052795127 (insert into
+-- ServerStorage._IncomingHollowCliffsV2), HollowCliff maps (asset_ids.json "hollow_dressing").
+local V2C = { -- hollow_cliffs_v2_PartCentres.json
+	hd_cliff_straight = V3(0, 12.504, 3.617), hd_cliff_corner = V3(-10, 12.536, -10), hd_cliff_end = V3(-8, 11.694, 3.539),
+	hd_mesa_s = V3(0.23, 5.07, -0.497), hd_mesa_m = V3(-0.552, 8.696, -1.519), hd_mesa_l = V3(4.029, 13.476, -3.069),
+	hd_cliff_straight_mir = V3(0, 12.504, 3.617), hd_cliff_end_mir = V3(8, 11.694, 3.539),
+	hd_mesa_m_mir = V3(0.552, 8.696, -1.519), hd_mesa_l_mir = V3(-4.029, 13.476, -3.069),
+}
+local V1C = { hd_mesa_s = CENTRE.hd_mesa_s_HollowSandstone, hd_mesa_m = CENTRE.hd_mesa_m_HollowSandstone,
+	hd_mesa_l = CENTRE.hd_mesa_l_HollowSandstone, hd_cliff_straight = CENTRE.hd_cliff_straight_HollowSandstone,
+	hd_cliff_end = CENTRE.hd_cliff_end_HollowSandstone, hd_cliff_corner = V3(-10, 12.802, -10) }
+local CLIFF_SA = { C = 78013842631335, N = 87195177385492, R = 132137277810676 }
+
+function STEPS.cliffsv2() -- swap every placed v1 cliff/mesa in place: same pivot + scale, random mirror / yaw / non-uniform scale
+	local sa0 = sa(CLIFF_SA)
+	local NEW = {}
+	for _, p in SS._IncomingHollowCliffsV2:GetDescendants() do
+		if p:IsA("MeshPart") then
+			local t = p:Clone(); for _, c in t:GetChildren() do c:Destroy() end
+			sa0:Clone().Parent = t
+			t.Anchored, t.CanTouch = true, false
+			local h = t:Clone(); h.CollisionFidelity = Enum.CollisionFidelity.Hull; h.CanCollide, h.CanQuery = true, true
+			t.CanCollide, t.CanQuery = false, false; t.CollisionFidelity = Enum.CollisionFidelity.Box
+			NEW[(p.Name:gsub("_HollowCliff$", ""))] = { v = t, h = h }
+		end
+	end
+	local OLDS = {}
+	for _, p in SS._IncomingHollowDressing:GetDescendants() do
+		local a = p:IsA("MeshPart") and p.Name:match("^(hd_[%a_]-)_HollowSandstone$")
+		if a and V1C[a] then OLDS[a] = p.Size end
+	end
+	local rng = Random.new(31031)
+	local pend = folder(folder(SS, "PendingAssets"), "HollowPolish_V1Rock")
+	local roots = { HD.Formations, HD.Rim, HD.Horizon }
+	for _, s in HD.DenSpots:GetChildren() do if s:FindFirstChild("Nook") then table.insert(roots, s.Nook) end end
+	local n = 0
+	for _, r in roots do
+		for _, p in r:GetDescendants() do
+			local a = p:IsA("MeshPart") and p.Name:match("^(hd_[%a_]-)_HollowSandstone$")
+			if not (a and V1C[a]) then continue end
+			local s = p.Size.X / OLDS[a].X
+			local pivot = p.CFrame * ROT:Inverse() * CF(-V1C[a] * s)
+			local na = if NEW[a .. "_mir"] and rng:NextNumber() < 0.5 then a .. "_mir" else a
+			local dyaw = if r == HD.Horizon then 0 elseif a:find("cliff") then rng:NextNumber(-10, 10) else rng:NextNumber(0, 360)
+			pivot *= CFrame.Angles(0, math.rad(dyaw), 0)
+			local k = V3(s * rng:NextNumber(0.88, 1.15), s * rng:NextNumber(0.88, 1.15), s * rng:NextNumber(0.9, 1.12))
+			local tpl = if p.CanCollide then NEW[na].h else NEW[na].v
+			local c = tpl:Clone()
+			c.Size = tpl.Size * k
+			c.CFrame = pivot * CF(V2C[na] * k) * ROT
+			c.CastShadow = p.CastShadow
+			pcall(function() c.RenderFidelity = p.RenderFidelity end)
+			c.Parent = p.Parent; p.Parent = pend
+			n += 1
+		end
+	end
+	-- the rim's tapered end pieces read as a V notch against the wall behind: shortened straight pieces instead
+	for _, p in HD.Rim:GetChildren() do
+		local a = p:IsA("MeshPart") and p.Name:match("^(hd_cliff_end[%a_]-)_HollowCliff$")
+		if a then
+			local base = NEW[a].v.Size
+			local k = V3(p.Size.X / base.X, p.Size.Y / base.Y, p.Size.Z / base.Z)
+			local pivot = p.CFrame * ROT:Inverse() * CF(-(V2C[a] * k))
+			local na = if a:find("mir") then "hd_cliff_straight_mir" else "hd_cliff_straight"
+			local c = (if p.CanCollide then NEW[na].h else NEW[na].v):Clone()
+			local k2 = k * V3(0.6, 1, 1)
+			c.Size = NEW[na].v.Size * k2
+			c.CFrame = pivot * CF(-8 * k.X, 0, 0) * CF(V2C[na] * k2) * ROT
+			c.Parent = p.Parent; p:Destroy()
+		end
+	end
+	say(("cliffsv2: %d v1 cliffs/mesas swapped (v1 parked in PendingAssets.HollowPolish_V1Rock)"):format(n))
+end
+
+local function regionEdit(cx, cz, half, fn) -- fn(x, z, topMaterial) -> dh, material|nil
+	local x0, z0 = math.floor((cx - half) / 4) * 4, math.floor((cz - half) / 4) * 4
+	local reg = Region3.new(V3(x0, -16, z0), V3(x0 + half * 2 + 4, 24, z0 + half * 2 + 4))
+	local mats, occs = T:ReadVoxels(reg, 4)
+	local nx, ny, nz = #mats, #mats[1], #mats[1][1]
+	for ix = 1, nx do for iz = 1, nz do
+		local x, z = x0 + (ix - 0.5) * 4, z0 + (iz - 0.5) * 4
+		local F_, top, water = 0, 0, false
+		for iy = 1, ny do local mt = mats[ix][iy][iz]; if mt == M.Water then water = true elseif mt ~= M.Air then F_ += occs[ix][iy][iz] * 4; top = iy end end
+		if top == 0 or water then continue end
+		local dh, mat = fn(x, z, mats[ix][top][iz])
+		if (dh or 0) < 0.02 and not mat then continue end
+		local m0, newF, topNew = mat or mats[ix][top][iz], F_ + (dh or 0), 0
+		for iy = 1, ny do
+			local o = math.clamp((newF - (iy - 1) * 4) / 4, 0, 1)
+			if o > 0 then occs[ix][iy][iz] = o; topNew = iy; if mats[ix][iy][iz] == M.Air then mats[ix][iy][iz] = m0 end
+			else occs[ix][iy][iz] = 0; mats[ix][iy][iz] = M.Air end
+		end
+		for iy = math.max(1, topNew - 1), topNew do mats[ix][iy][iz] = m0 end
+	end end
+	T:WriteVoxels(reg, 4, mats, occs)
+end
+
+function STEPS.oases() -- irregular grass falloff + damp (Mud-coloured) waterline ring; v1 grass outside the new falloff -> Sand
+	T:SetMaterialColor(M.Mud, Color3.fromRGB(150, 112, 80))
+	for k, p in PONDS do
+		regionEdit(p[1], p[2], 48, function(x, z, cur)
+			local dP = math.sqrt((x - p[1]) ^ 2 + (z - p[2]) ^ 2) - 15
+			if dP < 0 or trailDist(x, z) < 5.5 then return 0, nil end
+			if dP < 3.2 + 1.6 * math.noise(x / 9, z / 9, k) then return 0, M.Mud end
+			local g = ss(24 + 9 * math.noise(x / 30, z / 30, k + 5), 5, dP) -- 1 near the water -> 0 at ~24-33
+			if math.noise(x / 8, z / 8, k * 7) * 0.5 + 0.5 < g * 0.95 then
+				return 0, if dP < 9 + 3 * math.noise(x / 10, z / 10, k) then M.LeafyGrass else M.Grass
+			end
+			if cur == M.Grass or cur == M.LeafyGrass then return 0, M.Sand end
+			return 0, nil
+		end)
+	end
+	say("oases: 5 ponds re-blended")
+end
+
+function STEPS.floors() -- canyon + mesa dens: floor undulation, scree clusters, fallen boulders, dry shrubs, grass; oasis clumps
+	for i, kind in SPOT do
+		if kind ~= "canyon" and kind ~= "mesa" then continue end
+		local top = TOPS[i]
+		regionEdit(top.X, top.Z, 76, function(x, z)
+			local d = plotDist(x, z, i)
+			if d < 3 then return 0 end
+			local l = top:PointToObjectSpace(V3(x, top.Y, z))
+			local e = if kind == "canyon" then math.sqrt((l.X / 50) ^ 2 + ((l.Z - 4) / 48) ^ 2) else math.sqrt(l.X ^ 2 + l.Z ^ 2) / 62
+			local w = (if kind == "canyon" then ss(0.8, 0.62, e) else ss(1, 0.7, e)) * ss(3, 10, d) * ss(8, 16, trailDist(x, z))
+			if math.abs(l.X) < 12 and l.Z < -20 then w = 0 end -- gate path stays flat
+			if w <= 0 then return 0 end
+			return w * (0.6 + 1.3 * math.max(0, math.noise(x / 14, z / 14, i) + 0.2) + 0.5 * math.noise(x / 6, z / 6, i * 3))
+		end)
+	end
+	-- templates: den-kit rocks / boulders / shrubs (scrub v2 maps) + the hub grass tuft
+	local TP = {}
+	local function grab(name, src)
+		local t = src:Clone(); for _, c in t:GetChildren() do if not c:IsA("SurfaceAppearance") then c:Destroy() end end
+		t.Anchored, t.CanTouch, t.CanCollide, t.CanQuery, t.CastShadow = true, false, false, false, false
+		local s = t:FindFirstChildOfClass("SurfaceAppearance")
+		if s and name:find("shrub") then s.ColorMap, s.NormalMap, s.RoughnessMap = "rbxassetid://" .. IMG.scrub.C, "rbxassetid://" .. IMG.scrub.N, "rbxassetid://" .. IMG.scrub.R end
+		TP[name] = t
+	end
+	local pa = SS.PendingAssets
+	for _, n in { "hol_shrub_a", "hol_shrub_b" } do grab(n, pa:FindFirstChild(n .. "_HollowScrub", true)) end
+	for _, n in { "hol_rock_a", "hol_rock_b", "hol_rock_c" } do grab(n, WS:FindFirstChild(n .. "_HollowSandstone", true) or pa:FindFirstChild(n .. "_HollowSandstone", true)) end
+	for _, n in { "ring_arena_boulder_a", "ring_arena_boulder_b" } do grab(n, WS:FindFirstChild(n .. "_HollowSandstone", true)) end
+	grab("grass", HD.Hub:FindFirstChild("hd_grass_tuft", true):FindFirstChildWhichIsA("MeshPart"))
+	local rng, np = Random.new(31313), 0
+	local function place(name, x, z, s, parent, tilt, collide, sink)
+		local c = TP[name]:Clone(); c.Size = TP[name].Size * s
+		c.CFrame = CF(x, groundY(x, z) + c.Size.Y * (0.5 - sink), z) * CFrame.Angles(0, rng:NextNumber(0, 6.28), 0)
+			* CFrame.Angles(math.rad(rng:NextNumber(-tilt, tilt)), 0, math.rad(rng:NextNumber(-tilt, tilt)))
+		if collide then c.CanCollide, c.CanQuery, c.CastShadow = true, true, true; c.CollisionFidelity = Enum.CollisionFidelity.Hull end
+		c.Parent = parent; np += 1
+	end
+	local function ok(i, x, z, clear)
+		local l = TOPS[i]:PointToObjectSpace(V3(x, TOPS[i].Y, z))
+		if math.abs(l.X) < 13 and l.Z < -18 then return false end
+		return plotDist(x, z) > clear and trailDist(x, z) > 8
+	end
+	local RK = { "hol_rock_a", "hol_rock_b", "hol_rock_c" }
+	for i, kind in SPOT do
+		if kind ~= "canyon" and kind ~= "mesa" then continue end
+		local top = TOPS[i]
+		local spot = HD.DenSpots:FindFirstChild(("DenSpot_%02d_%s"):format(i, kind))
+		local old = spot:FindFirstChild("Floor"); if old then old:Destroy() end
+		local fl = Instance.new("Model"); fl.Name = "Floor"
+		local R = if kind == "canyon" then 50 else 52
+		local function L(th, rad, zoff) return top * V3(math.sin(math.rad(th)) * rad, 0, math.cos(math.rad(th)) * rad + (zoff or 0)) end
+		for _, th0 in { -75, -10, 55 } do -- scree at the cliff / mesa feet
+			local c = L(th0 + rng:NextNumber(-15, 15), R * rng:NextNumber(0.78, 0.86), if kind == "canyon" then 4 else 0)
+			for k = 1, 3 do
+				local x, z = c.X + rng:NextNumber(-4, 4), c.Z + rng:NextNumber(-4, 4)
+				if ok(i, x, z, 4) then place(RK[rng:NextInteger(1, 3)], x, z, rng:NextNumber(0.5, 1.3) * (if k == 1 then 1.4 else 1), fl, 25, false, 0.25) end
+			end
+		end
+		for _, sg in { -1, 1 } do -- fallen boulders (collide)
+			if kind == "canyon" or sg == 1 then
+				local p = L(sg * rng:NextNumber(95, 125), R * rng:NextNumber(0.66, 0.74), 4)
+				if ok(i, p.X, p.Z, 5) then place(if rng:NextNumber() < 0.5 then "ring_arena_boulder_a" else "ring_arena_boulder_b", p.X, p.Z, rng:NextNumber(1.5, 2.2), fl, 35, true, 0.15) end
+			end
+		end
+		for _ = 1, (if kind == "canyon" then 3 else 2) do
+			local p = L(rng:NextNumber(-130, 130), R * rng:NextNumber(0.6, 0.76), 2)
+			if ok(i, p.X, p.Z, 3) then place(if rng:NextNumber() < 0.5 then "hol_shrub_a" else "hol_shrub_b", p.X, p.Z, rng:NextNumber(0.8, 1.2), fl, 6, false, 0.1) end
+		end
+		for _ = 1, (if kind == "canyon" then 4 else 3) do
+			local p = L(rng:NextNumber(-140, 140), R * rng:NextNumber(0.56, 0.8), 2)
+			if ok(i, p.X, p.Z, 2) then place("grass", p.X, p.Z, rng:NextNumber(1.2, 1.8), fl, 5, false, 0.05) end
+		end
+		fl.Parent = spot
+	end
+	for _, p in PONDS do -- oasis clumps thinning outward
+		for j = 1, 7 do
+			local a, r = rng:NextNumber(0, 6.28), 15 + rng:NextNumber(9, 26)
+			local x, z = p[1] + math.cos(a) * r, p[2] + math.sin(a) * r
+			if trailDist(x, z) > 6 and plotDist(x, z) > 3 then
+				place(if j == 1 then "hol_shrub_a" elseif j == 2 then "hol_shrub_b" else "grass", x, z, rng:NextNumber(0.9, 1.6) * (1.2 - (r - 15) / 40), HD.Plants, 5, false, 0.05)
+			end
+		end
+	end
+	-- part budget: open-desert grass / flowers (> 90 from a plot, > 40 from a pond) and lone snack props (> 60) go
+	local rem = 0
+	for _, m in HD.Scatter:GetChildren() do
+		local q = m:GetPivot().Position
+		local lone = m.Name:match("^hd_cookie") or m.Name:match("^hd_honey") or m.Name:match("^hd_sugar") or m.Name:match("^hd_clay")
+			or m.Name:match("^hd_shade") or m.Name == "hd_wagon"
+		if ((m.Name == "hd_grass_tuft" or m.Name:match("^hd_wildflowers")) and plotDist(q.X, q.Z) > 90 and pondDist(q.X, q.Z) > 40)
+			or (lone and plotDist(q.X, q.Z) > 60) then m:Destroy(); rem += 1 end
+	end
+	STEPS.resnap()
+	say(("floors: %d pieces placed, %d open-desert pieces removed (then trim {4404})"):format(np, rem))
 end
 
 function STEPS.checks()

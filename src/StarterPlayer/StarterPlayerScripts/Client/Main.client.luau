@@ -48,6 +48,7 @@
 	  Snack models: GrabPrompt (ProximityPrompt), only if the server didn't provide one
 	  Player attribute LocalReducedMotion (client-local)
 	  Foliage MeshParts tagged WindSway: client-local sway CFrames; AmbientFoliageFx emitters toggled -- WindController
+	  WaterSurface Textures (Ripple/Sparkle) offsets + fade; ShoreFoam MeshParts pulse/lap CFrames -- WaterController
 ]]
 
 local Controllers = script.Parent.Controllers
@@ -63,6 +64,7 @@ local SettingsController = require(Controllers.SettingsController)
 local FeedbackController = require(Controllers.FeedbackController)
 local BotController = require(Controllers.BotController)
 local WindController = require(Controllers.WindController)
+local WaterController = require(Controllers.WaterController)
 local NpcAwarenessController = require(Controllers.NpcAwarenessController)
 local HoldUpController = require(Controllers.HoldUpController)
 local DenCompassController = require(Controllers.DenCompassController)
@@ -84,6 +86,7 @@ start("ShopController", ShopController.init)
 start("SettingsController", SettingsController.init)
 start("BotController", BotController.init) -- AI bot overhead tags ("BOT" label) + "!" bubbles
 start("WindController", WindController.init) -- foliage sway (tag WindSway) + park leaf drift; off with reduced motion
+start("WaterController", WaterController.init) -- ocean ripple/sparkle drift (tag WaterSurface) + shore foam pulse (tag ShoreFoam)
 start("NpcAwarenessController", NpcAwarenessController.init) -- "?" -> "!" sight meters, call meter, "Paws up!" (CONTRACTS §8g)
 start("HoldUpController", HoldUpController.init) -- context action "Hold Up" on townsfolk
 start("DenCompassController", DenCompassController.init) -- The Hollow: own den + discovered dens edge pips

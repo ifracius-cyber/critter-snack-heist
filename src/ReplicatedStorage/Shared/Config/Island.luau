@@ -18,16 +18,39 @@ Island.outlines = {
 	},
 } :: { { Point } }
 
-Island.waterLevel = -4          -- terrain water surface (y)
+-- Ocean parameter (2026-12-06, row 30): every height below is relative to waterLevel, so changing it and re-running
+-- tools/studio/IslandTerrain.luau (+ PlaceShoreFoam / the WaterSurface layer, which read it) moves the whole sea.
+-- The Blender island (ground slab y 0) sits 12 studs above the water.
+Island.waterLevel = -12         -- terrain water surface (y)
 -- terrain profile by distance outside the outline (tools/studio/IslandTerrain.luau)
 Island.shelf = 14               -- flat sand shelf, top -0.6 (seawall / rocks / promenade go here)
-Island.beachEnd = 58            -- beach eased -0.6 -> -5.5 (waterline at ~46)
-Island.shallowEnd = 140         -- -> -16
-Island.slopeEnd = 320           -- -> -28, then flat sea floor
-Island.seaFloor = -28
+Island.beachEnd = 58            -- beach eased -0.6 -> waterLevel - beachFoot (waterline at ~43)
+Island.beachFoot = 4            -- beach toe depth below the water (steep enough for a clean voxel waterline)
+Island.shallowEnd = 150         -- turquoise shallows, sand floor -> waterLevel - shallowDepth
+Island.shallowDepth = 9
+Island.slopeEnd = 330           -- drop-off -> seaFloor, then flat sea floor (deep blue)
+Island.seaFloor = -48
+Island.deepFrom = 175           -- seabed material turns from Sand to the dark DeepSeabed rock beyond this (dithered)
 Island.wobble = 10              -- low-frequency noise on the beach width so the coast isn't ruler-straight
-Island.fine = { x0 = -800, x1 = 1056, z0 = -640, z1 = 640 }     -- WriteVoxelChannels band (must cover outline + slopeEnd)
-Island.far = { x0 = -1920, x1 = 2176, z0 = -2048, z1 = 2048 }   -- FillBlock ocean to the horizon
+Island.fine = { x0 = -832, x1 = 1088, z0 = -672, z1 = 672 }     -- WriteVoxelChannels band (must cover outline + slopeEnd)
+Island.far = { x0 = -2944, x1 = 3200, z0 = -3072, z1 = 3072 }   -- FillBlock ocean to the horizon
+
+-- Ocean look (tools/studio/IslandTerrain.luau applies it; WaterController reads `surface`)
+Island.water = {
+	color = Color3.fromRGB(12, 128, 160),        -- cartoon teal; reads turquoise over sand, deep blue over DeepSeabed
+	reflectance = 0.35,
+	transparency = 0.6,
+	waveSize = 0.12,
+	waveSpeed = 9,
+	sand = Color3.fromRGB(236, 214, 164),
+	deepSeabed = Color3.fromRGB(14, 58, 92),     -- terrain Basalt colour (only used for the sea floor)
+}
+Island.surface = {   -- ripple/sparkle Texture layers on one invisible 2048-stud carrier Part (WaterController)
+	height = 1.1,        -- carrier top face above waterLevel: terrain water draws over anything within ~1 stud of it
+	foamHeight = 1.3,    -- shore foam strips (tools/studio/PlaceShoreFoam.luau), just over the ripple layer
+	size = 2048,
+	centre = { 128, 0 },
+}
 
 -- play boundary (BoundaryService), distance outside the outline
 Island.swimLimit = 96           -- shore current starts (50 past the waterline); in-combat swimmers lose carried loot

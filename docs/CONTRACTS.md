@@ -900,6 +900,15 @@ No new RemoteEvents/RemoteFunctions. Bots send the existing client intents serve
 | 7 | Remote `RequestHoldUp` (RE, rate 4) client -> server: `{ phase: "Begin" | "End", target: Model? }` (target required for Begin; a townsfolk body). Server checks: HoldUp.Enabled, target is townsfolk in workspace, Team Bandit, CritterState Free, in Crumbton, distance <= Range (+RANGE_SLACK), inside ConeDeg of the player's facing, LOS, Trigger "gadget" -> equipped gadget type. Keep checks every 0.2 s with KeepRange / KeepConeDeg / MaxHoldSeconds. Errors toast the standard codes; Rangers / non-townsfolk are ignored silently. |
 | 8 | Toasts: `townsfolk_called` {name}, `holdup_taken`, `ranger_spotted`. Effect id `holdup` (VfxController). Telemetry: `TownsfolkCall`, `HoldUp`, `HoldUpEnd`. |
 | 9 | Client: `NpcAwarenessController` (BillboardGui `Awareness` on RuntimeNpcs + RuntimeTownsfolk models: Badge/Fill/Mark, Call bar, Speech, Name; flat colors, no TextScaled); `HoldUpController` (ContextActionService `CSH_HoldUp`, H / ButtonR1 / touch "Hold Up", Energy Bolt charge glow while held). |
+
+#### 8h. Ocean look + water level parameter (2026-12-06, NOTES row 30)
+| # | Contract |
+|---|---|
+| 1 | `Shared/Config/Island.luau`: `waterLevel` is now **-12** and the terrain profile is relative to it (`beachFoot`, `shallowEnd`/`shallowDepth`, `slopeEnd`, `seaFloor` -48, `deepFrom`). New tables `Island.water` (WaterColor/Reflectance/Transparency/WaveSize/WaveSpeed, sand + deep-seabed (terrain Basalt) colours) and `Island.surface` (`height` 1.1 = carrier top face above the water, `foamHeight` 1.3, `size` 2048, `centre`). BoundaryService is unchanged (distances from the outline, not heights). |
+| 2 | Instances (Edit-time, tools/studio): `workspace.StaticGeometry.Ocean` (Model, ModelStreamingMode Persistent) -> `WaterSurface` (Part, invisible, 2048 x 0.2 x 2048, CanCollide/CanQuery/CanTouch/CastShadow off, tag `WaterSurface`) -> Textures `Ripple`, `Sparkle` (Top face; attributes `DriftU`, `DriftV` studs/s, `BaseTransparency`). `workspace.StaticGeometry.ShoreFoam` (Model) -> `Line<n>` (Folder) -> `Foam` (MeshPart fx_foam_strip, SurfaceAppearance AlphaMode Transparency, tag `ShoreFoam`, attributes `Along` (studs along the line), `Rest` (CFrame)). Template: `ServerStorage.WaterFx.FoamStrip`. |
+| 3 | Client: `Controllers/WaterController.luau` (started in Main after WindController). Cosmetic only, creates nothing, writes client-local Texture offsets/transparency and foam CFrames/Transparency. Layers drift at 30 Hz, fade out from 220 to 520 studs camera height above the water and beyond 1500 studs from the island centre; foam within 280 studs of the camera (max 80) pulses Transparency +0..0.22 and laps 0.9 studs along local Z at 15 Hz (one BulkMoveTo). Player attribute `LocalReducedMotion` = everything at rest. |
+| 4 | Engine note: terrain water draws over any object within ~1 stud of its surface, so surface FX must sit >= ~1.1 studs above `waterLevel`; a foam SurfaceAppearance with part Transparency 0 renders its alpha as solid white (use 0.05). |
+
 ## 9. Implementation status (2026-12-06)
 | Built | Stubbed / TODO |
 |---|---|
