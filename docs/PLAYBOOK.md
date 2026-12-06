@@ -96,7 +96,7 @@ Prompts: neutral copy ("View Item", "Open Shop"), real non-resetting timers only
 - **Official Roblox Studio MCP server** is built into Studio (Assistant > Manage MCP Servers > Enable) and connects to Claude Code: run Luau, playtest, screenshots, simulated input, save. [Studio MCP](https://create.roblox.com/docs/studio/mcp)
 
 **Art direction**
-- Stylized low-poly, bright saturated palette, original goofy mascot characters. Readable silhouettes for small phone screens.
+- **Owner decision 2026-12-06: realistic world, cartoon critters.** Town, buildings, props and snacks/food use realistic PBR (SurfaceAppearance Color/Normal/Roughness/Metalness, max 1024x1024 maps, LODs, StreamingEnabled to keep phones OK; props 2k-5k tris, hero props up to ~10k). Critters and the Ranger stay cute, stylized, bright and readable: original goofy mascots with silhouettes that read on small phone screens.
 
 ## 6. Open caveats
 - Player counts vary by source; Steal an Egg is trending down sharply.
