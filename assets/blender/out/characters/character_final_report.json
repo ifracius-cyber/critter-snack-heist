@@ -1,0 +1,4364 @@
+{
+ "species": {
+  "squirrel": {
+   "title": "SQUIRREL",
+   "tris_total": 12586,
+   "tris_by_part": {
+    "Head": 5764,
+    "UpperTorso": 572,
+    "LowerTorso": 4758,
+    "LeftUpperArm": 122,
+    "LeftLowerArm": 50,
+    "LeftHand": 128,
+    "RightUpperArm": 100,
+    "RightLowerArm": 32,
+    "RightHand": 126,
+    "LeftUpperLeg": 174,
+    "LeftLowerLeg": 74,
+    "LeftFoot": 242,
+    "RightUpperLeg": 170,
+    "RightLowerLeg": 76,
+    "RightFoot": 198
+   },
+   "highpoly_tris": 88926,
+   "hip_height": 0.746,
+   "height_studs": 5.57,
+   "bones": [
+    "Root",
+    "HumanoidRootPart",
+    "LowerTorso",
+    "UpperTorso",
+    "Head",
+    "Eye_L",
+    "Lid_L",
+    "Brow_L",
+    "Eye_R",
+    "Lid_R",
+    "Brow_R",
+    "Mouth_L",
+    "Mouth_R",
+    "LeftUpperArm",
+    "LeftLowerArm",
+    "LeftHand",
+    "RightUpperArm",
+    "RightLowerArm",
+    "RightHand",
+    "LeftUpperLeg",
+    "LeftLowerLeg",
+    "LeftFoot",
+    "RightUpperLeg",
+    "RightLowerLeg",
+    "RightFoot",
+    "Tail1",
+    "Tail2",
+    "Tail3",
+    "Tail4"
+   ],
+   "face_actions": [
+    "Face_Neutral",
+    "Face_Blink",
+    "Face_Happy",
+    "Face_Worried"
+   ],
+   "textures": {
+    "Color": {
+     "master_1024": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\textures\\squirrel\\squirrel_Color.png",
+     "game_512": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\textures\\squirrel\\game_512\\squirrel_Color.png"
+    },
+    "Normal": {
+     "master_1024": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\textures\\squirrel\\squirrel_Normal.png",
+     "game_512": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\textures\\squirrel\\game_512\\squirrel_Normal.png"
+    },
+    "Roughness": {
+     "master_1024": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\textures\\squirrel\\squirrel_Roughness.png",
+     "game_512": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\textures\\squirrel\\game_512\\squirrel_Roughness.png"
+    }
+   },
+   "tex_mb_on_disk": {
+    "Color": 1.21,
+    "Normal": 1.81,
+    "Roughness": 0.11
+   },
+   "export": {
+    "rig_fbx": [
+     "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\squirrel\\squirrel_R15.fbx",
+     1.512
+    ],
+    "outfits": {
+     "civilian": {
+      "pieces": [
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\squirrel\\outfits\\civilian\\civilian__Tee__UpperTorso.fbx",
+        "segment": "UpperTorso",
+        "tris": 804,
+        "mb": 0.0786,
+        "bbox_center_from_joint_studs": [
+         0.0,
+         0.401,
+         0.001
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\squirrel\\outfits\\civilian\\civilian__LeftSleeve__LeftUpperArm.fbx",
+        "segment": "LeftUpperArm",
+        "tris": 157,
+        "mb": 0.0356,
+        "bbox_center_from_joint_studs": [
+         0.035,
+         -0.041,
+         -0.0
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\squirrel\\outfits\\civilian\\civilian__RightSleeve__RightUpperArm.fbx",
+        "segment": "RightUpperArm",
+        "tris": 157,
+        "mb": 0.0357,
+        "bbox_center_from_joint_studs": [
+         -0.035,
+         -0.041,
+         -0.001
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\squirrel\\outfits\\civilian\\civilian__Shorts__LowerTorso.fbx",
+        "segment": "LowerTorso",
+        "tris": 616,
+        "mb": 0.0646,
+        "bbox_center_from_joint_studs": [
+         -0.001,
+         0.054,
+         -0.001
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\squirrel\\outfits\\civilian\\civilian__LeftShortLeg__LeftUpperLeg.fbx",
+        "segment": "LeftUpperLeg",
+        "tris": 132,
+        "mb": 0.0346,
+        "bbox_center_from_joint_studs": [
+         -0.001,
+         -0.129,
+         -0.0
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\squirrel\\outfits\\civilian\\civilian__RightShortLeg__RightUpperLeg.fbx",
+        "segment": "RightUpperLeg",
+        "tris": 124,
+        "mb": 0.034,
+        "bbox_center_from_joint_studs": [
+         -0.002,
+         -0.129,
+         -0.0
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\squirrel\\outfits\\civilian\\civilian__LeftShoe__LeftFoot.fbx",
+        "segment": "LeftFoot",
+        "tris": 347,
+        "mb": 0.0476,
+        "bbox_center_from_joint_studs": [
+         0.022,
+         -0.1,
+         0.168
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\squirrel\\outfits\\civilian\\civilian__LeftSole__LeftFoot.fbx",
+        "segment": "LeftFoot",
+        "tris": 160,
+        "mb": 0.0338,
+        "bbox_center_from_joint_studs": [
+         0.02,
+         -0.225,
+         0.19
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\squirrel\\outfits\\civilian\\civilian__RightShoe__RightFoot.fbx",
+        "segment": "RightFoot",
+        "tris": 348,
+        "mb": 0.0481,
+        "bbox_center_from_joint_studs": [
+         -0.017,
+         -0.1,
+         0.171
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\squirrel\\outfits\\civilian\\civilian__RightSole__RightFoot.fbx",
+        "segment": "RightFoot",
+        "tris": 160,
+        "mb": 0.0337,
+        "bbox_center_from_joint_studs": [
+         -0.02,
+         -0.225,
+         0.19
+        ]
+       }
+      ],
+      "tris": 3005,
+      "skinned_fbx": [
+       "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\squirrel\\outfits\\civilian\\squirrel_civilian_skinned.fbx",
+       0.577
+      ]
+     },
+     "bandit": {
+      "pieces": [
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\squirrel\\outfits\\bandit\\bandit__Tee__UpperTorso.fbx",
+        "segment": "UpperTorso",
+        "tris": 804,
+        "mb": 0.0786,
+        "bbox_center_from_joint_studs": [
+         0.0,
+         0.401,
+         0.001
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\squirrel\\outfits\\bandit\\bandit__LeftSleeve__LeftUpperArm.fbx",
+        "segment": "LeftUpperArm",
+        "tris": 157,
+        "mb": 0.0356,
+        "bbox_center_from_joint_studs": [
+         0.035,
+         -0.041,
+         -0.0
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\squirrel\\outfits\\bandit\\bandit__RightSleeve__RightUpperArm.fbx",
+        "segment": "RightUpperArm",
+        "tris": 157,
+        "mb": 0.0357,
+        "bbox_center_from_joint_studs": [
+         -0.035,
+         -0.041,
+         -0.001
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\squirrel\\outfits\\bandit\\bandit__Shorts__LowerTorso.fbx",
+        "segment": "LowerTorso",
+        "tris": 616,
+        "mb": 0.0646,
+        "bbox_center_from_joint_studs": [
+         -0.001,
+         0.054,
+         -0.001
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\squirrel\\outfits\\bandit\\bandit__LeftShortLeg__LeftUpperLeg.fbx",
+        "segment": "LeftUpperLeg",
+        "tris": 132,
+        "mb": 0.0346,
+        "bbox_center_from_joint_studs": [
+         -0.001,
+         -0.129,
+         -0.0
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\squirrel\\outfits\\bandit\\bandit__RightShortLeg__RightUpperLeg.fbx",
+        "segment": "RightUpperLeg",
+        "tris": 124,
+        "mb": 0.034,
+        "bbox_center_from_joint_studs": [
+         -0.002,
+         -0.129,
+         -0.0
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\squirrel\\outfits\\bandit\\bandit__LeftShoe__LeftFoot.fbx",
+        "segment": "LeftFoot",
+        "tris": 347,
+        "mb": 0.0476,
+        "bbox_center_from_joint_studs": [
+         0.022,
+         -0.1,
+         0.168
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\squirrel\\outfits\\bandit\\bandit__LeftSole__LeftFoot.fbx",
+        "segment": "LeftFoot",
+        "tris": 160,
+        "mb": 0.0337,
+        "bbox_center_from_joint_studs": [
+         0.02,
+         -0.225,
+         0.19
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\squirrel\\outfits\\bandit\\bandit__RightShoe__RightFoot.fbx",
+        "segment": "RightFoot",
+        "tris": 348,
+        "mb": 0.0481,
+        "bbox_center_from_joint_studs": [
+         -0.017,
+         -0.1,
+         0.171
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\squirrel\\outfits\\bandit\\bandit__RightSole__RightFoot.fbx",
+        "segment": "RightFoot",
+        "tris": 160,
+        "mb": 0.0337,
+        "bbox_center_from_joint_studs": [
+         -0.02,
+         -0.225,
+         0.19
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\squirrel\\outfits\\bandit\\bandit__Bandana__Head.fbx",
+        "segment": "Head",
+        "tris": 729,
+        "mb": 0.0734,
+        "bbox_center_from_joint_studs": [
+         0.001,
+         0.153,
+         0.183
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\squirrel\\outfits\\bandit\\bandit__BandanaKnot__Head.fbx",
+        "segment": "Head",
+        "tris": 360,
+        "mb": 0.0499,
+        "bbox_center_from_joint_studs": [
+         -0.001,
+         0.393,
+         -0.878
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\squirrel\\outfits\\bandit\\bandit__SnackBag__LeftHand.fbx",
+        "segment": "LeftHand",
+        "tris": 1200,
+        "mb": 0.1195,
+        "bbox_center_from_joint_studs": [
+         0.108,
+         -0.783,
+         0.083
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\squirrel\\outfits\\bandit\\bandit__SnackBagTie__LeftHand.fbx",
+        "segment": "LeftHand",
+        "tris": 276,
+        "mb": 0.0442,
+        "bbox_center_from_joint_studs": [
+         -0.071,
+         -0.725,
+         0.277
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\squirrel\\outfits\\bandit\\bandit__SnackBagChips__LeftHand.fbx",
+        "segment": "LeftHand",
+        "tris": 320,
+        "mb": 0.0454,
+        "bbox_center_from_joint_studs": [
+         -0.151,
+         -0.897,
+         0.604
+        ]
+       }
+      ],
+      "tris": 5890,
+      "skinned_fbx": [
+       "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\squirrel\\outfits\\bandit\\squirrel_bandit_skinned.fbx",
+       0.953
+      ]
+     },
+     "ranger": {
+      "pieces": [
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\squirrel\\outfits\\ranger\\ranger__Tee__UpperTorso.fbx",
+        "segment": "UpperTorso",
+        "tris": 804,
+        "mb": 0.0781,
+        "bbox_center_from_joint_studs": [
+         0.0,
+         0.401,
+         0.001
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\squirrel\\outfits\\ranger\\ranger__LeftSleeve__LeftUpperArm.fbx",
+        "segment": "LeftUpperArm",
+        "tris": 157,
+        "mb": 0.0355,
+        "bbox_center_from_joint_studs": [
+         0.035,
+         -0.041,
+         -0.0
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\squirrel\\outfits\\ranger\\ranger__RightSleeve__RightUpperArm.fbx",
+        "segment": "RightUpperArm",
+        "tris": 157,
+        "mb": 0.0355,
+        "bbox_center_from_joint_studs": [
+         -0.035,
+         -0.041,
+         -0.001
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\squirrel\\outfits\\ranger\\ranger__Shorts__LowerTorso.fbx",
+        "segment": "LowerTorso",
+        "tris": 616,
+        "mb": 0.0643,
+        "bbox_center_from_joint_studs": [
+         -0.001,
+         0.054,
+         -0.001
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\squirrel\\outfits\\ranger\\ranger__LeftShortLeg__LeftUpperLeg.fbx",
+        "segment": "LeftUpperLeg",
+        "tris": 133,
+        "mb": 0.0345,
+        "bbox_center_from_joint_studs": [
+         0.001,
+         -0.142,
+         -0.001
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\squirrel\\outfits\\ranger\\ranger__RightShortLeg__RightUpperLeg.fbx",
+        "segment": "RightUpperLeg",
+        "tris": 127,
+        "mb": 0.0342,
+        "bbox_center_from_joint_studs": [
+         -0.001,
+         -0.142,
+         -0.001
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\squirrel\\outfits\\ranger\\ranger__LeftShoe__LeftFoot.fbx",
+        "segment": "LeftFoot",
+        "tris": 347,
+        "mb": 0.0476,
+        "bbox_center_from_joint_studs": [
+         0.022,
+         -0.1,
+         0.168
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\squirrel\\outfits\\ranger\\ranger__LeftSole__LeftFoot.fbx",
+        "segment": "LeftFoot",
+        "tris": 160,
+        "mb": 0.0337,
+        "bbox_center_from_joint_studs": [
+         0.02,
+         -0.225,
+         0.19
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\squirrel\\outfits\\ranger\\ranger__RightShoe__RightFoot.fbx",
+        "segment": "RightFoot",
+        "tris": 348,
+        "mb": 0.0481,
+        "bbox_center_from_joint_studs": [
+         -0.017,
+         -0.1,
+         0.171
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\squirrel\\outfits\\ranger\\ranger__RightSole__RightFoot.fbx",
+        "segment": "RightFoot",
+        "tris": 160,
+        "mb": 0.0337,
+        "bbox_center_from_joint_studs": [
+         -0.02,
+         -0.225,
+         0.19
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\squirrel\\outfits\\ranger\\ranger__Pockets__UpperTorso.fbx",
+        "segment": "UpperTorso",
+        "tris": 24,
+        "mb": 0.025,
+        "bbox_center_from_joint_studs": [
+         0.0,
+         0.322,
+         0.493
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\squirrel\\outfits\\ranger\\ranger__Badge__UpperTorso.fbx",
+        "segment": "UpperTorso",
+        "tris": 36,
+        "mb": 0.0262,
+        "bbox_center_from_joint_studs": [
+         0.235,
+         0.487,
+         0.505
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\squirrel\\outfits\\ranger\\ranger__Kerchief__UpperTorso.fbx",
+        "segment": "UpperTorso",
+        "tris": 360,
+        "mb": 0.0478,
+        "bbox_center_from_joint_studs": [
+         -0.0,
+         0.624,
+         0.463
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\squirrel\\outfits\\ranger\\ranger__Buckle__LowerTorso.fbx",
+        "segment": "LowerTorso",
+        "tris": 12,
+        "mb": 0.0247,
+        "bbox_center_from_joint_studs": [
+         0.0,
+         0.486,
+         0.545
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\squirrel\\outfits\\ranger\\ranger__Belt__LowerTorso.fbx",
+        "segment": "LowerTorso",
+        "tris": 392,
+        "mb": 0.0462,
+        "bbox_center_from_joint_studs": [
+         -0.0,
+         0.486,
+         -0.0
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\squirrel\\outfits\\ranger\\ranger__HatBrim__Head.fbx",
+        "segment": "Head",
+        "tris": 156,
+        "mb": 0.0338,
+        "bbox_center_from_joint_studs": [
+         0.0,
+         1.399,
+         -0.0
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\squirrel\\outfits\\ranger\\ranger__HatCrown__Head.fbx",
+        "segment": "Head",
+        "tris": 156,
+        "mb": 0.0339,
+        "bbox_center_from_joint_studs": [
+         0.0,
+         1.819,
+         -0.0
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\squirrel\\outfits\\ranger\\ranger__HatBand__Head.fbx",
+        "segment": "Head",
+        "tris": 156,
+        "mb": 0.0336,
+        "bbox_center_from_joint_studs": [
+         0.0,
+         1.499,
+         -0.0
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\squirrel\\outfits\\ranger\\ranger__NetPole__RightHand.fbx",
+        "segment": "RightHand",
+        "tris": 36,
+        "mb": 0.0269,
+        "bbox_center_from_joint_studs": [
+         0.0,
+         0.35,
+         0.06
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\squirrel\\outfits\\ranger\\ranger__NetHoop__RightHand.fbx",
+        "segment": "RightHand",
+        "tris": 488,
+        "mb": 0.0524,
+        "bbox_center_from_joint_studs": [
+         -0.0,
+         2.0,
+         0.06
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\squirrel\\outfits\\ranger\\ranger__NetBag__RightHand.fbx",
+        "segment": "RightHand",
+        "tris": 896,
+        "mb": 0.0855,
+        "bbox_center_from_joint_studs": [
+         -0.0,
+         2.0,
+         -0.39
+        ]
+       }
+      ],
+      "tris": 5721,
+      "skinned_fbx": [
+       "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\squirrel\\outfits\\ranger\\squirrel_ranger_skinned.fbx",
+       1.106
+      ]
+     },
+     "baker": {
+      "pieces": [
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\squirrel\\outfits\\baker\\baker__Tee__UpperTorso.fbx",
+        "segment": "UpperTorso",
+        "tris": 804,
+        "mb": 0.0786,
+        "bbox_center_from_joint_studs": [
+         0.0,
+         0.401,
+         0.001
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\squirrel\\outfits\\baker\\baker__LeftSleeve__LeftUpperArm.fbx",
+        "segment": "LeftUpperArm",
+        "tris": 157,
+        "mb": 0.0355,
+        "bbox_center_from_joint_studs": [
+         0.035,
+         -0.041,
+         -0.0
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\squirrel\\outfits\\baker\\baker__RightSleeve__RightUpperArm.fbx",
+        "segment": "RightUpperArm",
+        "tris": 157,
+        "mb": 0.0356,
+        "bbox_center_from_joint_studs": [
+         -0.035,
+         -0.041,
+         -0.001
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\squirrel\\outfits\\baker\\baker__Shorts__LowerTorso.fbx",
+        "segment": "LowerTorso",
+        "tris": 616,
+        "mb": 0.0646,
+        "bbox_center_from_joint_studs": [
+         -0.001,
+         0.054,
+         -0.001
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\squirrel\\outfits\\baker\\baker__LeftShortLeg__LeftUpperLeg.fbx",
+        "segment": "LeftUpperLeg",
+        "tris": 132,
+        "mb": 0.0346,
+        "bbox_center_from_joint_studs": [
+         -0.001,
+         -0.129,
+         -0.0
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\squirrel\\outfits\\baker\\baker__RightShortLeg__RightUpperLeg.fbx",
+        "segment": "RightUpperLeg",
+        "tris": 124,
+        "mb": 0.034,
+        "bbox_center_from_joint_studs": [
+         -0.002,
+         -0.129,
+         -0.0
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\squirrel\\outfits\\baker\\baker__Apron__LowerTorso.fbx",
+        "segment": "LowerTorso",
+        "tris": 352,
+        "mb": 0.0478,
+        "bbox_center_from_joint_studs": [
+         -0.0,
+         0.309,
+         0.38
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\squirrel\\outfits\\baker\\baker__ApronStrap__UpperTorso.fbx",
+        "segment": "UpperTorso",
+        "tris": 296,
+        "mb": 0.0411,
+        "bbox_center_from_joint_studs": [
+         -0.0,
+         0.922,
+         -0.0
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\squirrel\\outfits\\baker\\baker__ApronTie__LowerTorso.fbx",
+        "segment": "LowerTorso",
+        "tris": 1016,
+        "mb": 0.0881,
+        "bbox_center_from_joint_studs": [
+         -0.0,
+         0.506,
+         -0.028
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\squirrel\\outfits\\baker\\baker__Buttons__UpperTorso.fbx",
+        "segment": "UpperTorso",
+        "tris": 132,
+        "mb": 0.0326,
+        "bbox_center_from_joint_studs": [
+         0.0,
+         0.377,
+         0.534
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\squirrel\\outfits\\baker\\baker__Toque__Head.fbx",
+        "segment": "Head",
+        "tris": 886,
+        "mb": 0.0858,
+        "bbox_center_from_joint_studs": [
+         -0.0,
+         1.905,
+         -0.0
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\squirrel\\outfits\\baker\\baker__RollingPin__RightHand.fbx",
+        "segment": "RightHand",
+        "tris": 324,
+        "mb": 0.0445,
+        "bbox_center_from_joint_studs": [
+         0.0,
+         -0.17,
+         0.05
+        ]
+       }
+      ],
+      "tris": 4996,
+      "skinned_fbx": [
+       "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\squirrel\\outfits\\baker\\squirrel_baker_skinned.fbx",
+       0.773
+      ]
+     },
+     "cashier": {
+      "pieces": [
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\squirrel\\outfits\\cashier\\cashier__Tee__UpperTorso.fbx",
+        "segment": "UpperTorso",
+        "tris": 804,
+        "mb": 0.0784,
+        "bbox_center_from_joint_studs": [
+         0.0,
+         0.401,
+         0.001
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\squirrel\\outfits\\cashier\\cashier__Shorts__LowerTorso.fbx",
+        "segment": "LowerTorso",
+        "tris": 616,
+        "mb": 0.0644,
+        "bbox_center_from_joint_studs": [
+         -0.001,
+         0.054,
+         -0.001
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\squirrel\\outfits\\cashier\\cashier__LeftShortLeg__LeftUpperLeg.fbx",
+        "segment": "LeftUpperLeg",
+        "tris": 132,
+        "mb": 0.0345,
+        "bbox_center_from_joint_studs": [
+         -0.001,
+         -0.129,
+         -0.0
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\squirrel\\outfits\\cashier\\cashier__RightShortLeg__RightUpperLeg.fbx",
+        "segment": "RightUpperLeg",
+        "tris": 124,
+        "mb": 0.0339,
+        "bbox_center_from_joint_studs": [
+         -0.002,
+         -0.129,
+         -0.0
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\squirrel\\outfits\\cashier\\cashier__BowTie__UpperTorso.fbx",
+        "segment": "UpperTorso",
+        "tris": 1016,
+        "mb": 0.0867,
+        "bbox_center_from_joint_studs": [
+         0.0,
+         0.78,
+         0.421
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\squirrel\\outfits\\cashier\\cashier__NameTag__UpperTorso.fbx",
+        "segment": "UpperTorso",
+        "tris": 12,
+        "mb": 0.0247,
+        "bbox_center_from_joint_studs": [
+         -0.235,
+         0.471,
+         0.48
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\squirrel\\outfits\\cashier\\cashier__Cap__Head.fbx",
+        "segment": "Head",
+        "tris": 418,
+        "mb": 0.0514,
+        "bbox_center_from_joint_studs": [
+         -0.0,
+         1.516,
+         -0.02
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\squirrel\\outfits\\cashier\\cashier__CapBrim__Head.fbx",
+        "segment": "Head",
+        "tris": 133,
+        "mb": 0.0334,
+        "bbox_center_from_joint_studs": [
+         0.0,
+         1.158,
+         1.02
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\squirrel\\outfits\\cashier\\cashier__LolliStick__RightHand.fbx",
+        "segment": "RightHand",
+        "tris": 28,
+        "mb": 0.0263,
+        "bbox_center_from_joint_studs": [
+         0.0,
+         -0.02,
+         0.05
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\squirrel\\outfits\\cashier\\cashier__LolliCandy__RightHand.fbx",
+        "segment": "RightHand",
+        "tris": 92,
+        "mb": 0.03,
+        "bbox_center_from_joint_studs": [
+         -0.0,
+         0.63,
+         0.05
+        ]
+       }
+      ],
+      "tris": 3375,
+      "skinned_fbx": [
+       "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\squirrel\\outfits\\cashier\\squirrel_cashier_skinned.fbx",
+       0.596
+      ]
+     },
+     "cook": {
+      "pieces": [
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\squirrel\\outfits\\cook\\cook__Tee__UpperTorso.fbx",
+        "segment": "UpperTorso",
+        "tris": 804,
+        "mb": 0.0783,
+        "bbox_center_from_joint_studs": [
+         0.0,
+         0.401,
+         0.001
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\squirrel\\outfits\\cook\\cook__LeftSleeve__LeftUpperArm.fbx",
+        "segment": "LeftUpperArm",
+        "tris": 157,
+        "mb": 0.0355,
+        "bbox_center_from_joint_studs": [
+         0.035,
+         -0.041,
+         -0.0
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\squirrel\\outfits\\cook\\cook__RightSleeve__RightUpperArm.fbx",
+        "segment": "RightUpperArm",
+        "tris": 157,
+        "mb": 0.0355,
+        "bbox_center_from_joint_studs": [
+         -0.035,
+         -0.041,
+         -0.001
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\squirrel\\outfits\\cook\\cook__Shorts__LowerTorso.fbx",
+        "segment": "LowerTorso",
+        "tris": 616,
+        "mb": 0.0643,
+        "bbox_center_from_joint_studs": [
+         -0.001,
+         0.054,
+         -0.001
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\squirrel\\outfits\\cook\\cook__LeftShortLeg__LeftUpperLeg.fbx",
+        "segment": "LeftUpperLeg",
+        "tris": 132,
+        "mb": 0.0344,
+        "bbox_center_from_joint_studs": [
+         -0.001,
+         -0.129,
+         -0.0
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\squirrel\\outfits\\cook\\cook__RightShortLeg__RightUpperLeg.fbx",
+        "segment": "RightUpperLeg",
+        "tris": 124,
+        "mb": 0.0339,
+        "bbox_center_from_joint_studs": [
+         -0.002,
+         -0.129,
+         -0.0
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\squirrel\\outfits\\cook\\cook__HalfApron__LowerTorso.fbx",
+        "segment": "LowerTorso",
+        "tris": 324,
+        "mb": 0.0464,
+        "bbox_center_from_joint_studs": [
+         -0.0,
+         0.035,
+         0.381
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\squirrel\\outfits\\cook\\cook__ApronTie__LowerTorso.fbx",
+        "segment": "LowerTorso",
+        "tris": 1016,
+        "mb": 0.0884,
+        "bbox_center_from_joint_studs": [
+         -0.0,
+         0.506,
+         -0.028
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\squirrel\\outfits\\cook\\cook__PaperHat__Head.fbx",
+        "segment": "Head",
+        "tris": 726,
+        "mb": 0.0728,
+        "bbox_center_from_joint_studs": [
+         0.001,
+         1.804,
+         0.0
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\squirrel\\outfits\\cook\\cook__PaperHatStripe__Head.fbx",
+        "segment": "Head",
+        "tris": 392,
+        "mb": 0.0461,
+        "bbox_center_from_joint_studs": [
+         -0.0,
+         1.911,
+         -0.0
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\squirrel\\outfits\\cook\\cook__SpatulaHandle__RightHand.fbx",
+        "segment": "RightHand",
+        "tris": 36,
+        "mb": 0.0268,
+        "bbox_center_from_joint_studs": [
+         0.0,
+         -0.095,
+         0.05
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\squirrel\\outfits\\cook\\cook__SpatulaBlade__RightHand.fbx",
+        "segment": "RightHand",
+        "tris": 12,
+        "mb": 0.0247,
+        "bbox_center_from_joint_studs": [
+         0.0,
+         0.61,
+         0.05
+        ]
+       }
+      ],
+      "tris": 4496,
+      "skinned_fbx": [
+       "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\squirrel\\outfits\\cook\\squirrel_cook_skinned.fbx",
+       0.736
+      ]
+     }
+    }
+   }
+  },
+  "raccoon": {
+   "title": "RACCOON",
+   "tris_total": 13196,
+   "tris_by_part": {
+    "Head": 8038,
+    "UpperTorso": 1104,
+    "LowerTorso": 2296,
+    "LeftUpperArm": 144,
+    "LeftLowerArm": 48,
+    "LeftHand": 142,
+    "RightUpperArm": 162,
+    "RightLowerArm": 54,
+    "RightHand": 126,
+    "LeftUpperLeg": 200,
+    "LeftLowerLeg": 72,
+    "LeftFoot": 284,
+    "RightUpperLeg": 170,
+    "RightLowerLeg": 70,
+    "RightFoot": 286
+   },
+   "highpoly_tris": 84904,
+   "hip_height": 0.7,
+   "height_studs": 5.0,
+   "bones": [
+    "Root",
+    "HumanoidRootPart",
+    "LowerTorso",
+    "UpperTorso",
+    "Head",
+    "Eye_L",
+    "Lid_L",
+    "Brow_L",
+    "Eye_R",
+    "Lid_R",
+    "Brow_R",
+    "Mouth_L",
+    "Mouth_R",
+    "LeftUpperArm",
+    "LeftLowerArm",
+    "LeftHand",
+    "RightUpperArm",
+    "RightLowerArm",
+    "RightHand",
+    "LeftUpperLeg",
+    "LeftLowerLeg",
+    "LeftFoot",
+    "RightUpperLeg",
+    "RightLowerLeg",
+    "RightFoot",
+    "Tail1",
+    "Tail2",
+    "Tail3",
+    "Tail4"
+   ],
+   "face_actions": [
+    "Face_Neutral.001",
+    "Face_Blink.001",
+    "Face_Happy.001",
+    "Face_Worried.001"
+   ],
+   "textures": {
+    "Color": {
+     "master_1024": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\textures\\raccoon\\raccoon_Color.png",
+     "game_512": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\textures\\raccoon\\game_512\\raccoon_Color.png"
+    },
+    "Normal": {
+     "master_1024": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\textures\\raccoon\\raccoon_Normal.png",
+     "game_512": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\textures\\raccoon\\game_512\\raccoon_Normal.png"
+    },
+    "Roughness": {
+     "master_1024": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\textures\\raccoon\\raccoon_Roughness.png",
+     "game_512": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\textures\\raccoon\\game_512\\raccoon_Roughness.png"
+    }
+   },
+   "tex_mb_on_disk": {
+    "Color": 1.25,
+    "Normal": 1.9,
+    "Roughness": 0.12
+   },
+   "export": {
+    "rig_fbx": [
+     "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\raccoon\\raccoon_R15.fbx",
+     1.549
+    ],
+    "outfits": {
+     "civilian": {
+      "pieces": [
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\raccoon\\outfits\\civilian\\civilian__Tee__UpperTorso.fbx",
+        "segment": "UpperTorso",
+        "tris": 804,
+        "mb": 0.0799,
+        "bbox_center_from_joint_studs": [
+         -0.001,
+         0.44,
+         -0.0
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\raccoon\\outfits\\civilian\\civilian__LeftSleeve__LeftUpperArm.fbx",
+        "segment": "LeftUpperArm",
+        "tris": 157,
+        "mb": 0.0356,
+        "bbox_center_from_joint_studs": [
+         0.036,
+         -0.041,
+         0.0
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\raccoon\\outfits\\civilian\\civilian__RightSleeve__RightUpperArm.fbx",
+        "segment": "RightUpperArm",
+        "tris": 158,
+        "mb": 0.0357,
+        "bbox_center_from_joint_studs": [
+         -0.036,
+         -0.041,
+         -0.001
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\raccoon\\outfits\\civilian\\civilian__Shorts__LowerTorso.fbx",
+        "segment": "LowerTorso",
+        "tris": 610,
+        "mb": 0.0646,
+        "bbox_center_from_joint_studs": [
+         -0.001,
+         0.06,
+         -0.0
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\raccoon\\outfits\\civilian\\civilian__LeftShortLeg__LeftUpperLeg.fbx",
+        "segment": "LeftUpperLeg",
+        "tris": 133,
+        "mb": 0.0347,
+        "bbox_center_from_joint_studs": [
+         -0.0,
+         -0.123,
+         0.0
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\raccoon\\outfits\\civilian\\civilian__RightShortLeg__RightUpperLeg.fbx",
+        "segment": "RightUpperLeg",
+        "tris": 133,
+        "mb": 0.0346,
+        "bbox_center_from_joint_studs": [
+         -0.001,
+         -0.123,
+         -0.001
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\raccoon\\outfits\\civilian\\civilian__LeftShoe__LeftFoot.fbx",
+        "segment": "LeftFoot",
+        "tris": 348,
+        "mb": 0.0479,
+        "bbox_center_from_joint_studs": [
+         0.022,
+         -0.101,
+         0.17
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\raccoon\\outfits\\civilian\\civilian__LeftSole__LeftFoot.fbx",
+        "segment": "LeftFoot",
+        "tris": 160,
+        "mb": 0.0337,
+        "bbox_center_from_joint_studs": [
+         0.02,
+         -0.225,
+         0.19
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\raccoon\\outfits\\civilian\\civilian__RightShoe__RightFoot.fbx",
+        "segment": "RightFoot",
+        "tris": 353,
+        "mb": 0.0481,
+        "bbox_center_from_joint_studs": [
+         -0.02,
+         -0.098,
+         0.171
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\raccoon\\outfits\\civilian\\civilian__RightSole__RightFoot.fbx",
+        "segment": "RightFoot",
+        "tris": 160,
+        "mb": 0.0338,
+        "bbox_center_from_joint_studs": [
+         -0.02,
+         -0.225,
+         0.19
+        ]
+       }
+      ],
+      "tris": 3016,
+      "skinned_fbx": [
+       "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\raccoon\\outfits\\civilian\\raccoon_civilian_skinned.fbx",
+       0.579
+      ]
+     },
+     "bandit": {
+      "pieces": [
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\raccoon\\outfits\\bandit\\bandit__Tee__UpperTorso.fbx",
+        "segment": "UpperTorso",
+        "tris": 804,
+        "mb": 0.0799,
+        "bbox_center_from_joint_studs": [
+         -0.001,
+         0.44,
+         -0.0
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\raccoon\\outfits\\bandit\\bandit__LeftSleeve__LeftUpperArm.fbx",
+        "segment": "LeftUpperArm",
+        "tris": 157,
+        "mb": 0.0356,
+        "bbox_center_from_joint_studs": [
+         0.036,
+         -0.041,
+         0.0
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\raccoon\\outfits\\bandit\\bandit__RightSleeve__RightUpperArm.fbx",
+        "segment": "RightUpperArm",
+        "tris": 158,
+        "mb": 0.0357,
+        "bbox_center_from_joint_studs": [
+         -0.036,
+         -0.041,
+         -0.001
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\raccoon\\outfits\\bandit\\bandit__Shorts__LowerTorso.fbx",
+        "segment": "LowerTorso",
+        "tris": 610,
+        "mb": 0.0645,
+        "bbox_center_from_joint_studs": [
+         -0.001,
+         0.06,
+         -0.0
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\raccoon\\outfits\\bandit\\bandit__LeftShortLeg__LeftUpperLeg.fbx",
+        "segment": "LeftUpperLeg",
+        "tris": 133,
+        "mb": 0.0346,
+        "bbox_center_from_joint_studs": [
+         -0.0,
+         -0.123,
+         0.0
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\raccoon\\outfits\\bandit\\bandit__RightShortLeg__RightUpperLeg.fbx",
+        "segment": "RightUpperLeg",
+        "tris": 133,
+        "mb": 0.0346,
+        "bbox_center_from_joint_studs": [
+         -0.001,
+         -0.123,
+         -0.001
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\raccoon\\outfits\\bandit\\bandit__LeftShoe__LeftFoot.fbx",
+        "segment": "LeftFoot",
+        "tris": 348,
+        "mb": 0.0479,
+        "bbox_center_from_joint_studs": [
+         0.022,
+         -0.101,
+         0.17
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\raccoon\\outfits\\bandit\\bandit__LeftSole__LeftFoot.fbx",
+        "segment": "LeftFoot",
+        "tris": 160,
+        "mb": 0.0337,
+        "bbox_center_from_joint_studs": [
+         0.02,
+         -0.225,
+         0.19
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\raccoon\\outfits\\bandit\\bandit__RightShoe__RightFoot.fbx",
+        "segment": "RightFoot",
+        "tris": 353,
+        "mb": 0.048,
+        "bbox_center_from_joint_studs": [
+         -0.02,
+         -0.098,
+         0.171
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\raccoon\\outfits\\bandit\\bandit__RightSole__RightFoot.fbx",
+        "segment": "RightFoot",
+        "tris": 160,
+        "mb": 0.0337,
+        "bbox_center_from_joint_studs": [
+         -0.02,
+         -0.225,
+         0.19
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\raccoon\\outfits\\bandit\\bandit__Bandana__Head.fbx",
+        "segment": "Head",
+        "tris": 710,
+        "mb": 0.0726,
+        "bbox_center_from_joint_studs": [
+         -0.001,
+         0.147,
+         0.217
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\raccoon\\outfits\\bandit\\bandit__BandanaKnot__Head.fbx",
+        "segment": "Head",
+        "tris": 360,
+        "mb": 0.0501,
+        "bbox_center_from_joint_studs": [
+         0.002,
+         0.388,
+         -0.923
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\raccoon\\outfits\\bandit\\bandit__SnackBag__LeftHand.fbx",
+        "segment": "LeftHand",
+        "tris": 1200,
+        "mb": 0.1193,
+        "bbox_center_from_joint_studs": [
+         0.108,
+         -0.783,
+         0.083
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\raccoon\\outfits\\bandit\\bandit__SnackBagTie__LeftHand.fbx",
+        "segment": "LeftHand",
+        "tris": 276,
+        "mb": 0.0442,
+        "bbox_center_from_joint_studs": [
+         -0.071,
+         -0.725,
+         0.277
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\raccoon\\outfits\\bandit\\bandit__SnackBagChips__LeftHand.fbx",
+        "segment": "LeftHand",
+        "tris": 320,
+        "mb": 0.0454,
+        "bbox_center_from_joint_studs": [
+         -0.151,
+         -0.897,
+         0.604
+        ]
+       }
+      ],
+      "tris": 5882,
+      "skinned_fbx": [
+       "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\raccoon\\outfits\\bandit\\raccoon_bandit_skinned.fbx",
+       0.954
+      ]
+     },
+     "ranger": {
+      "pieces": [
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\raccoon\\outfits\\ranger\\ranger__Tee__UpperTorso.fbx",
+        "segment": "UpperTorso",
+        "tris": 804,
+        "mb": 0.0795,
+        "bbox_center_from_joint_studs": [
+         -0.001,
+         0.44,
+         -0.0
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\raccoon\\outfits\\ranger\\ranger__LeftSleeve__LeftUpperArm.fbx",
+        "segment": "LeftUpperArm",
+        "tris": 157,
+        "mb": 0.0355,
+        "bbox_center_from_joint_studs": [
+         0.036,
+         -0.041,
+         0.0
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\raccoon\\outfits\\ranger\\ranger__RightSleeve__RightUpperArm.fbx",
+        "segment": "RightUpperArm",
+        "tris": 158,
+        "mb": 0.0356,
+        "bbox_center_from_joint_studs": [
+         -0.036,
+         -0.041,
+         -0.001
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\raccoon\\outfits\\ranger\\ranger__Shorts__LowerTorso.fbx",
+        "segment": "LowerTorso",
+        "tris": 610,
+        "mb": 0.0642,
+        "bbox_center_from_joint_studs": [
+         -0.001,
+         0.06,
+         -0.0
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\raccoon\\outfits\\ranger\\ranger__LeftShortLeg__LeftUpperLeg.fbx",
+        "segment": "LeftUpperLeg",
+        "tris": 130,
+        "mb": 0.0344,
+        "bbox_center_from_joint_studs": [
+         0.001,
+         -0.135,
+         0.0
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\raccoon\\outfits\\ranger\\ranger__RightShortLeg__RightUpperLeg.fbx",
+        "segment": "RightUpperLeg",
+        "tris": 131,
+        "mb": 0.0345,
+        "bbox_center_from_joint_studs": [
+         -0.001,
+         -0.135,
+         -0.0
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\raccoon\\outfits\\ranger\\ranger__LeftShoe__LeftFoot.fbx",
+        "segment": "LeftFoot",
+        "tris": 348,
+        "mb": 0.0479,
+        "bbox_center_from_joint_studs": [
+         0.022,
+         -0.101,
+         0.17
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\raccoon\\outfits\\ranger\\ranger__LeftSole__LeftFoot.fbx",
+        "segment": "LeftFoot",
+        "tris": 160,
+        "mb": 0.0336,
+        "bbox_center_from_joint_studs": [
+         0.02,
+         -0.225,
+         0.19
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\raccoon\\outfits\\ranger\\ranger__RightShoe__RightFoot.fbx",
+        "segment": "RightFoot",
+        "tris": 353,
+        "mb": 0.048,
+        "bbox_center_from_joint_studs": [
+         -0.02,
+         -0.098,
+         0.171
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\raccoon\\outfits\\ranger\\ranger__RightSole__RightFoot.fbx",
+        "segment": "RightFoot",
+        "tris": 160,
+        "mb": 0.0337,
+        "bbox_center_from_joint_studs": [
+         -0.02,
+         -0.225,
+         0.19
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\raccoon\\outfits\\ranger\\ranger__Pockets__UpperTorso.fbx",
+        "segment": "UpperTorso",
+        "tris": 24,
+        "mb": 0.025,
+        "bbox_center_from_joint_studs": [
+         0.0,
+         0.35,
+         0.629
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\raccoon\\outfits\\ranger\\ranger__Badge__UpperTorso.fbx",
+        "segment": "UpperTorso",
+        "tris": 36,
+        "mb": 0.0263,
+        "bbox_center_from_joint_studs": [
+         0.277,
+         0.528,
+         0.636
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\raccoon\\outfits\\ranger\\ranger__Kerchief__UpperTorso.fbx",
+        "segment": "UpperTorso",
+        "tris": 360,
+        "mb": 0.0477,
+        "bbox_center_from_joint_studs": [
+         0.0,
+         0.684,
+         0.583
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\raccoon\\outfits\\ranger\\ranger__Buckle__LowerTorso.fbx",
+        "segment": "LowerTorso",
+        "tris": 12,
+        "mb": 0.0247,
+        "bbox_center_from_joint_studs": [
+         0.0,
+         0.53,
+         0.689
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\raccoon\\outfits\\ranger\\ranger__Belt__LowerTorso.fbx",
+        "segment": "LowerTorso",
+        "tris": 392,
+        "mb": 0.0458,
+        "bbox_center_from_joint_studs": [
+         -0.0,
+         0.53,
+         -0.0
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\raccoon\\outfits\\ranger\\ranger__HatBrim__Head.fbx",
+        "segment": "Head",
+        "tris": 156,
+        "mb": 0.0338,
+        "bbox_center_from_joint_studs": [
+         0.0,
+         1.397,
+         -0.0
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\raccoon\\outfits\\ranger\\ranger__HatCrown__Head.fbx",
+        "segment": "Head",
+        "tris": 156,
+        "mb": 0.0337,
+        "bbox_center_from_joint_studs": [
+         0.0,
+         1.817,
+         -0.0
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\raccoon\\outfits\\ranger\\ranger__HatBand__Head.fbx",
+        "segment": "Head",
+        "tris": 156,
+        "mb": 0.0337,
+        "bbox_center_from_joint_studs": [
+         0.0,
+         1.497,
+         -0.0
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\raccoon\\outfits\\ranger\\ranger__NetPole__RightHand.fbx",
+        "segment": "RightHand",
+        "tris": 36,
+        "mb": 0.0269,
+        "bbox_center_from_joint_studs": [
+         0.0,
+         0.35,
+         0.06
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\raccoon\\outfits\\ranger\\ranger__NetHoop__RightHand.fbx",
+        "segment": "RightHand",
+        "tris": 488,
+        "mb": 0.0524,
+        "bbox_center_from_joint_studs": [
+         -0.0,
+         2.0,
+         0.06
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\raccoon\\outfits\\ranger\\ranger__NetBag__RightHand.fbx",
+        "segment": "RightHand",
+        "tris": 896,
+        "mb": 0.0857,
+        "bbox_center_from_joint_studs": [
+         0.0,
+         2.0,
+         -0.39
+        ]
+       }
+      ],
+      "tris": 5723,
+      "skinned_fbx": [
+       "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\raccoon\\outfits\\ranger\\raccoon_ranger_skinned.fbx",
+       1.107
+      ]
+     },
+     "baker": {
+      "pieces": [
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\raccoon\\outfits\\baker\\baker__Tee__UpperTorso.fbx",
+        "segment": "UpperTorso",
+        "tris": 804,
+        "mb": 0.0797,
+        "bbox_center_from_joint_studs": [
+         -0.001,
+         0.44,
+         -0.0
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\raccoon\\outfits\\baker\\baker__LeftSleeve__LeftUpperArm.fbx",
+        "segment": "LeftUpperArm",
+        "tris": 157,
+        "mb": 0.0356,
+        "bbox_center_from_joint_studs": [
+         0.036,
+         -0.041,
+         0.0
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\raccoon\\outfits\\baker\\baker__RightSleeve__RightUpperArm.fbx",
+        "segment": "RightUpperArm",
+        "tris": 158,
+        "mb": 0.0357,
+        "bbox_center_from_joint_studs": [
+         -0.036,
+         -0.041,
+         -0.001
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\raccoon\\outfits\\baker\\baker__Shorts__LowerTorso.fbx",
+        "segment": "LowerTorso",
+        "tris": 610,
+        "mb": 0.0645,
+        "bbox_center_from_joint_studs": [
+         -0.001,
+         0.06,
+         -0.0
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\raccoon\\outfits\\baker\\baker__LeftShortLeg__LeftUpperLeg.fbx",
+        "segment": "LeftUpperLeg",
+        "tris": 133,
+        "mb": 0.0346,
+        "bbox_center_from_joint_studs": [
+         -0.0,
+         -0.123,
+         0.0
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\raccoon\\outfits\\baker\\baker__RightShortLeg__RightUpperLeg.fbx",
+        "segment": "RightUpperLeg",
+        "tris": 133,
+        "mb": 0.0346,
+        "bbox_center_from_joint_studs": [
+         -0.001,
+         -0.123,
+         -0.001
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\raccoon\\outfits\\baker\\baker__Apron__LowerTorso.fbx",
+        "segment": "LowerTorso",
+        "tris": 372,
+        "mb": 0.0491,
+        "bbox_center_from_joint_studs": [
+         -0.001,
+         0.37,
+         0.465
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\raccoon\\outfits\\baker\\baker__ApronStrap__UpperTorso.fbx",
+        "segment": "UpperTorso",
+        "tris": 296,
+        "mb": 0.041,
+        "bbox_center_from_joint_studs": [
+         -0.0,
+         1.0,
+         -0.0
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\raccoon\\outfits\\baker\\baker__ApronTie__LowerTorso.fbx",
+        "segment": "LowerTorso",
+        "tris": 1016,
+        "mb": 0.0891,
+        "bbox_center_from_joint_studs": [
+         -0.0,
+         0.55,
+         -0.028
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\raccoon\\outfits\\baker\\baker__Buttons__UpperTorso.fbx",
+        "segment": "UpperTorso",
+        "tris": 132,
+        "mb": 0.0325,
+        "bbox_center_from_joint_studs": [
+         0.0,
+         0.41,
+         0.677
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\raccoon\\outfits\\baker\\baker__Toque__Head.fbx",
+        "segment": "Head",
+        "tris": 890,
+        "mb": 0.0856,
+        "bbox_center_from_joint_studs": [
+         0.001,
+         1.905,
+         0.001
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\raccoon\\outfits\\baker\\baker__RollingPin__RightHand.fbx",
+        "segment": "RightHand",
+        "tris": 324,
+        "mb": 0.0445,
+        "bbox_center_from_joint_studs": [
+         0.0,
+         -0.17,
+         0.05
+        ]
+       }
+      ],
+      "tris": 5025,
+      "skinned_fbx": [
+       "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\raccoon\\outfits\\baker\\raccoon_baker_skinned.fbx",
+       0.774
+      ]
+     },
+     "cashier": {
+      "pieces": [
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\raccoon\\outfits\\cashier\\cashier__Tee__UpperTorso.fbx",
+        "segment": "UpperTorso",
+        "tris": 804,
+        "mb": 0.0798,
+        "bbox_center_from_joint_studs": [
+         -0.001,
+         0.44,
+         -0.0
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\raccoon\\outfits\\cashier\\cashier__Shorts__LowerTorso.fbx",
+        "segment": "LowerTorso",
+        "tris": 610,
+        "mb": 0.0642,
+        "bbox_center_from_joint_studs": [
+         -0.001,
+         0.06,
+         -0.0
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\raccoon\\outfits\\cashier\\cashier__LeftShortLeg__LeftUpperLeg.fbx",
+        "segment": "LeftUpperLeg",
+        "tris": 133,
+        "mb": 0.0346,
+        "bbox_center_from_joint_studs": [
+         -0.0,
+         -0.123,
+         0.0
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\raccoon\\outfits\\cashier\\cashier__RightShortLeg__RightUpperLeg.fbx",
+        "segment": "RightUpperLeg",
+        "tris": 133,
+        "mb": 0.0345,
+        "bbox_center_from_joint_studs": [
+         -0.001,
+         -0.123,
+         -0.001
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\raccoon\\outfits\\cashier\\cashier__BowTie__UpperTorso.fbx",
+        "segment": "UpperTorso",
+        "tris": 1016,
+        "mb": 0.0872,
+        "bbox_center_from_joint_studs": [
+         0.0,
+         0.848,
+         0.524
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\raccoon\\outfits\\cashier\\cashier__NameTag__UpperTorso.fbx",
+        "segment": "UpperTorso",
+        "tris": 12,
+        "mb": 0.0247,
+        "bbox_center_from_joint_studs": [
+         -0.277,
+         0.512,
+         0.611
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\raccoon\\outfits\\cashier\\cashier__Cap__Head.fbx",
+        "segment": "Head",
+        "tris": 421,
+        "mb": 0.0516,
+        "bbox_center_from_joint_studs": [
+         -0.0,
+         1.512,
+         -0.02
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\raccoon\\outfits\\cashier\\cashier__CapBrim__Head.fbx",
+        "segment": "Head",
+        "tris": 132,
+        "mb": 0.0334,
+        "bbox_center_from_joint_studs": [
+         0.0,
+         1.171,
+         1.1
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\raccoon\\outfits\\cashier\\cashier__LolliStick__RightHand.fbx",
+        "segment": "RightHand",
+        "tris": 28,
+        "mb": 0.0263,
+        "bbox_center_from_joint_studs": [
+         0.0,
+         -0.02,
+         0.05
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\raccoon\\outfits\\cashier\\cashier__LolliCandy__RightHand.fbx",
+        "segment": "RightHand",
+        "tris": 92,
+        "mb": 0.0299,
+        "bbox_center_from_joint_studs": [
+         0.0,
+         0.63,
+         0.05
+        ]
+       }
+      ],
+      "tris": 3381,
+      "skinned_fbx": [
+       "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\raccoon\\outfits\\cashier\\raccoon_cashier_skinned.fbx",
+       0.598
+      ]
+     },
+     "cook": {
+      "pieces": [
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\raccoon\\outfits\\cook\\cook__Tee__UpperTorso.fbx",
+        "segment": "UpperTorso",
+        "tris": 804,
+        "mb": 0.0793,
+        "bbox_center_from_joint_studs": [
+         -0.001,
+         0.44,
+         -0.0
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\raccoon\\outfits\\cook\\cook__LeftSleeve__LeftUpperArm.fbx",
+        "segment": "LeftUpperArm",
+        "tris": 157,
+        "mb": 0.0355,
+        "bbox_center_from_joint_studs": [
+         0.036,
+         -0.041,
+         0.0
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\raccoon\\outfits\\cook\\cook__RightSleeve__RightUpperArm.fbx",
+        "segment": "RightUpperArm",
+        "tris": 158,
+        "mb": 0.0356,
+        "bbox_center_from_joint_studs": [
+         -0.036,
+         -0.041,
+         -0.001
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\raccoon\\outfits\\cook\\cook__Shorts__LowerTorso.fbx",
+        "segment": "LowerTorso",
+        "tris": 610,
+        "mb": 0.0641,
+        "bbox_center_from_joint_studs": [
+         -0.001,
+         0.06,
+         -0.0
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\raccoon\\outfits\\cook\\cook__LeftShortLeg__LeftUpperLeg.fbx",
+        "segment": "LeftUpperLeg",
+        "tris": 133,
+        "mb": 0.0345,
+        "bbox_center_from_joint_studs": [
+         -0.0,
+         -0.123,
+         0.0
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\raccoon\\outfits\\cook\\cook__RightShortLeg__RightUpperLeg.fbx",
+        "segment": "RightUpperLeg",
+        "tris": 133,
+        "mb": 0.0345,
+        "bbox_center_from_joint_studs": [
+         -0.001,
+         -0.123,
+         -0.001
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\raccoon\\outfits\\cook\\cook__HalfApron__LowerTorso.fbx",
+        "segment": "LowerTorso",
+        "tris": 337,
+        "mb": 0.0476,
+        "bbox_center_from_joint_studs": [
+         -0.001,
+         0.07,
+         0.465
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\raccoon\\outfits\\cook\\cook__ApronTie__LowerTorso.fbx",
+        "segment": "LowerTorso",
+        "tris": 1016,
+        "mb": 0.0893,
+        "bbox_center_from_joint_studs": [
+         -0.0,
+         0.55,
+         -0.028
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\raccoon\\outfits\\cook\\cook__PaperHat__Head.fbx",
+        "segment": "Head",
+        "tris": 737,
+        "mb": 0.0734,
+        "bbox_center_from_joint_studs": [
+         -0.0,
+         1.803,
+         0.001
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\raccoon\\outfits\\cook\\cook__PaperHatStripe__Head.fbx",
+        "segment": "Head",
+        "tris": 392,
+        "mb": 0.0463,
+        "bbox_center_from_joint_studs": [
+         -0.0,
+         1.91,
+         -0.0
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\raccoon\\outfits\\cook\\cook__SpatulaHandle__RightHand.fbx",
+        "segment": "RightHand",
+        "tris": 36,
+        "mb": 0.0268,
+        "bbox_center_from_joint_studs": [
+         0.0,
+         -0.095,
+         0.05
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\raccoon\\outfits\\cook\\cook__SpatulaBlade__RightHand.fbx",
+        "segment": "RightHand",
+        "tris": 12,
+        "mb": 0.0247,
+        "bbox_center_from_joint_studs": [
+         0.0,
+         0.61,
+         0.05
+        ]
+       }
+      ],
+      "tris": 4525,
+      "skinned_fbx": [
+       "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\raccoon\\outfits\\cook\\raccoon_cook_skinned.fbx",
+       0.739
+      ]
+     }
+    }
+   }
+  },
+  "hamster": {
+   "title": "HAMSTER",
+   "tris_total": 13194,
+   "tris_by_part": {
+    "Head": 8622,
+    "UpperTorso": 1444,
+    "LowerTorso": 1662,
+    "LeftUpperArm": 162,
+    "LeftLowerArm": 46,
+    "LeftHand": 134,
+    "RightUpperArm": 140,
+    "RightLowerArm": 42,
+    "RightHand": 88,
+    "LeftUpperLeg": 98,
+    "LeftLowerLeg": 36,
+    "LeftFoot": 250,
+    "RightUpperLeg": 114,
+    "RightLowerLeg": 32,
+    "RightFoot": 324
+   },
+   "highpoly_tris": 76612,
+   "hip_height": 0.461,
+   "height_studs": 4.73,
+   "bones": [
+    "Root",
+    "HumanoidRootPart",
+    "LowerTorso",
+    "UpperTorso",
+    "Head",
+    "Eye_L",
+    "Lid_L",
+    "Brow_L",
+    "Eye_R",
+    "Lid_R",
+    "Brow_R",
+    "Mouth_L",
+    "Mouth_R",
+    "LeftUpperArm",
+    "LeftLowerArm",
+    "LeftHand",
+    "RightUpperArm",
+    "RightLowerArm",
+    "RightHand",
+    "LeftUpperLeg",
+    "LeftLowerLeg",
+    "LeftFoot",
+    "RightUpperLeg",
+    "RightLowerLeg",
+    "RightFoot",
+    "Tail1",
+    "Tail2",
+    "Tail3",
+    "Tail4"
+   ],
+   "face_actions": [
+    "Face_Neutral.002",
+    "Face_Blink.002",
+    "Face_Happy.002",
+    "Face_Worried.002"
+   ],
+   "textures": {
+    "Color": {
+     "master_1024": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\textures\\hamster\\hamster_Color.png",
+     "game_512": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\textures\\hamster\\game_512\\hamster_Color.png"
+    },
+    "Normal": {
+     "master_1024": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\textures\\hamster\\hamster_Normal.png",
+     "game_512": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\textures\\hamster\\game_512\\hamster_Normal.png"
+    },
+    "Roughness": {
+     "master_1024": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\textures\\hamster\\hamster_Roughness.png",
+     "game_512": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\textures\\hamster\\game_512\\hamster_Roughness.png"
+    }
+   },
+   "tex_mb_on_disk": {
+    "Color": 1.32,
+    "Normal": 1.88,
+    "Roughness": 0.14
+   },
+   "export": {
+    "rig_fbx": [
+     "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\hamster\\hamster_R15.fbx",
+     1.54
+    ],
+    "outfits": {
+     "civilian": {
+      "pieces": [
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\hamster\\outfits\\civilian\\civilian__Tee__UpperTorso.fbx",
+        "segment": "UpperTorso",
+        "tris": 801,
+        "mb": 0.0794,
+        "bbox_center_from_joint_studs": [
+         0.001,
+         0.465,
+         0.001
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\hamster\\outfits\\civilian\\civilian__LeftSleeve__LeftUpperArm.fbx",
+        "segment": "LeftUpperArm",
+        "tris": 152,
+        "mb": 0.0355,
+        "bbox_center_from_joint_studs": [
+         0.035,
+         -0.041,
+         0.002
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\hamster\\outfits\\civilian\\civilian__RightSleeve__RightUpperArm.fbx",
+        "segment": "RightUpperArm",
+        "tris": 154,
+        "mb": 0.0354,
+        "bbox_center_from_joint_studs": [
+         -0.037,
+         -0.041,
+         -0.002
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\hamster\\outfits\\civilian\\civilian__Shorts__LowerTorso.fbx",
+        "segment": "LowerTorso",
+        "tris": 612,
+        "mb": 0.0642,
+        "bbox_center_from_joint_studs": [
+         0.001,
+         0.064,
+         0.0
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\hamster\\outfits\\civilian\\civilian__LeftShortLeg__LeftUpperLeg.fbx",
+        "segment": "LeftUpperLeg",
+        "tris": 125,
+        "mb": 0.034,
+        "bbox_center_from_joint_studs": [
+         0.001,
+         -0.091,
+         0.001
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\hamster\\outfits\\civilian\\civilian__RightShortLeg__RightUpperLeg.fbx",
+        "segment": "RightUpperLeg",
+        "tris": 125,
+        "mb": 0.0343,
+        "bbox_center_from_joint_studs": [
+         -0.002,
+         -0.091,
+         -0.001
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\hamster\\outfits\\civilian\\civilian__LeftShoe__LeftFoot.fbx",
+        "segment": "LeftFoot",
+        "tris": 351,
+        "mb": 0.0479,
+        "bbox_center_from_joint_studs": [
+         0.018,
+         -0.1,
+         0.168
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\hamster\\outfits\\civilian\\civilian__LeftSole__LeftFoot.fbx",
+        "segment": "LeftFoot",
+        "tris": 160,
+        "mb": 0.0337,
+        "bbox_center_from_joint_studs": [
+         0.02,
+         -0.225,
+         0.19
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\hamster\\outfits\\civilian\\civilian__RightShoe__RightFoot.fbx",
+        "segment": "RightFoot",
+        "tris": 343,
+        "mb": 0.0472,
+        "bbox_center_from_joint_studs": [
+         -0.02,
+         -0.099,
+         0.171
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\hamster\\outfits\\civilian\\civilian__RightSole__RightFoot.fbx",
+        "segment": "RightFoot",
+        "tris": 160,
+        "mb": 0.0338,
+        "bbox_center_from_joint_studs": [
+         -0.02,
+         -0.225,
+         0.19
+        ]
+       }
+      ],
+      "tris": 2983,
+      "skinned_fbx": [
+       "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\hamster\\outfits\\civilian\\hamster_civilian_skinned.fbx",
+       0.576
+      ]
+     },
+     "bandit": {
+      "pieces": [
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\hamster\\outfits\\bandit\\bandit__Tee__UpperTorso.fbx",
+        "segment": "UpperTorso",
+        "tris": 801,
+        "mb": 0.0794,
+        "bbox_center_from_joint_studs": [
+         0.001,
+         0.465,
+         0.001
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\hamster\\outfits\\bandit\\bandit__LeftSleeve__LeftUpperArm.fbx",
+        "segment": "LeftUpperArm",
+        "tris": 152,
+        "mb": 0.0355,
+        "bbox_center_from_joint_studs": [
+         0.035,
+         -0.041,
+         0.002
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\hamster\\outfits\\bandit\\bandit__RightSleeve__RightUpperArm.fbx",
+        "segment": "RightUpperArm",
+        "tris": 154,
+        "mb": 0.0353,
+        "bbox_center_from_joint_studs": [
+         -0.037,
+         -0.041,
+         -0.002
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\hamster\\outfits\\bandit\\bandit__Shorts__LowerTorso.fbx",
+        "segment": "LowerTorso",
+        "tris": 612,
+        "mb": 0.0642,
+        "bbox_center_from_joint_studs": [
+         0.001,
+         0.064,
+         0.0
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\hamster\\outfits\\bandit\\bandit__LeftShortLeg__LeftUpperLeg.fbx",
+        "segment": "LeftUpperLeg",
+        "tris": 125,
+        "mb": 0.034,
+        "bbox_center_from_joint_studs": [
+         0.001,
+         -0.091,
+         0.001
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\hamster\\outfits\\bandit\\bandit__RightShortLeg__RightUpperLeg.fbx",
+        "segment": "RightUpperLeg",
+        "tris": 125,
+        "mb": 0.0343,
+        "bbox_center_from_joint_studs": [
+         -0.002,
+         -0.091,
+         -0.001
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\hamster\\outfits\\bandit\\bandit__LeftShoe__LeftFoot.fbx",
+        "segment": "LeftFoot",
+        "tris": 351,
+        "mb": 0.0479,
+        "bbox_center_from_joint_studs": [
+         0.018,
+         -0.1,
+         0.168
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\hamster\\outfits\\bandit\\bandit__LeftSole__LeftFoot.fbx",
+        "segment": "LeftFoot",
+        "tris": 160,
+        "mb": 0.0337,
+        "bbox_center_from_joint_studs": [
+         0.02,
+         -0.225,
+         0.19
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\hamster\\outfits\\bandit\\bandit__RightShoe__RightFoot.fbx",
+        "segment": "RightFoot",
+        "tris": 343,
+        "mb": 0.0472,
+        "bbox_center_from_joint_studs": [
+         -0.02,
+         -0.099,
+         0.171
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\hamster\\outfits\\bandit\\bandit__RightSole__RightFoot.fbx",
+        "segment": "RightFoot",
+        "tris": 160,
+        "mb": 0.0337,
+        "bbox_center_from_joint_studs": [
+         -0.02,
+         -0.225,
+         0.19
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\hamster\\outfits\\bandit\\bandit__Bandana__Head.fbx",
+        "segment": "Head",
+        "tris": 676,
+        "mb": 0.0705,
+        "bbox_center_from_joint_studs": [
+         -0.0,
+         0.164,
+         0.123
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\hamster\\outfits\\bandit\\bandit__BandanaKnot__Head.fbx",
+        "segment": "Head",
+        "tris": 360,
+        "mb": 0.0497,
+        "bbox_center_from_joint_studs": [
+         0.0,
+         0.407,
+         -0.987
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\hamster\\outfits\\bandit\\bandit__SnackBag__LeftHand.fbx",
+        "segment": "LeftHand",
+        "tris": 1200,
+        "mb": 0.1195,
+        "bbox_center_from_joint_studs": [
+         0.108,
+         -0.783,
+         0.083
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\hamster\\outfits\\bandit\\bandit__SnackBagTie__LeftHand.fbx",
+        "segment": "LeftHand",
+        "tris": 276,
+        "mb": 0.0442,
+        "bbox_center_from_joint_studs": [
+         -0.071,
+         -0.725,
+         0.277
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\hamster\\outfits\\bandit\\bandit__SnackBagChips__LeftHand.fbx",
+        "segment": "LeftHand",
+        "tris": 320,
+        "mb": 0.0454,
+        "bbox_center_from_joint_studs": [
+         -0.151,
+         -0.897,
+         0.604
+        ]
+       }
+      ],
+      "tris": 5815,
+      "skinned_fbx": [
+       "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\hamster\\outfits\\bandit\\hamster_bandit_skinned.fbx",
+       0.949
+      ]
+     },
+     "ranger": {
+      "pieces": [
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\hamster\\outfits\\ranger\\ranger__Tee__UpperTorso.fbx",
+        "segment": "UpperTorso",
+        "tris": 801,
+        "mb": 0.079,
+        "bbox_center_from_joint_studs": [
+         0.001,
+         0.465,
+         0.001
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\hamster\\outfits\\ranger\\ranger__LeftSleeve__LeftUpperArm.fbx",
+        "segment": "LeftUpperArm",
+        "tris": 152,
+        "mb": 0.0354,
+        "bbox_center_from_joint_studs": [
+         0.035,
+         -0.041,
+         0.002
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\hamster\\outfits\\ranger\\ranger__RightSleeve__RightUpperArm.fbx",
+        "segment": "RightUpperArm",
+        "tris": 154,
+        "mb": 0.0352,
+        "bbox_center_from_joint_studs": [
+         -0.037,
+         -0.041,
+         -0.002
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\hamster\\outfits\\ranger\\ranger__Shorts__LowerTorso.fbx",
+        "segment": "LowerTorso",
+        "tris": 612,
+        "mb": 0.0639,
+        "bbox_center_from_joint_studs": [
+         0.001,
+         0.064,
+         0.0
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\hamster\\outfits\\ranger\\ranger__LeftShortLeg__LeftUpperLeg.fbx",
+        "segment": "LeftUpperLeg",
+        "tris": 130,
+        "mb": 0.0344,
+        "bbox_center_from_joint_studs": [
+         -0.0,
+         -0.1,
+         0.0
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\hamster\\outfits\\ranger\\ranger__RightShortLeg__RightUpperLeg.fbx",
+        "segment": "RightUpperLeg",
+        "tris": 126,
+        "mb": 0.034,
+        "bbox_center_from_joint_studs": [
+         0.002,
+         -0.1,
+         -0.0
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\hamster\\outfits\\ranger\\ranger__LeftShoe__LeftFoot.fbx",
+        "segment": "LeftFoot",
+        "tris": 351,
+        "mb": 0.0479,
+        "bbox_center_from_joint_studs": [
+         0.018,
+         -0.1,
+         0.168
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\hamster\\outfits\\ranger\\ranger__LeftSole__LeftFoot.fbx",
+        "segment": "LeftFoot",
+        "tris": 160,
+        "mb": 0.0336,
+        "bbox_center_from_joint_studs": [
+         0.02,
+         -0.225,
+         0.19
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\hamster\\outfits\\ranger\\ranger__RightShoe__RightFoot.fbx",
+        "segment": "RightFoot",
+        "tris": 343,
+        "mb": 0.0472,
+        "bbox_center_from_joint_studs": [
+         -0.02,
+         -0.099,
+         0.171
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\hamster\\outfits\\ranger\\ranger__RightSole__RightFoot.fbx",
+        "segment": "RightFoot",
+        "tris": 160,
+        "mb": 0.0337,
+        "bbox_center_from_joint_studs": [
+         -0.02,
+         -0.225,
+         0.19
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\hamster\\outfits\\ranger\\ranger__Pockets__UpperTorso.fbx",
+        "segment": "UpperTorso",
+        "tris": 24,
+        "mb": 0.025,
+        "bbox_center_from_joint_studs": [
+         0.0,
+         0.367,
+         0.682
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\hamster\\outfits\\ranger\\ranger__Badge__UpperTorso.fbx",
+        "segment": "UpperTorso",
+        "tris": 36,
+        "mb": 0.0263,
+        "bbox_center_from_joint_studs": [
+         0.32,
+         0.554,
+         0.687
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\hamster\\outfits\\ranger\\ranger__Kerchief__UpperTorso.fbx",
+        "segment": "UpperTorso",
+        "tris": 360,
+        "mb": 0.0477,
+        "bbox_center_from_joint_studs": [
+         -0.001,
+         0.721,
+         0.631
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\hamster\\outfits\\ranger\\ranger__Buckle__LowerTorso.fbx",
+        "segment": "LowerTorso",
+        "tris": 12,
+        "mb": 0.0247,
+        "bbox_center_from_joint_studs": [
+         0.0,
+         0.558,
+         0.857
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\hamster\\outfits\\ranger\\ranger__Belt__LowerTorso.fbx",
+        "segment": "LowerTorso",
+        "tris": 392,
+        "mb": 0.0462,
+        "bbox_center_from_joint_studs": [
+         -0.0,
+         0.558,
+         -0.0
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\hamster\\outfits\\ranger\\ranger__HatBrim__Head.fbx",
+        "segment": "Head",
+        "tris": 156,
+        "mb": 0.0337,
+        "bbox_center_from_joint_studs": [
+         0.0,
+         1.438,
+         -0.0
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\hamster\\outfits\\ranger\\ranger__HatCrown__Head.fbx",
+        "segment": "Head",
+        "tris": 156,
+        "mb": 0.0339,
+        "bbox_center_from_joint_studs": [
+         0.0,
+         1.858,
+         -0.0
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\hamster\\outfits\\ranger\\ranger__HatBand__Head.fbx",
+        "segment": "Head",
+        "tris": 156,
+        "mb": 0.0336,
+        "bbox_center_from_joint_studs": [
+         0.0,
+         1.538,
+         -0.0
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\hamster\\outfits\\ranger\\ranger__NetPole__RightHand.fbx",
+        "segment": "RightHand",
+        "tris": 36,
+        "mb": 0.0269,
+        "bbox_center_from_joint_studs": [
+         0.0,
+         0.35,
+         0.06
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\hamster\\outfits\\ranger\\ranger__NetHoop__RightHand.fbx",
+        "segment": "RightHand",
+        "tris": 488,
+        "mb": 0.0524,
+        "bbox_center_from_joint_studs": [
+         -0.0,
+         2.0,
+         0.06
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\hamster\\outfits\\ranger\\ranger__NetBag__RightHand.fbx",
+        "segment": "RightHand",
+        "tris": 896,
+        "mb": 0.0866,
+        "bbox_center_from_joint_studs": [
+         0.0,
+         2.0,
+         -0.39
+        ]
+       }
+      ],
+      "tris": 5701,
+      "skinned_fbx": [
+       "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\hamster\\outfits\\ranger\\hamster_ranger_skinned.fbx",
+       1.105
+      ]
+     },
+     "baker": {
+      "pieces": [
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\hamster\\outfits\\baker\\baker__Tee__UpperTorso.fbx",
+        "segment": "UpperTorso",
+        "tris": 801,
+        "mb": 0.0793,
+        "bbox_center_from_joint_studs": [
+         0.001,
+         0.465,
+         0.001
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\hamster\\outfits\\baker\\baker__LeftSleeve__LeftUpperArm.fbx",
+        "segment": "LeftUpperArm",
+        "tris": 152,
+        "mb": 0.0354,
+        "bbox_center_from_joint_studs": [
+         0.035,
+         -0.041,
+         0.002
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\hamster\\outfits\\baker\\baker__RightSleeve__RightUpperArm.fbx",
+        "segment": "RightUpperArm",
+        "tris": 154,
+        "mb": 0.0353,
+        "bbox_center_from_joint_studs": [
+         -0.037,
+         -0.041,
+         -0.002
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\hamster\\outfits\\baker\\baker__Shorts__LowerTorso.fbx",
+        "segment": "LowerTorso",
+        "tris": 612,
+        "mb": 0.0643,
+        "bbox_center_from_joint_studs": [
+         0.001,
+         0.064,
+         0.0
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\hamster\\outfits\\baker\\baker__LeftShortLeg__LeftUpperLeg.fbx",
+        "segment": "LeftUpperLeg",
+        "tris": 125,
+        "mb": 0.034,
+        "bbox_center_from_joint_studs": [
+         0.001,
+         -0.091,
+         0.001
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\hamster\\outfits\\baker\\baker__RightShortLeg__RightUpperLeg.fbx",
+        "segment": "RightUpperLeg",
+        "tris": 125,
+        "mb": 0.0343,
+        "bbox_center_from_joint_studs": [
+         -0.002,
+         -0.091,
+         -0.001
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\hamster\\outfits\\baker\\baker__Apron__LowerTorso.fbx",
+        "segment": "LowerTorso",
+        "tris": 360,
+        "mb": 0.0495,
+        "bbox_center_from_joint_studs": [
+         -0.0,
+         0.465,
+         0.563
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\hamster\\outfits\\baker\\baker__ApronStrap__UpperTorso.fbx",
+        "segment": "UpperTorso",
+        "tris": 296,
+        "mb": 0.0412,
+        "bbox_center_from_joint_studs": [
+         -0.0,
+         1.049,
+         -0.0
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\hamster\\outfits\\baker\\baker__ApronTie__LowerTorso.fbx",
+        "segment": "LowerTorso",
+        "tris": 1016,
+        "mb": 0.0898,
+        "bbox_center_from_joint_studs": [
+         -0.0,
+         0.578,
+         -0.028
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\hamster\\outfits\\baker\\baker__Buttons__UpperTorso.fbx",
+        "segment": "UpperTorso",
+        "tris": 132,
+        "mb": 0.0325,
+        "bbox_center_from_joint_studs": [
+         0.0,
+         0.43,
+         0.734
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\hamster\\outfits\\baker\\baker__Toque__Head.fbx",
+        "segment": "Head",
+        "tris": 886,
+        "mb": 0.0859,
+        "bbox_center_from_joint_studs": [
+         0.002,
+         1.944,
+         0.003
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\hamster\\outfits\\baker\\baker__RollingPin__RightHand.fbx",
+        "segment": "RightHand",
+        "tris": 324,
+        "mb": 0.0446,
+        "bbox_center_from_joint_studs": [
+         0.0,
+         -0.17,
+         0.05
+        ]
+       }
+      ],
+      "tris": 4983,
+      "skinned_fbx": [
+       "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\hamster\\outfits\\baker\\hamster_baker_skinned.fbx",
+       0.776
+      ]
+     },
+     "cashier": {
+      "pieces": [
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\hamster\\outfits\\cashier\\cashier__Tee__UpperTorso.fbx",
+        "segment": "UpperTorso",
+        "tris": 801,
+        "mb": 0.0792,
+        "bbox_center_from_joint_studs": [
+         0.001,
+         0.465,
+         0.001
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\hamster\\outfits\\cashier\\cashier__Shorts__LowerTorso.fbx",
+        "segment": "LowerTorso",
+        "tris": 612,
+        "mb": 0.0639,
+        "bbox_center_from_joint_studs": [
+         0.001,
+         0.064,
+         0.0
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\hamster\\outfits\\cashier\\cashier__LeftShortLeg__LeftUpperLeg.fbx",
+        "segment": "LeftUpperLeg",
+        "tris": 125,
+        "mb": 0.0339,
+        "bbox_center_from_joint_studs": [
+         0.001,
+         -0.091,
+         0.001
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\hamster\\outfits\\cashier\\cashier__RightShortLeg__RightUpperLeg.fbx",
+        "segment": "RightUpperLeg",
+        "tris": 125,
+        "mb": 0.0342,
+        "bbox_center_from_joint_studs": [
+         -0.002,
+         -0.091,
+         -0.001
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\hamster\\outfits\\cashier\\cashier__BowTie__UpperTorso.fbx",
+        "segment": "UpperTorso",
+        "tris": 1016,
+        "mb": 0.087,
+        "bbox_center_from_joint_studs": [
+         0.0,
+         0.89,
+         0.563
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\hamster\\outfits\\cashier\\cashier__NameTag__UpperTorso.fbx",
+        "segment": "UpperTorso",
+        "tris": 12,
+        "mb": 0.0247,
+        "bbox_center_from_joint_studs": [
+         -0.32,
+         0.538,
+         0.662
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\hamster\\outfits\\cashier\\cashier__Cap__Head.fbx",
+        "segment": "Head",
+        "tris": 426,
+        "mb": 0.0522,
+        "bbox_center_from_joint_studs": [
+         -0.0,
+         1.555,
+         -0.02
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\hamster\\outfits\\cashier\\cashier__CapBrim__Head.fbx",
+        "segment": "Head",
+        "tris": 132,
+        "mb": 0.0333,
+        "bbox_center_from_joint_studs": [
+         0.0,
+         1.204,
+         1.173
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\hamster\\outfits\\cashier\\cashier__LolliStick__RightHand.fbx",
+        "segment": "RightHand",
+        "tris": 28,
+        "mb": 0.0263,
+        "bbox_center_from_joint_studs": [
+         0.0,
+         -0.02,
+         0.05
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\hamster\\outfits\\cashier\\cashier__LolliCandy__RightHand.fbx",
+        "segment": "RightHand",
+        "tris": 92,
+        "mb": 0.0299,
+        "bbox_center_from_joint_studs": [
+         0.0,
+         0.63,
+         0.05
+        ]
+       }
+      ],
+      "tris": 3369,
+      "skinned_fbx": [
+       "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\hamster\\outfits\\cashier\\hamster_cashier_skinned.fbx",
+       0.597
+      ]
+     },
+     "cook": {
+      "pieces": [
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\hamster\\outfits\\cook\\cook__Tee__UpperTorso.fbx",
+        "segment": "UpperTorso",
+        "tris": 801,
+        "mb": 0.0789,
+        "bbox_center_from_joint_studs": [
+         0.001,
+         0.465,
+         0.001
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\hamster\\outfits\\cook\\cook__LeftSleeve__LeftUpperArm.fbx",
+        "segment": "LeftUpperArm",
+        "tris": 152,
+        "mb": 0.0353,
+        "bbox_center_from_joint_studs": [
+         0.035,
+         -0.041,
+         0.002
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\hamster\\outfits\\cook\\cook__RightSleeve__RightUpperArm.fbx",
+        "segment": "RightUpperArm",
+        "tris": 154,
+        "mb": 0.0352,
+        "bbox_center_from_joint_studs": [
+         -0.037,
+         -0.041,
+         -0.002
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\hamster\\outfits\\cook\\cook__Shorts__LowerTorso.fbx",
+        "segment": "LowerTorso",
+        "tris": 612,
+        "mb": 0.0638,
+        "bbox_center_from_joint_studs": [
+         0.001,
+         0.064,
+         0.0
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\hamster\\outfits\\cook\\cook__LeftShortLeg__LeftUpperLeg.fbx",
+        "segment": "LeftUpperLeg",
+        "tris": 125,
+        "mb": 0.0338,
+        "bbox_center_from_joint_studs": [
+         0.001,
+         -0.091,
+         0.001
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\hamster\\outfits\\cook\\cook__RightShortLeg__RightUpperLeg.fbx",
+        "segment": "RightUpperLeg",
+        "tris": 125,
+        "mb": 0.0341,
+        "bbox_center_from_joint_studs": [
+         -0.002,
+         -0.091,
+         -0.001
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\hamster\\outfits\\cook\\cook__HalfApron__LowerTorso.fbx",
+        "segment": "LowerTorso",
+        "tris": 328,
+        "mb": 0.047,
+        "bbox_center_from_joint_studs": [
+         0.0,
+         0.149,
+         0.563
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\hamster\\outfits\\cook\\cook__ApronTie__LowerTorso.fbx",
+        "segment": "LowerTorso",
+        "tris": 1016,
+        "mb": 0.0892,
+        "bbox_center_from_joint_studs": [
+         -0.0,
+         0.578,
+         -0.028
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\hamster\\outfits\\cook\\cook__PaperHat__Head.fbx",
+        "segment": "Head",
+        "tris": 736,
+        "mb": 0.0737,
+        "bbox_center_from_joint_studs": [
+         -0.001,
+         1.843,
+         0.0
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\hamster\\outfits\\cook\\cook__PaperHatStripe__Head.fbx",
+        "segment": "Head",
+        "tris": 392,
+        "mb": 0.046,
+        "bbox_center_from_joint_studs": [
+         -0.0,
+         1.949,
+         -0.0
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\hamster\\outfits\\cook\\cook__SpatulaHandle__RightHand.fbx",
+        "segment": "RightHand",
+        "tris": 36,
+        "mb": 0.0268,
+        "bbox_center_from_joint_studs": [
+         0.0,
+         -0.095,
+         0.05
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\hamster\\outfits\\cook\\cook__SpatulaBlade__RightHand.fbx",
+        "segment": "RightHand",
+        "tris": 12,
+        "mb": 0.0247,
+        "bbox_center_from_joint_studs": [
+         0.0,
+         0.61,
+         0.05
+        ]
+       }
+      ],
+      "tris": 4489,
+      "skinned_fbx": [
+       "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\hamster\\outfits\\cook\\hamster_cook_skinned.fbx",
+       0.738
+      ]
+     }
+    }
+   }
+  },
+  "redpanda": {
+   "title": "RED PANDA",
+   "tris_total": 13356,
+   "tris_by_part": {
+    "Head": 8414,
+    "UpperTorso": 862,
+    "LowerTorso": 2354,
+    "LeftUpperArm": 146,
+    "LeftLowerArm": 52,
+    "LeftHand": 148,
+    "RightUpperArm": 140,
+    "RightLowerArm": 54,
+    "RightHand": 122,
+    "LeftUpperLeg": 214,
+    "LeftLowerLeg": 74,
+    "LeftFoot": 264,
+    "RightUpperLeg": 194,
+    "RightLowerLeg": 76,
+    "RightFoot": 242
+   },
+   "highpoly_tris": 84908,
+   "hip_height": 0.7,
+   "height_studs": 4.99,
+   "bones": [
+    "Root",
+    "HumanoidRootPart",
+    "LowerTorso",
+    "UpperTorso",
+    "Head",
+    "Eye_L",
+    "Lid_L",
+    "Brow_L",
+    "Eye_R",
+    "Lid_R",
+    "Brow_R",
+    "Mouth_L",
+    "Mouth_R",
+    "LeftUpperArm",
+    "LeftLowerArm",
+    "LeftHand",
+    "RightUpperArm",
+    "RightLowerArm",
+    "RightHand",
+    "LeftUpperLeg",
+    "LeftLowerLeg",
+    "LeftFoot",
+    "RightUpperLeg",
+    "RightLowerLeg",
+    "RightFoot",
+    "Tail1",
+    "Tail2",
+    "Tail3",
+    "Tail4"
+   ],
+   "face_actions": [
+    "Face_Neutral.003",
+    "Face_Blink.003",
+    "Face_Happy.003",
+    "Face_Worried.003"
+   ],
+   "textures": {
+    "Color": {
+     "master_1024": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\textures\\redpanda\\redpanda_Color.png",
+     "game_512": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\textures\\redpanda\\game_512\\redpanda_Color.png"
+    },
+    "Normal": {
+     "master_1024": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\textures\\redpanda\\redpanda_Normal.png",
+     "game_512": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\textures\\redpanda\\game_512\\redpanda_Normal.png"
+    },
+    "Roughness": {
+     "master_1024": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\textures\\redpanda\\redpanda_Roughness.png",
+     "game_512": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\textures\\redpanda\\game_512\\redpanda_Roughness.png"
+    }
+   },
+   "tex_mb_on_disk": {
+    "Color": 1.28,
+    "Normal": 1.85,
+    "Roughness": 0.13
+   },
+   "export": {
+    "rig_fbx": [
+     "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\redpanda\\redpanda_R15.fbx",
+     1.553
+    ],
+    "outfits": {
+     "civilian": {
+      "pieces": [
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\redpanda\\outfits\\civilian\\civilian__Tee__UpperTorso.fbx",
+        "segment": "UpperTorso",
+        "tris": 804,
+        "mb": 0.0793,
+        "bbox_center_from_joint_studs": [
+         0.001,
+         0.43,
+         -0.0
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\redpanda\\outfits\\civilian\\civilian__LeftSleeve__LeftUpperArm.fbx",
+        "segment": "LeftUpperArm",
+        "tris": 162,
+        "mb": 0.0361,
+        "bbox_center_from_joint_studs": [
+         0.038,
+         -0.041,
+         0.001
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\redpanda\\outfits\\civilian\\civilian__RightSleeve__RightUpperArm.fbx",
+        "segment": "RightUpperArm",
+        "tris": 161,
+        "mb": 0.0359,
+        "bbox_center_from_joint_studs": [
+         -0.038,
+         -0.042,
+         0.001
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\redpanda\\outfits\\civilian\\civilian__Shorts__LowerTorso.fbx",
+        "segment": "LowerTorso",
+        "tris": 611,
+        "mb": 0.0644,
+        "bbox_center_from_joint_studs": [
+         -0.0,
+         0.059,
+         -0.0
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\redpanda\\outfits\\civilian\\civilian__LeftShortLeg__LeftUpperLeg.fbx",
+        "segment": "LeftUpperLeg",
+        "tris": 128,
+        "mb": 0.0342,
+        "bbox_center_from_joint_studs": [
+         -0.0,
+         -0.123,
+         -0.001
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\redpanda\\outfits\\civilian\\civilian__RightShortLeg__RightUpperLeg.fbx",
+        "segment": "RightUpperLeg",
+        "tris": 134,
+        "mb": 0.0347,
+        "bbox_center_from_joint_studs": [
+         -0.001,
+         -0.123,
+         -0.001
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\redpanda\\outfits\\civilian\\civilian__LeftShoe__LeftFoot.fbx",
+        "segment": "LeftFoot",
+        "tris": 342,
+        "mb": 0.0472,
+        "bbox_center_from_joint_studs": [
+         0.021,
+         -0.1,
+         0.171
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\redpanda\\outfits\\civilian\\civilian__LeftSole__LeftFoot.fbx",
+        "segment": "LeftFoot",
+        "tris": 160,
+        "mb": 0.0337,
+        "bbox_center_from_joint_studs": [
+         0.02,
+         -0.225,
+         0.19
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\redpanda\\outfits\\civilian\\civilian__RightShoe__RightFoot.fbx",
+        "segment": "RightFoot",
+        "tris": 348,
+        "mb": 0.0478,
+        "bbox_center_from_joint_studs": [
+         -0.022,
+         -0.099,
+         0.168
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\redpanda\\outfits\\civilian\\civilian__RightSole__RightFoot.fbx",
+        "segment": "RightFoot",
+        "tris": 160,
+        "mb": 0.0338,
+        "bbox_center_from_joint_studs": [
+         -0.02,
+         -0.225,
+         0.19
+        ]
+       }
+      ],
+      "tris": 3010,
+      "skinned_fbx": [
+       "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\redpanda\\outfits\\civilian\\redpanda_civilian_skinned.fbx",
+       0.578
+      ]
+     },
+     "bandit": {
+      "pieces": [
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\redpanda\\outfits\\bandit\\bandit__Tee__UpperTorso.fbx",
+        "segment": "UpperTorso",
+        "tris": 804,
+        "mb": 0.0793,
+        "bbox_center_from_joint_studs": [
+         0.001,
+         0.43,
+         -0.0
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\redpanda\\outfits\\bandit\\bandit__LeftSleeve__LeftUpperArm.fbx",
+        "segment": "LeftUpperArm",
+        "tris": 162,
+        "mb": 0.0361,
+        "bbox_center_from_joint_studs": [
+         0.038,
+         -0.041,
+         0.001
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\redpanda\\outfits\\bandit\\bandit__RightSleeve__RightUpperArm.fbx",
+        "segment": "RightUpperArm",
+        "tris": 161,
+        "mb": 0.0358,
+        "bbox_center_from_joint_studs": [
+         -0.038,
+         -0.042,
+         0.001
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\redpanda\\outfits\\bandit\\bandit__Shorts__LowerTorso.fbx",
+        "segment": "LowerTorso",
+        "tris": 611,
+        "mb": 0.0644,
+        "bbox_center_from_joint_studs": [
+         -0.0,
+         0.059,
+         -0.0
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\redpanda\\outfits\\bandit\\bandit__LeftShortLeg__LeftUpperLeg.fbx",
+        "segment": "LeftUpperLeg",
+        "tris": 128,
+        "mb": 0.0342,
+        "bbox_center_from_joint_studs": [
+         -0.0,
+         -0.123,
+         -0.001
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\redpanda\\outfits\\bandit\\bandit__RightShortLeg__RightUpperLeg.fbx",
+        "segment": "RightUpperLeg",
+        "tris": 134,
+        "mb": 0.0347,
+        "bbox_center_from_joint_studs": [
+         -0.001,
+         -0.123,
+         -0.001
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\redpanda\\outfits\\bandit\\bandit__LeftShoe__LeftFoot.fbx",
+        "segment": "LeftFoot",
+        "tris": 342,
+        "mb": 0.0472,
+        "bbox_center_from_joint_studs": [
+         0.021,
+         -0.1,
+         0.171
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\redpanda\\outfits\\bandit\\bandit__LeftSole__LeftFoot.fbx",
+        "segment": "LeftFoot",
+        "tris": 160,
+        "mb": 0.0337,
+        "bbox_center_from_joint_studs": [
+         0.02,
+         -0.225,
+         0.19
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\redpanda\\outfits\\bandit\\bandit__RightShoe__RightFoot.fbx",
+        "segment": "RightFoot",
+        "tris": 348,
+        "mb": 0.0478,
+        "bbox_center_from_joint_studs": [
+         -0.022,
+         -0.099,
+         0.168
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\redpanda\\outfits\\bandit\\bandit__RightSole__RightFoot.fbx",
+        "segment": "RightFoot",
+        "tris": 160,
+        "mb": 0.0338,
+        "bbox_center_from_joint_studs": [
+         -0.02,
+         -0.225,
+         0.19
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\redpanda\\outfits\\bandit\\bandit__Bandana__Head.fbx",
+        "segment": "Head",
+        "tris": 700,
+        "mb": 0.0719,
+        "bbox_center_from_joint_studs": [
+         -0.0,
+         0.147,
+         0.178
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\redpanda\\outfits\\bandit\\bandit__BandanaKnot__Head.fbx",
+        "segment": "Head",
+        "tris": 360,
+        "mb": 0.0502,
+        "bbox_center_from_joint_studs": [
+         -0.002,
+         0.386,
+         -0.924
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\redpanda\\outfits\\bandit\\bandit__SnackBag__LeftHand.fbx",
+        "segment": "LeftHand",
+        "tris": 1200,
+        "mb": 0.1196,
+        "bbox_center_from_joint_studs": [
+         0.108,
+         -0.783,
+         0.083
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\redpanda\\outfits\\bandit\\bandit__SnackBagTie__LeftHand.fbx",
+        "segment": "LeftHand",
+        "tris": 276,
+        "mb": 0.0442,
+        "bbox_center_from_joint_studs": [
+         -0.071,
+         -0.725,
+         0.277
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\redpanda\\outfits\\bandit\\bandit__SnackBagChips__LeftHand.fbx",
+        "segment": "LeftHand",
+        "tris": 320,
+        "mb": 0.0454,
+        "bbox_center_from_joint_studs": [
+         -0.151,
+         -0.897,
+         0.604
+        ]
+       }
+      ],
+      "tris": 5866,
+      "skinned_fbx": [
+       "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\redpanda\\outfits\\bandit\\redpanda_bandit_skinned.fbx",
+       0.952
+      ]
+     },
+     "ranger": {
+      "pieces": [
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\redpanda\\outfits\\ranger\\ranger__Tee__UpperTorso.fbx",
+        "segment": "UpperTorso",
+        "tris": 804,
+        "mb": 0.079,
+        "bbox_center_from_joint_studs": [
+         0.001,
+         0.43,
+         -0.0
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\redpanda\\outfits\\ranger\\ranger__LeftSleeve__LeftUpperArm.fbx",
+        "segment": "LeftUpperArm",
+        "tris": 162,
+        "mb": 0.036,
+        "bbox_center_from_joint_studs": [
+         0.038,
+         -0.041,
+         0.001
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\redpanda\\outfits\\ranger\\ranger__RightSleeve__RightUpperArm.fbx",
+        "segment": "RightUpperArm",
+        "tris": 161,
+        "mb": 0.0357,
+        "bbox_center_from_joint_studs": [
+         -0.038,
+         -0.042,
+         0.001
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\redpanda\\outfits\\ranger\\ranger__Shorts__LowerTorso.fbx",
+        "segment": "LowerTorso",
+        "tris": 611,
+        "mb": 0.0642,
+        "bbox_center_from_joint_studs": [
+         -0.0,
+         0.059,
+         -0.0
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\redpanda\\outfits\\ranger\\ranger__LeftShortLeg__LeftUpperLeg.fbx",
+        "segment": "LeftUpperLeg",
+        "tris": 130,
+        "mb": 0.0343,
+        "bbox_center_from_joint_studs": [
+         -0.002,
+         -0.135,
+         -0.001
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\redpanda\\outfits\\ranger\\ranger__RightShortLeg__RightUpperLeg.fbx",
+        "segment": "RightUpperLeg",
+        "tris": 130,
+        "mb": 0.0343,
+        "bbox_center_from_joint_studs": [
+         -0.001,
+         -0.135,
+         -0.0
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\redpanda\\outfits\\ranger\\ranger__LeftShoe__LeftFoot.fbx",
+        "segment": "LeftFoot",
+        "tris": 342,
+        "mb": 0.0472,
+        "bbox_center_from_joint_studs": [
+         0.021,
+         -0.1,
+         0.171
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\redpanda\\outfits\\ranger\\ranger__LeftSole__LeftFoot.fbx",
+        "segment": "LeftFoot",
+        "tris": 160,
+        "mb": 0.0336,
+        "bbox_center_from_joint_studs": [
+         0.02,
+         -0.225,
+         0.19
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\redpanda\\outfits\\ranger\\ranger__RightShoe__RightFoot.fbx",
+        "segment": "RightFoot",
+        "tris": 348,
+        "mb": 0.0478,
+        "bbox_center_from_joint_studs": [
+         -0.022,
+         -0.099,
+         0.168
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\redpanda\\outfits\\ranger\\ranger__RightSole__RightFoot.fbx",
+        "segment": "RightFoot",
+        "tris": 160,
+        "mb": 0.0337,
+        "bbox_center_from_joint_studs": [
+         -0.02,
+         -0.225,
+         0.19
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\redpanda\\outfits\\ranger\\ranger__Pockets__UpperTorso.fbx",
+        "segment": "UpperTorso",
+        "tris": 24,
+        "mb": 0.025,
+        "bbox_center_from_joint_studs": [
+         0.0,
+         0.343,
+         0.569
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\redpanda\\outfits\\ranger\\ranger__Badge__UpperTorso.fbx",
+        "segment": "UpperTorso",
+        "tris": 36,
+        "mb": 0.0263,
+        "bbox_center_from_joint_studs": [
+         0.272,
+         0.518,
+         0.578
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\redpanda\\outfits\\ranger\\ranger__Kerchief__UpperTorso.fbx",
+        "segment": "UpperTorso",
+        "tris": 360,
+        "mb": 0.0478,
+        "bbox_center_from_joint_studs": [
+         0.0,
+         0.669,
+         0.53
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\redpanda\\outfits\\ranger\\ranger__Buckle__LowerTorso.fbx",
+        "segment": "LowerTorso",
+        "tris": 12,
+        "mb": 0.0247,
+        "bbox_center_from_joint_studs": [
+         0.0,
+         0.519,
+         0.625
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\redpanda\\outfits\\ranger\\ranger__Belt__LowerTorso.fbx",
+        "segment": "LowerTorso",
+        "tris": 392,
+        "mb": 0.0464,
+        "bbox_center_from_joint_studs": [
+         -0.0,
+         0.519,
+         -0.0
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\redpanda\\outfits\\ranger\\ranger__HatBrim__Head.fbx",
+        "segment": "Head",
+        "tris": 156,
+        "mb": 0.0336,
+        "bbox_center_from_joint_studs": [
+         0.0,
+         1.397,
+         -0.0
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\redpanda\\outfits\\ranger\\ranger__HatCrown__Head.fbx",
+        "segment": "Head",
+        "tris": 156,
+        "mb": 0.0338,
+        "bbox_center_from_joint_studs": [
+         0.0,
+         1.817,
+         -0.0
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\redpanda\\outfits\\ranger\\ranger__HatBand__Head.fbx",
+        "segment": "Head",
+        "tris": 156,
+        "mb": 0.0336,
+        "bbox_center_from_joint_studs": [
+         0.0,
+         1.497,
+         -0.0
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\redpanda\\outfits\\ranger\\ranger__NetPole__RightHand.fbx",
+        "segment": "RightHand",
+        "tris": 36,
+        "mb": 0.0269,
+        "bbox_center_from_joint_studs": [
+         0.0,
+         0.35,
+         0.06
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\redpanda\\outfits\\ranger\\ranger__NetHoop__RightHand.fbx",
+        "segment": "RightHand",
+        "tris": 488,
+        "mb": 0.0526,
+        "bbox_center_from_joint_studs": [
+         -0.0,
+         2.0,
+         0.06
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\redpanda\\outfits\\ranger\\ranger__NetBag__RightHand.fbx",
+        "segment": "RightHand",
+        "tris": 896,
+        "mb": 0.0861,
+        "bbox_center_from_joint_studs": [
+         0.0,
+         2.0,
+         -0.39
+        ]
+       }
+      ],
+      "tris": 5720,
+      "skinned_fbx": [
+       "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\redpanda\\outfits\\ranger\\redpanda_ranger_skinned.fbx",
+       1.106
+      ]
+     },
+     "baker": {
+      "pieces": [
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\redpanda\\outfits\\baker\\baker__Tee__UpperTorso.fbx",
+        "segment": "UpperTorso",
+        "tris": 804,
+        "mb": 0.0792,
+        "bbox_center_from_joint_studs": [
+         0.001,
+         0.43,
+         -0.0
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\redpanda\\outfits\\baker\\baker__LeftSleeve__LeftUpperArm.fbx",
+        "segment": "LeftUpperArm",
+        "tris": 162,
+        "mb": 0.036,
+        "bbox_center_from_joint_studs": [
+         0.038,
+         -0.041,
+         0.001
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\redpanda\\outfits\\baker\\baker__RightSleeve__RightUpperArm.fbx",
+        "segment": "RightUpperArm",
+        "tris": 161,
+        "mb": 0.0358,
+        "bbox_center_from_joint_studs": [
+         -0.038,
+         -0.042,
+         0.001
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\redpanda\\outfits\\baker\\baker__Shorts__LowerTorso.fbx",
+        "segment": "LowerTorso",
+        "tris": 611,
+        "mb": 0.0644,
+        "bbox_center_from_joint_studs": [
+         -0.0,
+         0.059,
+         -0.0
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\redpanda\\outfits\\baker\\baker__LeftShortLeg__LeftUpperLeg.fbx",
+        "segment": "LeftUpperLeg",
+        "tris": 128,
+        "mb": 0.0342,
+        "bbox_center_from_joint_studs": [
+         -0.0,
+         -0.123,
+         -0.001
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\redpanda\\outfits\\baker\\baker__RightShortLeg__RightUpperLeg.fbx",
+        "segment": "RightUpperLeg",
+        "tris": 134,
+        "mb": 0.0347,
+        "bbox_center_from_joint_studs": [
+         -0.001,
+         -0.123,
+         -0.001
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\redpanda\\outfits\\baker\\baker__Apron__LowerTorso.fbx",
+        "segment": "LowerTorso",
+        "tris": 373,
+        "mb": 0.0491,
+        "bbox_center_from_joint_studs": [
+         -0.0,
+         0.358,
+         0.428
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\redpanda\\outfits\\baker\\baker__ApronStrap__UpperTorso.fbx",
+        "segment": "UpperTorso",
+        "tris": 296,
+        "mb": 0.0411,
+        "bbox_center_from_joint_studs": [
+         -0.0,
+         0.98,
+         -0.0
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\redpanda\\outfits\\baker\\baker__ApronTie__LowerTorso.fbx",
+        "segment": "LowerTorso",
+        "tris": 1016,
+        "mb": 0.0894,
+        "bbox_center_from_joint_studs": [
+         -0.0,
+         0.539,
+         -0.028
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\redpanda\\outfits\\baker\\baker__Buttons__UpperTorso.fbx",
+        "segment": "UpperTorso",
+        "tris": 132,
+        "mb": 0.0326,
+        "bbox_center_from_joint_studs": [
+         0.0,
+         0.402,
+         0.614
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\redpanda\\outfits\\baker\\baker__Toque__Head.fbx",
+        "segment": "Head",
+        "tris": 870,
+        "mb": 0.0846,
+        "bbox_center_from_joint_studs": [
+         0.001,
+         1.906,
+         0.001
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\redpanda\\outfits\\baker\\baker__RollingPin__RightHand.fbx",
+        "segment": "RightHand",
+        "tris": 324,
+        "mb": 0.0445,
+        "bbox_center_from_joint_studs": [
+         0.0,
+         -0.17,
+         0.05
+        ]
+       }
+      ],
+      "tris": 5011,
+      "skinned_fbx": [
+       "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\redpanda\\outfits\\baker\\redpanda_baker_skinned.fbx",
+       0.775
+      ]
+     },
+     "cashier": {
+      "pieces": [
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\redpanda\\outfits\\cashier\\cashier__Tee__UpperTorso.fbx",
+        "segment": "UpperTorso",
+        "tris": 804,
+        "mb": 0.0791,
+        "bbox_center_from_joint_studs": [
+         0.001,
+         0.43,
+         -0.0
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\redpanda\\outfits\\cashier\\cashier__Shorts__LowerTorso.fbx",
+        "segment": "LowerTorso",
+        "tris": 611,
+        "mb": 0.0641,
+        "bbox_center_from_joint_studs": [
+         -0.0,
+         0.059,
+         -0.0
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\redpanda\\outfits\\cashier\\cashier__LeftShortLeg__LeftUpperLeg.fbx",
+        "segment": "LeftUpperLeg",
+        "tris": 128,
+        "mb": 0.0341,
+        "bbox_center_from_joint_studs": [
+         -0.0,
+         -0.123,
+         -0.001
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\redpanda\\outfits\\cashier\\cashier__RightShortLeg__RightUpperLeg.fbx",
+        "segment": "RightUpperLeg",
+        "tris": 134,
+        "mb": 0.0346,
+        "bbox_center_from_joint_studs": [
+         -0.001,
+         -0.123,
+         -0.001
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\redpanda\\outfits\\cashier\\cashier__BowTie__UpperTorso.fbx",
+        "segment": "UpperTorso",
+        "tris": 1016,
+        "mb": 0.0873,
+        "bbox_center_from_joint_studs": [
+         0.0,
+         0.831,
+         0.478
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\redpanda\\outfits\\cashier\\cashier__NameTag__UpperTorso.fbx",
+        "segment": "UpperTorso",
+        "tris": 12,
+        "mb": 0.0247,
+        "bbox_center_from_joint_studs": [
+         -0.272,
+         0.502,
+         0.553
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\redpanda\\outfits\\cashier\\cashier__Cap__Head.fbx",
+        "segment": "Head",
+        "tris": 409,
+        "mb": 0.0511,
+        "bbox_center_from_joint_studs": [
+         -0.0,
+         1.512,
+         -0.02
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\redpanda\\outfits\\cashier\\cashier__CapBrim__Head.fbx",
+        "segment": "Head",
+        "tris": 132,
+        "mb": 0.0335,
+        "bbox_center_from_joint_studs": [
+         0.0,
+         1.172,
+         1.106
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\redpanda\\outfits\\cashier\\cashier__LolliStick__RightHand.fbx",
+        "segment": "RightHand",
+        "tris": 28,
+        "mb": 0.0263,
+        "bbox_center_from_joint_studs": [
+         0.0,
+         -0.02,
+         0.05
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\redpanda\\outfits\\cashier\\cashier__LolliCandy__RightHand.fbx",
+        "segment": "RightHand",
+        "tris": 92,
+        "mb": 0.0299,
+        "bbox_center_from_joint_studs": [
+         0.0,
+         0.63,
+         0.05
+        ]
+       }
+      ],
+      "tris": 3366,
+      "skinned_fbx": [
+       "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\redpanda\\outfits\\cashier\\redpanda_cashier_skinned.fbx",
+       0.596
+      ]
+     },
+     "cook": {
+      "pieces": [
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\redpanda\\outfits\\cook\\cook__Tee__UpperTorso.fbx",
+        "segment": "UpperTorso",
+        "tris": 804,
+        "mb": 0.0788,
+        "bbox_center_from_joint_studs": [
+         0.001,
+         0.43,
+         -0.0
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\redpanda\\outfits\\cook\\cook__LeftSleeve__LeftUpperArm.fbx",
+        "segment": "LeftUpperArm",
+        "tris": 162,
+        "mb": 0.0359,
+        "bbox_center_from_joint_studs": [
+         0.038,
+         -0.041,
+         0.001
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\redpanda\\outfits\\cook\\cook__RightSleeve__RightUpperArm.fbx",
+        "segment": "RightUpperArm",
+        "tris": 161,
+        "mb": 0.0357,
+        "bbox_center_from_joint_studs": [
+         -0.038,
+         -0.042,
+         0.001
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\redpanda\\outfits\\cook\\cook__Shorts__LowerTorso.fbx",
+        "segment": "LowerTorso",
+        "tris": 611,
+        "mb": 0.064,
+        "bbox_center_from_joint_studs": [
+         -0.0,
+         0.059,
+         -0.0
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\redpanda\\outfits\\cook\\cook__LeftShortLeg__LeftUpperLeg.fbx",
+        "segment": "LeftUpperLeg",
+        "tris": 128,
+        "mb": 0.0341,
+        "bbox_center_from_joint_studs": [
+         -0.0,
+         -0.123,
+         -0.001
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\redpanda\\outfits\\cook\\cook__RightShortLeg__RightUpperLeg.fbx",
+        "segment": "RightUpperLeg",
+        "tris": 134,
+        "mb": 0.0345,
+        "bbox_center_from_joint_studs": [
+         -0.001,
+         -0.123,
+         -0.001
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\redpanda\\outfits\\cook\\cook__HalfApron__LowerTorso.fbx",
+        "segment": "LowerTorso",
+        "tris": 338,
+        "mb": 0.0475,
+        "bbox_center_from_joint_studs": [
+         -0.0,
+         0.064,
+         0.428
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\redpanda\\outfits\\cook\\cook__ApronTie__LowerTorso.fbx",
+        "segment": "LowerTorso",
+        "tris": 1016,
+        "mb": 0.0884,
+        "bbox_center_from_joint_studs": [
+         -0.0,
+         0.539,
+         -0.028
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\redpanda\\outfits\\cook\\cook__PaperHat__Head.fbx",
+        "segment": "Head",
+        "tris": 725,
+        "mb": 0.0729,
+        "bbox_center_from_joint_studs": [
+         -0.0,
+         1.804,
+         0.0
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\redpanda\\outfits\\cook\\cook__PaperHatStripe__Head.fbx",
+        "segment": "Head",
+        "tris": 392,
+        "mb": 0.0462,
+        "bbox_center_from_joint_studs": [
+         -0.0,
+         1.91,
+         -0.0
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\redpanda\\outfits\\cook\\cook__SpatulaHandle__RightHand.fbx",
+        "segment": "RightHand",
+        "tris": 36,
+        "mb": 0.0268,
+        "bbox_center_from_joint_studs": [
+         0.0,
+         -0.095,
+         0.05
+        ]
+       },
+       {
+        "file": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\redpanda\\outfits\\cook\\cook__SpatulaBlade__RightHand.fbx",
+        "segment": "RightHand",
+        "tris": 12,
+        "mb": 0.0247,
+        "bbox_center_from_joint_studs": [
+         0.0,
+         0.61,
+         0.05
+        ]
+       }
+      ],
+      "tris": 4519,
+      "skinned_fbx": [
+       "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\fbx\\redpanda\\outfits\\cook\\redpanda_cook_skinned.fbx",
+       0.739
+      ]
+     }
+    }
+   }
+  }
+ },
+ "atlas": {
+  "size": 1024,
+  "cells": {
+   "tee_teal": [
+    0,
+    0,
+    2,
+    2
+   ],
+   "denim": [
+    2,
+    0,
+    2,
+    2
+   ],
+   "gingham": [
+    4,
+    0,
+    2,
+    2
+   ],
+   "candy_vest": [
+    6,
+    0,
+    2,
+    2
+   ],
+   "baker_check": [
+    0,
+    2,
+    2,
+    2
+   ],
+   "halfapron": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "shoe_red": [
+    4,
+    2,
+    1,
+    1
+   ],
+   "burlap": [
+    5,
+    2,
+    1,
+    1
+   ],
+   "ranger_shirt": [
+    6,
+    2,
+    1,
+    1
+   ],
+   "ranger_shorts": [
+    7,
+    2,
+    1,
+    1
+   ],
+   "boot": [
+    4,
+    3,
+    1,
+    1
+   ],
+   "kerchief": [
+    5,
+    3,
+    1,
+    1
+   ],
+   "felt": [
+    6,
+    3,
+    1,
+    1
+   ],
+   "net": [
+    7,
+    3,
+    1,
+    1
+   ],
+   "baker_white": [
+    0,
+    4,
+    1,
+    1
+   ],
+   "apron_cream": [
+    1,
+    4,
+    1,
+    1
+   ],
+   "toque": [
+    2,
+    4,
+    1,
+    1
+   ],
+   "cashier_shorts": [
+    3,
+    4,
+    1,
+    1
+   ],
+   "swirl": [
+    4,
+    4,
+    1,
+    1
+   ],
+   "cook_red": [
+    5,
+    4,
+    1,
+    1
+   ],
+   "cook_pants": [
+    6,
+    4,
+    1,
+    1
+   ],
+   "paper": [
+    7,
+    4,
+    1,
+    1
+   ],
+   "sole": [
+    0,
+    5,
+    1,
+    1
+   ],
+   "sole_dark": [
+    1,
+    5,
+    1,
+    1
+   ],
+   "gold": [
+    2,
+    5,
+    1,
+    1
+   ],
+   "leather": [
+    3,
+    5,
+    1,
+    1
+   ],
+   "hatband": [
+    4,
+    5,
+    1,
+    1
+   ],
+   "wood": [
+    5,
+    5,
+    1,
+    1
+   ],
+   "hoop": [
+    6,
+    5,
+    1,
+    1
+   ],
+   "btn": [
+    7,
+    5,
+    1,
+    1
+   ],
+   "pinwood": [
+    0,
+    6,
+    1,
+    1
+   ],
+   "bow": [
+    1,
+    6,
+    1,
+    1
+   ],
+   "tag": [
+    2,
+    6,
+    1,
+    1
+   ],
+   "visor": [
+    3,
+    6,
+    1,
+    1
+   ],
+   "stick": [
+    4,
+    6,
+    1,
+    1
+   ],
+   "handle": [
+    5,
+    6,
+    1,
+    1
+   ],
+   "steel": [
+    6,
+    6,
+    1,
+    1
+   ],
+   "hatstripe": [
+    7,
+    6,
+    1,
+    1
+   ],
+   "rope": [
+    0,
+    7,
+    1,
+    1
+   ],
+   "choc": [
+    1,
+    7,
+    1,
+    1
+   ],
+   "cookie": [
+    2,
+    7,
+    1,
+    1
+   ]
+  },
+  "files": [
+   "OutfitAtlas_Color.png",
+   "OutfitAtlas_Metalness.png",
+   "OutfitAtlas_Normal.png",
+   "OutfitAtlas_Roughness.png",
+   "game_512"
+  ]
+ },
+ "memory": {
+  "per_species_game_512_CNR_MB": 4.19,
+  "per_species_master_1024_CNR_MB": 16.78,
+  "outfit_atlas_game_MB(C1024+N/R/M 512)": 9.79,
+  "all_species_game_plus_atlas_MB": 26.56,
+  "if_all_masters_1024_MB": 89.48,
+  "note": "uncompressed RGBA8 + mips upper bound; PERF_BUDGET critter line = 512 maps, ~40 MB allowance shared with Ranger/VFX"
+ },
+ "renders": [
+  "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\final\\hamster_recolor.png",
+  "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\final\\lineup_final.png",
+  "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\final\\outfits_on_all4.png",
+  "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\characters\\final\\face_expressions.png"
+ ]
+}

@@ -364,7 +364,11 @@ def img(name, size, noncolor):
 
 def bake_species(key, lo, inst):
     scene = bpy.context.scene
-    setup_gpu()
+    if "--gpu" in ARGV:
+        setup_gpu()
+    else:
+        scene.render.engine = "CYCLES"
+        scene.cycles.device = "CPU"
     scene.cycles.samples = 4
     mat = bpy.data.materials.new(key + "_bake")
     nt, bsdf = CC._principled(mat)
