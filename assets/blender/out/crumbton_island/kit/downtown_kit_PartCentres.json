@@ -1,0 +1,356 @@
+{
+ "pivot_note": "Kit pieces: pivot = bottom centre at ground, front = Roblox local +Z (Blender -Y).",
+ "parts": [
+  {
+   "meshpart": "dt_trolley_shelter_Paint",
+   "centre": [
+    0.0,
+    8.476,
+    0.255
+   ],
+   "size": [
+    12.6,
+    0.868,
+    6.33
+   ]
+  },
+  {
+   "meshpart": "dt_trolley_shelter_Trim",
+   "centre": [
+    0.0,
+    4.1,
+    0.61
+   ],
+   "size": [
+    12.6,
+    8.2,
+    5.98
+   ]
+  },
+  {
+   "meshpart": "dt_newsstand_Paint",
+   "centre": [
+    0.0,
+    3.125,
+    0.15
+   ],
+   "size": [
+    5.6,
+    5.35,
+    4.3
+   ]
+  },
+  {
+   "meshpart": "dt_newsstand_Trim",
+   "centre": [
+    0.0,
+    3.85,
+    0.742
+   ],
+   "size": [
+    6.7,
+    7.7,
+    6.585
+   ]
+  },
+  {
+   "meshpart": "dt_cafe_set_Trim",
+   "centre": [
+    0.0,
+    3.85,
+    -0.0
+   ],
+   "size": [
+    6.4,
+    7.7,
+    6.4
+   ]
+  },
+  {
+   "meshpart": "dt_bike_rack_Trim",
+   "centre": [
+    0.0,
+    1.11,
+    -0.0
+   ],
+   "size": [
+    6.4,
+    2.22,
+    0.3
+   ]
+  },
+  {
+   "meshpart": "dt_tree_grate_Trim",
+   "centre": [
+    0.0,
+    0.04,
+    -0.0
+   ],
+   "size": [
+    5.0,
+    0.08,
+    5.0
+   ]
+  },
+  {
+   "meshpart": "dt_fountain_court_Paint",
+   "centre": [
+    0.0,
+    4.325,
+    -0.0
+   ],
+   "size": [
+    18.6,
+    6.15,
+    18.6
+   ]
+  },
+  {
+   "meshpart": "dt_fountain_court_Trim",
+   "centre": [
+    0.0,
+    5.3,
+    -0.0
+   ],
+   "size": [
+    28.0,
+    10.6,
+    28.0
+   ]
+  },
+  {
+   "meshpart": "dt_infill_a_PlasterCream",
+   "centre": [
+    0.0,
+    25.7,
+    -0.0
+   ],
+   "size": [
+    25.4,
+    28.6,
+    21.4
+   ]
+  },
+  {
+   "meshpart": "dt_infill_a_StuccoCoral",
+   "centre": [
+    0.0,
+    17.3,
+    -0.0
+   ],
+   "size": [
+    24.0,
+    34.6,
+    20.0
+   ]
+  },
+  {
+   "meshpart": "dt_infill_a_Trim",
+   "centre": [
+    0.0,
+    19.25,
+    1.539
+   ],
+   "size": [
+    24.3,
+    38.5,
+    23.378
+   ]
+  },
+  {
+   "meshpart": "dt_infill_b_PlasterCream",
+   "centre": [
+    0.0,
+    30.7,
+    -0.0
+   ],
+   "size": [
+    29.4,
+    38.6,
+    23.4
+   ]
+  },
+  {
+   "meshpart": "dt_infill_b_StuccoMint",
+   "centre": [
+    0.0,
+    22.3,
+    -0.0
+   ],
+   "size": [
+    28.0,
+    44.6,
+    22.0
+   ]
+  },
+  {
+   "meshpart": "dt_infill_b_Trim",
+   "centre": [
+    0.0,
+    24.25,
+    1.539
+   ],
+   "size": [
+    28.3,
+    48.5,
+    25.378
+   ]
+  },
+  {
+   "meshpart": "dt_infill_c_PlasterCream",
+   "centre": [
+    0.0,
+    20.7,
+    -0.0
+   ],
+   "size": [
+    33.4,
+    18.6,
+    21.4
+   ]
+  },
+  {
+   "meshpart": "dt_infill_c_StuccoPink",
+   "centre": [
+    0.0,
+    12.3,
+    -0.0
+   ],
+   "size": [
+    32.0,
+    24.6,
+    20.0
+   ]
+  },
+  {
+   "meshpart": "dt_infill_c_Trim",
+   "centre": [
+    0.0,
+    14.25,
+    1.539
+   ],
+   "size": [
+    32.3,
+    28.5,
+    23.378
+   ]
+  },
+  {
+   "meshpart": "dt_infill_d_PlasterCream",
+   "centre": [
+    0.0,
+    25.7,
+    -0.0
+   ],
+   "size": [
+    21.4,
+    28.6,
+    19.4
+   ]
+  },
+  {
+   "meshpart": "dt_infill_d_StuccoCoral",
+   "centre": [
+    0.0,
+    17.3,
+    -0.0
+   ],
+   "size": [
+    20.0,
+    34.6,
+    18.0
+   ]
+  },
+  {
+   "meshpart": "dt_infill_d_Trim",
+   "centre": [
+    0.0,
+    19.25,
+    1.539
+   ],
+   "size": [
+    20.3,
+    38.5,
+    21.378
+   ]
+  },
+  {
+   "meshpart": "dt_infill_e_PlasterCream",
+   "centre": [
+    0.0,
+    35.7,
+    -0.0
+   ],
+   "size": [
+    31.4,
+    48.6,
+    27.4
+   ]
+  },
+  {
+   "meshpart": "dt_infill_e_StuccoMint",
+   "centre": [
+    0.0,
+    27.3,
+    -0.0
+   ],
+   "size": [
+    30.0,
+    54.6,
+    26.0
+   ]
+  },
+  {
+   "meshpart": "dt_infill_e_Trim",
+   "centre": [
+    0.0,
+    29.25,
+    1.539
+   ],
+   "size": [
+    30.3,
+    58.5,
+    29.378
+   ]
+  },
+  {
+   "meshpart": "dt_infill_f_PlasterCream",
+   "centre": [
+    0.0,
+    25.7,
+    -0.0
+   ],
+   "size": [
+    37.4,
+    28.6,
+    25.4
+   ]
+  },
+  {
+   "meshpart": "dt_infill_f_StuccoPink",
+   "centre": [
+    0.0,
+    17.3,
+    -0.0
+   ],
+   "size": [
+    36.0,
+    34.6,
+    24.0
+   ]
+  },
+  {
+   "meshpart": "dt_infill_f_Trim",
+   "centre": [
+    0.0,
+    19.25,
+    1.539
+   ],
+   "size": [
+    36.3,
+    38.5,
+    27.378
+   ]
+  }
+ ]
+}

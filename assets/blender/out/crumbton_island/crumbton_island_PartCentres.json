@@ -1,88 +1,102 @@
 {
- "pivot_note": "Tiles are authored in world space; put each MeshPart's bounding-box centre at 'centre' (Roblox axes, studs). LOD1 parts share the tile's centre list with suffix _LOD1.",
+ "pivot_note": "Tiles are authored in world space; put each MeshPart's bounding-box centre at 'centre' (Roblox axes, studs). LOD1 parts share the tile's centre list with suffix _LOD1. Collision hull MeshParts: see _Collision.json hulls.",
  "parts": [
   {
    "tile": "crumbton_island_C1",
    "meshpart": "crumbton_island_C1_Brick",
    "centre": [
-    136.667,
+    135.0,
     0.5,
-    217.667
+    227.667
    ],
    "size": [
-    207.333,
+    204.0,
     0.0,
-    178.667
+    158.667
    ]
   },
   {
    "tile": "crumbton_island_C1",
    "meshpart": "crumbton_island_C1_IslandGrass",
    "centre": [
-    87.284,
+    70.641,
     0.5,
-    257.289
+    270.116
    ],
    "size": [
-    306.099,
+    332.717,
     0.0,
-    257.912
+    243.566
    ]
   },
   {
    "tile": "crumbton_island_C1",
    "meshpart": "crumbton_island_C1_IslandRock",
    "centre": [
-    80.299,
+    63.773,
     -13.25,
-    297.36
+    307.36
    ],
    "size": [
-    320.068,
+    346.455,
     27.5,
-    338.054
+    318.054
    ]
   },
   {
    "tile": "crumbton_island_C1",
    "meshpart": "crumbton_island_C1_IslandSand",
    "centre": [
-    101.116,
-    -13.25,
-    401.598
+    104.126,
+    -4.065,
+    381.471
    ],
    "size": [
-    170.464,
-    27.5,
-    125.456
+    162.646,
+    9.13,
+    91.734
+   ]
+  },
+  {
+   "tile": "crumbton_island_C1",
+   "meshpart": "crumbton_island_C1_IslandSandWet",
+   "centre": [
+    92.378,
+    -17.4,
+    414.769
+   ],
+   "size": [
+    172.08,
+    19.2,
+    101.02
    ]
   },
   {
    "tile": "crumbton_island_B1",
    "meshpart": "crumbton_island_B1_Brick",
    "centre": [
-    133.44,
+    134.152,
     0.5,
-    122.927
+    132.927
    ],
    "size": [
-    200.881,
+    202.304,
     0.0,
-    10.813
+    30.813
    ]
   },
   {
    "tile": "crumbton_island_B1",
    "meshpart": "crumbton_island_B1_IslandAsphalt",
    "centre": [
-    130.091,
+    128.424,
     0.0,
-    -53.384
+    -33.384
    ],
    "size": [
-    220.485,
+    217.152,
     0.0,
-    335.899
+    295.899
    ]
   },
   {
@@ -91,194 +105,222 @@
    "centre": [
     83.266,
     0.5,
-    -129.818
+    -109.818
    ],
    "size": [
     30.713,
     0.0,
-    183.03
+    143.03
    ]
   },
   {
    "tile": "crumbton_island_B1",
    "meshpart": "crumbton_island_B1_IslandGrass",
    "centre": [
-    89.973,
+    71.377,
     0.5,
-    -46.5
+    -16.5
    ],
    "size": [
-    300.721,
+    331.247,
     0.0,
-    349.667
+    329.667
    ]
   },
   {
    "tile": "crumbton_island_B1",
    "meshpart": "crumbton_island_B1_IslandPaver",
    "centre": [
-    129.373,
+    127.707,
     0.5,
-    -49.384
+    -29.384
    ],
    "size": [
-    221.92,
+    218.587,
     0.0,
-    343.899
+    303.899
+   ]
+  },
+  {
+   "tile": "crumbton_island_B1",
+   "meshpart": "crumbton_island_B1_IslandPlaza",
+   "centre": [
+    208.055,
+    0.5,
+    -51.724
+   ],
+   "size": [
+    57.89,
+    0.0,
+    219.617
    ]
   },
   {
    "tile": "crumbton_island_B1",
    "meshpart": "crumbton_island_B1_IslandRock",
    "centre": [
-    -38.915,
+    -39.743,
     -13.25,
-    -46.5
+    -16.5
    ],
    "size": [
-    131.856,
+    136.083,
     27.5,
-    349.667
+    329.667
    ]
   },
   {
    "tile": "crumbton_island_B1",
    "meshpart": "crumbton_island_B1_IslandSand",
    "centre": [
-    -10.066,
-    -13.25,
-    -52.819
+    -0.97,
+    -4.137,
+    -52.535
    ],
    "size": [
-    134.32,
-    27.5,
-    241.063
+    116.404,
+    9.275,
+    248.85
+   ]
+  },
+  {
+   "tile": "crumbton_island_B1",
+   "meshpart": "crumbton_island_B1_IslandSandWet",
+   "centre": [
+    -42.32,
+    -17.4,
+    -55.701
+   ],
+   "size": [
+    80.863,
+    19.2,
+    208.836
    ]
   },
   {
    "tile": "crumbton_island_B1",
    "meshpart": "crumbton_island_B1_IslandTrim",
    "centre": [
-    130.091,
-    0.25,
-    -53.384
+    128.08,
+    0.265,
+    -33.034
    ],
    "size": [
-    220.485,
-    0.5,
-    335.899
+    217.841,
+    0.53,
+    296.599
    ]
   },
   {
    "tile": "crumbton_island_A1",
    "meshpart": "crumbton_island_A1_IslandAsphalt",
    "centre": [
-    189.151,
+    187.484,
     0.0,
-    -255.959
+    -235.959
    ],
    "size": [
-    102.365,
+    99.032,
     0.0,
-    69.252
+    109.252
    ]
   },
   {
    "tile": "crumbton_island_A1",
    "meshpart": "crumbton_island_A1_IslandDirt",
    "centre": [
-    95.93,
+    90.64,
     0.5,
-    -242.445
+    -222.445
    ],
    "size": [
-    25.509,
+    36.088,
     0.0,
-    42.224
+    82.224
    ]
   },
   {
    "tile": "crumbton_island_A1",
    "meshpart": "crumbton_island_A1_IslandGrass",
    "centre": [
-    90.233,
-    0.5,
-    -341.521
+    78.209,
+    15.273,
+    -322.417
    ],
    "size": [
-    300.201,
-    0.0,
-    240.375
+    317.582,
+    31.746,
+    282.167
    ]
   },
   {
    "tile": "crumbton_island_A1",
    "meshpart": "crumbton_island_A1_IslandPaver",
    "centre": [
-    161.004,
+    159.337,
     0.5,
-    -293.401
+    -273.401
    ],
    "size": [
-    158.659,
+    155.326,
     0.0,
-    144.135
+    184.135
    ]
   },
   {
    "tile": "crumbton_island_A1",
    "meshpart": "crumbton_island_A1_IslandRock",
    "centre": [
-    72.015,
-    10.931,
-    -362.499
+    70.348,
+    1.221,
+    -342.499
    ],
    "size": [
-    336.636,
-    75.862,
-    282.332
+    333.303,
+    56.442,
+    322.332
    ]
   },
   {
    "tile": "crumbton_island_A1",
    "meshpart": "crumbton_island_A1_IslandTrim",
    "centre": [
-    189.151,
-    0.25,
-    -255.959
+    187.192,
+    0.265,
+    -236.261
    ],
    "size": [
-    102.365,
-    0.5,
-    69.252
+    99.617,
+    0.53,
+    109.856
    ]
   },
   {
    "tile": "crumbton_island_C2",
    "meshpart": "crumbton_island_C2_Brick",
    "centre": [
-    331.53,
+    329.864,
     0.5,
     236.463
    ],
    "size": [
-    182.393,
+    185.729,
     0.0,
-    137.228
+    137.229
    ]
   },
   {
    "tile": "crumbton_island_C2",
    "meshpart": "crumbton_island_C2_IslandAsphalt",
    "centre": [
-    304.588,
+    304.64,
     0.0,
-    199.16
+    209.16
    ],
    "size": [
-    45.167,
+    45.061,
     0.0,
-    141.653
+    121.653
    ]
   },
   {
@@ -299,266 +341,308 @@
    "tile": "crumbton_island_C2",
    "meshpart": "crumbton_island_C2_IslandGrass",
    "centre": [
-    342.187,
+    340.541,
     0.5,
-    265.379
+    275.101
    ],
    "size": [
-    203.706,
+    207.082,
     0.0,
-    274.09
+    253.536
    ]
   },
   {
    "tile": "crumbton_island_C2",
    "meshpart": "crumbton_island_C2_IslandPaver",
    "centre": [
-    364.45,
+    361.218,
     -1.55,
-    216.89
+    226.595
    ],
    "size": [
-    180.892,
+    174.221,
     4.1,
-    177.114
+    156.524
    ]
   },
   {
    "tile": "crumbton_island_C2",
    "meshpart": "crumbton_island_C2_IslandRock",
    "centre": [
-    394.436,
+    392.769,
     -13.25,
-    420.134
+    421.045
    ],
    "size": [
-    308.205,
+    311.539,
     27.5,
-    113.405
+    111.584
    ]
   },
   {
    "tile": "crumbton_island_C2",
    "meshpart": "crumbton_island_C2_IslandSand",
    "centre": [
-    503.625,
-    -13.25,
-    265.106
+    459.906,
+    -4.35,
+    272.091
    ],
    "size": [
-    166.083,
-    27.5,
-    273.546
+    81.385,
+    9.7,
+    247.515
+   ]
+  },
+  {
+   "tile": "crumbton_island_C2",
+   "meshpart": "crumbton_island_C2_IslandSandWet",
+   "centre": [
+    497.183,
+    -17.4,
+    281.643
+   ],
+   "size": [
+    107.116,
+    19.2,
+    266.619
    ]
   },
   {
    "tile": "crumbton_island_C2",
    "meshpart": "crumbton_island_C2_IslandTrim",
    "centre": [
-    373.18,
-    -0.925,
-    216.973
+    368.012,
+    -1.425,
+    226.631
    ],
    "size": [
-    182.351,
-    10.15,
-    177.28
+    173.205,
+    11.15,
+    156.595
    ]
   },
   {
    "tile": "crumbton_island_C2",
    "meshpart": "crumbton_island_C2_IslandWood",
    "centre": [
-    447.412,
-    0.5,
-    216.982
+    442.529,
+    -3.05,
+    226.638
    ],
    "size": [
-    34.804,
-    0.8,
-    177.298
+    25.035,
+    7.9,
+    156.61
    ]
   },
   {
    "tile": "crumbton_island_B2",
    "meshpart": "crumbton_island_B2_IslandAsphalt",
    "centre": [
-    413.5,
+    411.0,
     0.0,
-    -46.5
+    -16.5
    ],
    "size": [
-    346.333,
+    348.0,
     0.0,
-    349.667
+    329.667
    ]
   },
   {
    "tile": "crumbton_island_B2",
    "meshpart": "crumbton_island_B2_IslandGrass",
    "centre": [
-    413.5,
+    411.0,
     0.5,
-    71.785
+    35.917
    ],
    "size": [
-    346.333,
+    348.0,
     0.0,
-    113.096
+    224.833
    ]
   },
   {
    "tile": "crumbton_island_B2",
    "meshpart": "crumbton_island_B2_IslandPaver",
    "centre": [
-    413.5,
+    411.0,
     -1.55,
-    -46.5
+    -16.5
    ],
    "size": [
-    346.333,
+    348.0,
     4.1,
-    349.667
+    329.667
+   ]
+  },
+  {
+   "tile": "crumbton_island_B2",
+   "meshpart": "crumbton_island_B2_IslandPlaza",
+   "centre": [
+    411.0,
+    0.5,
+    -63.811
+   ],
+   "size": [
+    348.0,
+    0.0,
+    235.044
    ]
   },
   {
    "tile": "crumbton_island_B2",
    "meshpart": "crumbton_island_B2_IslandSand",
    "centre": [
-    520.782,
-    -8.762,
-    85.431
+    515.33,
+    -6.4,
+    95.519
    ],
    "size": [
-    131.77,
-    10.325,
-    85.804
+    139.34,
+    5.6,
+    105.629
+   ]
+  },
+  {
+   "tile": "crumbton_island_B2",
+   "meshpart": "crumbton_island_B2_IslandSandWet",
+   "centre": [
+    542.799,
+    -18.1,
+    120.546
+   ],
+   "size": [
+    84.401,
+    17.8,
+    55.574
    ]
   },
   {
    "tile": "crumbton_island_B2",
    "meshpart": "crumbton_island_B2_IslandTrim",
    "centre": [
-    413.5,
-    -0.925,
-    -46.5
+    411.0,
+    -1.425,
+    -16.5
    ],
    "size": [
-    346.333,
-    10.15,
-    349.667
+    348.0,
+    11.15,
+    329.667
    ]
   },
   {
    "tile": "crumbton_island_B2",
    "meshpart": "crumbton_island_B2_IslandWood",
    "centre": [
-    518.914,
-    0.5,
-    83.773
+    513.561,
+    -3.05,
+    93.862
    ],
    "size": [
-    135.505,
-    0.8,
-    89.121
+    142.877,
+    7.9,
+    108.943
    ]
   },
   {
    "tile": "crumbton_island_A2",
    "meshpart": "crumbton_island_A2_IslandAsphalt",
    "centre": [
-    404.05,
+    411.0,
     0.0,
-    -254.992
+    -234.992
    ],
    "size": [
-    327.432,
+    348.0,
     0.0,
-    67.317
+    107.317
    ]
   },
   {
    "tile": "crumbton_island_A2",
    "meshpart": "crumbton_island_A2_IslandDirt",
    "centre": [
-    430.333,
+    429.5,
     0.5,
-    -347.408
+    -347.73
    ],
    "size": [
-    312.667,
+    311.0,
     0.0,
-    163.176
+    161.667
    ]
   },
   {
    "tile": "crumbton_island_A2",
    "meshpart": "crumbton_island_A2_IslandGrass",
    "centre": [
-    413.5,
+    411.0,
     0.5,
-    -346.883
+    -348.729
    ],
    "size": [
-    346.333,
+    348.0,
     0.0,
-    245.632
+    249.325
    ]
   },
   {
    "tile": "crumbton_island_A2",
    "meshpart": "crumbton_island_A2_IslandPaver",
    "centre": [
-    413.5,
+    411.0,
     0.5,
-    -264.667
+    -244.667
    ],
    "size": [
-    346.333,
+    348.0,
     0.0,
-    86.667
+    126.667
+   ]
+  },
+  {
+   "tile": "crumbton_island_A2",
+   "meshpart": "crumbton_island_A2_IslandPlaza",
+   "centre": [
+    405.08,
+    0.5,
+    -202.287
+   ],
+   "size": [
+    335.107,
+    0.0,
+    41.907
    ]
   },
   {
    "tile": "crumbton_island_A2",
    "meshpart": "crumbton_island_A2_IslandRock",
    "centre": [
-    355.878,
+    411.0,
     -13.25,
-    -454.577
+    -455.314
    ],
    "size": [
-    231.09,
+    348.0,
     27.5,
-    70.913
-   ]
-  },
-  {
-   "tile": "crumbton_island_A2",
-   "meshpart": "crumbton_island_A2_IslandSand",
-   "centre": [
-    517.867,
-    -13.25,
-    -496.068
-   ],
-   "size": [
-    137.6,
-    27.5,
-    147.474
+    80.516
    ]
   },
   {
    "tile": "crumbton_island_A2",
    "meshpart": "crumbton_island_A2_IslandTrim",
    "centre": [
-    404.05,
-    0.25,
-    -256.365
+    411.0,
+    0.265,
+    -236.365
    ],
    "size": [
-    327.432,
-    0.5,
-    70.063
+    348.0,
+    0.53,
+    110.063
    ]
   },
   {
@@ -577,226 +661,240 @@
   },
   {
    "tile": "crumbton_island_C3",
-   "meshpart": "crumbton_island_C3_IslandSand",
+   "meshpart": "crumbton_island_C3_IslandSandWet",
    "centre": [
-    712.048,
-    -19.115,
-    140.353
+    794.059,
+    -21.801,
+    149.932
    ],
    "size": [
-    250.763,
-    15.77,
-    24.04
+    28.178,
+    10.397,
+    3.197
    ]
   },
   {
    "tile": "crumbton_island_B3",
    "meshpart": "crumbton_island_B3_IslandAsphalt",
    "centre": [
-    684.996,
+    684.163,
     0.0,
-    -107.168
+    -86.962
    ],
    "size": [
-    196.659,
+    198.326,
     0.0,
-    228.331
+    188.742
    ]
   },
   {
    "tile": "crumbton_island_B3",
    "meshpart": "crumbton_island_B3_IslandDirt",
    "centre": [
-    802.58,
+    799.872,
     0.5,
-    -142.704
+    -122.704
    ],
    "size": [
-    38.209,
+    32.794,
     0.0,
-    157.259
+    117.259
    ]
   },
   {
    "tile": "crumbton_island_B3",
    "meshpart": "crumbton_island_B3_IslandGrass",
    "centre": [
-    724.9,
-    0.5,
-    -79.233
+    735.155,
+    6.031,
+    -60.504
    ],
    "size": [
-    276.468,
-    0.0,
-    284.2
+    300.31,
+    13.262,
+    241.659
    ]
   },
   {
    "tile": "crumbton_island_B3",
    "meshpart": "crumbton_island_B3_IslandPaver",
    "centre": [
-    706.656,
+    705.339,
     -1.55,
-    -78.574
+    -59.465
    ],
    "size": [
-    239.978,
+    240.678,
     4.1,
-    285.518
+    243.736
+   ]
+  },
+  {
+   "tile": "crumbton_island_B3",
+   "meshpart": "crumbton_island_B3_IslandPlaza",
+   "centre": [
+    610.148,
+    0.5,
+    -98.579
+   ],
+   "size": [
+    50.297,
+    0.0,
+    145.971
    ]
   },
   {
    "tile": "crumbton_island_B3",
    "meshpart": "crumbton_island_B3_IslandRock",
    "centre": [
-    878.365,
+    873.591,
     -7.169,
-    -54.35
+    -35.424
    ],
    "size": [
-    106.557,
+    116.105,
     39.662,
-    333.967
+    291.819
    ]
   },
   {
    "tile": "crumbton_island_B3",
    "meshpart": "crumbton_island_B3_IslandSand",
    "centre": [
-    718.712,
-    -14.618,
-    84.119
+    711.787,
+    -5.961,
+    75.73
    ],
    "size": [
-    264.091,
-    24.764,
-    88.43
+    253.575,
+    7.228,
+    71.654
+   ]
+  },
+  {
+   "tile": "crumbton_island_B3",
+   "meshpart": "crumbton_island_B3_IslandSandWet",
+   "centre": [
+    717.005,
+    -18.1,
+    118.342
+   ],
+   "size": [
+    264.01,
+    17.8,
+    59.984
    ]
   },
   {
    "tile": "crumbton_island_B3",
    "meshpart": "crumbton_island_B3_IslandTrim",
    "centre": [
-    707.187,
-    -0.8,
-    -74.403
+    706.567,
+    -1.3,
+    -55.312
    ],
    "size": [
-    241.04,
-    10.4,
-    293.86
+    243.133,
+    11.4,
+    252.043
    ]
   },
   {
    "tile": "crumbton_island_B3",
    "meshpart": "crumbton_island_B3_IslandWood",
    "centre": [
-    707.077,
-    0.65,
-    4.299
+    706.505,
+    -2.9,
+    3.391
    ],
    "size": [
-    240.82,
-    1.1,
-    136.955
+    243.01,
+    8.2,
+    135.138
    ]
   },
   {
    "tile": "crumbton_island_A3",
    "meshpart": "crumbton_island_A3_IslandAsphalt",
    "centre": [
-    598.698,
+    602.708,
     0.0,
-    -234.1
+    -214.1
    ],
    "size": [
-    22.529,
+    35.416,
     0.0,
-    25.534
+    65.534
    ]
   },
   {
    "tile": "crumbton_island_A3",
    "meshpart": "crumbton_island_A3_IslandDirt",
    "centre": [
-    704.332,
+    703.49,
     0.5,
-    -323.904
+    -304.004
    ],
    "size": [
-    235.331,
+    236.98,
     0.0,
-    205.141
+    245.34
    ]
   },
   {
    "tile": "crumbton_island_A3",
    "meshpart": "crumbton_island_A3_IslandGrass",
    "centre": [
-    727.438,
-    0.5,
-    -351.398
+    732.611,
+    4.255,
+    -338.578
    ],
    "size": [
-    281.542,
-    0.0,
-    260.13
+    295.221,
+    9.71,
+    314.489
    ]
   },
   {
    "tile": "crumbton_island_A3",
    "meshpart": "crumbton_island_A3_IslandPaver",
    "centre": [
-    662.833,
+    662.0,
     0.5,
-    -284.167
+    -264.167
    ],
    "size": [
-    152.333,
+    154.0,
     0.0,
-    125.667
+    165.667
    ]
   },
   {
    "tile": "crumbton_island_A3",
    "meshpart": "crumbton_island_A3_IslandRock",
    "centre": [
-    751.784,
-    -6.652,
-    -382.221
+    750.646,
+    -7.244,
+    -345.473
    ],
    "size": [
-    293.211,
-    40.696,
-    321.776
-   ]
-  },
-  {
-   "tile": "crumbton_island_A3",
-   "meshpart": "crumbton_island_A3_IslandSand",
-   "centre": [
-    601.973,
-    -13.25,
-    -515.959
-   ],
-   "size": [
-    30.613,
-    27.5,
-    92.521
+    331.291,
+    39.513,
+    328.28
    ]
   },
   {
    "tile": "crumbton_island_A3",
    "meshpart": "crumbton_island_A3_IslandTrim",
    "centre": [
-    598.698,
-    0.25,
-    -235.517
+    603.171,
+    0.265,
+    -215.517
    ],
    "size": [
-    22.529,
-    0.5,
-    28.367
+    36.342,
+    0.53,
+    68.367
    ]
   }
  ]

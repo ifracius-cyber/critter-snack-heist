@@ -56,6 +56,7 @@ except ImportError:
     IN_BLENDER = False
 
 import build_building_kit as K  # noqa: E402
+import hero_common as H  # noqa: E402
 from build_building_kit import MB  # noqa: E402
 
 NAME = "crumbton_island"
@@ -79,34 +80,37 @@ def B(p, y=0.0):
 
 
 # =============================================================== materials (registered into the building kit)
-GRASS, SAND, ROCK, ASPH, PAVER, DIRT, WOOD, BRICK, TRIM = (
-    "IslandGrass", "IslandSand", "IslandRock", "IslandAsphalt", "IslandPaver", "IslandDirt", "IslandWood",
-    K.BRICK, "IslandTrim")
-TRIM_REGIONS = ["lane_white", "lane_yellow", "zebra", "concrete",
-                "rail_white", "post_wood", "stone_cap", "rope",
-                "curb_red", "curb_white", "drain", "manhole",
-                "bollard", "sign_blue", "_t14", "_t15"]
+GRASS, SAND, SAND_WET, ROCK, ASPH, PAVER, PLAZA, DIRT, WOOD, BRICK, TRIM = (
+    "IslandGrass", "IslandSand", "IslandSandWet", "IslandRock", "IslandAsphalt", "IslandPaver", "IslandPlaza",
+    "IslandDirt", "IslandWood", K.BRICK, "IslandTrim")
+# road / sidewalk TRIM SHEET: 16 horizontal strips (64 px each, bottom-up), U tiles along the strip
+TRIM_REGIONS = ["kerb_face", "kerb_top", "gutter", "lane_white",
+                "lane_yellow", "zebra", "rail_white", "post_wood",
+                "stone_cap", "concrete", "seawall_cap", "rope",
+                "stair_tread", "_s13", "_s14", "_s15"]
 EXIST = "../../fbx/"
-TEX = {
-    GRASS: {"Color": EXIST + "park_kit/ground_lawn_Color.png", "Normal": EXIST + "park_kit/ground_lawn_Normal.png",
-            "Roughness": EXIST + "park_kit/ground_lawn_Roughness.png"},
-    SAND: {"Color": "island_sand_Color.png", "Normal": "island_sand_Normal.png", "Roughness": "island_sand_Roughness.png"},
-    ROCK: {"Color": "island_rock_Color.png", "Normal": "island_rock_Normal.png", "Roughness": "island_rock_Roughness.png"},
-    ASPH: {"Color": "island_asphalt_Color.png", "Normal": "island_asphalt_Normal.png",
-           "Roughness": "island_asphalt_Roughness.png"},
-    PAVER: {"Color": "island_paver_Color.png", "Normal": "island_paver_Normal.png",
-            "Roughness": "island_paver_Roughness.png"},
-    DIRT: {"Color": "island_dirt_Color.png", "Normal": "island_dirt_Normal.png", "Roughness": "island_dirt_Roughness.png"},
-    WOOD: {"Color": "island_wood_Color.png", "Normal": "island_wood_Normal.png", "Roughness": "island_wood_Roughness.png"},
-    TRIM: {"Color": "island_trim_Color.png", "Normal": "island_trim_Normal.png", "Roughness": "island_trim_Roughness.png"},
-}
-NEW_TEX_FAMS = [SAND, ROCK, ASPH, PAVER, DIRT, WOOD, TRIM]
-K.TILING.update({GRASS: 32.0, SAND: 24.0, ROCK: 20.0, ASPH: 24.0, PAVER: 8.0, DIRT: 16.0, WOOD: 8.0})
+NEW_TEX_FAMS = [GRASS, SAND, SAND_WET, ROCK, ASPH, PAVER, PLAZA, DIRT, WOOD, TRIM]
+TEX = {f: {m: "isle_%s_%s.png" % (f[6:].lower(), m) for m in ("Color", "Normal", "Roughness")} for f in NEW_TEX_FAMS}
+K.TILING.update({GRASS: 40.0, SAND: 24.0, SAND_WET: 24.0, ROCK: 20.0, ASPH: 24.0, PAVER: 8.0, PLAZA: 16.0,
+                 DIRT: 16.0, WOOD: 8.0})
 K.ATLASES[TRIM] = TRIM_REGIONS
+# the building kit's own sets (Trim, Paint, Brick, stucco...) live in fbx/crumbton_textures: reference in place
+for _f in list(K.TEXSETS):
+    K.TEXSETS[_f] = {k: (v if v.startswith(EXIST) else EXIST + "crumbton_textures/" + v) for k, v in K.TEXSETS[_f].items()}
 for _f, _t in TEX.items():
     K.TEXSETS[_f] = dict(_t)
-K.TEXSETS[BRICK] = {k: EXIST + "crumbton_textures/" + v for k, v in K.TEXSETS[K.BRICK].items()
-                    if not v.startswith(EXIST)} or K.TEXSETS[K.BRICK]
+_region_rect_kit = K.region_rect
+
+
+def _region_rect(name, atlas="Trim"):
+    if atlas == TRIM:
+        i = TRIM_REGIONS.index(name)
+        pad = 3.0 / 1024
+        return (0.0, i / 16.0 + pad, 1.0, (i + 1) / 16.0 - pad)
+    return _region_rect_kit(name, atlas)
+
+
+K.region_rect = _region_rect
 
 
 def TR(region):
@@ -202,9 +206,9 @@ def circle(c, r, n=40):
 
 LOTS = [
     dict(id="spawn_plaza", cls="Walk", poly=rot_rect(PLAZA_C, PLAZA_YAW, -31, 33, -63, 43)),
-    dict(id="clock_plaza", cls="Walk", poly=circle((492, -128), 38, 8)),
+    dict(id="clock_plaza", cls="Plaza", poly=circle((492, -128), 38, 8)),
     # downtown core: everything inside the Crumb Loop is paved (city blocks), lawns only in small squares
-    dict(id="downtown_core", cls="Walk", poly=[(185, -185), (255, -218), (350, -228), (450, -224), (535, -205), (590, -172),
+    dict(id="downtown_core", cls="Plaza", poly=[(185, -185), (255, -218), (350, -228), (450, -224), (535, -205), (590, -172),
                                                (625, -125), (640, -70), (612, -32), (560, -14), (490, 0), (420, 14),
                                                (340, 30), (270, 48), (215, 66), (186, 30), (176, -40), (178, -120)]),
     dict(id="harbor_steps", cls="Walk", poly=circle((532, 36), 24, 12)),
@@ -226,7 +230,7 @@ VARIANT = {"n": 1, "green_ridge": False, "wobble": (3.2, (61.0, 23.0, 9.0), (1.0
 ROADS_A = {
     "boulevard": [(200, -200), (246, -150), (312, -134), (372, -102), (410, -58), (470, -36), (528, -20), (565, 0)],
     "clock_st": [(450, -238), (430, -196), (424, -152), (398, -104), (368, -62), (386, -18), (420, 30)],
-    "alley_cocoa": [(350, -240), (334, -206), (352, -172), (330, -138)],
+    "alley_cocoa": [(340, -240), (322, -206), (334, -172), (318, -140)],
     "alley_toffee": [(170, -60), (226, -40), (282, -54), (330, -22), (372, -30)],
     "alley_clock": [(528, -134), (560, -160), (600, -150), (628, -160)],
 }
@@ -561,7 +565,7 @@ def ribbon(P, hw, closed=False):
 
 def road_shapes():
     """Per class: list of solids as ('ring' | 'poly', data) in Roblox xz."""
-    sh = {"Centre": [], "Road": [], "Walk": [], "Brick": [], "Dirt": []}
+    sh = {"Centre": [], "Road": [], "Walk": [], "Plaza": [], "Brick": [], "Dirt": []}
     cl = {}
     for rd in ROADS:
         closed = rd.get("closed", False)
@@ -581,6 +585,8 @@ def road_shapes():
         sh["Centre"].append(("poly", circle(rb["c"], rb["r"], 32)))
     for lot in LOTS:
         sh[lot["cls"]].append(("poly", lot["poly"]))
+    for c, r in DT_PARKS:                      # downtown pocket parks (lawn)
+        sh["Centre"].append(("poly", circle(c, r, 28)))
     return sh, cl
 
 
@@ -623,7 +629,7 @@ def build_skirt(mb, rows, wt):
             if seaw > 0.5 and r == 0:
                 fam = PAVER
             elif sand > 0.5 and not (r == nr - 2 and seaw < 0.5 and sand < 0.6):
-                fam = SAND
+                fam = SAND_WET if r >= 4 else SAND
             else:
                 fam = ROCK
             ox, oz = (c[0] + d[0]) / 2 - (a[0] + b[0]) / 2, (c[1] + d[1]) / 2 - (a[1] + b[1]) / 2
@@ -701,6 +707,9 @@ def box_mb(mb, cx, cz, w, d, y0, y1, yaw, fam, faces="+z-x+x-y+y"):
     mb.add(sub, (cx, -cz, 0.0), (math.cos(a), math.sin(a)), (-math.sin(a), math.cos(a)))
 
 
+BW_STAIRS = []
+
+
 def boardwalk(mb, edge, types):
     """Seawall boardwalk: deck along the seawall edge (3 in, 9 out over the beach), posts, sea-side rail."""
     n = len(edge)
@@ -727,7 +736,29 @@ def boardwalk(mb, edge, types):
             box_mb(mb, o[0] - T[i][1] * 0.6, o[1] + T[i][0] * 0.6, 0.6, 0.6, -6.0, y, 0, TR("post_wood"), "-x+x-y+y")
             r = rail[i]
             box_mb(mb, r[0], r[1], 0.3, 0.3, y, y + 3.2, 0, TR("rail_white"), "-x+x-y+y+z")
+    stairs = [int(len(P) * f) for f in (0.2, 0.5, 0.8)]
+    BW_STAIRS[:] = []
+    for si in stairs:
+        p, t = P[si], T[si]
+        nx, nz = t[1], -t[0]
+        yaw = yaw_facing(nx, nz)
+        for k in range(10):
+            top = y - 0.62 * (k + 1)
+            c = (p[0] + nx * (9.5 + k), p[1] + nz * (9.5 + k))
+            box_mb(mb, c[0], c[1], 6.0, 1.0, -7.0, top, yaw, WOOD if k % 2 else TR("stair_tread"), "+z-x+x-y+y")
+        for sgn in (-1, 1):
+            a0 = (p[0] + nx * 9 + t[0] * 3.3 * sgn, p[1] + nz * 9 + t[1] * 3.3 * sgn)
+            a1 = (p[0] + nx * 19 + t[0] * 3.3 * sgn, p[1] + nz * 19 + t[1] * 3.3 * sgn)
+            for hy in (2.6, 1.2):
+                mb.face([B(a0, y + hy), B(a1, y + hy - 6.2), B(a1, y + hy - 6.0), B(a0, y + hy + 0.2)], TR("rail_white"), None,
+                        (t[0] * sgn, -t[1] * sgn, 0))
+                mb.face([B(a1, y + hy - 6.2), B(a0, y + hy), B(a0, y + hy + 0.2), B(a1, y + hy - 6.0)], TR("rail_white"), None,
+                        (-t[0] * sgn, t[1] * sgn, 0))
+        BW_STAIRS.append(dict(top=[round(p[0] + nx * 9, 2), round(p[1] + nz * 9, 2)], dir=[round(nx, 3), round(nz, 3)],
+                              yaw=round(yaw, 1), from_y=y, to_y=round(y - 6.2, 2)))
     for i in range(len(P) - 1):
+        if any(abs(i - si) <= 1 for si in stairs):
+            continue
         a, b = rail[i], rail[i + 1]
         for hy in (y + 3.0, y + 1.6):
             mb.face([B(a, hy), B(b, hy), B(b, hy + 0.25), B(a, hy + 0.25)], TR("rail_white"), None, (T[i][1], T[i][0], 0))
@@ -986,6 +1017,685 @@ def skirt_boxes(rows, wt, chunk=8):
     return out
 
 
+# =============================================================== downtown ("grey zone"): buildings, heist lots, plazas
+# island_city kit footprints (local X width, local Z depth, height), measured from the FBXs; front = Blender -Y
+DT_ASSETS = {
+    "isl_tower_a": (40, 38, 198), "isl_tower_b": (40, 38, 178), "isl_tower_c": (40, 38, 207),
+    "isl_midrise_a": (39, 38, 74), "isl_midrise_b": (39, 38, 96), "isl_midrise_c": (88, 39, 88),
+    "isl_midrise_d": (39, 38, 81), "isl_shoprow_a": (134, 37, 32), "isl_shoprow_b": (86, 37, 50),
+    "isl_shoprow_c": (39, 37, 39),
+}
+DT_TOWERS = ["isl_tower_a", "isl_tower_b", "isl_tower_c"]
+MAX_TOWERS = 8
+# owner 2026-12-06: three NEW robbable downtown sites (buildings by another Blender agent; we reserve + frame lots)
+HEIST_LOTS = [
+    dict(id="heist_lot_donuts", name="Sprinkle Ring Donuts", want=(208.0, -92.0), yaw=-90.0, size=(58.0, 44.0), h=22.0,
+         tint=(0.96, 0.62, 0.74, 1), front_street="loop_west", exit_street="alley_toffee",
+         note="corner shop on the cinnamon-bun side of downtown; front on Crumb Loop (west), side/back door onto Toffee Alley"),
+    dict(id="heist_lot_creamery", name="Frosty Paws Creamery", want=(372.0, -174.0), yaw=90.0, size=(60.0, 50.0), h=22.0,
+         tint=(0.62, 0.86, 0.96, 1), front_street="clock_st", exit_street="alley_cocoa",
+         note="faces the clock plaza across Clockwork Street; back door onto Cocoa Alley"),
+    dict(id="heist_lot_cereal", name="Crunchtime Cereal Depot", want=(586.0, -96.0), yaw=37.0, size=(88.0, 68.0), h=26.0,
+         tint=(0.98, 0.80, 0.42, 1), front_street="loop_north", exit_street="alley_clock",
+         note="snack warehouse + loading yard on the SE downtown edge toward the harbour; back gate onto Clock Passage"),
+]
+DT_PARKS = []          # [(centre, r)] pocket parks, filled by plan_downtown (ground class Centre = lawn)
+DT = {}                # plan_downtown() result
+ASSET_SRC = {          # relative to <out>
+    "prop_plaza_lamp": "fbx/bld_hollow_gate_plaza/prop_plaza_lamp.fbx",
+    "prop_plaza_bench": "fbx/bld_hollow_gate_plaza/prop_plaza_bench.fbx",
+    "prop_plaza_planter": "fbx/bld_hollow_gate_plaza/prop_plaza_planter.fbx",
+    "prop_street_lamp": "fbx/crumbton_houses_streets/prop_street_lamp.fbx",
+    "prop_street_bin": "fbx/crumbton_houses_streets/prop_street_bin.fbx",
+    "prop_hydrant": "fbx/crumbton_houses_streets/prop_hydrant.fbx",
+    "prop_palm": "fbx/crumbton_houses_streets/prop_palm.fbx",
+}
+for _a in list(DT_ASSETS) + ["isl_clock_tower", "isl_lighthouse", "isl_pier_straight", "isl_pier_t_end", "isl_rowboat",
+                             "isl_fishing_boat", "isl_motor_launch", "isl_snack_ferry", "isl_planter_round", "isl_planter_long",
+                             "isl_paving_inlay"]:
+    ASSET_SRC[_a] = "island_city/%s.fbx" % _a
+KIT_PIECES = ["dt_trolley_shelter", "dt_newsstand", "dt_cafe_set", "dt_bike_rack", "dt_tree_grate", "dt_fountain_court"]
+for _a in KIT_PIECES:
+    ASSET_SRC[_a] = "crumbton_island/kit/%s.fbx" % _a
+for _a in ("fol_tree_shade", "fol_tree_blossom", "fol_tree_sapling", "fol_flowers_sunny", "fol_flowers_berry",
+           "fol_bush_round", "fol_bush_flowering", "fol_hedge_trimmed", "fol_tree_palm_twin"):
+    ASSET_SRC[_a] = "fbx/foliage_kit/foliage_kit.fbx#" + _a
+FURN_COLLISION = {"prop_plaza_lamp": "Box", "prop_street_lamp": "Box", "prop_plaza_bench": "Box", "prop_street_bin": "Box",
+                  "prop_hydrant": "Box", "dt_trolley_shelter": "Hull", "dt_newsstand": "Box", "dt_cafe_set": "Box",
+                  "dt_bike_rack": "Box", "dt_tree_grate": "none (walkable)", "dt_fountain_court": "Hull",
+                  "isl_planter_round": "Box", "isl_planter_long": "Box", "isl_paving_inlay": "none (flush)",
+                  "isl_clock_tower": "Box"}
+
+
+def _seg_index(centrelines):
+    cell = 16.0
+    grid, segs = {}, []
+    for rd in ROADS:
+        P = centrelines[rd["id"]]
+        if rd["kind"] in ("road", "boulevard"):
+            clr = rd["w"] / 2.0 + SW + (2 if rd["kind"] == "boulevard" else 0)
+        else:
+            clr = rd["w"] / 2.0 + 0.5
+        for i in range(len(P) - 1):
+            a, b = P[i], P[i + 1]
+            k = len(segs)
+            segs.append((a, b, clr, rd["id"], rd["kind"]))
+            pad = clr + 14
+            for gx in range(int(math.floor((min(a[0], b[0]) - pad) / cell)), int(math.floor((max(a[0], b[0]) + pad) / cell)) + 1):
+                for gz in range(int(math.floor((min(a[1], b[1]) - pad) / cell)), int(math.floor((max(a[1], b[1]) + pad) / cell)) + 1):
+                    grid.setdefault((gx, gz), []).append(k)
+    return grid, segs, cell
+
+
+def _road_ok(x, z, idx, margin=0.5, skip=None):
+    grid, segs, cell = idx
+    for k in grid.get((int(math.floor(x / cell)), int(math.floor(z / cell))), ()):
+        a, b, clr, rid, kind = segs[k]
+        if rid == skip:
+            continue
+        if seg_dist(x, z, a, b) < clr + margin:
+            return False
+    for rb in ROUNDABOUTS:
+        if math.hypot(x - rb["c"][0], z - rb["c"][1]) < rb["R"] + SW + margin:
+            return False
+    return True
+
+
+def _nearest_seg(x, z, idx, kinds=("road", "boulevard", "alley")):
+    grid, segs, cell = idx
+    best = None
+    gx, gz = int(math.floor(x / cell)), int(math.floor(z / cell))
+    for ddx in (-2, -1, 0, 1, 2):
+        for ddz in (-2, -1, 0, 1, 2):
+            for k in grid.get((gx + ddx, gz + ddz), ()):
+                a, b, clr, rid, kind = segs[k]
+                if kind not in kinds:
+                    continue
+                d = seg_dist(x, z, a, b)
+                if best is None or d < best[0]:
+                    best = (d, k)
+    if best is None:
+        return None
+    a, b, clr, rid, kind = segs[best[1]]
+    dx, dz = b[0] - a[0], b[1] - a[1]
+    l2 = dx * dx + dz * dz or 1.0
+    t = max(0.0, min(1.0, ((x - a[0]) * dx + (z - a[1]) * dz) / l2))
+    return dict(d=best[0], q=(a[0] + dx * t, a[1] + dz * t), clr=clr, rid=rid, kind=kind)
+
+
+def rect_samples(x, z, yaw, w, d, step=4.0):
+    nu, nv = max(1, int(math.ceil(w / step))), max(1, int(math.ceil(d / step)))
+    return [local_to_world((x, z), yaw, -w / 2 + w * i / nu, -d / 2 + d * j / nv) for i in range(nu + 1) for j in range(nv + 1)]
+
+
+def in_rect(px, pz, r, margin=0.0):
+    x, z, yaw, w, d = r[:5]
+    a = math.radians(yaw)
+    dx, dz = px - x, pz - z
+    lx = dx * math.cos(a) - dz * math.sin(a)
+    lz = dx * math.sin(a) + dz * math.cos(a)
+    return abs(lx) <= w / 2 + margin and abs(lz) <= d / 2 + margin
+
+
+def yaw_facing(fx, fz):
+    """yaw whose local +Z (front) points along (fx, fz)."""
+    return math.degrees(math.atan2(fx, fz))
+
+
+STATS = {}
+COURT = (440.0, -96.0)      # downtown fountain / statue court
+
+
+def plan_downtown(centrelines, edge, crossings):
+    rng = random.Random(1206)
+    idx = _seg_index(centrelines)
+    core = next(l["poly"] for l in LOTS if l["id"] == "downtown_core")
+    clock_c, clock_r = (492.0, -128.0), 38.0
+    rects = []          # occupied (x, z, yaw, w, d[, tag])
+    other_lots = [l["poly"] for l in LOTS if l["id"] not in ("downtown_core", "clock_plaza")]
+
+    def free_pt(px, pz, margin=0.5, need_core=True):
+        if need_core and not inside(core, px, pz):
+            return False
+        if not inside(edge, px, pz):
+            return False
+        if math.hypot(px - clock_c[0], pz - clock_c[1]) < clock_r + 1.0:
+            return False
+        return _road_ok(px, pz, idx, margin)
+
+    def overlaps(r, sep=1.5):
+        x, z, yaw, w, d = r
+        for o in rects:
+            if math.hypot(o[0] - x, o[1] - z) > (math.hypot(o[3], o[4]) + math.hypot(w, d)) / 2 + sep:
+                continue
+            if any(in_rect(px, pz, o, sep) for px, pz in rect_samples(*r, step=5)):
+                return True
+            if any(in_rect(px, pz, r, sep) for px, pz in rect_samples(*o[:5], step=5)):
+                return True
+        return False
+
+    def fits(r, need_core=True, sep=1.5):
+        STATS["calls"] = STATS.get("calls", 0) + 1
+        if not all(free_pt(px, pz, 0.5, need_core) for px, pz in rect_samples(*r, step=max(r[3], r[4]))):
+            STATS["corner"] = STATS.get("corner", 0) + 1
+            return False
+        if overlaps(r, sep):
+            STATS["overlap"] = STATS.get("overlap", 0) + 1
+            return False
+        if not all(free_pt(px, pz, 0.5, need_core) for px, pz in rect_samples(*r, step=max(r[3], r[4]))):
+            return False
+        if not all(free_pt(px, pz, 0.5, need_core) for px, pz in rect_samples(*r, step=4)):
+            return False
+        return not overlaps(r, sep)
+
+    # 1) heist lots (reserved first, framed by an 8-stud apron so patrols / carts / yards stay clear)
+    lots = []
+    for hl in HEIST_LOTS:
+        w, d = hl["size"]
+        best = None
+        for scale in (1.0, 0.94, 0.88):
+            for dyaw in (0, -8, 8, -16, 16):
+                for ox in range(-24, 25, 4):
+                    for oz in range(-24, 25, 4):
+                        cost = ox * ox + oz * oz + 4 * dyaw * dyaw + (1 - scale) * 4000
+                        if best is not None and cost >= best[0]:
+                            continue
+                        r = (hl["want"][0] + ox, hl["want"][1] + oz, hl["yaw"] + dyaw, w * scale, d * scale)
+                        if fits(r, need_core=False, sep=4.0):
+                            best = (cost, r)
+            if best:
+                break
+        if not best:
+            print("[downtown] WARNING: no fit for %s" % hl["id"])
+            continue
+        x, z, yaw, w2, d2 = best[1]
+        rects.append((x, z, yaw, w2 + 16, d2 + 16, hl["id"]))
+        lots.append(dict(hl, x=x, z=z, yaw=yaw, w=w2, d=d2))
+    # 2) frontage: island_city buildings along every downtown street, front to the street
+    blds, towers = [], [0]
+    IF = ["dt_infill_f", "dt_infill_e", "dt_infill_c", "dt_infill_b", "dt_infill_a", "dt_infill_d"]
+    seq = {"boulevard": ["T", "isl_midrise_c", "isl_shoprow_b", "isl_midrise_b", "isl_midrise_d", "isl_shoprow_c"],
+           "clock_st": ["isl_midrise_b", "T", "isl_shoprow_b", "isl_midrise_a", "isl_shoprow_c"],
+           "loop": ["isl_shoprow_a", "isl_shoprow_b", "isl_midrise_c", "T", "isl_midrise_a", "isl_midrise_d",
+                    "isl_shoprow_c"],
+           "alley": ["isl_shoprow_c", "isl_midrise_a", "isl_midrise_d"],
+           "infill": IF}
+    # fountain court reserved up front (statue court at the Clockwork St / boulevard corner)
+    court = dict(x=COURT[0], z=COURT[1], r=14.0)
+    rects.append((COURT[0], COURT[1], 0.0, 31.0, 31.0, "court"))
+
+    def cands(key):
+        if PASS[0] == "infill":
+            return list(IF)
+        out = []
+        for a in seq[key]:
+            if a == "T":
+                if towers[0] < MAX_TOWERS and rng.random() < (1.0 if key != "loop" else 0.5):
+                    out.append(rng.choice(DT_TOWERS))
+            else:
+                out.append(a)
+        head = out[:2]
+        rng.shuffle(head)
+        return head + out[2:]
+    order = ["boulevard", "clock_st", "loop_north", "loop_south", "loop_west", "alley_cocoa", "alley_toffee", "alley_clock"]
+    PASS = ["kit"]
+    for rid in order + ["#"] + order:
+        if rid == "#":
+            PASS[0] = "infill"
+            continue
+        rd = next(r for r in ROADS if r["id"] == rid)
+        key = "boulevard" if rid == "boulevard" else ("clock_st" if rid == "clock_st" else ("alley" if rd["kind"] == "alley" else "loop"))
+        P = centrelines[rid]
+        T = tangents(P, False)
+        clr = rd["w"] / 2.0 + ((SW + (2 if rd["kind"] == "boulevard" else 0)) if rd["kind"] != "alley" else 0.5)
+        for side in (1, -1):
+            i = 0
+            while i < len(P) - 1:
+                nx, nz = -T[i][1] * side, T[i][0] * side
+                placed = False
+                for a in cands(key):
+                    w, d, h = DT_ASSETS[a]
+                    j = i + int(math.ceil(w / 3.0))
+                    if j >= len(P):
+                        continue
+                    ux, uz = P[j][0] - P[i][0], P[j][1] - P[i][1]
+                    ul = math.hypot(ux, uz) or 1.0
+                    ux, uz = ux / ul, uz / ul
+                    cnx, cnz = -uz * side, ux * side            # chord normal toward this side
+                    mx, mz = (P[i][0] + P[j][0]) / 2, (P[i][1] + P[j][1]) / 2
+                    sag = max(0.0, max((P[k][0] - mx) * cnx + (P[k][1] - mz) * cnz for k in range(i, j + 1)))
+                    for extra in (0.0, 2.5, 5.0):
+                        off = clr + sag + d / 2 + 1.0 + extra
+                        cx, cz = mx + cnx * off, mz + cnz * off
+                        r = (cx, cz, yaw_facing(-cnx, -cnz), w, d)
+                        if fits(r):
+                            rects.append(r + (a,))
+                            blds.append(dict(asset=a, x=cx, z=cz, yaw=r[2], w=w, d=d, h=h, street=rid))
+                            towers[0] += a in DT_TOWERS
+                            i = j + 1
+                            placed = True
+                            break
+                    if placed:
+                        break
+                if not placed:
+                    i += 1
+    # 3) interior fill (second row, front to the nearest street)
+    xs, zs = [p[0] for p in core], [p[1] for p in core]
+    for gx in range(int(min(xs)), int(max(xs)), 6):
+        for gz in range(int(min(zs)), int(max(zs)), 6):
+            if not free_pt(gx, gz, 2.0) or any(in_rect(gx, gz, o, 2.0) for o in rects):
+                continue
+            ns = _nearest_seg(gx, gz, idx)
+            if not ns:
+                continue
+            yaw = yaw_facing(ns["q"][0] - gx, ns["q"][1] - gz)
+            for a in (([rng.choice(DT_TOWERS)] if towers[0] < MAX_TOWERS + 2 else []) +
+                      ["isl_midrise_b", "isl_midrise_d", "isl_midrise_a", "isl_shoprow_c"] + IF):
+                w, d, h = DT_ASSETS[a]
+                r = (gx, gz, yaw, w, d)
+                if fits(r):
+                    rects.append(r + (a,))
+                    blds.append(dict(asset=a, x=gx, z=gz, yaw=yaw, w=w, d=d, h=h, street=ns["rid"] + " (2nd row)"))
+                    towers[0] += a in DT_TOWERS
+                    break
+    # 4) leftovers -> fountain court, pocket parks, plaza dressing
+    step = 6
+    free, blocked = [], []
+    for gx in range(int(min(xs)) - 6, int(max(xs)) + 7, step):
+        for gz in range(int(min(zs)) - 6, int(max(zs)) + 7, step):
+            if not inside(core, gx, gz):
+                continue
+            if free_pt(gx, gz, 1.0) and not any(in_rect(gx, gz, o, 2.0) for o in rects):
+                free.append((gx, gz))
+            else:
+                blocked.append((gx, gz))
+    blocked += resample(core, 6.0, True)
+    blocked += circle(clock_c, clock_r + 2, 40)
+    try:
+        import numpy as np
+        F = np.array(free, np.float32).reshape(-1, 2)
+        Bk = np.array(blocked, np.float32)
+        clear = [float(c) for c in np.sqrt(((F[:, None, :] - Bk[None, :, :]) ** 2).sum(-1)).min(1)] if len(F) else []
+    except ImportError:
+        clear = [min(math.hypot(f[0] - b[0], f[1] - b[1]) for b in blocked) for f in free]
+    cand = sorted(zip(clear, free), reverse=True)
+    parks, taken = [], [((court["x"], court["z"]), 16.0)]
+    for c, p in cand:
+        if math.hypot(p[0] - court["x"], p[1] - court["z"]) < 18:
+            continue
+        if c >= 9.0 and len(parks) < 14 and all(math.hypot(p[0] - q[0], p[1] - q[1]) > r + min(c - 1.5, 20) + 5 for q, r in taken):
+            r = min(c - 1.5, 20.0)
+            parks.append(dict(x=p[0], z=p[1], r=r))
+            taken.append((p, r))
+    DT_PARKS[:] = [((p["x"], p["z"]), p["r"]) for p in parks]
+    furn = []
+
+    def add(asset, x, z, yaw, tag="", **kw):
+        e = dict(asset=asset, x=round(x, 2), z=round(z, 2), yaw=round(yaw, 1), tag=tag)
+        e.update(kw)
+        furn.append(e)
+        return e
+
+    def furn_ok(x, z, r=2.5):
+        return all(math.hypot(f["x"] - x, f["z"] - z) > r for f in furn[-300:])
+    # clock plaza: clock tower, benches, planters, lamps, inlays
+    add("isl_clock_tower", clock_c[0], clock_c[1], 0, "clock_plaza")
+    for k in range(4):
+        a = math.radians(45 + 90 * k)
+        add("isl_paving_inlay", clock_c[0] + 12 * math.cos(a), clock_c[1] + 12 * math.sin(a), 45, "clock_plaza", y=Y_TOP + 0.03)
+        a2 = math.radians(90 * k)
+        bx, bz = clock_c[0] + 19 * math.cos(a2), clock_c[1] + 19 * math.sin(a2)
+        add("prop_plaza_bench", bx, bz, yaw_facing(clock_c[0] - bx, clock_c[1] - bz), "clock_plaza")
+        add("isl_planter_round", clock_c[0] + 26 * math.cos(a), clock_c[1] + 26 * math.sin(a), 0, "clock_plaza")
+        add("prop_plaza_lamp", clock_c[0] + 33 * math.cos(a2 + 0.4), clock_c[1] + 33 * math.sin(a2 + 0.4), 0, "clock_plaza")
+    add("dt_bike_rack", clock_c[0] + 31 * math.cos(2.4), clock_c[1] + 31 * math.sin(2.4), 30, "clock_plaza")
+    add("dt_newsstand", clock_c[0] + 30 * math.cos(-0.9), clock_c[1] + 30 * math.sin(-0.9),
+        yaw_facing(-math.cos(-0.9), -math.sin(-0.9)), "clock_plaza")
+    if court:
+        add("dt_fountain_court", court["x"], court["z"], 0, "fountain_court")
+        for k in range(4):
+            a = math.radians(22 + 90 * k)
+            bx, bz = court["x"] + 16.5 * math.cos(a), court["z"] + 16.5 * math.sin(a)
+            if free_pt(bx, bz, 0.5):
+                add("prop_plaza_bench", bx, bz, yaw_facing(court["x"] - bx, court["z"] - bz), "fountain_court")
+    for k, pk in enumerate(parks):
+        trees = 1 if pk["r"] < 14 else (2 if pk["r"] < 18 else 3)
+        for t in range(trees):
+            a = 2 * math.pi * (t + 0.3 * k) / trees
+            rr = 0 if trees == 1 else pk["r"] * 0.45
+            add("fol_tree_blossom" if (k + t) % 2 else "fol_tree_shade", pk["x"] + rr * math.cos(a), pk["z"] + rr * math.sin(a),
+                rng.uniform(0, 360), "pocket_park", scale=1.5)
+        for t in range(2):
+            a = math.pi * t + 0.8
+            bx, bz = pk["x"] + (pk["r"] - 2.5) * math.cos(a), pk["z"] + (pk["r"] - 2.5) * math.sin(a)
+            add("prop_plaza_bench", bx, bz, yaw_facing(pk["x"] - bx, pk["z"] - bz), "pocket_park")
+        for t in range(4):
+            a = 2 * math.pi * t / 4 + 0.4
+            add("fol_flowers_sunny" if t % 2 else "fol_flowers_berry", pk["x"] + pk["r"] * 0.7 * math.cos(a),
+                pk["z"] + pk["r"] * 0.7 * math.sin(a), rng.uniform(0, 360), "pocket_park", scale=1.6)
+    # plaza dressing on the remaining open paving
+    items = ["isl_paving_inlay", "dt_tree_grate", "isl_planter_round", "dt_cafe_set", "isl_planter_long", "dt_tree_grate",
+             "prop_plaza_bench", "dt_bike_rack"]
+    used = [(q, r + 3) for q, r in taken]
+    n_it = 0
+    for c, p in cand:
+        if c < 5.0:
+            break
+        if any(math.hypot(p[0] - q[0], p[1] - q[1]) < r for q, r in used):
+            continue
+        it = items[n_it % len(items)]
+        n_it += 1
+        ns = _nearest_seg(p[0], p[1], idx)
+        yaw = yaw_facing(ns["q"][0] - p[0], ns["q"][1] - p[1]) if ns else 0.0
+        add(it, p[0], p[1], yaw if it != "isl_paving_inlay" else 0.0, "plaza", y=Y_TOP + 0.03 if it == "isl_paving_inlay" else Y_TOP)
+        if it == "dt_tree_grate":
+            add(rng.choice(["fol_tree_shade", "fol_tree_sapling"]), p[0], p[1], rng.uniform(0, 360), "plaza", scale=1.3)
+        used.append((p, 11.0))
+    # 5) street furniture along every street (dense downtown, lamps elsewhere)
+    cross = [c["at"] for c in crossings]
+    for rd in ROADS:
+        if rd["kind"] not in ("road", "boulevard"):
+            continue
+        P = centrelines[rd["id"]]
+        T = tangents(P, False)
+        hw = rd["w"] / 2.0
+        wk = SW + (2 if rd["kind"] == "boulevard" else 0)
+        for side in (1, -1):
+            run = 0.0
+            for i in range(1, len(P) - 1):
+                run += math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1])
+                nx, nz = -T[i][1] * side, T[i][0] * side
+                curb = (P[i][0] + nx * (hw + 1.4), P[i][1] + nz * (hw + 1.4))
+                wall = (P[i][0] + nx * (hw + wk - 1.6), P[i][1] + nz * (hw + wk - 1.6))
+                dense = inside(core, curb[0], curb[1]) or poly_dist(core, curb[0], curb[1]) < 20
+                if junction_clear(P[i], rd["id"], centrelines, 6.0):
+                    continue
+                if any(abs(c[0] - curb[0]) < 9 and abs(c[1] - curb[1]) < 9 for c in cross):
+                    continue
+                if not inside(edge, wall[0], wall[1]) or any(inside(l, curb[0], curb[1]) for l in other_lots):
+                    continue
+                if not _road_ok(curb[0], curb[1], idx, -SW + 1.0, skip=rd["id"]):
+                    continue
+                face_road = yaw_facing(-nx, -nz)
+                ph = run + (0 if side > 0 else 15)
+                spacing = 30.0 if dense else 42.0
+                free_wall = furn_ok(*wall) and not any(in_rect(wall[0], wall[1], o, 1.0) for o in rects)
+                if (ph % spacing) < 3.05 and furn_ok(*curb):
+                    add("prop_plaza_lamp" if dense else "prop_street_lamp", curb[0], curb[1], face_road, "street")
+                elif dense and ((ph + 15) % 30) < 3.05 and furn_ok(*curb):
+                    add("dt_tree_grate", curb[0], curb[1], face_road, "street")
+                    add(rng.choice(["fol_tree_shade", "fol_tree_sapling"]), curb[0], curb[1], rng.uniform(0, 360), "street", scale=1.2)
+                elif dense and ((ph + 8) % 60) < 3.05 and free_wall:
+                    add("prop_plaza_bench", wall[0], wall[1], face_road, "street")
+                elif ((ph + 38) % 60) < 3.05 and free_wall:
+                    add("prop_street_bin", wall[0], wall[1], face_road, "street")
+                elif ((ph + 50) % 120) < 3.05 and furn_ok(*curb):
+                    add("prop_hydrant", curb[0], curb[1], face_road, "street")
+    # trolley shelters + newsstands on the busiest frontages
+    for rid, fr, side, asset in (("boulevard", 0.33, 1, "dt_trolley_shelter"), ("boulevard", 0.7, -1, "dt_trolley_shelter"),
+                                 ("pen_lane", 0.6, 1, "dt_trolley_shelter"), ("boulevard", 0.52, 1, "dt_newsstand"),
+                                 ("clock_st", 0.45, -1, "dt_newsstand"), ("loop_north", 0.45, -1, "dt_newsstand")):
+        rd = next(r for r in ROADS if r["id"] == rid)
+        P = centrelines[rid]
+        T = tangents(P, False)
+        hw = rd["w"] / 2.0 + SW + (2 if rd["kind"] == "boulevard" else 0)
+        for k in range(0, 40):
+            i = min(len(P) - 2, max(1, int(len(P) * fr) + (k // 2) * (1 if k % 2 else -1) * 2))
+            nx, nz = -T[i][1] * side, T[i][0] * side
+            x, z = P[i][0] + nx * (hw - 3.0), P[i][1] + nz * (hw - 3.0)
+            if (furn_ok(x, z, 7.0) and not junction_clear(P[i], rid, centrelines, 8.0)
+                    and not any(in_rect(x, z, o, 0.5) for o in rects)):
+                add(asset, x, z, yaw_facing(-nx, -nz), "street")
+                break
+    # cafe tables in front of shop rows
+    for b in blds:
+        if not b["asset"].startswith("isl_shoprow"):
+            continue
+        for lx in (-b["w"] / 4, b["w"] / 4):
+            x, z = local_to_world((b["x"], b["z"]), b["yaw"], lx, b["d"] / 2 + 3.6)
+            if furn_ok(x, z, 4.0):
+                add("dt_cafe_set", x, z, b["yaw"], "cafe")
+    # heist lot anchors: entrance, exit, patrol loop, cart corner
+    lot_out = []
+    for lt in lots:
+        c, yaw, w, d = (lt["x"], lt["z"]), lt["yaw"], lt["w"], lt["d"]
+        def door_to(rid, default_lz):
+            P = centrelines.get(rid)
+            if not P:
+                return local_to_world(c, yaw, 0, default_lz)
+            q = min(P, key=lambda p: (p[0] - c[0]) ** 2 + (p[1] - c[1]) ** 2)
+            dx, dz = q[0] - c[0], q[1] - c[1]
+            a = math.radians(yaw)
+            lx, lz = dx * math.cos(a) - dz * math.sin(a), dx * math.sin(a) + dz * math.cos(a)
+            k = 1.0 / max(abs(lx) / (w / 2 + 1.0), abs(lz) / (d / 2 + 1.0), 1e-6)
+            return local_to_world(c, yaw, lx * k, lz * k)
+        ent = door_to(lt["front_street"], d / 2 + 1.0)
+        ext = door_to(lt["exit_street"], -d / 2 - 1.0)
+        loop = [local_to_world(c, yaw, sx * (w / 2 + 5), sz * (d / 2 + 5)) for sx, sz in ((-1, 1), (1, 1), (1, -1), (-1, -1))]
+        cart = local_to_world(c, yaw, w * 0.3, d / 2 + 6)
+        lot_out.append(dict(lt, entrance=ent, exit=ext, patrol=loop, cart=cart))
+    DT.update(buildings=blds, lots=lot_out, court=court, parks=parks, furniture=furn)
+    return DT
+
+
+# --------------------------------------------------------------- street furniture kit (Blender, front = -Y)
+def k_trolley_shelter(lod):
+    b = MB()
+    W, D, Hh = 12.0, 5.0, 8.6
+    seg = 8 if lod == 0 else 6
+    for x in (-W / 2 + 0.4, W / 2 - 0.4):
+        for y in (-D / 2 + 0.5, D / 2 - 0.4):
+            H.cyl_z(b, x, y, 0.0, Hh - 0.4, 0.17, seg, K.IRON)
+            if lod == 0:
+                H.cyl_z(b, x, y, 0.0, 0.5, 0.28, seg, K.GOLD, r1=0.2, top=K.GOLD)
+    b.box(-W / 2 + 0.6, D / 2 - 0.5, 0.6, W / 2 - 0.6, D / 2 - 0.42, Hh - 1.0, K.GLASS_WIN, "-y+y", uv="fit")
+    b.box(-W / 2 + 0.4, D / 2 - 0.7, 0.25, W / 2 - 0.4, D / 2 - 0.25, 0.6, K.IRON, "-x+x-y+y+z")
+    b.box(-W / 2 + 0.4, D / 2 - 0.7, Hh - 1.0, W / 2 - 0.4, D / 2 - 0.25, Hh - 0.75, K.GOLD, "-x+x-y+y+z-z")
+    for x in ((-W / 2 + 0.6, W / 2 - 0.6) if lod else (-W / 2 + 0.6, -W / 6, W / 6, W / 2 - 0.6)):
+        b.box(x - 0.08, D / 2 - 0.62, 0.6, x + 0.08, D / 2 - 0.3, Hh - 1.0, K.IRON, "-x+x-y+y")
+    prof = [(-D / 2 - 0.9, Hh - 0.45), (-D / 4, Hh - 0.05), (D / 4, Hh + 0.2), (D / 2 + 0.4, Hh + 0.05)]
+    for (y0, z0), (y1, z1) in zip(prof, prof[1:]):
+        H.slanted_bar(b, -W / 2 - 0.3, W / 2 + 0.3, y0, z0, y1, z1, 0.22, K.P("paint_mint"))
+    b.box(-W / 2 - 0.3, -D / 2 - 1.1, Hh - 0.85, W / 2 + 0.3, -D / 2 - 0.85, Hh - 0.4, K.GOLD, "-x+x-y+y+z-z")
+    b.add(H.p_bench(lod, length=6.0), (0.0, D / 2 - 1.6, 0.0))
+    b.box(W / 2 - 0.15, -D / 2 + 0.3, Hh - 3.4, W / 2 + 0.15, -D / 2 + 2.6, Hh - 1.4, K.T("sign_board"), "-x+x-y+y+z-z")
+    b.box(W / 2 - 0.2, -D / 2 + 0.2, Hh - 3.5, W / 2 + 0.2, -D / 2 + 2.7, Hh - 3.35, K.GOLD, "-x+x-y+y+z-z")
+    return b
+
+
+def k_newsstand(lod):
+    b = MB()
+    W, D, Hh = 6.0, 4.4, 6.4
+    b.box(-W / 2, -D / 2, 0.0, W / 2, D / 2, 0.45, K.STONE)
+    b.box(-W / 2 + 0.2, -D / 2 + 0.2, 0.45, W / 2 - 0.2, D / 2 - 0.2, 2.6, K.P("paint_cocoa"), "-x+x-y+y")
+    b.box(-W / 2 + 0.1, -D / 2 + 0.05, 2.6, W / 2 - 0.1, D / 2 - 0.1, 2.8, K.MARBLE, "-x+x-y+y+z-z")
+    b.box(-W / 2 + 0.2, 0.2, 2.8, W / 2 - 0.2, D / 2 - 0.2, Hh - 0.6, K.P("paint_mint"), "-x+x-y+y")
+    for x in (-W / 2 + 0.35, W / 2 - 0.35):
+        b.box(x - 0.15, -D / 2 + 0.2, 2.8, x + 0.15, 0.2, Hh - 0.6, K.P("paint_mint"), "-x+x-y+y")
+    b.box(-W / 2 - 0.35, -D / 2 - 0.35, Hh - 0.6, W / 2 + 0.35, D / 2 + 0.35, Hh - 0.25, K.MARBLE)
+    b.box(-W / 2 - 0.3, -D / 2 - 0.3, Hh - 0.25, W / 2 + 0.3, D / 2 + 0.3, Hh - 0.05, K.GOLD, "-x+x-y+y+z")
+    H.slanted_bar(b, -W / 2 - 0.2, W / 2 + 0.2, -D / 2 - 0.1, Hh - 0.8, -D / 2 - 1.8, Hh - 2.0, 0.12, K.T("awning_coral"))
+    b.box(-W / 2 + 0.5, -0.15, Hh - 0.05, W / 2 - 0.5, 0.15, Hh + 1.3, K.T("sign_board"), "-x+x-y+y+z")
+    if lod == 0:
+        cols = [K.P("paint_coral"), K.P("paint_butter"), K.P("paint_sky"), K.P("paint_pink"), K.P("paint_cream")]
+        for row in range(2):
+            for k in range(8):
+                x0 = -W / 2 + 0.45 + k * 0.63
+                z0 = 3.0 + row * 1.2
+                b.box(x0, 0.05, z0, x0 + 0.5, 0.2, z0 + 0.95, cols[(k + row) % 5], "-y+y+z-x+x")
+        for k in range(5):
+            x0 = -W / 2 + 0.5 + k * 1.0
+            b.box(x0, -D / 2 - 0.1, 1.2, x0 + 0.85, -D / 2 + 0.05, 2.3, cols[k % 5], "-y+z-x+x")
+    return b
+
+
+def k_cafe_set(lod):
+    b = MB()
+    seg = 10 if lod == 0 else 6
+    H.cyl_z(b, 0, 0, 0.0, 0.12, 0.65, seg, K.IRON, top=K.IRON)
+    H.cyl_z(b, 0, 0, 0.12, 2.4, 0.08, 6, K.IRON)
+    H.cyl_z(b, 0, 0, 2.4, 2.55, 1.15, seg, K.MARBLE, top=K.MARBLE, bottom=K.MARBLE)
+    for k in range(3 if lod == 0 else 2):
+        ch = MB()
+        for x in (-0.45, 0.4):
+            for y in (-0.45, 0.4):
+                ch.box(x, y, 0.0, x + 0.07, y + 0.07, 1.5, K.IRON, "-x+x-y+y")
+        ch.box(-0.5, -0.5, 1.5, 0.5, 0.5, 1.65, K.WOOD, "-x+x-y+y+z-z", uv=("st", [(0, 0), (1, 0), (1, 1), (0, 1)]))
+        H.slanted_bar(ch, -0.45, 0.45, 0.45, 1.6, 0.6, 3.1, 0.12, K.IRON)
+        if lod == 0:
+            ch.box(-0.45, 0.5, 2.5, 0.45, 0.62, 3.0, K.WOOD, "-y+y+z")
+        a = 2 * math.pi * k / 3 + 0.3
+        rot = H.rotate_mb(ch, math.degrees(a) + 90)
+        b.add(rot, (1.95 * math.cos(a), 1.95 * math.sin(a), 0.0))
+    H.cyl_z(b, 0, 0, 2.55, 7.0, 0.07, 6, K.IRON)
+    n = 8
+    for i in range(n):
+        a0, a1 = 2 * math.pi * i / n, 2 * math.pi * (i + 1) / n
+        p0 = (3.2 * math.cos(a0), 3.2 * math.sin(a0), 6.1)
+        p1 = (3.2 * math.cos(a1), 3.2 * math.sin(a1), 6.1)
+        fam = K.T("awning_coral") if i % 2 == 0 else K.T("marble")
+        mid = (math.cos((a0 + a1) / 2), math.sin((a0 + a1) / 2))
+        b.face([(0, 0, 7.3), p0, p1], fam, ("st", [(0.5, 1), (0, 0), (1, 0)]), (mid[0], mid[1], 1.5))
+        b.face([(0, 0, 7.2), p1, p0], fam, ("st", [(0.5, 1), (1, 0), (0, 0)]), (0, 0, -1))
+        if lod == 0:
+            b.face([p0, p1, (p1[0], p1[1], 5.75), (p0[0], p0[1], 5.75)], fam, None, (mid[0], mid[1], 0))
+    H.cyl_z(b, 0, 0, 7.3, 7.7, 0.14, 6, K.GOLD, r1=0.02)
+    return b
+
+
+def k_bike_rack(lod):
+    b = MB()
+    b.box(-3.2, -0.15, 0.0, 3.2, 0.15, 0.15, K.IRON, "-x+x-y+y+z")
+    sides = 6 if lod == 0 else 4
+    for k in range(4):
+        x0 = -2.4 + k * 1.6
+        path = [(x0 + 0.55 * math.cos(math.pi * t / 8), 0.0, 0.15 + 2.0 * math.sin(math.pi * t / 8)) for t in range(9)]
+        H.tube(b, path, 0.07, sides, K.IRON if k % 2 else K.FRAME_MINT, closed=False)
+    return b
+
+
+def k_tree_grate(lod):
+    b = MB()
+    s = 2.5
+    b.rect_z(0.04, -s + 0.3, s - 0.3, -s + 0.3, s - 0.3, 1, K.RUBBER)
+    for x0, x1, y0, y1 in ((-s, s, -s, -s + 0.3), (-s, s, s - 0.3, s), (-s, -s + 0.3, -s + 0.3, s - 0.3), (s - 0.3, s, -s + 0.3, s - 0.3)):
+        b.box(x0, y0, 0.0, x1, y1, 0.08, K.IRON, "-x+x-y+y+z")
+    if lod == 0:
+        for k in range(1, 6):
+            y = -s + 0.3 + k * (2 * s - 0.6) / 6
+            b.box(-s + 0.3, y - 0.05, 0.0, -0.6, y + 0.05, 0.07, K.IRON, "+z")
+            b.box(0.6, y - 0.05, 0.0, s - 0.3, y + 0.05, 0.07, K.IRON, "+z")
+        H.cyl_z(b, 0, 0, 0.0, 0.08, 0.6, 8, K.GOLD, top=K.GOLD)
+    return b
+
+
+def k_fountain_court(lod):
+    b = MB()
+    seg = 32 if lod == 0 else 16
+    H.annulus_z(b, 0, 0, 0.05, 10.3, 14.0, seg, K.TERRAZZO)
+    H.cyl_z(b, 0, 0, 0.0, 0.05, 14.0, seg, K.STONE, st=False)
+    if lod == 0:
+        for k in range(16):
+            a = 2 * math.pi * k / 16
+            H.cyl_z(b, 12.2 * math.cos(a), 12.2 * math.sin(a), 0.05, 0.07, 0.45, 6, K.GOLD, top=K.GOLD, st=False)
+    H.cyl_z(b, 0, 0, 0.0, 1.8, 10.0, seg, K.STONE)
+    H.cyl_z(b, 0, 0, 1.0, 1.8, 9.3, seg, K.STONE, inward=True)
+    H.annulus_z(b, 0, 0, 1.8, 9.2, 10.4, seg, K.MARBLE)
+    H.cyl_z(b, 0, 0, 1.6, 1.8, 10.4, seg, K.MARBLE, st=False)
+    H.annulus_z(b, 0, 0, 1.6, 10.0, 10.4, seg, K.MARBLE, up=False)
+    b.face([(9.3 * math.cos(2 * math.pi * i / seg), 9.3 * math.sin(2 * math.pi * i / seg), 1.25) for i in range(seg)],
+           K.P("paint_sky"), None, (0, 0, 1))
+    s2 = seg // 2
+    H.cyl_z(b, 0, 0, 1.25, 4.0, 1.7, s2, K.STONE, r1=1.15)
+    H.cyl_z(b, 0, 0, 4.0, 4.8, 1.2, s2, K.MARBLE, r1=4.2, bottom=K.MARBLE)
+    b.face([(4.0 * math.cos(2 * math.pi * i / s2), 4.0 * math.sin(2 * math.pi * i / s2), 4.7) for i in range(s2)],
+           K.P("paint_sky"), None, (0, 0, 1))
+    H.annulus_z(b, 0, 0, 4.8, 4.0, 4.2, s2, K.GOLD)
+    H.cyl_z(b, 0, 0, 4.7, 7.0, 0.75, s2, K.STONE, r1=0.55)
+    H.cyl_z(b, 0, 0, 7.0, 7.5, 0.55, s2, K.MARBLE, r1=2.2, bottom=K.MARBLE)
+    b.face([(2.1 * math.cos(2 * math.pi * i / s2), 2.1 * math.sin(2 * math.pi * i / s2), 7.4) for i in range(s2)],
+           K.P("paint_sky"), None, (0, 0, 1))
+    # finial: gold acorn-cupcake (original Crumbton emblem)
+    H.cyl_z(b, 0, 0, 7.5, 8.4, 0.5, s2, K.GOLD, r1=0.75)
+    H.sphere(b, 0, 0, 9.1, 0.95, 0.95, 0.9, 12 if lod == 0 else 8, 8 if lod == 0 else 5, K.GOLD)
+    H.cyl_z(b, 0, 0, 9.9, 10.6, 0.25, 6, K.GOLD, r1=0.05)
+    return b
+
+
+KIT_BUILDERS = {"dt_trolley_shelter": k_trolley_shelter, "dt_newsstand": k_newsstand, "dt_cafe_set": k_cafe_set,
+                "dt_bike_rack": k_bike_rack, "dt_tree_grate": k_tree_grate, "dt_fountain_court": k_fountain_court}
+
+# --------------------------------------------------------------- deco infill buildings (new: fill the narrow downtown lots)
+INFILL = {  # name: (width, depth, floors, wall, accent trim, awning)
+    "dt_infill_a": (24.0, 20.0, 3, K.CORAL, "frame_mint", "awning_mint"),
+    "dt_infill_b": (28.0, 22.0, 4, K.MINT, "gold", "awning_coral"),
+    "dt_infill_c": (32.0, 20.0, 2, K.PINK, "frame_mint", "awning_mint"),
+    "dt_infill_d": (20.0, 18.0, 3, K.CORAL, "frame_bronze", "awning_coral"),
+    "dt_infill_e": (30.0, 26.0, 5, K.MINT, "frame_bronze", "awning_coral"),
+    "dt_infill_f": (36.0, 24.0, 3, K.PINK, "gold", "awning_mint"),
+}
+
+
+def k_infill(name, lod):
+    """Small art-deco block: stucco body, glass storefront + door + striped awning + sign board at street level,
+    framed window grid above, plaster belt + cornice, stepped deco parapet fin. Front = Blender -Y."""
+    w, d, floors, wall, acc, awn = INFILL[name]
+    b = MB()
+    g0, fh = 12.0, 10.0
+    top = g0 + (floors - 1) * fh
+    ACC, AWN = K.T(acc), K.T(awn)
+    b.box(-w / 2, -d / 2, 0.0, w / 2, d / 2, top, wall, "-x+x-y+y")
+    b.box(-w / 2 - 0.15, -d / 2 - 0.15, 0.0, w / 2 + 0.15, d / 2 + 0.15, 1.0, K.STONE, "-x+x-y+y")       # plinth
+    b.box(-w / 2 - 0.4, -d / 2 - 0.4, g0 - 0.6, w / 2 + 0.4, d / 2 + 0.4, g0, K.PLASTER, "-x+x-y+y+z-z")  # belt
+    b.box(-w / 2 - 0.7, -d / 2 - 0.7, top, w / 2 + 0.7, d / 2 + 0.7, top + 0.9, K.PLASTER)                # cornice
+    b.box(-w / 2, -d / 2, top + 0.9, w / 2, d / 2, top + 2.6, wall, "-x+x-y+y")                          # parapet
+    b.box(-w / 2 - 0.2, -d / 2 - 0.2, top + 2.6, w / 2 + 0.2, d / 2 + 0.2, top + 3.0, K.PLASTER)
+    b.rect_z(top + 0.9, -w / 2 + 0.5, w / 2 - 0.5, -d / 2 + 0.5, d / 2 - 0.5, 1, K.RUBBER)                # roof deck
+    # stepped deco fin over the front
+    for k, (hw, z0, z1) in enumerate(((4.0, top + 0.9, top + 4.5), (2.6, top + 4.5, top + 6.5), (1.2, top + 6.5, top + 8.0))):
+        b.box(-hw, -d / 2 - 0.5 + k * 0.2, z0, hw, -d / 2 + 1.2, z1, K.PLASTER if k != 1 else ACC)
+    # street level: storefront glass, door, sign, awning
+    fy = -d / 2 - 0.02
+    b.rect_y(fy, -w / 2 + 1.6, -2.0, 1.2, 8.4, -1, K.GLASS_SHOP, "fit")
+    b.rect_y(fy, 2.0, w / 2 - 1.6, 1.2, 8.4, -1, K.GLASS_SHOP, "fit")
+    b.box(-1.6, -d / 2 - 0.1, 1.0, 1.6, -d / 2 + 0.05, 8.2, K.WOOD, "-y-x+x+z", uv="fit")
+    b.box(-w / 2 + 1.0, -d / 2 - 0.5, 9.0, w / 2 - 1.0, -d / 2 + 0.05, 11.0, K.T("sign_board"), "-y-x+x+z-z")
+    H.slanted_bar(b, -w / 2 + 1.2, w / 2 - 1.2, -d / 2 - 0.1, 8.8, -d / 2 - 3.2, 7.2, 0.12, AWN)
+    for x in (-w / 2 + 0.6, w / 2 - 0.6):
+        b.box(x - 0.6, -d / 2 - 0.35, 1.0, x + 0.6, -d / 2 + 0.05, g0 - 0.6, ACC, "-y-x+x")              # pilasters
+    # upper floors: framed windows on the front (and sides at LOD0)
+    bays = max(2, int(w // 6))
+    for f in range(1, floors):
+        z0 = g0 + (f - 1) * fh + 2.2
+        z1 = z0 + 5.6
+        for k in range(bays):
+            x0 = -w / 2 + (k + 0.5) * w / bays - 1.6
+            x1 = x0 + 3.2
+            b.rect_y(fy - 0.01, x0, x1, z0, z1, -1, K.GLASS_WIN, "fit")
+            if lod == 0:
+                b.box(x0 - 0.3, -d / 2 - 0.25, z0 - 0.45, x1 + 0.3, -d / 2 + 0.02, z0, K.STONE, "-y+z-x+x")   # sill
+                b.box(x0 - 0.25, -d / 2 - 0.18, z1, x1 + 0.25, -d / 2 + 0.02, z1 + 0.35, ACC, "-y+z-z-x+x")  # head
+        if lod == 0:
+            sb = max(1, int(d // 7))
+            for k in range(sb):
+                y0 = -d / 2 + (k + 0.5) * d / sb - 1.4
+                for sx in (-1, 1):
+                    b.rect_x(sx * (w / 2 + 0.02), y0, y0 + 2.8, z0, z1, sx, K.GLASS_WIN, "fit")
+    if lod == 0:   # deco vertical ribs between the window columns
+        for k in range(1, bays):
+            x = -w / 2 + k * w / bays
+            b.box(x - 0.25, -d / 2 - 0.3, g0, x + 0.25, -d / 2 + 0.02, top + 0.9, K.PLASTER, "-y-x+x")
+    return b
+
+
+for _n, _v in INFILL.items():
+    DT_ASSETS[_n] = (_v[0], _v[1], 12.0 + (_v[2] - 1) * 10.0 + 8.0)
+    KIT_PIECES.append(_n)
+    ASSET_SRC[_n] = "crumbton_island/kit/%s.fbx" % _n
+    KIT_BUILDERS[_n] = (lambda nm: (lambda lod: k_infill(nm, lod)))(_n)
+
+
+
 # =============================================================== layout JSON
 def yaw_cf(x, y, z, yaw):
     a = math.radians(yaw)
@@ -1024,6 +1734,8 @@ def layout_json(centrelines, crossings, edge, rows, extras):
                                      fbx=b["fbx"], approx_size=list(b["size"]), note=b["note"]))
     L["proxies"] = []
     for pid, kind, x, z, w, d, h, yaw in PROXIES:
+        if VARIANT["n"] >= 2 and kind not in PROXY_KEEP:
+            continue
         if kind == "pier":
             L["proxies"].append(dict(id=pid, kind=kind, owner=PROXY_OWNER[kind], centreline=[[x2, z2] for x2, z2 in PIER],
                                      deck_width=10, deck_y=1.0, status="proxy"))
@@ -1069,10 +1781,50 @@ def layout_json(centrelines, crossings, edge, rows, extras):
         L["tunnels"].append(dict(id=t["id"], title=t["title"], tag="BurrowTunnel", mouth_cframe=cf, yaw_deg=yaw,
                                  mouth_size=[t["w"], 10, 6], walk_in_dir=[t["dir"][0], 0, t["dir"][1]],
                                  lobby=dict(tag="TunnelLobby", floor_top=[round(lx, 1), -40, round(lz, 1)], size=[28, 14, 28])))
-    L["pier"] = dict(centreline=[[x, z] for x, z in PIER], deck_width=10, deck_y=1.0, status="proxy (island_city agent)")
-    L["lighthouse"] = anchor("lighthouse", 690, 318, 0, y=WATER, status="proxy (island_city agent)")
-    L["boats"] = [anchor(pid, x, z, yaw, y=WATER, status="proxy (island_city agent)")
+    def fbx_of(a):
+        src = ASSET_SRC.get(a, "")
+        return ("../" + src.split("#")[0]) if src else ""
+    L["pier"] = dict(note="island_city pier pieces, pivot at the waterline (deck = Y %.0f, reached from the S-cove beach)"
+                          % (WATER + 4), pieces=[anchor("pier_%02d" % k, pc["x"], pc["z"], pc["yaw"], y=WATER, asset=pc["asset"],
+                                                         fbx=fbx_of(pc["asset"])) for k, pc in enumerate(pier_layout())])
+    L["lighthouse"] = anchor("lighthouse", 690, 318, 0, y=WATER, asset="isl_lighthouse", fbx=fbx_of("isl_lighthouse"))
+    L["boats"] = [anchor(pid, x, z, yaw, y=WATER, asset=BOAT_ASSET[pid], fbx=fbx_of(BOAT_ASSET[pid]))
                   for pid, kind, x, z, w, d, h, yaw in PROXIES if kind == "boat"]
+    if DT:
+        L["downtown"] = dict(
+            note="Grey-zone fill. Buildings: island_city kit + new deco infill (kit/). Pivot = footprint centre at ground, "
+                 "front (local +Z) faces its street. Furniture: pivot bottom centre; collision column = MeshPart "
+                 "CollisionFidelity (Box/Hull) with CanCollide true, or none.",
+            buildings=[anchor("dt_bld_%02d" % k, b["x"], b["z"], b["yaw"], asset=b["asset"], fbx=fbx_of(b["asset"]),
+                              lod1=fbx_of(b["asset"]).replace(".fbx", "_LOD1.fbx"), footprint=[b["w"], b["d"]],
+                              height=b["h"], street=b["street"]) for k, b in enumerate(DT["buildings"])],
+            fountain_court=anchor("fountain_court", DT["court"]["x"], DT["court"]["z"], 0, asset="dt_fountain_court",
+                                  radius=DT["court"]["r"]) if DT.get("court") else None,
+            clock_plaza=anchor("clock_plaza", 492, -128, 0, radius=38, asset="isl_clock_tower"),
+            pocket_parks=[dict(id="pocket_park_%d" % (k + 1), centre=[round(p["x"], 1), Y_TOP, round(p["z"], 1)],
+                               radius=round(p["r"], 1)) for k, p in enumerate(DT["parks"])],
+            street_furniture=[anchor("sf_%04d" % k, f["x"], f["z"], f["yaw"], y=f.get("y", Y_TOP), asset=f["asset"],
+                                     fbx=fbx_of(f["asset"]), scale=f.get("scale", 1.0), group=f["tag"],
+                                     collision=FURN_COLLISION.get(f["asset"], "none (foliage: CanCollide false)"))
+                              for k, f in enumerate(DT["furniture"])])
+        L["heist_lots"] = []
+        for lt in DT["lots"]:
+            short = lt["id"].split("_")[-1]
+            ent, ext = lt["entrance"], lt["exit"]
+            L["heist_lots"].append(dict(
+                id=lt["id"], name=lt["name"], status="lot reserved; building by another Blender agent (preview = tinted proxy)",
+                cframe=yaw_cf(lt["x"], Y_TOP, lt["z"], lt["yaw"]), yaw_deg=round(lt["yaw"], 2),
+                size=[round(lt["w"], 1), lt["h"], round(lt["d"], 1)], front_street=lt["front_street"],
+                exit_street=lt["exit_street"], note=lt["note"],
+                entrance=anchor("%s_entrance" % short, ent[0], ent[1], yaw_facing(ent[0] - lt["x"], ent[1] - lt["z"])),
+                exit=anchor("%s_exit" % short, ext[0], ext[1], yaw_facing(ext[0] - lt["x"], ext[1] - lt["z"])),
+                patrol_loop=[anchor("beacon_%s_%d" % (short, k + 1), q[0], q[1], 0, tag="PatrolBeacon")
+                             for k, q in enumerate(lt["patrol"])],
+                cart_spot=anchor("spot_%s" % short, lt["cart"][0], lt["cart"][1], lt["yaw"], tag="CartSpot"),
+                heist_zone=dict(id="zone_%s" % short, size=[round(lt["w"] + 6, 1), 24, round(lt["d"] + 6, 1)],
+                                cframe=yaw_cf(lt["x"], Y_TOP + 12, lt["z"], lt["yaw"]))))
+        L["cart_spots"] += [h["cart_spot"] for h in L["heist_lots"]]
+        L["patrol_beacons"] += [b for h in L["heist_lots"] for b in h["patrol_loop"]]
     L["lookout"] = anchor("seaview_lookout", 800, -52, -5, y=1.2, note="was the map's NE 'Pen'; small railed deck")
     L.update(extras)
     L["studio_checklist"] = [l.strip() for l in __doc__.split("Studio 3D Importer checklist (also in _Layout.json):")[1]
@@ -1091,10 +1843,10 @@ def build_geometry():
     ridge_cells = heightfield(groups, RIDGE_A, U, V, int(Lr / 6) + 1, 26, 6.0, hfun, edge,
                               "auto" if VARIANT["green_ridge"] else ROCK)
     outcrops = []
-    for c, R, H, seed in (((842.0, -404.0), 30.0, 16.0, 91), ((852.0, 10.0), 26.0, 13.0, 92), ((20.0, -300.0), 26.0, 10.0, 93)):
+    for c, R, Hm, seed in (((842.0, -404.0), 30.0, 16.0, 91), ((852.0, 10.0), 26.0, 13.0, 92), ((20.0, -300.0), 26.0, 10.0, 93)):
         oc = heightfield(groups, (c[0] - R, c[1] - R), (1, 0), (0, 1), int(2 * R / 4), int(2 * R / 4), 4.0,
-                         mound_fn(c, R, H, seed), edge)
-        outcrops.append(dict(centre=c, radius=R, height=H, cells=oc))
+                         mound_fn(c, R, Hm, seed), edge, "auto" if VARIANT["green_ridge"] else ROCK)
+        outcrops.append(dict(centre=c, radius=R, height=Hm, cells=oc))
     offshore = []
     for k, (p, rx, h) in enumerate(OFFSHORE):
         x, z = C(*p)
@@ -1104,6 +1856,10 @@ def build_geometry():
     lookout_deck(groups)
     centrelines = {rd["id"]: spline(rd["pts"], 3.0, rd.get("closed", False)) for rd in ROADS}
     crossings = markings(groups, centrelines)
+    DT.clear()
+    DT_PARKS[:] = []
+    if VARIANT["n"] >= 2:
+        plan_downtown(centrelines, edge, crossings)
     return dict(edge=edge, types=types, rows=rows, wt=wt, mb=groups, ridge_cells=ridge_cells, outcrops=outcrops,
                 offshore=offshore, boardwalk=bw, centrelines=centrelines, crossings=crossings)
 
@@ -1134,6 +1890,92 @@ def classify_point(x, z, geo, shapes_cache):
             if seg_dist(x, z, a, b) < hw:
                 return Y_ROAD
     return Y_TOP
+
+
+
+
+# =============================================================== harbour pieces, foam line, cameras (pure Python)
+COLL_TOP = 0.25          # merged plateau collision slab top (roads Y 0, sidewalks/lawns Y 0.5)
+PROXY_KEEP = {"pen", "culvert", "drainpipe", "crate_dock", "garage", "lookout_scope", "cinnamon_bun"}
+BOAT_ASSET = {"boat_1": "isl_fishing_boat", "boat_2": "isl_motor_launch", "boat_3": "isl_snack_ferry", "boat_4": "isl_rowboat"}
+
+
+def pier_layout():
+    """isl_pier_straight (24 long, local X) chained along PIER, isl_pier_t_end at the lighthouse. Pivot = waterline."""
+    P = spline(PIER, 1.0)
+    L = [0.0]
+    for i in range(1, len(P)):
+        L.append(L[-1] + math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1]))
+    T = tangents(P, False)
+
+    def at(s):
+        k = min(range(len(L)), key=lambda j: abs(L[j] - s))
+        return P[k], T[k]
+    n = int((L[-1] - 26.0) // 24.0)
+    out = []
+    for k in range(n):
+        p, t = at(12.0 + 24.0 * k)
+        out.append(dict(asset="isl_pier_straight", x=round(p[0], 2), z=round(p[1], 2),
+                        yaw=round(math.degrees(math.atan2(-t[1], t[0])), 2), len=24.0, width=10.6))
+    p, t = at(24.0 * n + 12.0)
+    out.append(dict(asset="isl_pier_t_end", x=round(p[0], 2), z=round(p[1], 2),
+                    yaw=round(math.degrees(math.atan2(-t[1], t[0])), 2), len=26.0, width=32.6))
+    return out
+
+
+def foam_lines(geo):
+    rows, types = geo["rows"], geo["types"]
+    name = {"C": "cliff", "B": "beach", "W": "seawall"}
+    pts = []
+    for i, col in enumerate(rows):
+        for r in range(len(col) - 1):
+            a, b = col[r], col[r + 1]
+            if a[2] >= WATER > b[2]:
+                t = (a[2] - WATER) / (a[2] - b[2])
+                x, z = a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t
+                dx, dz = b[0] - a[0], b[1] - a[1]
+                dl = math.hypot(dx, dz) or 1.0
+                pts.append((name[types[i]], round(x + dx / dl * 1.5, 2), round(z + dz / dl * 1.5, 2)))
+                break
+    runs = []
+    for kind, x, z in pts:
+        if not runs or runs[-1]["type"] != kind:
+            runs.append(dict(type=kind, points=[]))
+        runs[-1]["points"].append([x, z])
+    for r in runs:
+        r["points"] = r["points"][::2] + ([r["points"][-1]] if len(r["points"]) % 2 == 0 else [])
+        r["width"] = {"beach": 6.0, "cliff": 2.5, "seawall": 3.0}[r["type"]]
+    return runs
+
+
+def street_cams(geo):
+    """Critter-eye cameras standing on carriageways / plazas (always clear of buildings)."""
+    cl = geo["centrelines"]
+
+    def along(rid, f, ahead, side=0.0, h=5.0, th=9.0, lens=24):
+        P = cl[rid]
+        T = tangents(P, False)
+        i = max(0, min(len(P) - 1, int(len(P) * f)))
+        j = max(0, min(len(P) - 1, i + ahead))
+        nx, nz = -T[i][1], T[i][0]
+        x, z = P[i][0] + nx * side, P[i][1] + nz * side
+        return ((x, -z, h), (P[j][0], -P[j][1], th), lens)
+
+    def look_from_street(rid, target, back=0, h=5.0, th=8.0, lens=24):
+        P = cl[rid]
+        k = min(range(len(P)), key=lambda q: (P[q][0] - target[0]) ** 2 + (P[q][1] - target[1]) ** 2)
+        k = max(0, min(len(P) - 1, k + back))
+        return ((P[k][0], -P[k][1], h), (target[0], -target[1], th), lens)
+    cams = [along("boulevard", 0.30, 22, side=-4.0, th=12.0),
+            ((492.0, -(-128.0 + 36), 5.5), (492.0, 128.0, 20.0), 24),
+            look_from_street("clock_st", (COURT[0], COURT[1]), back=-6, th=4.0)]
+    lots = DT.get("lots") or []
+    if lots:
+        lt = lots[1] if len(lots) > 1 else lots[0]
+        cams.append(look_from_street(lt["front_street"], (lt["x"], lt["z"]), back=10, th=9.0))
+    else:
+        cams.append(along("loop_north", 0.5, 20))
+    return cams
 
 
 # =============================================================== Blender part
@@ -1251,8 +2093,9 @@ def top_faces(obj, y, fam, mb, y_min=0.4):
     return n
 
 
-def curb_walls(obj, mb, y0, y1, fam):
-    """Vertical curb faces on the boundary of the road top region, facing into the road."""
+def curb_walls(obj, mb, y0, y1):
+    """Kerbs on the boundary of the road top region: chipped kerb face (into the road), kerb-top band on the
+    sidewalk side, concrete gutter band with drains on the road side. Trim-sheet strips, U = studs / 4."""
     bm = bmesh.new()
     bm.from_mesh(obj.data)
     bm.faces.ensure_lookup_table()
@@ -1268,7 +2111,23 @@ def curb_walls(obj, mb, y0, y1, fam):
             c = f.calc_center_median()
             mx, my = (a.x + b.x) / 2, (a.y + b.y) / 2
             want = (c.x - mx, c.y - my, 0.0)
-            mb.face([(a.x, a.y, y0), (b.x, b.y, y0), (b.x, b.y, y1), (a.x, a.y, y1)], fam, None, want)
+            ex, ey = b.x - a.x, b.y - a.y
+            el = math.hypot(ex, ey) or 1.0
+            ux, uy = ex / el, ey / el
+            # road side unit normal (towards the face centre)
+            nx, ny = -uy, ux
+            if nx * want[0] + ny * want[1] < 0:
+                nx, ny = -nx, -ny
+            s0 = (a.x * ux + a.y * uy) / 4.0
+            s1 = s0 + el / 4.0
+            st = ("st", [(s0, 0), (s1, 0), (s1, 1), (s0, 1)])
+            mb.face([(a.x, a.y, y0), (b.x, b.y, y0), (b.x, b.y, y1), (a.x, a.y, y1)], TR("kerb_face"), st, want)
+            kt = 0.7
+            mb.face([(a.x, a.y, y1 + 0.03), (b.x, b.y, y1 + 0.03), (b.x - nx * kt, b.y - ny * kt, y1 + 0.03),
+                     (a.x - nx * kt, a.y - ny * kt, y1 + 0.03)], TR("kerb_top"), st, (0, 0, 1))
+            gw = 1.1
+            mb.face([(a.x, a.y, y0 + 0.025), (b.x, b.y, y0 + 0.025), (b.x + nx * gw, b.y + ny * gw, y0 + 0.025),
+                     (a.x + nx * gw, a.y + ny * gw, y0 + 0.025)], TR("gutter"), st, (0, 0, 1))
             count += 1
     bm.free()
     return count
@@ -1282,15 +2141,16 @@ def ground_classes(geo, work):
         shapes["Walk"].append(("poly", prom[0]))
     island = bl_prism("_island", geo["edge"], -1.0, Y_TOP, work)
     unions = {}
-    for cls in ("Centre", "Road", "Walk", "Brick", "Dirt"):
+    order = ("Centre", "Road", "Walk", "Plaza", "Brick", "Dirt")
+    for cls in order:
         objs = [bl_shape("_%s_%d" % (cls, i), s, work) for i, s in enumerate(shapes[cls])]
         unions[cls] = bl_union(objs, work, "_U_" + cls)
     mb = MB()
     remaining = island
-    fam_of = {"Centre": GRASS, "Road": ASPH, "Walk": PAVER, "Brick": BRICK, "Dirt": DIRT}
+    fam_of = {"Centre": GRASS, "Road": ASPH, "Walk": PAVER, "Plaza": PLAZA, "Brick": BRICK, "Dirt": DIRT}
     stats = {}
     road_obj = None
-    for cls in ("Centre", "Road", "Walk", "Brick", "Dirt"):
+    for cls in order:
         U = unions[cls]
         if U is None:
             continue
@@ -1300,108 +2160,253 @@ def ground_classes(geo, work):
             road_obj = piece
         remaining = bl_bool(remaining, [U], "DIFFERENCE", work)
     stats["Grass"] = top_faces(remaining, Y_TOP, GRASS, mb)
-    stats["Curb"] = curb_walls(road_obj, mb, Y_ROAD, Y_TOP, TR("concrete")) if road_obj else 0
+    stats["Curb"] = curb_walls(road_obj, mb, Y_ROAD, Y_TOP) if road_obj else 0
     return mb, stats
 
 
 # ---------------------------------------------------------------- textures
 def gen_textures(folder, regen):
+    """Stylized-realism PBR for the ground (OWNER RULE): layered noise + feature masks, cavity AO and edge wear
+    baked into Color, real normal detail. Color 1024, Normal/Roughness 512 (PERF_BUDGET 6)."""
     np = K._np()
     os.makedirs(folder, exist_ok=True)
     n = 1024
+    hx = K._hex
+    X, Y = K._grid(n)
 
     def need(f):
-        return regen or not os.path.exists(os.path.join(folder, f))
+        return regen or not os.path.exists(os.path.join(folder, TEX[f]["Color"]))
 
-    def put(fam, col, h, rough, nstr):
+    def blur(h, sig):
+        k1 = np.fft.fftfreq(h.shape[0])
+        k0 = np.fft.fftfreq(h.shape[1])
+        kx, ky = np.meshgrid(k0, k1)
+        return np.real(np.fft.ifft2(np.fft.fft2(h) * np.exp(-2 * (np.pi * sig) ** 2 * (kx * kx + ky * ky)))).astype(np.float32)
+
+    def cavity(h, sig=4.0, k=2.5):
+        """baked AO / crevice term (1 = open, <1 = crevice) and ridge term for edge wear."""
+        d = blur(h, sig) - h
+        return np.clip(1 - np.clip(d * k, 0, 1) * 0.55, 0, 1), np.clip(-d * k, 0, 1)
+
+    def put(fam, col, h, rough, nstr, ao=None):
         files = TEX[fam]
-        if need(files["Color"]):
-            K.save_png(os.path.join(folder, files["Color"]), col)
-            nm = K.normal_map(h, nstr)
-            K.save_png(os.path.join(folder, files["Normal"]), nm[::2, ::2], True)
-            K.save_png(os.path.join(folder, files["Roughness"]), np.clip(rough, 0, 1)[::2, ::2], True)
+        if ao is None:
+            ao, _ = cavity(h)
+        col = np.clip(col * ao[..., None], 0, 1)
+        K.save_png(os.path.join(folder, files["Color"]), col)
+        K.save_png(os.path.join(folder, files["Normal"]), K.normal_map(h, nstr)[::2, ::2], True)
+        K.save_png(os.path.join(folder, files["Roughness"]), np.clip(rough, 0.04, 1)[::2, ::2], True)
 
-    X, Y = K._grid(n)
-    hx = K._hex
-    # sand: pale beach sand, wind ripples, shell grit
-    if need(TEX[SAND]["Color"]):
+    if need(GRASS):   # lawn: blades, clover, dry patches, soil scuffs, tiny flowers
+        macro = K.pnoise(n, 501, 1.9, 1)
+        macro2 = K.pnoise(n, 502, 1.6, 2)
+        blades = K.pnoise(n, 503, 0.25, 120, ax=1.0, ay=0.35)
+        fine = K.pnoise(n, 504, 0.1, 260)
+        clover = K._ss(1.2, 2.0, K.pnoise(n, 505, 1.0, 18))
+        soil = K._ss(1.25, 2.1, macro2) * K._ss(-0.2, 1.0, K.pnoise(n, 506, 0.8, 40))
+        flowers = (K.pnoise(n, 507, 0.0, 300) > 3.1).astype(np.float32)
+        g = K._mix(hx("#4f8a35"), hx("#6fa344"), np.clip(0.5 + 0.3 * macro + 0.25 * blades, 0, 1))
+        g = K._mix(g, hx("#9aa556"), K._ss(0.7, 1.8, macro) * 0.55)                 # sun-dried patches
+        g = K._mix(g, hx("#3f7a33"), clover * 0.5)
+        g = g * (1 + 0.1 * fine + 0.06 * blades)[..., None]
+        g = K._mix(g, hx("#7a5f43"), soil * 0.75)                                  # soil scuffs
+        g = K._mix(g, hx("#f4f1e4"), flowers * 0.8)
+        h = 0.55 * blades + 0.35 * fine + 0.4 * clover - 0.9 * soil
+        put(GRASS, g, h, 0.92 - 0.08 * soil + 0.03 * fine, 0.45)
+    for fam, wet in ((SAND, False), (SAND_WET, True)):
+        if not need(fam):
+            continue
         m = K.pnoise(n, 401, 1.7, 1)
         f = K.pnoise(n, 402, 0.4, 80)
-        rip = np.sin((Y * 14 + 0.25 * K.pnoise(n, 403, 1.6, 1)) * 2 * np.pi)
-        grit = (K.pnoise(n, 404, 0.2, 200) > 2.2).astype(np.float32)
-        col = K._mix(hx("#e7d6ad"), hx("#d3bb8a"), np.clip(0.5 + 0.25 * m + 0.1 * rip, 0, 1)) * (1 + 0.06 * f)[..., None]
-        col = K._mix(col, hx("#f6efe0"), grit * 0.7)
-        put(SAND, col, 0.4 * rip + 0.5 * f + 0.6 * m, 0.88 + 0.04 * f, 0.10)
-    # rock: grey-brown sea cliff, horizontal strata (v = height on cliffs), cracks, lichen
-    if need(TEX[ROCK]["Color"]):
+        warp = K.pnoise(n, 403, 1.6, 1)
+        rip = np.sin((Y * 16 + 0.3 * warp + 0.05 * f) * 2 * np.pi)
+        rip = np.sign(rip) * np.abs(rip) ** 0.6
+        grit = (K.pnoise(n, 404, 0.2, 200) > 2.1).astype(np.float32)
+        shell = (K.pnoise(n, 408, 0.4, 60) > 2.7).astype(np.float32)
+        if wet:
+            col = K._mix(hx("#b9a07a"), hx("#a28a66"), np.clip(0.5 + 0.25 * m, 0, 1)) * (1 + 0.04 * f)[..., None]
+            sheen = K._ss(0.8, 1.8, K.pnoise(n, 409, 1.4, 2))
+            col = K._mix(col, hx("#8f7c60"), sheen * 0.4)
+            col = K._mix(col, hx("#e7e0d0"), shell * 0.6)
+            put(fam, col, 0.25 * rip + 0.3 * f, 0.38 - 0.18 * sheen + 0.05 * f, 0.08)
+        else:
+            col = K._mix(hx("#ead9b0"), hx("#d6bf90"), np.clip(0.5 + 0.25 * m + 0.12 * rip, 0, 1)) * (1 + 0.06 * f)[..., None]
+            col = K._mix(col, hx("#f7f0e2"), grit * 0.6)
+            col = K._mix(col, hx("#efe3d0"), shell * 0.8)
+            put(fam, col, 0.55 * rip + 0.45 * f + 0.4 * m + 0.6 * shell, 0.9 + 0.04 * f, 0.16)
+    if need(ROCK):    # sea cliff: tilted strata, cracks, chips, salt + lichen, edge wear on ridges
+        warp = K.pnoise(n, 410, 1.6, 1)
         m = K.pnoise(n, 411, 1.6, 1)
         mid = K.pnoise(n, 412, 1.0, 6)
         f = K.pnoise(n, 413, 0.5, 60)
-        strata = K.pnoise(n, 414, 1.2, 2, ax=1.0, ay=0.08)
-        bands = np.sin((Y * 9 + 0.35 * strata) * 2 * np.pi)
-        crack = np.clip(1 - np.abs(K.pnoise(n, 415, 1.1, 4)) * 6, 0, 1) ** 3
-        lich = K._ss(1.1, 2.0, K.pnoise(n, 416, 1.3, 3))
-        col = K._mix(hx("#8d8578"), hx("#6a6359"), np.clip(0.5 + 0.22 * m + 0.18 * bands + 0.1 * mid, 0, 1))
-        col = col * (1 + 0.08 * f)[..., None] * (1 - 0.45 * crack)[..., None]
-        col = K._mix(col, hx("#a7a27a"), lich * 0.45)
-        h = 0.6 * mid + 0.35 * bands + 0.3 * f - 1.2 * crack
-        put(ROCK, col, h, 0.86 + 0.06 * f + 0.05 * crack, 0.35)
-    # asphalt: aggregate speckle, patch tone, faint cracks
-    if need(TEX[ASPH]["Color"]):
+        layers = (Y * 7 + 0.18 * warp + 0.08 * X)
+        bed = np.abs(np.sin(layers * np.pi))
+        strata = 1 - np.clip(bed * 4.0, 0, 1)                    # dark bedding seams
+        tone = np.floor(layers) % 3
+        crack = np.clip(1 - np.abs(K.pnoise(n, 415, 1.1, 4, ax=0.3, ay=1.0)) * 7, 0, 1) ** 3
+        chips = K._ss(1.5, 2.6, K.pnoise(n, 417, 0.7, 30))
+        lich = K._ss(1.1, 2.0, K.pnoise(n, 416, 1.3, 3)) * (1 - strata)
+        salt = K._ss(1.3, 2.4, K.pnoise(n, 418, 1.0, 12)) * K._ss(0.55, 0.95, Y)
+        h = 0.5 * mid + 0.45 * bed + 0.3 * f - 0.9 * strata - 1.3 * crack - 0.5 * chips
+        ao, ridge = cavity(h, 5.0, 2.2)
+        col = K._mix(hx("#958b7c"), hx("#6f675c"), np.clip(0.5 + 0.2 * m + 0.12 * (tone - 1) + 0.1 * mid, 0, 1))
+        col = K._mix(col, hx("#4f4840"), strata * 0.55) * (1 + 0.08 * f)[..., None]
+        col = K._mix(col, hx("#b4ab9b"), np.clip(ridge * 1.6 + chips * 0.5, 0, 1) * 0.55)  # worn edges, fresh chips
+        col = K._mix(col, hx("#a7a27a"), lich * 0.5)
+        col = K._mix(col, hx("#e4e1d6"), salt * 0.35)
+        put(ROCK, col, h, 0.84 + 0.06 * f + 0.06 * strata - 0.1 * salt, 0.55, ao)
+    if need(ASPH):    # asphalt: aggregate grain, tar seams, repair patches, oil stains, hairline cracks
         m = K.pnoise(n, 421, 1.7, 1)
-        f = K.pnoise(n, 422, 0.15, 150)
-        spk = (f > 1.6).astype(np.float32)
-        crack = np.clip(1 - np.abs(K.pnoise(n, 423, 1.2, 3)) * 9, 0, 1) ** 4
-        col = K._mix(hx("#3d3e42"), hx("#4a4b4f"), np.clip(0.5 + 0.25 * m, 0, 1)) * (1 + 0.07 * f)[..., None]
-        col = K._mix(col, hx("#77777a"), spk * 0.5) * (1 - 0.35 * crack)[..., None]
-        put(ASPH, col, 0.5 * f - crack, 0.9 - 0.05 * spk, 0.25)
-    # pavers: 2-stud square concrete pavers (tiling 8 -> 4 x 4), joints, per-paver tone
-    if need(TEX[PAVER]["Color"]):
+        f = K.pnoise(n, 422, 0.1, 160)
+        agg = K.pnoise(n, 424, 0.3, 90)
+        spk = (f > 1.5).astype(np.float32)
+        crack = np.clip(1 - np.abs(K.pnoise(n, 423, 1.2, 3)) * 10, 0, 1) ** 4
+        px_, py_ = (X * 3 + 0.2 * K.pnoise(n, 425, 1.5, 1)) % 1.0, (Y * 2 + 0.1 * m) % 1.0
+        patch = ((np.abs(px_ - 0.5) < 0.18) & (np.abs(py_ - 0.5) < 0.12) & (K.pnoise(n, 426, 1.8, 1) > 0.6)).astype(np.float32)
+        oil = K._ss(1.4, 2.4, K.pnoise(n, 427, 1.3, 4))
+        seam = np.clip(1 - np.abs(((X * 2 + 0.03 * m) % 1.0) - 0.5) * 220, 0, 1) * (K.pnoise(n, 428, 1.5, 2) > 0.2)
+        col = K._mix(hx("#45464a"), hx("#54555a"), np.clip(0.5 + 0.25 * m + 0.2 * agg, 0, 1)) * (1 + 0.09 * f)[..., None]
+        col = K._mix(col, hx("#8a8a8c"), spk * 0.45)
+        col = K._mix(col, hx("#303134"), np.clip(patch * 0.8 + seam * 0.9 + oil * 0.5, 0, 1))
+        col = col * (1 - 0.4 * crack)[..., None]
+        h = 0.6 * f + 0.5 * agg - 1.2 * crack + 0.3 * patch
+        put(ASPH, col, h, 0.88 - 0.06 * spk - 0.25 * oil - 0.1 * patch, 0.6)
+    if need(PAVER):   # 2-stud concrete pavers: bevelled joints, chipped corners, per-slab tone and stains
         k = 4
         gx, gy = (X * k) % 1.0, (Y * k) % 1.0
-        joint = np.clip(np.minimum(np.minimum(gx, 1 - gx), np.minimum(gy, 1 - gy)) * 60, 0, 1)
+        e = np.minimum(np.minimum(gx, 1 - gx), np.minimum(gy, 1 - gy))
+        bevel = np.clip(e * 26, 0, 1)
+        chip = K._ss(1.6, 2.6, K.pnoise(n, 433, 0.6, 40)) * (e < 0.08)
         cid = (np.floor(X * k) * 7 + np.floor(Y * k) * 13) % 5
-        tone = 0.94 + 0.03 * cid / 4.0
         m = K.pnoise(n, 431, 1.5, 1)
         f = K.pnoise(n, 432, 0.5, 70)
-        base = K._mix(hx("#d2cbbf"), hx("#c2baad"), np.clip(0.5 + 0.2 * m, 0, 1))
-        col = base * (tone * (1 + 0.05 * f))[..., None]
-        col = K._mix(hx("#8f877a"), col, joint)
-        put(PAVER, col, joint * 1.0 + 0.2 * f, 0.8 + 0.08 * (1 - joint), 0.3)
-    # dirt: compacted path, pebbles
-    if need(TEX[DIRT]["Color"]):
+        stain = K._ss(1.2, 2.4, K.pnoise(n, 434, 1.4, 3))
+        base = K._mix(hx("#d7d0c4"), hx("#c3bbae"), np.clip(0.5 + 0.2 * m + 0.12 * (cid / 4.0 - 0.5), 0, 1))
+        col = base * (1 + 0.06 * f)[..., None]
+        col = K._mix(col, hx("#a79f92"), stain * 0.35)
+        col = K._mix(hx("#7d7568"), col, np.clip(bevel - chip, 0, 1))
+        h = bevel - chip * 0.8 + 0.15 * f
+        put(PAVER, col, h, 0.78 + 0.08 * (1 - bevel) + 0.05 * f - 0.1 * stain, 0.5)
+    if need(PLAZA):   # art-deco plaza: terrazzo squares, brass inlay lines, coral/mint diamonds at the crossings
+        k = 2
+        gx, gy = (X * k) % 1.0, (Y * k) % 1.0
+        line = np.clip(1 - np.minimum(np.minimum(gx, 1 - gx), np.minimum(gy, 1 - gy)) * 90, 0, 1)
+        dx, dy = np.abs(gx - 0.5), np.abs(gy - 0.5)
+        diamond = ((np.abs(gx - 0.0) % 1 + 0) * 0)  # placeholder
+        cx_, cy_ = np.minimum(gx, 1 - gx), np.minimum(gy, 1 - gy)
+        diamond = ((cx_ + cy_) < 0.09).astype(np.float32)
+        rosette = ((dx + dy) < 0.16).astype(np.float32) - ((dx + dy) < 0.12).astype(np.float32)
+        sub = np.clip(1 - np.minimum(np.abs(((X * k * 4) % 1.0) - 0.5), np.abs(((Y * k * 4) % 1.0) - 0.5)) * 0 - 0, 0, 1)
+        chips = (K.pnoise(n, 441, 0.0, 300) > 1.7).astype(np.float32)
+        chips2 = (K.pnoise(n, 442, 0.0, 280) > 2.2).astype(np.float32)
+        m = K.pnoise(n, 443, 1.5, 1)
+        f = K.pnoise(n, 444, 0.5, 70)
+        joint = np.clip(1 - np.minimum(np.abs(((X * k * 2) % 1.0) - 0.5), np.abs(((Y * k * 2) % 1.0) - 0.5)) * 0, 0, 1)
+        del sub, joint
+        col = K._mix(hx("#e6dccb"), hx("#d8ccb7"), np.clip(0.5 + 0.2 * m, 0, 1)) * (1 + 0.04 * f)[..., None]
+        col = K._mix(col, hx("#c9786a"), chips * 0.5)
+        col = K._mix(col, hx("#6fa89a"), chips2 * 0.6)
+        col = K._mix(col, hx("#e59a85"), np.clip(diamond + rosette, 0, 1) * 0.85)
+        col = K._mix(col, hx("#b48a3c"), line)                                        # brass
+        h = -0.6 * line + 0.2 * f + 0.1 * chips
+        rough = 0.5 + 0.08 * f - 0.25 * line
+        put(PLAZA, col, h, rough, 0.25)
+    if need(DIRT):
         m = K.pnoise(n, 441, 1.6, 1)
         f = K.pnoise(n, 442, 0.3, 90)
         peb = K._ss(1.4, 2.4, K.pnoise(n, 443, 0.6, 40))
-        col = K._mix(hx("#b39a74"), hx("#9a8060"), np.clip(0.5 + 0.25 * m, 0, 1)) * (1 + 0.07 * f)[..., None]
-        col = K._mix(col, hx("#cfc3ae"), peb * 0.6)
-        put(DIRT, col, 0.5 * f + peb, 0.9 - 0.1 * peb, 0.3)
-    # wood: deck planks along U, 1 stud each (tiling 8 -> 8 planks), weathered
-    if need(TEX[WOOD]["Color"]):
+        rut = K._ss(0.6, 1.4, K.pnoise(n, 445, 1.2, 2, ax=1.0, ay=0.2))
+        col = K._mix(hx("#b39a74"), hx("#9a8060"), np.clip(0.5 + 0.25 * m + 0.2 * rut, 0, 1)) * (1 + 0.07 * f)[..., None]
+        col = K._mix(col, hx("#d2c6b0"), peb * 0.6)
+        put(DIRT, col, 0.5 * f + peb - 0.4 * rut, 0.9 - 0.1 * peb, 0.45)
+    if need(WOOD):    # boardwalk planks, 1 stud each, nail heads, weathered silver-brown
         k = 8
         gy = (Y * k) % 1.0
         gap = np.clip(np.minimum(gy, 1 - gy) * 50, 0, 1)
         pid = np.floor(Y * k)
         grain = K.pnoise(n, 451, 1.0, 2, ax=0.05, ay=1.0)
+        fg = K.pnoise(n, 453, 0.6, 30, ax=0.08, ay=1.0)
         m = K.pnoise(n, 452, 1.5, 1)
-        tone = 0.9 + 0.1 * ((pid * 37) % 7) / 6.0
-        col = K._mix(hx("#9b7a58"), hx("#7c5d40"), np.clip(0.5 + 0.25 * grain + 0.15 * m, 0, 1)) * tone[..., None]
-        col = K._mix(hx("#3b2b1e"), col, gap)
-        put(WOOD, col, gap + 0.3 * grain, 0.78 + 0.08 * grain, 0.3)
-    # trim atlas: flat regions with light wear
-    if need(TEX[TRIM]["Color"]):
-        reg = {"lane_white": "#e9e7df", "lane_yellow": "#e3b53a", "zebra": "#ecebe4", "concrete": "#b8b2a6",
-               "rail_white": "#f1ede4", "post_wood": "#6e5039", "stone_cap": "#cfc6b4", "rope": "#b59a6a",
-               "curb_red": "#b8473c", "curb_white": "#e2ded2", "drain": "#3a3a3c", "manhole": "#55565a",
-               "bollard": "#2d3a4a", "sign_blue": "#2f6fb0", "_t14": "#808080", "_t15": "#808080"}
+        ends = np.clip(1 - np.abs(((X * 2 + pid * 0.37) % 1.0) - 0.5) * 300, 0, 1)
+        nails = (((np.abs(((X * 2 + pid * 0.37) % 1.0) - 0.47) < 0.004) & (np.abs(gy - 0.25) < 0.03)) |
+                 ((np.abs(((X * 2 + pid * 0.37) % 1.0) - 0.47) < 0.004) & (np.abs(gy - 0.75) < 0.03))).astype(np.float32)
+        tone = 0.88 + 0.12 * ((pid * 37) % 7) / 6.0
+        col = K._mix(hx("#a1825f"), hx("#7a5d42"), np.clip(0.5 + 0.25 * grain + 0.15 * m, 0, 1)) * tone[..., None]
+        col = K._mix(col, hx("#a7a39a"), K._ss(0.3, 1.5, m) * 0.35)                   # sun-silvered
+        col = col * (1 + 0.1 * fg)[..., None]
+        col = K._mix(hx("#2e2219"), col, np.clip(gap - ends, 0, 1))
+        col = K._mix(col, hx("#3b3632"), nails)
+        put(WOOD, col, gap - ends + 0.35 * grain + 0.2 * fg, 0.8 + 0.08 * grain, 0.5)
+    if need(TRIM):    # road / sidewalk trim sheet: 16 strips, U tiles (4 studs per repeat; gutter 16)
         col = np.zeros((n, n, 3), np.float32)
-        wear = K.pnoise(n, 461, 0.8, 8)
-        s = n // 4
+        hgt = np.zeros((n, n), np.float32)
+        rough = np.full((n, n), 0.8, np.float32)
+        s = n // 16
+        f = K.pnoise(n, 461, 0.5, 60)
+        m = K.pnoise(n, 462, 1.4, 2)
+        chips = K._ss(1.4, 2.4, K.pnoise(n, 463, 0.6, 30))
+        wear = K._ss(0.9, 2.0, K.pnoise(n, 464, 0.8, 20))
         for i, name in enumerate(TRIM_REGIONS):
-            cx, ry = i % 4, 3 - i // 4
-            col[ry * s:(ry + 1) * s, cx * s:(cx + 1) * s] = hx(reg[name])
-        col *= (1 + 0.05 * wear)[..., None]
-        put(TRIM, col, 0.3 * wear, np.full((n, n), 0.75, np.float32) + 0.05 * wear, 0.08)
+            sl = slice(i * s, (i + 1) * s)
+            v = (np.arange(s, dtype=np.float32) + 0.5)[:, None] / s * np.ones((1, n), np.float32)
+            u = np.ones((s, 1), np.float32) * (np.arange(n, dtype=np.float32) + 0.5)[None, :] / n
+            fs, ms, cs, ws = f[sl], m[sl], chips[sl], wear[sl]
+            if name in ("kerb_face", "kerb_top", "concrete", "stone_cap", "seawall_cap", "stair_tread"):
+                base = {"kerb_face": "#bdb7ab", "kerb_top": "#cbc5b9", "concrete": "#b8b2a6", "stone_cap": "#d3cab8",
+                        "seawall_cap": "#c9c2b2", "stair_tread": "#c4bdb0"}[name]
+                c = K._mix(hx(base), hx("#a49d91"), np.clip(0.5 + 0.25 * ms, 0, 1)) * (1 + 0.07 * fs)[..., None]
+                edge = v if name == "kerb_face" else (1 - v if name == "kerb_top" else np.minimum(v, 1 - v) * 2)
+                ch = cs * (edge > 0.82) if name in ("kerb_face", "kerb_top") else cs * (edge < 0.15)
+                c = K._mix(c, hx("#8d877c"), np.clip(ch, 0, 1) * 0.8)
+                if name == "kerb_face":
+                    c = K._mix(c, hx("#6f6a62"), K._ss(0.35, 0.0, v) * 0.5)              # wet / grime foot
+                c = K._mix(c, hx("#e2ddd2"), K._ss(0.9, 1.0, edge) * 0.5 * (1 - ch))     # worn arris highlight
+                hh = 0.2 * fs - 0.8 * ch + 0.4 * K._ss(0.75, 1.0, edge)
+                joint = (np.abs(u * 4 % 1.0 - 0.5) > 0.495) if name != "stone_cap" else (np.abs(u * 2 % 1.0 - 0.5) > 0.497)
+                c = K._mix(c, hx("#6e685f"), joint.astype(np.float32) * 0.7)
+                hh = hh - 0.6 * joint
+                r = 0.82 + 0.06 * fs
+            elif name == "gutter":   # 16 studs per repeat: slab joints every 4, one drain grate
+                c = K._mix(hx("#a9a398"), hx("#938c80"), np.clip(0.5 + 0.25 * ms, 0, 1)) * (1 + 0.06 * fs)[..., None]
+                c = K._mix(c, hx("#6c665e"), K._ss(0.4, 1.0, v) * 0.35)
+                joint = (np.abs(u * 4 % 1.0 - 0.5) > 0.494).astype(np.float32)
+                gr = ((np.abs(u - 0.5) < 0.045) & (np.abs(v - 0.5) < 0.38)).astype(np.float32)
+                slots = gr * (np.sin(u * n * 0.55) > 0.2)
+                c = K._mix(c, hx("#5b5d61"), gr * 0.9)
+                c = K._mix(c, hx("#141414"), slots)
+                c = K._mix(c, hx("#6e685f"), joint * 0.7)
+                hh = 0.2 * fs - 0.6 * joint - 0.9 * slots + 0.2 * gr
+                r = 0.85 - 0.3 * gr
+            elif name in ("lane_white", "lane_yellow", "zebra"):
+                paint = {"lane_white": "#ecebe3", "lane_yellow": "#e6b53c", "zebra": "#eeede6"}[name]
+                holes = K._ss(0.2, 0.9, ws + 0.4 * fs)
+                c = K._mix(hx(paint), hx("#4a4b4f"), holes * 0.85) * (1 + 0.05 * fs)[..., None]
+                hh = 0.3 * (1 - holes) + 0.2 * fs
+                r = 0.55 + 0.35 * holes
+            elif name == "rail_white":
+                c = K._mix(hx("#f2eee6"), hx("#cfc7b8"), np.clip(ws * 0.7 + 0.3 * K._ss(0.0, 0.3, v), 0, 1))
+                c = K._mix(c, hx("#8a5a3a"), K._ss(1.0, 2.2, fs) * 0.35)                 # rust specks
+                hh = 0.2 * fs
+                r = 0.45 + 0.2 * ws
+            elif name == "post_wood":
+                g = K.pnoise(n, 465, 1.0, 2, ax=1.0, ay=0.05)[sl]
+                c = K._mix(hx("#6e5039"), hx("#4c3626"), np.clip(0.5 + 0.3 * g, 0, 1))
+                c = K._mix(c, hx("#5f6b55"), K._ss(0.0, 0.25, v) * K._ss(0.5, 1.5, ms) * 0.5)  # algae at the foot
+                hh = 0.4 * g
+                r = 0.85
+            elif name == "rope":
+                tw = np.sin((u * 64 + v * 3) * 2 * np.pi)
+                c = K._mix(hx("#c2a674"), hx("#8f7650"), np.clip(0.5 + 0.4 * tw, 0, 1))
+                hh = 0.5 * tw
+                r = 0.9
+            else:
+                c = np.ones((s, n, 3), np.float32) * 0.5
+                hh = np.zeros((s, n), np.float32)
+                r = np.full((s, n), 0.8, np.float32)
+            col[sl] = c
+            hgt[sl] = hh
+            rough[sl] = r
+        put(TRIM, col, hgt, rough, 0.35, np.ones((n, n), np.float32))
 
 
 # ---------------------------------------------------------------- objects, LOD1, export
@@ -1590,7 +2595,42 @@ def scatter(rng, n, test, x0, x1, z0, z1, spacing, existing):
     return pts
 
 
-def build_preview(geo, out, fbx_dir, stage, hidden):
+def asset_library(out, names, hidden, kit_lib, flib):
+    """{asset: [objects]} for instancing: kit pieces (built here), foliage (flib), else FBX import (x100 if tiny)."""
+    import mathutils
+    lib = {}
+    for a in sorted(names):
+        if a in kit_lib:
+            lib[a] = kit_lib[a]
+            continue
+        if a in flib:
+            lib[a] = flib[a]
+            continue
+        src = ASSET_SRC.get(a)
+        if not src or "#" in src:
+            continue
+        objs = import_fbx(os.path.join(out, src))
+        objs = [o for o in objs if "collision" not in o.name.lower()]
+        if not objs:
+            continue
+        bpy.context.view_layer.update()
+        size = 0.0
+        for o in objs:
+            for c in o.bound_box:
+                w = o.matrix_world @ mathutils.Vector(c)
+                size = max(size, abs(w[0]), abs(w[1]), abs(w[2]))
+        sc = 100.0 if size < 2.5 else 1.0
+        for o in objs:
+            o.matrix_world = mathutils.Matrix.Scale(sc, 4) @ o.matrix_world
+            for c in o.users_collection:
+                c.objects.unlink(o)
+            hidden.objects.link(o)
+        lib[a] = objs
+    return lib
+
+
+def build_preview(geo, out, fbx_dir, stage, hidden, kit_lib=None):
+    kit_lib = kit_lib or {}
     rng = random.Random(7)
     edge = geo["edge"]
     cl = geo["centrelines"]
@@ -1622,6 +2662,8 @@ def build_preview(geo, out, fbx_dir, stage, hidden):
           "glow": preview_mat("_px_glow", (1.0, 0.85, 0.5, 1), 0.4, emit=3.0)}
     tones = [(0.86, 0.80, 0.70, 1), (0.80, 0.86, 0.82, 1), (0.92, 0.78, 0.72, 1), (0.78, 0.80, 0.88, 1), (0.93, 0.88, 0.72, 1)]
     for k, (pid, kind, x, z, w, d, h, yaw) in enumerate(PROXIES):
+        if VARIANT["n"] >= 2 and kind not in PROXY_KEEP:
+            continue
         if kind in ("tower", "storefront"):
             m = preview_mat("_px_%s_%d" % (kind, k % 5), tones[k % 5])
             pbox(pid, x, z, w, d, Y_TOP, Y_TOP + h, yaw, m, stage)
@@ -1672,6 +2714,32 @@ def build_preview(geo, out, fbx_dir, stage, hidden):
             pbox(pid, x, z, w, d, Y_TOP, Y_TOP + h, yaw, pm.get(kind, pm["white"]), stage)
     # vegetation
     lib = foliage_library(fbx_dir, hidden)
+    if VARIANT["n"] >= 2:
+        names = set(b["asset"] for b in DT.get("buildings", [])) | set(f["asset"] for f in DT.get("furniture", []))
+        names |= {"isl_lighthouse", "isl_pier_straight", "isl_pier_t_end"} | set(BOAT_ASSET.values())
+        alib = asset_library(out, names, hidden, kit_lib, lib)
+        for b in DT.get("buildings", []):
+            instance(alib, b["asset"], b["x"], b["z"], b["yaw"], 1.0, stage)
+        for f in DT.get("furniture", []):
+            instance(alib, f["asset"], f["x"], f["z"], f["yaw"], f.get("scale", 1.0), stage, y=f.get("y", Y_TOP))
+        instance(alib, "isl_lighthouse", 690, 318, 0, 1.0, stage, y=WATER)
+        for pid, kind, x, z, w, d, h, yaw in PROXIES:
+            if kind == "boat":
+                instance(alib, BOAT_ASSET[pid], x, z, yaw, 1.0, stage, y=WATER)
+        for pc in pier_layout():
+            instance(alib, pc["asset"], pc["x"], pc["z"], pc["yaw"], 1.0, stage, y=WATER)
+        roofm = preview_mat("_lot_roof", (0.93, 0.91, 0.86, 1))
+        for lt in DT.get("lots", []):
+            m = preview_mat("_lot_" + lt["id"], lt["tint"], 0.6)
+            yard = lt["id"].endswith("cereal")
+            bw_, bd_ = lt["w"], (lt["d"] * 0.62 if yard else lt["d"])
+            bx_, bz_ = local_to_world((lt["x"], lt["z"]), lt["yaw"], 0, -(lt["d"] - bd_) / 2)
+            pbox(lt["id"], bx_, bz_, bw_, bd_, Y_TOP, Y_TOP + lt["h"], lt["yaw"], m, stage)
+            pbox(lt["id"] + "_roof", bx_, bz_, bw_ + 1.5, bd_ + 1.5, Y_TOP + lt["h"], Y_TOP + lt["h"] + 1.2, lt["yaw"], roofm, stage)
+            if yard:
+                for lx, lz, ww, dd in ((-bw_ / 2, 0, 0.6, lt["d"] - bd_), (bw_ / 2, 0, 0.6, lt["d"] - bd_)):
+                    yx, yz = local_to_world((lt["x"], lt["z"]), lt["yaw"], lx, lt["d"] / 2 - (lt["d"] - bd_) / 2)
+                    pbox(lt["id"] + "_fence%d" % int(lx), yx, yz, ww, dd, Y_TOP, Y_TOP + 6, lt["yaw"], m, stage)
     taken = []
 
     def clear_of_roads(x, z, pad):
@@ -1824,6 +2892,28 @@ def compose_row(pngs, out_png, gap=24):
     img.save()
 
 
+def compose_grid(pngs, out_png, cols=2, gap=12):
+    np = K._np()
+    arrs = []
+    for f in pngs:
+        im = bpy.data.images.load(f, check_existing=False)
+        arrs.append(np.array(im.pixels[:], np.float32).reshape(im.size[1], im.size[0], 4))
+    h, w = arrs[0].shape[:2]
+    rows = (len(arrs) + cols - 1) // cols
+    H_, W_ = rows * h + (rows - 1) * gap, cols * w + (cols - 1) * gap
+    out = np.ones((H_, W_, 4), np.float32)
+    out[..., :3] = 0.12
+    for k, a in enumerate(arrs):
+        r, c = k // cols, k % cols
+        y0 = H_ - (r + 1) * h - r * gap
+        out[y0:y0 + h, c * (w + gap):c * (w + gap) + w] = a[:h, :w]
+    img = bpy.data.images.new("_grid", width=W_, height=H_, alpha=False)
+    img.pixels.foreach_set(out.ravel())
+    img.filepath_raw = out_png
+    img.file_format = "PNG"
+    img.save()
+
+
 def render(cam, path, res, ortho=None, loc=None, target=None, lens=35):
     import pbr_bake
     scene = bpy.context.scene
@@ -1925,89 +3015,214 @@ def run_blender(args):
         for o in objs1:
             o.hide_render = True
             o.hide_set(True)
-    # JSONs
-    ccache = geo["centrelines"]
-    coll_boxes = {}
-    cls = lambda x, z: classify_point(x, z, geo, ccache)  # noqa: E731
+    # ---- downtown street-furniture kit + deco infill (new Blender pieces, instanced) -------------------------
+    kit_lib, kit_rows = {}, {}
+    if DT:
+        kcoll = bpy.data.collections.new("kit_downtown")
+        bpy.context.scene.collection.children.link(kcoll)
+        kit_dir = os.path.join(root, "kit")
+        os.makedirs(kit_dir, exist_ok=True)
+        for kn in KIT_PIECES:
+            sub = bpy.data.collections.new(kn)
+            kcoll.children.link(sub)
+            k0 = list(K.build_objects(KIT_BUILDERS[kn](0), kn, sub, tex_dir).values())
+            k1 = list(K.build_objects(KIT_BUILDERS[kn](1), kn, sub, tex_dir, suffix="_LOD1").values())
+            t0, t1 = sum(K.tri_count(o) for o in k0), sum(K.tri_count(o) for o in k1)
+            errors += ["%s: %s" % (o.name, e) for o in k0 + k1 for e in K.check_obj(o)]
+            kit_rows[kn] = dict(tris_lod0=t0, tris_lod1=t1, meshparts=len(k0), parts=sorted(o.name for o in k0))
+            if not args.no_export:
+                K.export_objects(k0, os.path.join(kit_dir, kn + ".fbx"), embed=False)
+                K.export_objects(k1, os.path.join(kit_dir, kn + "_LOD1.fbx"), embed=False)
+            for o in k1:
+                o.hide_render = True
+                o.hide_set(True)
+            kit_lib[kn] = k0
+        with open(os.path.join(kit_dir, "downtown_kit_PartCentres.json"), "w") as fh:
+            json.dump(dict(pivot_note="Kit pieces: pivot = bottom centre at ground, front = Roblox local +Z (Blender -Y).",
+                           parts=[e for kn in KIT_PIECES for e in H.part_entries(KIT_BUILDERS[kn](0), kn)]), fh, indent=1)
+    # ---- collision: big walk boxes per tile + convex hull MeshParts for cliffs / beaches / ridge -------------
+    edge = geo["edge"]
+    coll_boxes, hull_meta = {}, {}
     for row in report_tiles:
         bx, bz = row["bounds"]["x"], row["bounds"]["z"]
-        boxes = raster_boxes(cls, bx[0], bx[1], bz[0], bz[1], 4.0)
-        out_b = []
-        for a0, a1, b0, b1, top in boxes:
-            out_b.append(cf_box(((a0 + a1) / 2, top - 2.0, (b0 + b1) / 2), (1, 0, 0), (0, 1, 0), (a1 - a0, 4.0, b1 - b0),
-                                "walk", "road" if top == Y_ROAD else "top"))
-        coll_boxes[row["tile"]] = out_b
-    # shore slabs, ridge/outcrop raster, boardwalk, lookout -> assigned to tiles by centre
-    extra = skirt_boxes(geo["rows"], geo["wt"])
-    for cells in [geo["ridge_cells"]] + [o["cells"] for o in geo["outcrops"]]:
-        for q in cells:
-            cx = sum(p[0] for p in q) / 4
-            cz = sum(p[1] for p in q) / 4
-            top = max(p[2] for p in q)
-            if top < 1.5:
-                continue
-            side = max(math.hypot(q[1][0] - q[0][0], q[1][1] - q[0][1]), math.hypot(q[3][0] - q[0][0], q[3][1] - q[0][1]))
-            ux, uz = (q[1][0] - q[0][0]), (q[1][1] - q[0][1])
-            ul = math.hypot(ux, uz) or 1
-            extra.append(cf_box((cx, top / 2 - 0.5, cz), (ux / ul, 0, uz / ul), (0, 1, 0), (side + 0.4, top + 1.0, side + 0.4), "rock"))
-    for a, b in geo["boardwalk"][::3]:
-        cx, cz = (a[0] + b[0]) / 2, (a[1] + b[1]) / 2
-        ux, uz = b[0] - a[0], b[1] - a[1]
-        ul = math.hypot(ux, uz) or 1
-        extra.append(cf_box((cx, 0.4, cz), (-uz / ul, 0, ux / ul), (0, 1, 0), (13.0, 1.0, 12.6), "walk", "boardwalk"))
-    extra.append(cf_box((800, 0.85, -52), (math.cos(math.radians(-5)), 0, -math.sin(math.radians(-5))), (0, 1, 0), (28, 0.7, 22), "walk", "lookout deck"))
-    for e in extra:
-        cx, cz = e["cframe"][0], e["cframe"][2]
+        boxes = raster_boxes(lambda x, z: COLL_TOP if inside(edge, x, z) else None, bx[0], bx[1], bz[0], bz[1], 8.0)
+        coll_boxes[row["tile"]] = [cf_box(((a0 + a1) / 2, top - 2.0, (b0 + b1) / 2), (1, 0, 0), (0, 1, 0),
+                                          (a1 - a0, 4.0, b1 - b0), "walk", "ground") for a0, a1, b0, b1, top in boxes]
+        hull_meta[row["tile"]] = []
+
+    def tile_of(x, z):
         best = None
         for row in report_tiles:
             bx, bz = row["bounds"]["x"], row["bounds"]["z"]
-            d = max(bx[0] - cx, cx - bx[1], bz[0] - cz, cz - bz[1], 0)
+            d = max(bx[0] - x, x - bx[1], bz[0] - z, z - bz[1], 0)
             if best is None or d < best[0]:
                 best = (d, row["tile"])
-        coll_boxes[best[1]].append(e)
-    pier_boxes = []
-    P = resample(spline(PIER, 4.0), 8.0, False)
-    for i in range(len(P) - 1):
-        a, b = P[i], P[i + 1]
-        ux, uz = b[0] - a[0], b[1] - a[1]
+        return best[1]
+    extra = []
+    bw = geo["boardwalk"]
+    for k in range(0, len(bw) - 6, 6):
+        a, b2 = bw[k], bw[k + 6]
+        cx, cz = (a[0][0] + a[1][0] + b2[0][0] + b2[1][0]) / 4, (a[0][1] + a[1][1] + b2[0][1] + b2[1][1]) / 4
+        ux, uz = b2[0][0] - a[0][0], b2[0][1] - a[0][1]
         ul = math.hypot(ux, uz) or 1
-        pier_boxes.append(cf_box(((a[0] + b[0]) / 2, 0.5, (a[1] + b[1]) / 2), (-uz / ul, 0, ux / ul), (0, 1, 0), (10, 1, ul + 0.6), "walk", "pier proxy"))
+        extra.append(cf_box((cx, 0.4, cz), (ux / ul, 0, uz / ul), (0, 1, 0), (ul + 1.0, 1.0, 13.0), "walk", "boardwalk"))
+    for st in BW_STAIRS:
+        dx, dz = st["dir"]
+        top = (st["top"][0], st["from_y"], st["top"][1])
+        bot = (st["top"][0] + dx * 10, st["to_y"], st["top"][1] + dz * 10)
+        dv = (bot[0] - top[0], bot[1] - top[1], bot[2] - top[2])
+        dl = math.sqrt(sum(c * c for c in dv))
+        dv = tuple(c / dl for c in dv)
+        right = (-dz, 0.0, dx)
+        up = (right[1] * dv[2] - right[2] * dv[1], right[2] * dv[0] - right[0] * dv[2], right[0] * dv[1] - right[1] * dv[0])
+        if up[1] < 0:
+            right, up = (dz, 0.0, -dx), (-up[0], -up[1], -up[2])
+        mid = ((top[0] + bot[0]) / 2 - up[0] * 0.5, (top[1] + bot[1]) / 2 - up[1] * 0.5, (top[2] + bot[2]) / 2 - up[2] * 0.5)
+        extra.append(cf_box(mid, right, up, (6.0, 1.0, dl), "walk", "boardwalk stairs"))
+    extra.append(cf_box((800, 0.85, -52), (math.cos(math.radians(-5)), 0, -math.sin(math.radians(-5))), (0, 1, 0),
+                        (28, 0.7, 22), "walk", "lookout deck"))
+    for e in extra:
+        coll_boxes[tile_of(e["cframe"][0], e["cframe"][2])].append(e)
+    # hull point sets (Roblox x, z, y)
+    hulls = []
+    rows = geo["rows"]
+    n = len(rows)
+    for i0 in range(0, n, 6):
+        idx = [(i0 + k) % n for k in range(7)]
+        pts = [rows[i][r] for i in idx for r in range(0, 7)]
+        for i in idx:
+            e0, e2 = rows[i][0], rows[i][2]
+            dx, dz = e2[0] - e0[0], e2[1] - e0[1]
+            dl = math.hypot(dx, dz) or 1.0
+            pts += [(e0[0] - dx / dl * 5, e0[1] - dz / dl * 5, 0.5), (e0[0] - dx / dl * 5, e0[1] - dz / dl * 5, -6.0)]
+        hulls.append(("shore", pts))
+    blocks = {}
+    for q in geo["ridge_cells"]:
+        cx, cz = sum(p[0] for p in q) / 4, sum(p[1] for p in q) / 4
+        blocks.setdefault((int(cx // 30), int(cz // 30)), []).extend(q)
+    for pts in blocks.values():
+        hulls.append(("ridge", pts + [(p[0], p[1], -1.0) for p in pts]))
+    for oc in geo["outcrops"]:
+        pts = [p for q in oc["cells"] for p in q]
+        if pts:
+            hulls.append(("outcrop", pts + [(p[0], p[1], -1.0) for p in pts]))
+    hcoll = bpy.data.collections.new("collision_hulls")
+    bpy.context.scene.collection.children.link(hcoll)
+    hcoll.hide_render = True
+    hull_objs = {}
+    for k, (kind, pts) in enumerate(hulls):
+        cx = sum(p[0] for p in pts) / len(pts)
+        cz = sum(p[1] for p in pts) / len(pts)
+        tname = tile_of(cx, cz)
+        bm = bmesh.new()
+        vs = [bm.verts.new((p[0], -p[1], p[2])) for p in pts]
+        res = bmesh.ops.convex_hull(bm, input=vs)
+        dead = list({g for g in res["geom_interior"] + res["geom_unused"] if isinstance(g, bmesh.types.BMVert)})
+        if dead:
+            bmesh.ops.delete(bm, geom=dead, context="VERTS")
+        bmesh.ops.remove_doubles(bm, verts=bm.verts[:], dist=0.05)
+        bmesh.ops.triangulate(bm, faces=bm.faces[:])
+        me = bpy.data.meshes.new("%s_Hull_%03d" % (tname, k))
+        bm.to_mesh(me)
+        bm.free()
+        o = bpy.data.objects.new(me.name, me)
+        hcoll.objects.link(o)
+        hull_objs.setdefault(tname, []).append(o)
+        lo = [min(v.co[i] for v in me.vertices) for i in range(3)]
+        hi = [max(v.co[i] for v in me.vertices) for i in range(3)]
+        hull_meta[tname].append(dict(meshpart=me.name, kind=kind, tris=len(me.polygons),
+                                     centre=[round((lo[0] + hi[0]) / 2, 3), round((lo[2] + hi[2]) / 2, 3), round(-(lo[1] + hi[1]) / 2, 3)],
+                                     size=[round(hi[0] - lo[0], 3), round(hi[2] - lo[2], 3), round(hi[1] - lo[1], 3)]))
+    if not args.no_export:
+        for tname, objs in hull_objs.items():
+            K.export_objects(objs, os.path.join(tile_dir, tname + "_Hulls.fbx"), embed=False)
+    for o in hcoll.objects:
+        o.hide_set(True)
+    pier_boxes = []
+    for pc in pier_layout():
+        a = math.radians(pc["yaw"])
+        pier_boxes.append(cf_box((pc["x"], WATER + 3.5, pc["z"]), (math.cos(a), 0, -math.sin(a)), (0, 1, 0),
+                                 (pc["len"], 1.0, pc["width"]), "walk", "pier deck (%s)" % pc["asset"]))
+    n_boxes = sum(len(v) for v in coll_boxes.values())
+    n_hulls = sum(len(v) for v in hull_meta.values())
     with open(os.path.join(root, NAME + "_Collision.json"), "w") as fh:
-        json.dump(dict(note="Invisible anchored Parts. cframe = CFrame.new(unpack(cframe)); size = Vector3. kind walk = "
-                            "ground/deck (CanCollide, CanQuery true), shore = beach/cliff slab (CanCollide true, CanQuery true), "
-                            "rock = ridge/outcrop column (CanCollide true, CanQuery false). Top of 'walk' boxes = surface Y.",
-                       tiles=coll_boxes, proxies=dict(pier=pier_boxes),
-                       counts={k: len(v) for k, v in coll_boxes.items()}), fh, indent=1)
+        json.dump(dict(note="Walkable collision. boxes: invisible anchored Parts, cframe = CFrame.new(unpack(cframe)), "
+                            "size = Vector3; 'walk' boxes CanCollide + CanQuery true (top = walk surface, Y %.2f on the "
+                            "plateau: roads read 0.25 high, sidewalks/lawns 0.25 low, one merged slab per area). hulls: "
+                            "tiles/<tile>_Hulls.fbx MeshParts (convex, CollisionFidelity Hull, Transparency 1, CanCollide + "
+                            "CanQuery true) for cliffs, beaches, the NW hill and outcrops; place at 'centre'. Buildings and "
+                            "street furniture keep their own collision (see _Layout.json)." % COLL_TOP,
+                       boxes=coll_boxes, hulls=hull_meta, proxies=dict(pier=pier_boxes),
+                       counts=dict(boxes=n_boxes, hulls=n_hulls, pier_boxes=len(pier_boxes), total=n_boxes + n_hulls + len(pier_boxes))),
+                  fh, indent=1)
     with open(os.path.join(root, NAME + "_PartCentres.json"), "w") as fh:
         json.dump(dict(pivot_note="Tiles are authored in world space; put each MeshPart's bounding-box centre at "
-                                  "'centre' (Roblox axes, studs). LOD1 parts share the tile's centre list with suffix _LOD1.",
+                                  "'centre' (Roblox axes, studs). LOD1 parts share the tile's centre list with suffix _LOD1. "
+                                  "Collision hull MeshParts: see _Collision.json hulls.",
                        parts=centres), fh, indent=1)
     wl = waterline(geo["rows"])
     with open(os.path.join(root, NAME + "_Shoreline.json"), "w") as fh:
         json.dump(dict(note="Roblox {x, z}. walkable_edge = plateau edge (Island.outlines). waterline = where cliffs/"
-                            "beaches cross waterLevel (swim-out line / BoundaryService). Both closed, clockwise on the map.",
+                            "beaches cross waterLevel (swim-out line / BoundaryService). Both closed, clockwise on the map. "
+                            "foam_line = open polylines just outside the waterline for Studio shoreline foam (beach = "
+                            "wide soft foam, cliff = narrow surge foam, seawall = lapping foam).",
                        water_level=WATER, walkable_edge=[[round(p[0], 2), round(p[1], 2)] for p in geo["edge"][::2]],
-                       waterline=wl[::2], offshore_rocks=geo["offshore"]), fh, indent=1)
+                       waterline=wl[::2], foam_line=foam_lines(geo), offshore_rocks=geo["offshore"]), fh, indent=1)
     extras = dict(tiles=[dict(tile=r["tile"], bounds=r["bounds"]) for r in report_tiles],
                   outcrops=[dict(centre=list(o["centre"]), radius=o["radius"], height=o["height"]) for o in geo["outcrops"]],
-                  ridge=dict(face_from=list(RIDGE_A), face_to=list(RIDGE_B), note="NW ridge; Hollow Gate arch sits on its SE face"))
+                  ridge=dict(face_from=list(RIDGE_A), face_to=list(RIDGE_B), note="NW wooded hill; Hollow Gate arch sits on its rock face"),
+                  boardwalk_stairs=BW_STAIRS)
     with open(os.path.join(root, NAME + "_Layout.json"), "w") as fh:
         json.dump(layout_json(geo["centrelines"], geo["crossings"], geo["edge"], geo["rows"], extras), fh, indent=1)
     xs_e = [p[0] for p in geo["edge"]]
     zs_e = [p[1] for p in geo["edge"]]
+    ic = {}
+    try:
+        with open(os.path.join(out, "island_city", "island_city_report.json")) as fh:
+            ic = json.load(fh).get("assets", {})
+    except (OSError, ValueError):
+        pass
+    dt_tris, dt_count = 0, {}
+    for b in DT.get("buildings", []):
+        dt_count[b["asset"]] = dt_count.get(b["asset"], 0) + 1
+    for f in DT.get("furniture", []):
+        dt_count[f["asset"]] = dt_count.get(f["asset"], 0) + 1
+    unknown = []
+    for a, c in dt_count.items():
+        if a in kit_rows:
+            dt_tris += kit_rows[a]["tris_lod0"] * c
+        elif a in ic:
+            dt_tris += ic[a].get("tris_lod0", 0) * c
+        else:
+            unknown.append(a)
+    c_rgba, c_bc = K.tex_memory_mb(len(NEW_TEX_FAMS), 1024)
+    nr_rgba, nr_bc = K.tex_memory_mb(2 * len(NEW_TEX_FAMS), 512)
+    ground0 = sum(r["tris_lod0"] for r in report_tiles)
     report = dict(
-        name=NAME, grid=args.grid, tiles=report_tiles,
-        totals=dict(tris_lod0=sum(r["tris_lod0"] for r in report_tiles), tris_lod1=sum(r["tris_lod1"] for r in report_tiles),
+        name=NAME, variant="option 3 (curved downtown streets + green wooded NW hill + wavy cliff coast), owner pick 2026-12-06",
+        grid=args.grid, tiles=report_tiles,
+        totals=dict(ground_tris_lod0=ground0, ground_tris_lod1=sum(r["tris_lod1"] for r in report_tiles),
                     meshparts=sum(r["meshparts"] for r in report_tiles),
-                    collision_boxes=sum(len(v) for v in coll_boxes.values())),
+                    downtown_instances=sum(dt_count.values()), downtown_tris_lod0_all_instances=dt_tris,
+                    downtown_tris_note="sum over every instance (towers/mid-rises have _LOD1 FBXs; SLIM + streaming keep "
+                                       "on-screen tris under PERF_BUDGET 500k); not counted: %s" % ", ".join(sorted(unknown)),
+                    collision_boxes=n_boxes, collision_hulls=n_hulls, collision_pier_boxes=len(pier_boxes),
+                    collision_total=n_boxes + n_hulls + len(pier_boxes)),
+        water_level=dict(value=WATER, status="APPROVED by owner/coordinator 2026-12-06: set Island.waterLevel = -12 in Studio"),
         island=dict(plateau_bbox_x=[round(min(xs_e), 1), round(max(xs_e), 1)], plateau_bbox_z=[round(min(zs_e), 1), round(max(zs_e), 1)],
                     plateau_area_studs2=round(abs(area(geo["edge"]))), coast_samples=len(geo["edge"]),
                     waterline_bbox_x=[round(min(p[0] for p in wl), 1), round(max(p[0] for p in wl), 1)],
                     waterline_bbox_z=[round(min(p[1] for p in wl), 1), round(max(p[1] for p in wl), 1)]),
         ground_stats=gstats,
+        downtown=dict(buildings=len(DT.get("buildings", [])), heist_lots=[l["id"] for l in DT.get("lots", [])],
+                      pocket_parks=len(DT.get("parks", [])), furniture=len(DT.get("furniture", [])), instance_counts=dt_count,
+                      kit=kit_rows),
         textures=dict(new=[os.path.join("textures", f) for fam in NEW_TEX_FAMS for f in TEX[fam].values()],
-                      reused=sorted(set(f for fam in (GRASS, BRICK) for f in K.TEXSETS[fam].values()))),
-        proxies=sorted(set("%s (%s)" % (k, PROXY_OWNER[k]) for _, k, *_ in PROXIES)),
+                      new_sets=len(NEW_TEX_FAMS), sizes="Color 1024, Normal/Roughness 512",
+                      memory_mb=dict(rgba8_with_mips=round(c_rgba + nr_rgba, 1), block_compressed_est=round(c_bc + nr_bc, 1)),
+                      reused="crumbton_textures (Trim, Paint, Brick, stucco, plaster) + island_city + foliage atlases by existing IDs"),
+        proxies=sorted(set("%s (%s)" % (k, PROXY_OWNER[k]) for _, k, *_ in PROXIES if k in PROXY_KEEP)) +
+        ["heist lots x3 (another Blender agent)"],
         errors=errors)
     with open(os.path.join(root, NAME + "_report.json"), "w") as fh:
         json.dump(report, fh, indent=2)
@@ -2016,9 +3231,10 @@ def run_blender(args):
         print("  %-22s LOD0 %6d LOD1 %6d  MP %d  %s  %s" % (r["tile"], r["tris_lod0"], r["tris_lod1"], r["meshparts"],
                                                        r.get("fbx_mb", "-"), r["groups"]))
     print("[island] totals %s" % report["totals"])
-    print("[island] island %s" % report["island"])
+    print("[island] downtown %s" % {k: v for k, v in report["downtown"].items() if k != "kit"})
+    print("[island] textures %s" % report["textures"]["memory_mb"])
     if errors:
-        print("[island] ERRORS: %s" % errors)
+        print("[island] ERRORS: %s" % errors[:20])
     if not args.no_previews:
         stage = bpy.data.collections.new("_preview")
         bpy.context.scene.collection.children.link(stage)
@@ -2026,22 +3242,23 @@ def run_blender(args):
         bpy.context.scene.collection.children.link(hidden)
         hidden.hide_render = True
         cam, _, st2 = setup_scene()
-        build_preview(geo, out, fbx_dir, stage, hidden)
-        concept = os.path.join(os.path.dirname(out), "..", "..", "docs", "art", "crumbton_map_concept.png")
-        concept = os.path.normpath(concept)
+        build_preview(geo, out, fbx_dir, stage, hidden, kit_lib)
+        concept = os.path.normpath(os.path.join(os.path.dirname(out), "..", "..", "docs", "art", "crumbton_map_concept.png"))
         wx, wz = [p[0] for p in wl], [p[1] for p in wl]
         cxm, czm = (min(wx) + max(wx)) / 2, (min(wz) + max(wz)) / 2
         span = max(max(wx) - min(wx), max(wz) - min(wz)) * 1.06
         lbl = bpy.data.collections.new("_labels")
         bpy.context.scene.collection.children.link(lbl)
-        items = [("Spawn Plaza + Hollow Gate", 150, -248), ("Ranger Station", 300, -350), ("Downtown", 330, -150),
+        items = [("Spawn Plaza + Hollow Gate", 150, -248), ("Ranger Station", 300, -350), ("Downtown", 400, -262),
                  ("Clock Plaza", 492, -165), ("The Park", 700, -420), ("Seaview Lookout", 790, -18),
                  ("Bakery District", 70, -40), ("Food Truck Alley", 125, 175), ("Candy Shop", 376, 175),
                  ("The Pen", 332, 342), ("Seawall Boardwalk", 520, 130), ("Lighthouse", 690, 360), ("Harbor", 690, 210),
                  ("N. Culvert", 800, -430), ("S. Drainpipe", 850, 50), ("Cinnamon Bun", 205, -165),
-                 ("Dune Beach", 540, -470), ("Bakery Beach", -20, 40)]
-        if VARIANT["n"] >= 3:
-            items = [it for it in items if it[0] != "Dune Beach"]
+                 ("Bakery Beach", -20, 40)]
+        if VARIANT["n"] < 3:
+            items.append(("Dune Beach", 540, -470))
+        for lt in DT.get("lots", []):
+            items.append((lt["name"], lt["x"], lt["z"]))
         labels(lbl, items)
         if args.option:
             titles = {1: "1 Current", 2: "2 Streets + green NW", 3: "3 + wavy coast"}
@@ -2064,7 +3281,25 @@ def run_blender(args):
         lbl.hide_render = True
         aer = os.path.join(prev_dir, NAME + "_aerial.png")
         render(cam, aer, (1600, 900), loc=(cxm + 700, -czm - 980, 600), target=(cxm - 30, -czm - 20, -20), lens=30)
-        print("[island] previews: %s, %s" % (top, aer))
+        # grey zone AFTER (same camera as the BEFORE render)
+        after = os.path.join(prev_dir, NAME + "_greyzone_after.png")
+        render(cam, after, (1600, 900), loc=(720, -190, 230), target=(420, 95, 0), lens=32)
+        before = os.path.join(prev_dir, NAME + "_greyzone_before.png")
+        if os.path.exists(before):
+            compose_row([before, after], os.path.join(prev_dir, NAME + "_greyzone_before_after.png"))
+        # downtown street level sheet (2 x 2)
+        shots = []
+        for k, (loc, tgt, lens) in enumerate(street_cams(geo)):
+            f = os.path.join(prev_dir, "_street_%d.png" % k)
+            render(cam, f, (960, 540), loc=loc, target=tgt, lens=lens)
+            shots.append(f)
+        compose_grid(shots, os.path.join(prev_dir, NAME + "_streetlevel.png"), 2)
+        for f in shots:
+            try:
+                os.remove(f)
+            except OSError:
+                pass
+        print("[island] previews written to %s" % prev_dir)
     bpy.ops.wm.save_as_mainfile(filepath=os.path.join(root, NAME + ".blend"))
     return bool(errors)
 
@@ -2124,7 +3359,7 @@ def _parse(argv):
     p = argparse.ArgumentParser(description="Build the Crumbton island map tiles.")
     p.add_argument("--out")
     p.add_argument("--grid", default="3x3")
-    p.add_argument("--variant", type=int, default=1, help="1 first blockout, 2 = A+B, 3 = A+B+C")
+    p.add_argument("--variant", type=int, default=3, help="1 first blockout, 2 = A+B, 3 = A+B+C")
     p.add_argument("--option", action="store_true", help="owner-option preview only (no export/JSON in the main folder)")
     p.add_argument("--no-previews", action="store_true")
     p.add_argument("--no-export", action="store_true")
