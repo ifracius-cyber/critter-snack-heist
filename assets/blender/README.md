@@ -7,7 +7,7 @@ except the Legendary golden snacks, which are polished gold.
 
 | File | What it does |
 |---|---|
-| `palette.py` | Zone names -> colours. `PBR` recipes (colour, variation, roughness, metal, pattern, bump) build the procedural Blender materials that get baked. Also the old flat atlas for `--style stylized`. |
+| `palette.py` | Zone names -> colours. `PBR` recipes (colour, variation, roughness, metal, pattern, bump), `FEATURES` (layered surface detail per zone) and `SSS` (fake subsurface bleed) build the procedural Blender materials that get baked. Also the old flat atlas for `--style stylized`. |
 | `build_prop_kit.py` | Builds 21 assets (one collection each), bevels, decimates to budget, UVs, bakes PBR maps, makes LOD1, validates, saves the .blend, renders previews. |
 | `pbr_bake.py` | Blender-only helpers: modifiers, Smart UV Project, Cycles bake, image material, LOD, Eevee previews and contact sheet. |
 | `export_fbx.py` | One FBX per asset (+ LOD1) with Roblox-friendly settings. |
@@ -18,7 +18,7 @@ except the Legendary golden snacks, which are polished gold.
 $blender = "C:\Program Files\Blender Foundation\Blender 5.3\blender.exe"
 $out = "$PWD\out"
 
-# 1. build + bake + validate + previews (about 40 s)
+# 1. build + bake + validate + previews (several minutes: 1024 maps, 24-sample AO/curvature bakes)
 & $blender --background --factory-startup --python build_prop_kit.py -- --out $out
 
 # 2. export FBX (opens the saved .blend)
@@ -26,7 +26,7 @@ $out = "$PWD\out"
 ```
 
 Useful flags for step 1 (after `--`): `--only snack_donut,shelf`, `--no-previews`,
-`--bake-samples 8`, `--style stylized` (flat palette atlas, old budgets), `--layout`
+`--bake-samples 8` (faster, noisier AO; default 24), `--style stylized` (flat palette atlas, old budgets), `--layout`
 (spread objects for review; export zeroes location), `--no-fail`.
 
 Geometry-only check without Blender (any Python 3.8+, or Blender's bundled one):
@@ -50,8 +50,26 @@ out/fbx/<name>/<name>_Roughness.png
 out/fbx/<name>/<name>_Metalness.png
 ```
 
-Maps: 512x512 for Common/Rare snacks and the Banana Peel, 1024x1024 for Epic/Legendary
-snacks and den pieces.
+Maps: 512x512 only for the tiny Common snacks and the Banana Peel; 1024x1024 for Rare,
+Epic, Legendary snacks and all den pieces.
+
+## What is in the maps (detail lives in textures, not geometry)
+
+Each zone material is a layered Cycles graph, baked per asset:
+- **Base pattern + macro mottling + fine grain** (noise / voronoi / wood bands at 3 scales).
+- **Surface features** (`palette.FEATURES`): crumb pores on bread and sponge, flaky crust
+  streaks, sugar crystals on frosting and gummies, gloss smudges on glaze, chocolate sheen
+  and candy, cheese holes with rind pores, strawberry seeds, lettuce veins, wood knots and
+  scuffs, steel and gold brushing with scratches and pits, glass smudges, banana freckles,
+  stone pores and lichen. Each feature changes colour, height and roughness.
+- **Fake subsurface** (`palette.SSS`): warm light bleed in thin parts of food, from an
+  inside-AO thickness term, baked into Color (Roblox has no SSS).
+- **Edge wear/highlights** from Bevel-node curvature (lighter edges; metals get polished edges).
+- **Ambient occlusion + crevice darkening** (object-local AO and height) multiplied into Color,
+  so crevices and contact areas have soft shadows.
+- **Roughness** varies with every layer (no flat values; metals floor at 0.2 so polished gold
+  reads gold, not mirror-dark).
+- **Normal** baked from the combined height (bump strength ~1.8x the previous pass).
 
 ## Conventions
 
@@ -102,7 +120,8 @@ snacks and den pieces.
 ## Known limits
 
 - Materials are procedural and baked on the final low-poly mesh (no high-to-low bake), so
-  normal maps carry surface noise (crust, sponge cells, wood grain) rather than sculpted detail.
+  normal maps carry procedural surface detail rather than sculpted shapes.
+- AO and translucency are baked into Color, so they do not respond to in-game light direction.
 - The jar's glass is baked opaque (pale blue). Use SurfaceAppearance AlphaMode if see-through
   glass is wanted later.
 - Smart UV Project packs many small islands; texel density is even but not hand-optimised.

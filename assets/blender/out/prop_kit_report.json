@@ -16,7 +16,7 @@
       "ok": true,
       "issues": [],
       "notes": [
-        "raw 586, bevel 874, LOD1 436, 512x512 maps, 1s"
+        "raw 586, bevel 874, LOD1 436, 512x512 maps, 6s"
       ],
       "lod1_tris": 436,
       "texture": "512x512",
@@ -41,7 +41,7 @@
       "ok": true,
       "issues": [],
       "notes": [
-        "raw 852, bevel 3468, LOD1 920, 512x512 maps, 1s"
+        "raw 852, bevel 3468, LOD1 920, 512x512 maps, 6s"
       ],
       "lod1_tris": 920,
       "texture": "512x512",
@@ -66,7 +66,7 @@
       "ok": true,
       "issues": [],
       "notes": [
-        "raw 454, bevel 1114, LOD1 556, 512x512 maps, 1s"
+        "raw 454, bevel 1114, LOD1 556, 512x512 maps, 6s"
       ],
       "lod1_tris": 556,
       "texture": "512x512",
@@ -91,7 +91,7 @@
       "ok": true,
       "issues": [],
       "notes": [
-        "raw 548, bevel 1220, LOD1 610, 512x512 maps, 1s"
+        "raw 548, bevel 1220, LOD1 610, 512x512 maps, 4s"
       ],
       "lod1_tris": 610,
       "texture": "512x512",
@@ -116,7 +116,7 @@
       "ok": true,
       "issues": [],
       "notes": [
-        "raw 1296, bevel 2064, LOD1 920, 512x512 maps, 1s"
+        "raw 1296, bevel 2064, LOD1 920, 512x512 maps, 9s"
       ],
       "lod1_tris": 920,
       "texture": "512x512",
@@ -141,7 +141,7 @@
       "ok": true,
       "issues": [],
       "notes": [
-        "raw 466, bevel 1014, LOD1 506, 512x512 maps, 1s"
+        "raw 466, bevel 1014, LOD1 506, 512x512 maps, 10s"
       ],
       "lod1_tris": 506,
       "texture": "512x512",
@@ -166,10 +166,10 @@
       "ok": true,
       "issues": [],
       "notes": [
-        "raw 1422, bevel 1886, LOD1 942, 512x512 maps, 1s"
+        "raw 1422, bevel 1886, LOD1 942, 1024x1024 maps, 31s"
       ],
       "lod1_tris": 942,
-      "texture": "512x512",
+      "texture": "1024x1024",
       "maps": [
         "fbx\\snack_cake_slice\\snack_cake_slice_Color.png",
         "fbx\\snack_cake_slice\\snack_cake_slice_Normal.png",
@@ -191,10 +191,10 @@
       "ok": true,
       "issues": [],
       "notes": [
-        "raw 1212, bevel 1692, LOD1 846, 512x512 maps, 1s"
+        "raw 1212, bevel 1692, LOD1 846, 1024x1024 maps, 31s"
       ],
       "lod1_tris": 846,
-      "texture": "512x512",
+      "texture": "1024x1024",
       "maps": [
         "fbx\\snack_candy_apple\\snack_candy_apple_Color.png",
         "fbx\\snack_candy_apple\\snack_candy_apple_Normal.png",
@@ -216,10 +216,10 @@
       "ok": true,
       "issues": [],
       "notes": [
-        "raw 1380, bevel 3644, LOD1 1382, 512x512 maps, 1s"
+        "raw 1380, bevel 3644, LOD1 1382, 1024x1024 maps, 50s"
       ],
       "lod1_tris": 1382,
-      "texture": "512x512",
+      "texture": "1024x1024",
       "maps": [
         "fbx\\snack_taco\\snack_taco_Color.png",
         "fbx\\snack_taco\\snack_taco_Normal.png",
@@ -241,10 +241,10 @@
       "ok": true,
       "issues": [],
       "notes": [
-        "raw 1578, bevel 2778, LOD1 1388, 512x512 maps, 1s"
+        "raw 1578, bevel 2778, LOD1 1388, 1024x1024 maps, 40s"
       ],
       "lod1_tris": 1388,
-      "texture": "512x512",
+      "texture": "1024x1024",
       "maps": [
         "fbx\\snack_cupcake_tower\\snack_cupcake_tower_Color.png",
         "fbx\\snack_cupcake_tower\\snack_cupcake_tower_Normal.png",
@@ -266,7 +266,7 @@
       "ok": true,
       "issues": [],
       "notes": [
-        "raw 1272, bevel 1912, LOD1 956, 1024x1024 maps, 2s"
+        "raw 1272, bevel 1912, LOD1 956, 1024x1024 maps, 27s"
       ],
       "lod1_tris": 956,
       "texture": "1024x1024",
@@ -291,7 +291,7 @@
       "ok": true,
       "issues": [],
       "notes": [
-        "raw 976, bevel 2616, LOD1 1308, 1024x1024 maps, 2s"
+        "raw 976, bevel 2616, LOD1 1308, 1024x1024 maps, 46s"
       ],
       "lod1_tris": 1308,
       "texture": "1024x1024",
@@ -316,7 +316,7 @@
       "ok": true,
       "issues": [],
       "notes": [
-        "raw 2978, bevel 4778, LOD1 1842, 1024x1024 maps, 2s"
+        "raw 2978, bevel 4778, LOD1 1842, 1024x1024 maps, 43s"
       ],
       "lod1_tris": 1842,
       "texture": "1024x1024",
@@ -341,7 +341,7 @@
       "ok": true,
       "issues": [],
       "notes": [
-        "raw 2342, bevel 4998, LOD1 2498, 1024x1024 maps, 2s"
+        "raw 2342, bevel 4998, LOD1 2498, 1024x1024 maps, 28s"
       ],
       "lod1_tris": 2498,
       "texture": "1024x1024",
@@ -366,7 +366,7 @@
       "ok": true,
       "issues": [],
       "notes": [
-        "raw 1134, bevel 3734, LOD1 1866, 1024x1024 maps, 2s"
+        "raw 1134, bevel 3734, LOD1 1866, 1024x1024 maps, 37s"
       ],
       "lod1_tris": 1866,
       "texture": "1024x1024",
@@ -391,7 +391,7 @@
       "ok": true,
       "issues": [],
       "notes": [
-        "raw 2802, bevel 6850, LOD1 3424, 1024x1024 maps, 2s"
+        "raw 2802, bevel 6850, LOD1 3424, 1024x1024 maps, 40s"
       ],
       "lod1_tris": 3424,
       "texture": "1024x1024",
@@ -416,7 +416,7 @@
       "ok": true,
       "issues": [],
       "notes": [
-        "raw 1292, bevel 3188, LOD1 1594, 1024x1024 maps, 2s"
+        "raw 1292, bevel 3188, LOD1 1594, 1024x1024 maps, 22s"
       ],
       "lod1_tris": 1594,
       "texture": "1024x1024",
@@ -441,7 +441,7 @@
       "ok": true,
       "issues": [],
       "notes": [
-        "raw 1960, bevel 5840, LOD1 2302, 1024x1024 maps, 3s"
+        "raw 1960, bevel 5840, LOD1 2302, 1024x1024 maps, 27s"
       ],
       "lod1_tris": 2302,
       "texture": "1024x1024",
@@ -466,7 +466,7 @@
       "ok": true,
       "issues": [],
       "notes": [
-        "raw 2668, bevel 4108, LOD1 1842, 1024x1024 maps, 2s"
+        "raw 2668, bevel 4108, LOD1 1842, 1024x1024 maps, 29s"
       ],
       "lod1_tris": 1842,
       "texture": "1024x1024",
@@ -492,7 +492,7 @@
       "issues": [],
       "notes": [
         "base not at z=0 (min z -0.08)",
-        "raw 5182, bevel 19302, LOD1 4606, 1024x1024 maps, 3s"
+        "raw 5182, bevel 19302, LOD1 4606, 1024x1024 maps, 23s"
       ],
       "lod1_tris": 4606,
       "texture": "1024x1024",
@@ -517,7 +517,7 @@
       "ok": true,
       "issues": [],
       "notes": [
-        "raw 398, bevel 1258, LOD1 628, 512x512 maps, 1s"
+        "raw 398, bevel 1258, LOD1 628, 512x512 maps, 23s"
       ],
       "lod1_tris": 628,
       "texture": "512x512",

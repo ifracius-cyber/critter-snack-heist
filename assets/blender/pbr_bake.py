@@ -244,17 +244,32 @@ def _route_emission(mat, channel):
         return
     emit.inputs["Strength"].default_value = 1.0
     if channel == "Color":
-        nt.links.new(nt.nodes["CSH_COLOR"].outputs["Color"], emit.inputs["Color"])
+        nt.links.new(palette.node_out(nt.nodes["CSH_COLOR"]), emit.inputs["Color"])
     elif channel == "Roughness":
-        nt.links.new(nt.nodes["CSH_ROUGH"].outputs["Value"], emit.inputs["Color"])
+        nt.links.new(palette.node_out(nt.nodes["CSH_ROUGH"]), emit.inputs["Color"])
     else:
         m = bsdf.inputs["Metallic"].default_value
         emit.inputs["Color"].default_value = (m, m, m, 1.0)
     nt.links.new(emit.outputs["Emission"], out.inputs["Surface"])
 
 
-def bake_maps(obj, size, folder, samples=4, margin=8):
-    """Bake the 4 PBR maps for obj's procedural materials. Returns {map: path}."""
+def _scale_detail_nodes(obj, mats):
+    """AO / thickness / curvature radii follow the asset size (materials are shared)."""
+    dims = obj.dimensions
+    size = max(min(max(dims), 12.0), 0.3)
+    for mat in mats:
+        nodes = mat.node_tree.nodes
+        if "CSH_AO" in nodes:
+            nodes["CSH_AO"].inputs["Distance"].default_value = max(min(size * 0.08, 0.6), 0.05)
+        if "CSH_THICK" in nodes:
+            nodes["CSH_THICK"].inputs["Distance"].default_value = max(min(size * 0.12, 0.5), 0.06)
+        if "CSH_BEVEL" in nodes:
+            nodes["CSH_BEVEL"].inputs["Radius"].default_value = max(min(size * 0.012, 0.05), 0.008)
+
+
+def bake_maps(obj, size, folder, samples=24, margin=8):
+    """Bake the 4 PBR maps for obj's procedural materials. Returns {map: path}.
+    Color and Roughness use `samples` (AO/curvature/thickness are sampled effects)."""
     scene = bpy.context.scene
     set_engine(prefer_eevee=False)
     scene.cycles.samples = samples
@@ -269,6 +284,7 @@ def bake_maps(obj, size, folder, samples=4, margin=8):
         pass
     _activate(obj)
     mats = [s.material for s in obj.material_slots if s.material]
+    _scale_detail_nodes(obj, mats)
     paths = {}
     os.makedirs(folder, exist_ok=True)
     for map_name in MAPS:
@@ -278,6 +294,7 @@ def bake_maps(obj, size, folder, samples=4, margin=8):
         for mat in mats:
             _prepare_bake_nodes(mat, img)
             _route_emission(mat, None if map_name == "Normal" else map_name)
+        scene.cycles.samples = {"Color": samples, "Roughness": samples, "Normal": 4, "Metalness": 1}[map_name]
         if map_name == "Normal":
             scene.render.bake.normal_space = "TANGENT"
             bpy.ops.object.bake(type="NORMAL", normal_space="TANGENT", margin=margin, use_clear=True)
@@ -417,7 +434,7 @@ def _studio(scene):
     bg = world.node_tree.nodes.get("Background")
     if bg:
         bg.inputs["Color"].default_value = (0.42, 0.43, 0.45, 1.0)
-        bg.inputs["Strength"].default_value = 0.5
+        bg.inputs["Strength"].default_value = 0.8
     return backdrop, cam, lights
 
 

@@ -506,8 +506,9 @@ def build_snack_roll():
     m.add(lathe(prof, n, col, exact=True), loc=(0, 0, 0.36), rot=(0, 90, 0), scale=(0.8, 1, 1), label="bun")
     for x in (-0.35, 0.0, 0.35):
         ztop = 0.36 + 0.8 * lathe_radius(prof, x)
-        sink = 0.035 if REALISTIC else 0.015          # realistic: shallow crust slashes
-        m.add(box(0.07, 0.42, 0.07, "bread_dark"), loc=(x, 0, ztop - sink), rot=(0, 0, 25), label="score")
+        sink = 0.05 if REALISTIC else 0.015           # realistic: shallow slashes showing pale crumb
+        m.add(box(0.07, 0.42, 0.07, "dough" if REALISTIC else "bread_dark"), loc=(x, 0, ztop - sink),
+              rot=(0, 0, 25), label="score")
     rf = lathe_radius(prof, 0.0) * math.cos(math.pi / n)
     y = -math.sqrt(rf * rf - ((0.40 - 0.36) / 0.8) ** 2)
     face(m, (0, y, 0.40), sep=0.13, eye_r=0.045, eye_z=0.03, smile=False, cheeks=False)
@@ -1068,8 +1069,8 @@ ASSET_IDS = [a[0] for a in ASSETS]
 REALISTIC_BUDGET = {"Common": 2000, "Rare": 3000, "Epic": 4000, "Legendary": 8000}
 REALISTIC_PROP_BUDGET = {"shelf": 4000, "safe_shelf": 5000, "crumb_jar": 4000,
                          "burrow_entrance": 10000, "trap_banana_peel": 2000}
-# Baked map size per asset (max 1024 per the role doc; 512 is fine for small snacks).
-TEXTURE_SIZE = {"Common": 512, "Rare": 512, "Epic": 1024, "Legendary": 1024}
+# Baked map size per asset (max 1024 per the role doc; 512 only for tiny Commons + the peel).
+TEXTURE_SIZE = {"Common": 512, "Rare": 1024, "Epic": 1024, "Legendary": 1024}
 
 
 def budget_for(asset_id, kind, tier, stylized_budget):
@@ -1388,7 +1389,7 @@ def _parse(argv):
     p.add_argument("--style", choices=("realistic", "stylized"), default="realistic",
                    help="realistic PBR bake (default) or flat stylized palette atlas")
     p.add_argument("--no-previews", action="store_true", help="skip the Eevee preview renders")
-    p.add_argument("--bake-samples", type=int, default=4, help="Cycles samples per bake")
+    p.add_argument("--bake-samples", type=int, default=24, help="Cycles samples for Color/Roughness bakes")
     args = p.parse_args(argv)
     args.only = [s.strip() for s in args.only.split(",") if s.strip()]
     unknown = [s for s in args.only if s not in ASSET_IDS]

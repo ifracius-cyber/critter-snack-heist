@@ -270,12 +270,93 @@ def single_paw(x, y):
     return paw(x, y, 0.0, 0.02, 0.8)
 
 
+# ----------------------------------------------------------------- shading (luminance + alpha)
+# Every texture carries two channels: LUMINANCE (RGB, grayscale, full tonal range: hot
+# white core -> grey falloff) and ALPHA (coverage incl. soft glow halo). Roblox `Color`
+# multiplies the RGB, so the tint stays strongest in the core and dims in the halo.
+
+def blur(a, sigma):
+    """Gaussian blur via FFT (frames are edge-faded, so wrap-around is harmless)."""
+    if sigma <= 0.0:
+        return a
+    h, w = a.shape
+    fy = np.fft.fftfreq(h)[:, None]
+    fx = np.fft.rfftfreq(w)[None, :]
+    g = np.exp(-2.0 * (math.pi ** 2) * (sigma ** 2) * (fx * fx + fy * fy))
+    return np.fft.irfft2(np.fft.rfft2(a) * g, s=a.shape).astype(np.float32)
+
+
+def vnoise(x, y, freq, seed):
+    rng = np.random.RandomState(seed)
+    lat = rng.rand(freq, freq).astype(np.float32)
+    u = (x + 1.0) * 0.5 * freq
+    v = (y + 1.0) * 0.5 * freq
+    i0 = np.floor(u).astype(np.int64)
+    j0 = np.floor(v).astype(np.int64)
+    fu = u - i0
+    fv = v - j0
+    fu = fu * fu * (3 - 2 * fu)
+    fv = fv * fv * (3 - 2 * fv)
+    i0 %= freq
+    j0 %= freq
+    i1 = (i0 + 1) % freq
+    j1 = (j0 + 1) % freq
+    a = lat[j0, i0] * (1 - fu) + lat[j0, i1] * fu
+    b = lat[j1, i0] * (1 - fu) + lat[j1, i1] * fu
+    return a * (1 - fv) + b * fv
+
+
+def fbm(x, y, seed, base=4, octaves=4):
+    out = np.zeros_like(x)
+    amp, tot = 1.0, 0.0
+    for o in range(octaves):
+        out += amp * vnoise(x, y, base * (2 ** o), seed + o * 31)
+        tot += amp
+        amp *= 0.5
+    return out / tot
+
+
+def looped_noise(x, y, i, seed, base=4, frames=16):
+    """Noise that animates and loops over 16 frames (cross-fade of two fields)."""
+    w = 0.5 - 0.5 * math.cos(2.0 * math.pi * i / frames)
+    return fbm(x, y, seed, base) * (1.0 - w) + fbm(x, y, seed + 500, base) * w
+
+
+def shade(m, n, noise=None):
+    """Mask -> (luminance, alpha). n = pixel size of the image (256 frame / 512 single)."""
+    k = n / 256.0
+    glow = blur(m, 5.0 * k)
+    halo = blur(m, 15.0 * k)
+    inner = blur(m, 3.0 * k) * m                         # thick centres -> hot core
+    rim = np.clip(m - blur(m, 2.0 * k), 0.0, 1.0)        # inner rim highlight along edges
+    lum = 0.2 + 0.8 * np.clip(inner, 0.0, 1.0) ** 0.8 + 0.35 * rim
+    alpha = m + 0.9 * glow + 0.55 * halo
+    if noise is not None:
+        lum = lum * (0.82 + 0.18 * noise)
+        alpha = alpha * (0.8 + 0.2 * noise)              # varied opacity, wispy breakup
+    return np.clip(lum, 0.0, 1.0).astype(np.float32), np.clip(alpha, 0.0, 1.0).astype(np.float32)
+
+
+# magical gradient for the *_color variants: deep violet -> blue -> cyan -> white core
+GRADIENT = ((0.0, (0.28, 0.06, 0.55)), (0.35, (0.45, 0.25, 1.0)), (0.62, (0.3, 0.75, 1.0)),
+            (0.85, (0.8, 0.97, 1.0)), (1.0, (1.0, 1.0, 1.0)))
+
+
+def gradient_map(lum):
+    out = np.zeros(lum.shape + (3,), dtype=np.float32)
+    for c in range(3):
+        out[..., c] = np.interp(lum, [p for p, _ in GRADIENT], [col[c] for _, col in GRADIENT])
+    return out
+
+
 # ----------------------------------------------------------------- image IO
 
-def to_rgba(alpha):
-    a = np.clip(alpha, 0.0, 1.0).astype(np.float32)
-    grey = 0.72 + 0.28 * a                      # hot core slightly brighter; tint multiplies it
-    return np.dstack([grey, grey, grey, a])
+def to_rgba(lum, alpha):
+    return np.dstack([lum, lum, lum, alpha]).astype(np.float32)
+
+
+def to_rgba_color(lum, alpha):
+    return np.dstack([gradient_map(lum), alpha]).astype(np.float32)
 
 
 def save_png(rgba_top_down, path):
@@ -294,37 +375,105 @@ def save_png(rgba_top_down, path):
     return path
 
 
-def flipbook(fn):
+def flipbook(fn, motion=False, turb=0.0, seed=1):
+    """Render 16 frames -> (lum sheet, alpha sheet). `motion` smears the previous
+    sub-frames behind the shape (motion streaks); `turb` warps coords with looping noise."""
     x, y = grid(FRAME)
     fade = edge_fade(x, y)
-    sheet = np.zeros((FRAME * GRID, FRAME * GRID), dtype=np.float32)
+    lum_s = np.zeros((FRAME * GRID, FRAME * GRID), dtype=np.float32)
+    alp_s = np.zeros_like(lum_s)
     for i in range(GRID * GRID):
+        nz = looped_noise(x, y, i, seed)
+        if turb > 0.0:
+            xd = x + turb * (looped_noise(x, y, i, seed + 7, 3) - 0.5) * 2.0
+            yd = y + turb * (looped_noise(x, y, i, seed + 13, 3) - 0.5) * 2.0
+        else:
+            xd, yd = x, y
+        m = fn(xd, yd, i)
+        if motion:
+            for back, wgt in ((0.3, 0.55), (0.6, 0.32), (0.9, 0.16)):
+                if i - back >= 0.0:
+                    m = np.maximum(m, wgt * fn(xd, yd, i - back))
+        lum, alpha = shade(m, FRAME, nz)
         row, col = divmod(i, GRID)
-        sheet[row * FRAME:(row + 1) * FRAME, col * FRAME:(col + 1) * FRAME] = fn(x, y, i) * fade
-    return sheet
+        sl = (slice(row * FRAME, (row + 1) * FRAME), slice(col * FRAME, (col + 1) * FRAME))
+        lum_s[sl] = lum
+        alp_s[sl] = alpha * fade
+    return lum_s, alp_s
 
 
-def single(fn):
+def single(fn, seed=3):
     x, y = grid(SINGLE)
-    return fn(x, y)
+    return shade(fn(x, y), SINGLE, fbm(x, y, seed))
+
+
+def single_streak_shaded(seed=5):
+    """Beam/trail: hot thin core line, soft body, wispy stretched noise, fades to the tail."""
+    x, y = grid(SINGLE)
+    u = (x + 1.0) / 2.0
+    along = smoothstep(0.0, 0.06, u) * (1.0 - u) ** 0.6
+    wisps = fbm(x * 0.25, y * 3.0, seed, base=4)                 # stretched along U
+    body = np.exp(-(y / 0.32) ** 2) * (0.55 + 0.45 * wisps)
+    core = np.exp(-(y / 0.06) ** 2)
+    alpha = np.clip((0.65 * body + 0.6 * core) * along, 0.0, 1.0)
+    lum = np.clip(0.25 + 0.55 * np.exp(-(y / 0.2) ** 2) * wisps + 0.75 * core, 0.0, 1.0) * (0.6 + 0.4 * along)
+    return lum.astype(np.float32), alpha.astype(np.float32)
+
+
+def single_glow_shaded():
+    x, y = grid(SINGLE)
+    r = np.sqrt(x * x + y * y)
+    alpha = np.exp(-(r * r) / (2.0 * 0.3 ** 2)) * (1.0 - smoothstep(0.85, 1.0, r))
+    lum = 0.3 + 0.7 * np.exp(-(r / 0.22) ** 2)                    # white-hot centre, grey falloff
+    return lum.astype(np.float32), alpha.astype(np.float32)
 
 
 FLIPBOOKS = [
-    ("vfx_charge_swirl", fx_charge_swirl, "energy spiral tightening and brightening (charge-up, play once)"),
-    ("vfx_sparkle_motes", fx_sparkle_motes, "twinkling 4-point motes drifting up (loops)"),
-    ("vfx_star_burst", fx_star_burst, "flash + 7 stars flying out and fading (play once)"),
-    ("vfx_energy_ring", fx_energy_ring, "ring expanding, thinning and fading (play once)"),
-    ("vfx_rune_circle_spin", fx_rune_circle_spin, "ground rune ring, outer paw band turns 30 deg per loop, inner pulses (loops)"),
-    ("vfx_paw_print_fade", fx_paw_fade, "paw print fading out with a slight grow (play once)"),
-    ("vfx_energy_wisp", fx_energy_wisp, "three flickering energy tendrils rising (loops)"),
-    ("vfx_spark_crackle", fx_spark_crackle, "small jagged spark crackles, new shape each frame (loops)"),
+    # name, fn, motion streaks, turbulence, description
+    ("vfx_charge_swirl", fx_charge_swirl, True, 0.05, "energy spiral tightening and brightening, motion-streaked arms (play once)"),
+    ("vfx_sparkle_motes", fx_sparkle_motes, True, 0.0, "twinkling 4-point motes drifting up with short trails (loops)"),
+    ("vfx_star_burst", fx_star_burst, True, 0.0, "flash + 7 stars flying out with streaks, fading (play once)"),
+    ("vfx_energy_ring", fx_energy_ring, True, 0.03, "ring expanding, thinning and fading, wispy edge (play once)"),
+    ("vfx_rune_circle_spin", fx_rune_circle_spin, False, 0.0, "ground rune ring, outer paw band turns 30 deg per loop, inner pulses (loops)"),
+    ("vfx_paw_print_fade", fx_paw_fade, False, 0.015, "glowing paw print fading out with a slight grow (play once)"),
+    ("vfx_energy_wisp", fx_energy_wisp, False, 0.08, "three flickering, turbulent energy tendrils rising (loops)"),
+    ("vfx_spark_crackle", fx_spark_crackle, False, 0.0, "small jagged spark crackles, new shape each frame (loops)"),
 ]
 SINGLES = [
-    ("vfx_streak", single_streak, "beam/trail gradient: bright soft core across V, fades toward the tail (U=1)"),
-    ("vfx_glow_soft", single_glow, "radial soft glow"),
-    ("vfx_rune_circle", single_rune, "static rune ring (paw / leaf / acorn motifs)"),
-    ("vfx_paw_print", single_paw, "single paw print"),
+    ("vfx_streak", "beam/trail: hot core line, wispy body, fades toward the tail (U=1)"),
+    ("vfx_glow_soft", "radial glow, white-hot centre with grey falloff"),
+    ("vfx_rune_circle", "static rune ring (paw / leaf / acorn motifs) with glow halo"),
+    ("vfx_paw_print", "single paw print, hot centre, rim highlight, halo"),
 ]
+
+
+# ----------------------------------------------------------------- mesh textures
+
+def ring_texture(n=512, seed=11):
+    """vfx_charge_ring_Color: U around the ring, V inner(0)->outer(1). Emissive body
+    gradient + fresnel-like bright inner/outer edges + streaks running around."""
+    ys, xs = np.mgrid[0:n, 0:n].astype(np.float32)
+    u = (xs + 0.5) / n
+    v = 1.0 - (ys + 0.5) / n
+    edge = np.exp(-(v / 0.09) ** 2) + np.exp(-((1.0 - v) / 0.09) ** 2)
+    body = 0.3 + 0.35 * np.sin(math.pi * v)
+    xx, yy = u * 2.0 - 1.0, v * 2.0 - 1.0
+    streak = fbm(xx * 0.3, yy * 4.0, seed, base=4)          # tileable along U (lattice wraps)
+    lum = np.clip(body * (0.7 + 0.3 * streak) + 0.85 * edge, 0.0, 1.0)
+    alpha = np.clip(0.3 + 0.25 * np.sin(math.pi * v) * streak + 0.7 * edge, 0.0, 1.0)
+    return lum.astype(np.float32), alpha.astype(np.float32)
+
+
+def disc_texture(n=512):
+    """vfx_rune_disc_Color: planar UVs, radial emissive gradient + bright fresnel-like rim."""
+    x, y = grid(n)
+    r = np.sqrt(x * x + y * y)
+    inside = 1.0 - smoothstep(0.98, 1.0, r)
+    rim = np.exp(-((r - 0.93) / 0.05) ** 2)
+    centre = np.exp(-(r / 0.4) ** 2)
+    lum = np.clip(0.25 + 0.55 * centre + 0.8 * rim, 0.0, 1.0) * inside
+    alpha = np.clip(0.15 + 0.35 * centre + 0.85 * rim, 0.0, 1.0) * inside
+    return lum.astype(np.float32), alpha.astype(np.float32)
 
 
 # ----------------------------------------------------------------- meshes
@@ -389,23 +538,27 @@ def triangulate(obj):
 
 # ----------------------------------------------------------------- preview
 
-TINTS = ((1.0, 1.0, 1.0), (1.0, 0.76, 0.1), (0.18, 0.55, 1.0), (0.63, 0.29, 1.0))   # gray/gold/blue/purple
+TINTS = ((0.85, 0.87, 0.9), (1.0, 0.76, 0.1), (0.18, 0.55, 1.0), (0.63, 0.29, 1.0))   # gray/gold/blue/purple
 
 
-def contact(items, path, tile=256, cols=4):
-    rows = int(math.ceil(len(items) / float(cols)))
-    bg = np.array([0.07, 0.07, 0.09], dtype=np.float32)
+def contact(tiles, path, tile=256, cols=6):
+    """tiles: list of (rgb HxWx3 or None, lum, alpha, tint). Composited on near-black."""
+    rows = int(math.ceil(len(tiles) / float(cols)))
     sheet = np.ones((rows * tile, cols * tile, 4), dtype=np.float32)
-    sheet[..., :3] = bg
-    for i, alpha in enumerate(items):
+    sheet[..., :3] = (0.025, 0.025, 0.035)
+    for i, (rgb, lum, alpha, tint) in enumerate(tiles):
         step = max(1, alpha.shape[0] // tile)
-        a = alpha[::step, ::step][:tile, :tile]
-        rgb = (0.72 + 0.28 * a)[..., None] * np.array(TINTS[i % 4], dtype=np.float32)
+        a = alpha[::step, ::step][:tile, :tile][..., None]
+        if rgb is None:
+            col = lum[::step, ::step][:tile, :tile][..., None] * np.array(tint, dtype=np.float32)
+        else:
+            col = rgb[::step, ::step][:tile, :tile]
         r, c = divmod(i, cols)
-        cell = sheet[r * tile:(r + 1) * tile, c * tile:(c + 1) * tile, :3]
-        sheet[r * tile:(r + 1) * tile, c * tile:(c + 1) * tile, :3] = cell * (1 - a[..., None]) + rgb * a[..., None]
-        sheet[r * tile:r * tile + 1, c * tile:(c + 1) * tile, :3] = 0.2     # thin grid lines
-        sheet[r * tile:(r + 1) * tile, c * tile:c * tile + 1, :3] = 0.2
+        sl = (slice(r * tile, (r + 1) * tile), slice(c * tile, (c + 1) * tile))
+        cell = sheet[sl[0], sl[1], :3]
+        sheet[sl[0], sl[1], :3] = np.clip(cell * (1.0 - a) + col * a * 1.15, 0.0, 1.0)
+        sheet[r * tile:r * tile + 1, c * tile:(c + 1) * tile, :3] = 0.12
+        sheet[r * tile:(r + 1) * tile, c * tile:c * tile + 1, :3] = 0.12
     sheet[..., 3] = 1.0
     os.makedirs(os.path.dirname(path), exist_ok=True)
     save_png(sheet, path)
@@ -425,23 +578,32 @@ def main():
     for ob in list(bpy.data.objects):
         bpy.data.objects.remove(ob, do_unlink=True)
 
-    previews = []
-    for name, fn, _ in FLIPBOOKS:
-        sheet = flipbook(fn)
-        save_png(to_rgba(sheet), os.path.join(out, name + ".png"))
-        previews.append(sheet)
-        print("[vfx] %s.png  1024x1024 Grid4x4" % name, flush=True)
-    for name, fn, _ in SINGLES:
-        img = single(fn)
-        save_png(to_rgba(img), os.path.join(out, name + ".png"))
-        previews.append(img)
+    gray_tiles, color_tiles, single_tiles = [], [], []
+    for idx, (name, fn, motion, turb, _) in enumerate(FLIPBOOKS):
+        lum, alpha = flipbook(fn, motion=motion, turb=turb, seed=10 + idx)
+        save_png(to_rgba(lum, alpha), os.path.join(out, name + ".png"))
+        save_png(to_rgba_color(lum, alpha), os.path.join(out, name + "_color.png"))
+        gray_tiles.append((None, lum, alpha, TINTS[idx % 4]))
+        color_tiles.append((gradient_map(lum), lum, alpha, None))
+        print("[vfx] %s.png + %s_color.png  1024x1024 Grid4x4" % (name, name), flush=True)
+
+    singles = {
+        "vfx_streak": single_streak_shaded(),
+        "vfx_glow_soft": single_glow_shaded(),
+        "vfx_rune_circle": single(single_rune),
+        "vfx_paw_print": single(single_paw),
+    }
+    for idx, (name, _) in enumerate(SINGLES):
+        lum, alpha = singles[name]
+        save_png(to_rgba(lum, alpha), os.path.join(out, name + ".png"))
+        single_tiles.append((None, lum, alpha, TINTS[(idx + 1) % 4]))
         print("[vfx] %s.png  512x512" % name, flush=True)
 
     import export_fbx
     ring_obj = make_charge_ring()
     disc_obj = make_rune_disc()
     vl = bpy.context.view_layer
-    for obj in (ring_obj, disc_obj):
+    for obj, tex_fn in ((ring_obj, ring_texture), (disc_obj, disc_texture)):
         tris = triangulate(obj)
         for o in (ring_obj, disc_obj):
             o.select_set(False)
@@ -449,10 +611,13 @@ def main():
         vl.objects.active = obj
         path = os.path.join(out, "meshes", obj.name + ".fbx")
         export_fbx._export(path, 0.01, embed=False)
-        print("[vfx] meshes/%s.fbx  %d tris" % (obj.name, tris), flush=True)
+        lum, alpha = tex_fn()
+        save_png(to_rgba(lum, alpha), os.path.join(out, "meshes", obj.name + "_Color.png"))
+        single_tiles.append((None, lum, alpha, TINTS[2]))
+        print("[vfx] meshes/%s.fbx  %d tris + %s_Color.png 512x512" % (obj.name, tris, obj.name), flush=True)
 
     if a.preview:
-        contact(previews, os.path.abspath(a.preview))
+        contact(gray_tiles + color_tiles + single_tiles, os.path.abspath(a.preview))
         print("[vfx] preview: %s" % a.preview)
 
 

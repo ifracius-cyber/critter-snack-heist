@@ -309,9 +309,189 @@ def pbr_recipe(name):
     return (base, base, 0.5, 0.0, "noise", 10, 0.1)
 
 
+# ------------------------------------------------------------------ surface features
+# Layered detail per zone, on top of the base pattern. Each feature:
+#   (kind, scale, colour hex, height sign, roughness delta, amount)
+# kinds: "pores" (small cell holes), "specks" (tiny raised grains: sugar, salt, seeds),
+#        "spots" (big cells: cheese holes, wood knots, banana freckles),
+#        "streaks" (stretched noise: brushed metal, flaky crust, fibres, scuffs),
+#        "smudge" (soft low-frequency blotches: gloss variation, fingerprints on glass)
+FEATURES = {
+    "bread":          [("pores", 45, "#6B3A15", -1, 0.10, 0.55), ("streaks", 9, "#E0A860", 1, -0.05, 0.35)],
+    "bread_dark":     [("streaks", 12, "#B87436", 1, -0.08, 0.5), ("specks", 70, "#F2F2F2", 1, 0.1, 0.25)],
+    "dough":          [("pores", 55, "#B8905C", -1, 0.08, 0.5)],
+    "batter":         [("pores", 50, "#7A4416", -1, 0.10, 0.5), ("streaks", 10, "#E2A458", 1, -0.05, 0.3)],
+    "taco_shell":     [("specks", 35, "#F6D27A", 1, -0.05, 0.45), ("pores", 60, "#8A5618", -1, 0.1, 0.35)],
+    "sponge":         [("pores", 32, "#A8823E", -1, 0.05, 0.75)],
+    "crumb":          [("pores", 40, "#6E4418", -1, 0.05, 0.6), ("specks", 90, "#F6E2B0", 1, -0.1, 0.3)],
+    "frosting_pink":  [("specks", 140, "#FFF4F8", 1, -0.15, 0.4), ("smudge", 4, "#F7A4C3", 0, -0.18, 0.6)],
+    "frosting_white": [("specks", 140, "#FFFFFF", 1, -0.15, 0.4), ("smudge", 4, "#FFFFFF", 0, -0.18, 0.6)],
+    "cream":          [("smudge", 5, "#FFFFFF", 1, -0.15, 0.5)],
+    "choc":           [("smudge", 6, "#6A3A22", 0, -0.25, 0.7), ("specks", 120, "#3A1C0E", -1, 0.1, 0.2)],
+    "choc_dark":      [("smudge", 6, "#4A2614", 0, -0.25, 0.7)],
+    "gummy_red":      [("specks", 160, "#F7E0E0", 1, 0.35, 0.45), ("smudge", 3, "#E0203E", 0, -0.1, 0.5)],
+    "candy_red":      [("smudge", 3, "#D8283A", 0, 0.12, 0.6)],
+    "cherry":         [("smudge", 4, "#C0182E", 0, 0.12, 0.5)],
+    "swirl_pink":     [("smudge", 3, "#F070A8", 0, 0.1, 0.5)],
+    "swirl_cyan":     [("smudge", 3, "#6AD0EA", 0, 0.1, 0.5)],
+    "white":          [("smudge", 4, "#FFFFFF", 0, 0.1, 0.4)],
+    "sprinkle_yellow": [("smudge", 6, "#FFE070", 0, -0.1, 0.4)],
+    "sprinkle_blue":   [("smudge", 6, "#70B0F0", 0, -0.1, 0.4)],
+    "sprinkle_green":  [("smudge", 6, "#80E090", 0, -0.1, 0.4)],
+    "salt":           [("specks", 140, "#FFFFFF", 1, -0.2, 0.6)],
+    "cheese":         [("spots", 5, "#C89418", -1, 0.1, 0.8), ("smudge", 5, "#FFE07A", 0, -0.1, 0.3)],
+    "cheese_rind":    [("pores", 50, "#8A5208", -1, 0.1, 0.4), ("streaks", 14, "#F0B040", 1, 0.05, 0.3)],
+    "strawberry":     [("specks", 45, "#F2D24A", 1, 0.1, 0.7)],
+    "ice_vanilla":    [("pores", 70, "#C8B080", -1, 0.1, 0.35), ("specks", 160, "#FFFFFF", 1, -0.2, 0.3)],
+    "ice_strawberry": [("pores", 70, "#C06078", -1, 0.1, 0.35), ("specks", 160, "#FFFFFF", 1, -0.2, 0.3)],
+    "ice_mint":       [("pores", 70, "#70A888", -1, 0.1, 0.35), ("specks", 90, "#3A2216", 1, 0.1, 0.35)],
+    "lettuce":        [("streaks", 10, "#9AD070", 1, -0.1, 0.5)],
+    "tomato":         [("smudge", 5, "#F06040", 0, -0.15, 0.5), ("specks", 60, "#F6D060", 1, 0.0, 0.2)],
+    "meat":           [("pores", 35, "#2A1206", -1, 0.1, 0.6), ("specks", 50, "#8A5A38", 1, 0.0, 0.3)],
+    "sausage":        [("smudge", 5, "#B85030", 0, -0.2, 0.5)],
+    "mustard":        [("smudge", 5, "#F0C030", 0, -0.2, 0.5)],
+    "glass":          [("smudge", 3, "#E6EEF0", 0, 0.3, 0.7), ("specks", 40, "#FFFFFF", 0, 0.2, 0.15)],
+    "wood":           [("spots", 1.4, "#4A2A12", -1, 0.05, 0.7), ("streaks", 3, "#C08A58", 1, 0.15, 0.4)],
+    "wood_dark":      [("spots", 1.4, "#2A160A", -1, 0.05, 0.7), ("streaks", 3, "#7A5030", 1, 0.15, 0.4)],
+    "stick":          [("streaks", 14, "#D8C8A8", 1, 0.05, 0.4)],
+    "wrapper_blue":   [("streaks", 20, "#6A9AD8", 1, 0.05, 0.3)],
+    "steel":          [("streaks", 40, "#C8D0D8", 1, 0.15, 0.6), ("specks", 50, "#5A626A", -1, 0.2, 0.2)],
+    "jar_lid":        [("smudge", 5, "#D84A40", 0, 0.15, 0.5)],
+    "stone":          [("pores", 12, "#5A554F", -1, 0.1, 0.5), ("spots", 2, "#7A8A5A", 0, 0.1, 0.3)],
+    "stone_dark":     [("pores", 12, "#3E3A36", -1, 0.1, 0.5)],
+    "dirt":           [("specks", 20, "#9A7A58", 1, 0.0, 0.5), ("pores", 10, "#3A2414", -1, 0.0, 0.4)],
+    "grass":          [("streaks", 18, "#8AC050", 1, -0.05, 0.5)],
+    "banana":         [("spots", 9, "#6B4A1E", -1, 0.1, 0.45), ("streaks", 6, "#FFE878", 1, -0.05, 0.3)],
+    "banana_inner":   [("streaks", 25, "#FFF8D8", 1, 0.0, 0.5)],
+    "banana_tip":     [("pores", 40, "#1E1206", -1, 0.1, 0.4)],
+    "mushroom_red":   [("smudge", 4, "#E04A40", 0, -0.1, 0.4)],
+    "cheek_pink":     [("streaks", 3, "#E8A0B0", 1, 0.1, 0.3)],
+}
+_METAL_FEATURES = [("streaks", 60, "#FFF0B0", 1, 0.14, 0.55), ("specks", 30, "#B07010", -1, 0.25, 0.25),
+                   ("smudge", 3, "#FFE090", 0, -0.06, 0.5)]
+for _g in ("gold", "gold_light", "gold_dark", "gold_lime", "gold_orange", "sparkle", "tier_legendary"):
+    FEATURES[_g] = _METAL_FEATURES
+
+# Fake subsurface: warm light bleed in thin parts (baked into Color; Roblox has no SSS).
+# name: (bleed colour hex, amount)
+SSS = {
+    "bread": ("#FFB060", 0.35), "dough": ("#FFC888", 0.4), "batter": ("#FFB060", 0.3),
+    "sponge": ("#FFD890", 0.35), "taco_shell": ("#FFC050", 0.35), "crumb": ("#FFB060", 0.25),
+    "frosting_pink": ("#FFB0C8", 0.45), "frosting_white": ("#FFF0E0", 0.4), "cream": ("#FFF4E0", 0.45),
+    "gummy_red": ("#FF4040", 0.7), "candy_red": ("#FF3030", 0.55), "cherry": ("#FF2040", 0.55),
+    "swirl_pink": ("#FF80C0", 0.45), "swirl_cyan": ("#80F0FF", 0.45), "strawberry": ("#FF5050", 0.5),
+    "ice_vanilla": ("#FFF0C8", 0.45), "ice_strawberry": ("#FFB8C8", 0.45), "ice_mint": ("#C8FFE0", 0.45),
+    "cheese": ("#FFD050", 0.45), "cheese_rind": ("#FFB030", 0.25), "lettuce": ("#B0F060", 0.5),
+    "tomato": ("#FF6040", 0.5), "meat": ("#C05030", 0.2), "sausage": ("#FF7040", 0.3),
+    "banana": ("#FFF060", 0.35), "banana_inner": ("#FFF8C0", 0.4), "mushroom_red": ("#FF6050", 0.3),
+    "choc": ("#8A4A20", 0.15), "mustard": ("#FFD040", 0.35), "white": ("#FFFFFF", 0.3),
+}
+
+
+def _lin(hexstr):
+    return tuple(srgb_to_linear(c) for c in hex_to_srgb(hexstr)) + (1.0,)
+
+
+def _sock(node, ident, outputs=False):
+    for s in (node.outputs if outputs else node.inputs):
+        if s.identifier == ident:
+            return s
+    raise KeyError("%s has no socket %s" % (node.bl_idname, ident))
+
+
+def node_out(node):
+    """Main output socket of a node (handles ShaderNodeMix's typed sockets)."""
+    for ident in ("Result_Color", "Color", "Value", "Fac", "Result"):
+        for s in node.outputs:
+            if s.identifier == ident and s.enabled:
+                return s
+    return node.outputs[0]
+
+
+class _G:
+    """Tiny node-graph builder."""
+
+    def __init__(self, nt):
+        self.nt, self.n, self.l = nt, nt.nodes, nt.links
+        self.x = -1400
+
+    def new(self, kind, **props):
+        node = self.n.new(kind)
+        node.location = (self.x, -len(self.n) * 25)
+        for k, v in props.items():
+            setattr(node, k, v)
+        return node
+
+    def put(self, socket, value):
+        if hasattr(value, "is_output") or (hasattr(value, "bl_idname") and hasattr(value, "outputs")):
+            src = value if hasattr(value, "is_output") else node_out(value)
+            self.l.new(src, socket)
+        else:
+            socket.default_value = value
+
+    def math(self, op, a, b=0.0, c=None, clamp=False, name=None):
+        m = self.new("ShaderNodeMath", operation=op, use_clamp=clamp)
+        if name:
+            m.name = name
+        self.put(m.inputs[0], a)
+        self.put(m.inputs[1], b)
+        if c is not None:
+            self.put(m.inputs[2], c)
+        return m
+
+    def mix(self, blend, fac, a, b, name=None):
+        m = self.new("ShaderNodeMix", data_type="RGBA", blend_type=blend, clamp_result=True)
+        if name:
+            m.name = name
+        self.put(_sock(m, "Factor_Float"), fac)
+        self.put(_sock(m, "A_Color"), a)
+        self.put(_sock(m, "B_Color"), b)
+        return m
+
+    def maprange(self, v, f0, f1, t0, t1):
+        m = self.new("ShaderNodeMapRange", clamp=True)
+        self.put(m.inputs["Value"], v)
+        m.inputs["From Min"].default_value = f0
+        m.inputs["From Max"].default_value = f1
+        m.inputs["To Min"].default_value = t0
+        m.inputs["To Max"].default_value = t1
+        return m
+
+    def tex(self, kind, vec, scale, detail=None, dist=None):
+        if kind == "voronoi":
+            t = self.new("ShaderNodeTexVoronoi")
+            out = t.outputs["Distance"]
+        elif kind == "wave":
+            t = self.new("ShaderNodeTexWave", wave_type="BANDS")
+            try:
+                t.bands_direction = "Y"
+            except (AttributeError, TypeError):
+                pass
+            if "Distortion" in t.inputs:
+                t.inputs["Distortion"].default_value = 3.0 if dist is None else dist
+            if "Detail" in t.inputs:
+                t.inputs["Detail"].default_value = 4.0
+            out = t.outputs["Fac"]
+        else:
+            t = self.new("ShaderNodeTexNoise")
+            if "Detail" in t.inputs:
+                t.inputs["Detail"].default_value = 6.0 if detail is None else detail
+            if dist is not None and "Distortion" in t.inputs:
+                t.inputs["Distortion"].default_value = dist
+            out = t.outputs["Fac"]
+        t.inputs["Scale"].default_value = scale
+        self.l.new(vec, t.inputs["Vector"])
+        return out
+
+
 def ensure_pbr_material(name):
-    """Procedural material for zone `name`. Node names used by the baker:
-    CSH_COLOR (base colour source), CSH_ROUGH (roughness source), CSH_BSDF, CSH_OUT."""
+    """Layered procedural material for zone `name` (Cycles; baked by pbr_bake.py).
+
+    Base colour = pattern ramp x macro mottling, + surface features, + fake subsurface
+    bleed, + edge wear (Bevel-node curvature), x ambient occlusion (AO node, local only).
+    Roughness varies with fine noise, macro noise, features and edges. Height from all
+    layers drives a strong Bump. Node names the baker relies on: CSH_COLOR, CSH_ROUGH,
+    CSH_BSDF, CSH_OUT, CSH_AO, CSH_THICK, CSH_BEVEL."""
     import bpy
 
     mat_name = "CSHPBR_" + name
@@ -325,78 +505,108 @@ def ensure_pbr_material(name):
     except (AttributeError, TypeError):
         pass
     nt = mat.node_tree
-    nodes, links = nt.nodes, nt.links
-    for n in list(nodes):
-        nodes.remove(n)
+    for n in list(nt.nodes):
+        nt.nodes.remove(n)
+    g = _G(nt)
 
-    out = nodes.new("ShaderNodeOutputMaterial")
+    out = g.new("ShaderNodeOutputMaterial")
     out.name = "CSH_OUT"
-    out.location = (900, 0)
-    bsdf = nodes.new("ShaderNodeBsdfPrincipled")
+    bsdf = g.new("ShaderNodeBsdfPrincipled")
     bsdf.name = "CSH_BSDF"
-    bsdf.location = (600, 0)
-    links.new(bsdf.outputs["BSDF"], out.inputs["Surface"])
-    coord = nodes.new("ShaderNodeTexCoord")
-    coord.location = (-900, 0)
+    nt.links.new(bsdf.outputs["BSDF"], out.inputs["Surface"])
+    vec = g.new("ShaderNodeTexCoord").outputs["Object"]
 
-    def make_tex(kind, sc, y):
-        if kind == "voronoi":
-            t = nodes.new("ShaderNodeTexVoronoi")
-            fac = t.outputs["Distance"]
-        elif kind == "wave":
-            t = nodes.new("ShaderNodeTexWave")
-            t.wave_type = "BANDS"
-            try:
-                t.bands_direction = "Y"      # grain runs along X boards and up Z panels
-            except (AttributeError, TypeError):
-                pass
-            if "Distortion" in t.inputs:
-                t.inputs["Distortion"].default_value = 3.0
-            if "Detail" in t.inputs:
-                t.inputs["Detail"].default_value = 4.0
-            fac = t.outputs["Fac"]
-        else:
-            t = nodes.new("ShaderNodeTexNoise")
-            if "Detail" in t.inputs:
-                t.inputs["Detail"].default_value = 6.0
-            fac = t.outputs["Fac"]
-        t.location = (-600, y)
-        t.inputs["Scale"].default_value = sc
-        links.new(coord.outputs["Object"], t.inputs["Vector"])
-        return fac
+    # --- height layers
+    main = g.tex("noise" if pattern == "smooth" else pattern, vec, scale)
+    fine = g.tex("noise", vec, scale * 4.0, detail=10.0)
+    macro = g.tex("noise", vec, max(scale * 0.2, 0.6), detail=3.0)
+    height = g.math("MULTIPLY", main, 0.45 if pattern != "smooth" else 0.1)
+    height = g.math("MULTIPLY_ADD", fine, 0.25, height)
+    height = g.math("MULTIPLY_ADD", macro, 0.3, height)
 
-    fac = make_tex("noise" if pattern == "smooth" else pattern, scale, 200)
-    ramp = nodes.new("ShaderNodeValToRGB")
-    ramp.name = "CSH_COLOR"
-    ramp.location = (-300, 200)
-    lo, hi = (0.0, 1.0) if pattern == "smooth" else (0.25, 0.75)   # smooth: subtle tone drift only
+    # --- base colour
+    ramp = g.new("ShaderNodeValToRGB")
+    lo, hi = (0.0, 1.0) if pattern == "smooth" else (0.25, 0.75)
     ramp.color_ramp.elements[0].position = lo
-    ramp.color_ramp.elements[0].color = tuple(srgb_to_linear(c) for c in hex_to_srgb(var)) + (1.0,)
+    ramp.color_ramp.elements[0].color = _lin(var)
     ramp.color_ramp.elements[1].position = hi
-    ramp.color_ramp.elements[1].color = tuple(srgb_to_linear(c) for c in hex_to_srgb(base)) + (1.0,)
-    links.new(fac, ramp.inputs["Fac"])
-    links.new(ramp.outputs["Color"], bsdf.inputs["Base Color"])
+    ramp.color_ramp.elements[1].color = _lin(base)
+    nt.links.new(main, ramp.inputs["Fac"])
+    mottle = g.maprange(macro, 0.3, 0.7, 0.84, 1.06)
+    color = g.mix("MULTIPLY", 1.0, ramp, mottle)
+    grain = g.maprange(fine, 0.3, 0.7, 0.93, 1.04)
+    color = g.mix("MULTIPLY", 1.0, color, grain)
 
-    rmath = nodes.new("ShaderNodeMath")
-    rmath.name = "CSH_ROUGH"
-    rmath.operation = "MULTIPLY_ADD"
-    rmath.use_clamp = True
-    rmath.location = (-300, -50)
-    links.new(fac, rmath.inputs[0])
-    spread = 0.04 if pattern == "smooth" else 0.2
-    rmath.inputs[1].default_value = spread
-    rmath.inputs[2].default_value = max(rough - spread / 2.0, 0.02)
-    links.new(rmath.outputs["Value"], bsdf.inputs["Roughness"])
+    # --- roughness base
+    rgh = g.math("MULTIPLY_ADD", fine, 0.25, rough - 0.125)
+    rgh = g.math("MULTIPLY_ADD", macro, 0.2, rgh)
+    rgh = g.math("SUBTRACT", rgh, 0.1)
 
+    # --- features
+    for kind, fscale, fcol, hsign, rdelta, amount in FEATURES.get(name, []):
+        if kind in ("pores", "specks", "spots"):
+            d = g.tex("voronoi", vec, fscale)
+            thr = {"pores": 0.2, "specks": 0.12, "spots": 0.32}[kind]
+            mask = g.maprange(d, 0.0, thr, 1.0, 0.0)
+        elif kind == "streaks":
+            mp = g.new("ShaderNodeMapping")
+            nt.links.new(vec, mp.inputs["Vector"])
+            mp.inputs["Scale"].default_value = (14.0, 1.0, 1.0)
+            n_ = g.tex("noise", mp.outputs["Vector"], fscale, detail=8.0)
+            mask = g.maprange(n_, 0.52, 0.72, 0.0, 1.0)
+        else:  # smudge
+            n_ = g.tex("noise", vec, fscale, detail=2.0)
+            mask = g.maprange(n_, 0.48, 0.66, 0.0, 1.0)
+        amt = g.math("MULTIPLY", mask, amount)
+        color = g.mix("MIX", amt, color, _lin(fcol))
+        if hsign:
+            height = g.math("MULTIPLY_ADD", mask, 0.6 * hsign * amount, height)
+        if rdelta:
+            rgh = g.math("MULTIPLY_ADD", mask, rdelta, rgh)
+
+    # --- fake subsurface: thin parts glow warm (inside-AO = thickness)
+    if name in SSS:
+        bleed_hex, bleed_amt = SSS[name]
+        thick = g.new("ShaderNodeAmbientOcclusion", inside=True, only_local=True, samples=8)
+        thick.name = "CSH_THICK"
+        thick.inputs["Distance"].default_value = 0.15
+        thin = g.maprange(thick.outputs["AO"], 0.35, 1.0, 0.0, 1.0)
+        lit = g.math("MULTIPLY", thin, bleed_amt)
+        color = g.mix("SCREEN", lit, color, _lin(bleed_hex))
+
+    # --- edge wear / highlight (curvature from the Bevel node)
+    bev = g.new("ShaderNodeBevel", samples=8)
+    bev.name = "CSH_BEVEL"
+    bev.inputs["Radius"].default_value = 0.02
+    geo = g.new("ShaderNodeNewGeometry")
+    dot = g.new("ShaderNodeVectorMath", operation="DOT_PRODUCT")
+    nt.links.new(bev.outputs["Normal"], dot.inputs[0])
+    nt.links.new(geo.outputs["Normal"], dot.inputs[1])
+    edge = g.maprange(node_out(dot), 0.995, 0.93, 0.0, 1.0)
+    wear = 0.5 if metal > 0.5 else 0.3
+    color = g.mix("SCREEN", g.math("MULTIPLY", edge, wear), color, (0.42, 0.38, 0.32, 1.0))
+    rgh = g.math("MULTIPLY_ADD", edge, -0.08 if metal > 0.5 else 0.08, rgh)
+
+    # --- cavity / contact shadow (AO, this object only)
+    ao = g.new("ShaderNodeAmbientOcclusion", only_local=True, samples=16)
+    ao.name = "CSH_AO"
+    ao.inputs["Distance"].default_value = 0.12
+    cav = g.maprange(ao.outputs["AO"], 0.0, 1.0, 0.42, 1.0)
+    crevice = g.maprange(height, 0.15, 0.6, 0.78, 1.0)
+    color = g.mix("MULTIPLY", 1.0, color, cav)
+    color = g.mix("MULTIPLY", 1.0, color, crevice, name="CSH_COLOR")
+    nt.links.new(node_out(color), bsdf.inputs["Base Color"])
+
+    # polished metal still needs some blur or it mirrors the sky and reads dark
+    rgh = g.math("MAXIMUM", rgh, 0.2 if metal > 0.5 else 0.04, clamp=True, name="CSH_ROUGH")
+    nt.links.new(node_out(rgh), bsdf.inputs["Roughness"])
     bsdf.inputs["Metallic"].default_value = metal
-    if bump > 0.0:
-        bfac = make_tex("noise" if pattern == "wave" else pattern, scale * 2.5, -300)
-        bnode = nodes.new("ShaderNodeBump")
-        bnode.location = (300, -300)
-        bnode.inputs["Strength"].default_value = min(bump, 1.0)
-        if "Distance" in bnode.inputs:
-            bnode.inputs["Distance"].default_value = 0.02
-        links.new(bfac, bnode.inputs["Height"])
-        links.new(bnode.outputs["Normal"], bsdf.inputs["Normal"])
-    mat.diffuse_color = tuple(srgb_to_linear(c) for c in hex_to_srgb(base)) + (1.0,)
+
+    bnode = g.new("ShaderNodeBump")
+    bnode.inputs["Strength"].default_value = min(bump * 1.8 + 0.15, 1.0)
+    if "Distance" in bnode.inputs:
+        bnode.inputs["Distance"].default_value = 0.03
+    nt.links.new(node_out(height), bnode.inputs["Height"])
+    nt.links.new(bnode.outputs["Normal"], bsdf.inputs["Normal"])
+    mat.diffuse_color = _lin(base)
     return mat
