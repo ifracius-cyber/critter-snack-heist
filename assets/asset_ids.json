@@ -53,6 +53,16 @@
   },
   "buildings": {
     "bld_butterbun_bakery": 135974195349939,
-    "bld_butterbun_bakery_Interior": 123222696490817
+    "bld_butterbun_bakery_Interior": 123222696490817,
+    "bld_sugarplum_candy_co": 93428249648420,
+    "bld_sugarplum_candy_co_Interior": 82236327542464,
+    "bld_food_truck_alley": 123663417826358,
+    "ftruck_chassis": 94974814643359,
+    "ftruck_taco": 97537623538607,
+    "ftruck_pretzel": 88344817006814,
+    "ftruck_icecream": 115153552504534,
+    "ftruck_burger": 128193385033542,
+    "prop_alley_crate": 81836751083475,
+    "prop_alley_bin": 112172892333360
   }
 }
