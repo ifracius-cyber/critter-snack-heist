@@ -151,9 +151,20 @@ end
 local function groundAt(pos: Vector3): Vector3
 	local params = RaycastParams.new()
 	params.FilterType = Enum.RaycastFilterType.Exclude
-	params.FilterDescendantsInstances = Util.characters()
-	local hit = workspace:Raycast(pos + Vector3.new(0, 40, 0), Vector3.new(0, -80, 0), params)
-	return if hit then hit.Position else pos
+	local ignore: { Instance } = Util.characters()
+	-- Skip non-collidable art (shop signs, awnings, canopies): play-test dropped the machine on a sign roof.
+	for _ = 1, 8 do
+		params.FilterDescendantsInstances = ignore
+		local hit = workspace:Raycast(pos + Vector3.new(0, 40, 0), Vector3.new(0, -80, 0), params)
+		if not hit then
+			return pos
+		end
+		if hit.Instance == workspace.Terrain or (hit.Instance :: BasePart).CanCollide then
+			return hit.Position
+		end
+		table.insert(ignore, hit.Instance)
+	end
+	return pos
 end
 
 ------------------------------------------------------------------ loot
@@ -241,16 +252,18 @@ local function buildMachine(pos: Vector3): (Model, BasePart)
 		if d:IsA("BasePart") then
 			local part = d :: BasePart
 			part.Anchored = true
-			part.CanCollide = true
+			part.CanCollide = part.Name ~= "Sign"   -- the sign is a thin text card on the mesh
 		end
 	end
 	model:SetAttribute("HeistMachine", true)
-	local _, size = model:GetBoundingBox()
+	-- Pivot-agnostic: the Blender kit pivots at its bottom centre, the placeholder at its middle.
+	local bbox, size = model:GetBoundingBox()
+	local lift = model:GetPivot().Position.Y - (bbox.Position.Y - size.Y / 2)
 	local ground = groundAt(pos)
-	model:PivotTo(CFrame.new(ground + Vector3.new(0, size.Y / 2 + Heists.DropHeight, 0)))
+	model:PivotTo(CFrame.new(ground + Vector3.new(0, lift + Heists.DropHeight, 0)))
 	model.Parent = workspace
 	-- Drop in (server tween of a value; clients see the replicated pivot, ~10 updates, cheap).
-	local target = CFrame.new(ground + Vector3.new(0, size.Y / 2, 0))
+	local target = CFrame.new(ground + Vector3.new(0, lift, 0))
 	local from = model:GetPivot()
 	local alpha = Instance.new("NumberValue")
 	alpha.Value = 0
@@ -280,6 +293,23 @@ local function crack(a: Active, player: Player)
 	end
 	local machine = a.machine
 	local at = if machine then machine:GetPivot().Position else a.site.pos
+	-- Swing the glass door open about its hinge (HingeLocal attribute from the kit build; Blender kit only).
+	local door = machine and machine:FindFirstChild("Door")
+	local hingeLocal = door and door:GetAttribute("HingeLocal")
+	if door and door:IsA("BasePart") and typeof(hingeLocal) == "CFrame" then
+		local closed = door.CFrame
+		local angle = Instance.new("NumberValue")
+		angle.Changed:Connect(function(v: number)
+			if door.Parent then
+				door.CFrame = closed * hingeLocal * CFrame.Angles(0, math.rad(v), 0) * hingeLocal:Inverse()
+			end
+		end)
+		local swing = TweenService:Create(angle, TweenInfo.new(0.6, Enum.EasingStyle.Back, Enum.EasingDirection.Out), { Value = -100 })
+		swing.Completed:Connect(function()
+			angle:Destroy()
+		end)
+		swing:Play()
+	end
 	spawnLoot(a, at, a.def.loot.count)
 	alertRangers(a, player, at, true)
 	Util.effect("power_milestone", at, player.UserId)

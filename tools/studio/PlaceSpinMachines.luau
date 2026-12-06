@@ -90,7 +90,7 @@ for _, plot in plots do
 	if kitTemplate then
 		local v = kitTemplate:Clone()
 		v.Name = "SpinMachineVisual"
-		v:PivotTo(top * CF(SPOT.X, SPOT.Y, SPOT.Z) * CFrame.Angles(0, math.pi, 0))
+		v:PivotTo(top * CF(SPOT.X, SPOT.Y, SPOT.Z))   -- kit front is -Z (BuildPropKits): already faces the gate
 		for _, p in v:GetDescendants() do
 			if p:IsA("BasePart") then p.Anchored = true; p.CanTouch = false; p.CanQuery = false end
 		end

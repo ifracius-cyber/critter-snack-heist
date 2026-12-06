@@ -1,0 +1,515 @@
+{
+  "style": "cartoon: flat pastel colour + hard 2-tone AO step + light edge highlights baked into one RGBA colour map per asset; no Normal/Roughness/Metalness maps",
+  "axes": "Roblox axes; front of every asset faces Roblox -Z (NormalId.Front). Pivot = bottom centre on the ground unless noted. Blender (x,y,z) -> Roblox (x,z,-y).",
+  "assets": {
+    "heist_snackomatic": {
+      "budget_lod0_tris": 3000,
+      "colour_map": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\assets\\blender\\out\\fbx\\heist_snackomatic\\heist_snackomatic_Color.png",
+      "colour_map_size": 1024,
+      "colour_map_has_alpha": true,
+      "alpha_pieces": [
+        "heist_snackomatic_door"
+      ],
+      "objects": {
+        "heist_snackomatic": {
+          "lod0_tris": 2736,
+          "size_studs": [
+            6.0,
+            9.0,
+            4.39
+          ],
+          "bounds_min": [
+            -3.0,
+            0.0,
+            2.0
+          ],
+          "bounds_max": [
+            3.0,
+            9.0,
+            -2.39
+          ],
+          "pivot_in_parent": [
+            0.0,
+            0.0,
+            -0.0
+          ],
+          "bbox_centre_minus_pivot": [
+            0.0,
+            4.5,
+            -0.195
+          ],
+          "rotation_scale_identity": true,
+          "winding_errors": 0,
+          "open_edges": 0,
+          "inside_out_islands": 0,
+          "islands_flipped_at_build": 0,
+          "lod1_tris": 1368,
+          "fbx": [
+            "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\assets\\blender\\out\\fbx\\heist_snackomatic\\heist_snackomatic.fbx",
+            "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\assets\\blender\\out\\fbx\\heist_snackomatic\\heist_snackomatic_LOD1.fbx"
+          ]
+        },
+        "heist_snackomatic_door": {
+          "lod0_tris": 240,
+          "size_studs": [
+            3.24,
+            5.8,
+            0.48
+          ],
+          "bounds_min": [
+            -0.45,
+            1.6,
+            -1.72
+          ],
+          "bounds_max": [
+            2.79,
+            7.4,
+            -2.2
+          ],
+          "pivot_in_parent": [
+            2.68,
+            4.5,
+            -2.0
+          ],
+          "bbox_centre_minus_pivot": [
+            -1.51,
+            0.0,
+            0.04
+          ],
+          "rotation_scale_identity": true,
+          "winding_errors": 0,
+          "open_edges": 0,
+          "inside_out_islands": 0,
+          "islands_flipped_at_build": 0,
+          "pivot_role": "hinge (door left edge, vertical axis = Roblox +Y)",
+          "lod1_tris": 120,
+          "fbx": [
+            "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\assets\\blender\\out\\fbx\\heist_snackomatic\\heist_snackomatic_door.fbx",
+            "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\assets\\blender\\out\\fbx\\heist_snackomatic\\heist_snackomatic_door_LOD1.fbx"
+          ]
+        }
+      },
+      "lod0_tris_total": 2976,
+      "size_studs_WxHxD_all_pieces": [
+        6.0,
+        9.0,
+        4.39
+      ],
+      "size_studs_WxHxD": [
+        6.0,
+        9.0,
+        4.39
+      ],
+      "target_WxHxD": [
+        6,
+        9,
+        4
+      ],
+      "islands": 68,
+      "floating_islands": [],
+      "door_swing_vertex_hits_by_angle": {
+        "10": 0,
+        "30": 0,
+        "50": 0,
+        "70": 0,
+        "90": 0,
+        "110": 0
+      },
+      "door_open": "rotate about the hinge's +Y axis by a NEGATIVE angle to swing it out towards the front, e.g. hingeCFrame * CFrame.Angles(0, math.rad(-100), 0)",
+      "sign_plate": {
+        "centre": [
+          0.0,
+          8.14,
+          -1.92
+        ],
+        "size_w_h": [
+          3.76,
+          0.64
+        ],
+        "faces": "Roblox -Z (SurfaceGui Face = Front)",
+        "note": "blank plate; put a SurfaceGui on an invisible Part of this size here"
+      },
+      "lod1_tris_total": 1488
+    },
+    "sell_stand": {
+      "budget_lod0_tris": 3000,
+      "colour_map": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\assets\\blender\\out\\fbx\\sell_stand\\sell_stand_Color.png",
+      "colour_map_size": 1024,
+      "colour_map_has_alpha": false,
+      "alpha_pieces": [],
+      "objects": {
+        "sell_stand": {
+          "lod0_tris": 2760,
+          "size_studs": [
+            7.21,
+            7.87,
+            5.405
+          ],
+          "bounds_min": [
+            -3.605,
+            0.0,
+            2.4549
+          ],
+          "bounds_max": [
+            3.605,
+            7.87,
+            -2.95
+          ],
+          "pivot_in_parent": [
+            0.0,
+            0.0,
+            -0.0
+          ],
+          "bbox_centre_minus_pivot": [
+            0.0,
+            3.935,
+            -0.2476
+          ],
+          "rotation_scale_identity": true,
+          "winding_errors": 0,
+          "open_edges": 0,
+          "inside_out_islands": 0,
+          "islands_flipped_at_build": 0,
+          "lod1_tris": 1380,
+          "fbx": [
+            "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\assets\\blender\\out\\fbx\\sell_stand\\sell_stand.fbx",
+            "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\assets\\blender\\out\\fbx\\sell_stand\\sell_stand_LOD1.fbx"
+          ]
+        }
+      },
+      "lod0_tris_total": 2760,
+      "size_studs_WxHxD_all_pieces": [
+        7.21,
+        7.87,
+        5.405
+      ],
+      "size_studs_WxHxD": [
+        7.21,
+        7.87,
+        5.405
+      ],
+      "target_WxHxD": [
+        7,
+        8,
+        5
+      ],
+      "islands": 63,
+      "floating_islands": [],
+      "sign_plate": {
+        "centre": [
+          0.0,
+          7.15,
+          -2.88
+        ],
+        "size_w_h": [
+          4.0,
+          1.2
+        ],
+        "faces": "Roblox -Z (SurfaceGui Face = Front)",
+        "note": "blank plate; put a SurfaceGui on an invisible Part of this size here"
+      },
+      "lod1_tris_total": 1380
+    },
+    "exit_gate": {
+      "budget_lod0_tris": 3000,
+      "colour_map": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\assets\\blender\\out\\fbx\\exit_gate\\exit_gate_Color.png",
+      "colour_map_size": 1024,
+      "colour_map_has_alpha": false,
+      "alpha_pieces": [],
+      "objects": {
+        "exit_gate": {
+          "lod0_tris": 2484,
+          "size_studs": [
+            10.0,
+            9.165,
+            3.699
+          ],
+          "bounds_min": [
+            -5.0,
+            0.0,
+            1.709
+          ],
+          "bounds_max": [
+            5.0,
+            9.165,
+            -1.99
+          ],
+          "pivot_in_parent": [
+            0.0,
+            0.0,
+            -0.0
+          ],
+          "bbox_centre_minus_pivot": [
+            0.0,
+            4.5825,
+            -0.1405
+          ],
+          "rotation_scale_identity": true,
+          "winding_errors": 0,
+          "open_edges": 0,
+          "inside_out_islands": 0,
+          "islands_flipped_at_build": 0,
+          "lod1_tris": 1242,
+          "fbx": [
+            "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\assets\\blender\\out\\fbx\\exit_gate\\exit_gate.fbx",
+            "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\assets\\blender\\out\\fbx\\exit_gate\\exit_gate_LOD1.fbx"
+          ]
+        },
+        "exit_gate_ring": {
+          "lod0_tris": 384,
+          "size_studs": [
+            10.0,
+            0.2,
+            10.0
+          ],
+          "bounds_min": [
+            -5.0,
+            -0.0,
+            5.0
+          ],
+          "bounds_max": [
+            5.0,
+            0.2,
+            -5.0
+          ],
+          "pivot_in_parent": [
+            0.0,
+            0.0,
+            -0.0
+          ],
+          "bbox_centre_minus_pivot": [
+            0.0,
+            0.1,
+            -0.0
+          ],
+          "rotation_scale_identity": true,
+          "winding_errors": 0,
+          "open_edges": 0,
+          "inside_out_islands": 0,
+          "islands_flipped_at_build": 0,
+          "pivot_role": "ground centre (same as the arch pivot)",
+          "lod1_tris": 192,
+          "fbx": [
+            "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\assets\\blender\\out\\fbx\\exit_gate\\exit_gate_ring.fbx",
+            "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\assets\\blender\\out\\fbx\\exit_gate\\exit_gate_ring_LOD1.fbx"
+          ]
+        }
+      },
+      "lod0_tris_total": 2868,
+      "size_studs_WxHxD_all_pieces": [
+        10.0,
+        9.165,
+        10.0
+      ],
+      "size_studs_WxHxD": [
+        10.0,
+        9.165,
+        3.699
+      ],
+      "target_WxHxD": [
+        10,
+        9,
+        3
+      ],
+      "islands": 61,
+      "floating_islands": [],
+      "sign_plate": {
+        "centre": [
+          0.0,
+          8.2,
+          -1.72
+        ],
+        "size_w_h": [
+          5.0,
+          1.2
+        ],
+        "faces": "Roblox -Z (SurfaceGui Face = Front)",
+        "note": "blank plate; put a SurfaceGui on an invisible Part of this size here"
+      },
+      "lod1_tris_total": 1434
+    },
+    "spin_machine": {
+      "budget_lod0_tris": 4000,
+      "colour_map": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\assets\\blender\\out\\fbx\\spin_machine\\spin_machine_Color.png",
+      "colour_map_size": 1024,
+      "colour_map_has_alpha": true,
+      "alpha_pieces": [
+        "spin_machine_dome"
+      ],
+      "objects": {
+        "spin_machine": {
+          "lod0_tris": 2922,
+          "size_studs": [
+            5.856,
+            8.01,
+            4.94
+          ],
+          "bounds_min": [
+            -3.256,
+            0.0,
+            2.2
+          ],
+          "bounds_max": [
+            2.6,
+            8.01,
+            -2.74
+          ],
+          "pivot_in_parent": [
+            0.0,
+            0.0,
+            -0.0
+          ],
+          "bbox_centre_minus_pivot": [
+            -0.328,
+            4.005,
+            -0.27
+          ],
+          "rotation_scale_identity": true,
+          "winding_errors": 0,
+          "open_edges": 0,
+          "inside_out_islands": 0,
+          "islands_flipped_at_build": 0,
+          "lod1_tris": 1460,
+          "fbx": [
+            "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\assets\\blender\\out\\fbx\\spin_machine\\spin_machine.fbx",
+            "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\assets\\blender\\out\\fbx\\spin_machine\\spin_machine_LOD1.fbx"
+          ]
+        },
+        "spin_machine_wheel": {
+          "lod0_tris": 648,
+          "size_studs": [
+            2.9,
+            2.9,
+            0.36
+          ],
+          "bounds_min": [
+            -1.45,
+            1.6,
+            -1.92
+          ],
+          "bounds_max": [
+            1.45,
+            4.5,
+            -2.28
+          ],
+          "pivot_in_parent": [
+            0.0,
+            3.05,
+            -2.02
+          ],
+          "bbox_centre_minus_pivot": [
+            0.0,
+            0.0,
+            -0.08
+          ],
+          "rotation_scale_identity": true,
+          "winding_errors": 0,
+          "open_edges": 0,
+          "inside_out_islands": 0,
+          "islands_flipped_at_build": 0,
+          "pivot_role": "wheel centre (spin axis = Roblox Z, through the face)",
+          "lod1_tris": 324,
+          "fbx": [
+            "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\assets\\blender\\out\\fbx\\spin_machine\\spin_machine_wheel.fbx",
+            "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\assets\\blender\\out\\fbx\\spin_machine\\spin_machine_wheel_LOD1.fbx"
+          ]
+        },
+        "spin_machine_dome": {
+          "lod0_tris": 360,
+          "size_studs": [
+            3.802,
+            3.9,
+            3.86
+          ],
+          "bounds_min": [
+            -1.9008,
+            4.05,
+            1.9302
+          ],
+          "bounds_max": [
+            1.9008,
+            7.95,
+            -1.9302
+          ],
+          "pivot_in_parent": [
+            0.0,
+            6.0,
+            -0.0
+          ],
+          "bbox_centre_minus_pivot": [
+            0.0,
+            0.0,
+            -0.0
+          ],
+          "rotation_scale_identity": true,
+          "winding_errors": 0,
+          "open_edges": 0,
+          "inside_out_islands": 0,
+          "islands_flipped_at_build": 0,
+          "pivot_role": "dome sphere centre (extra piece: glass, see notes)",
+          "lod1_tris": 180,
+          "fbx": [
+            "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\assets\\blender\\out\\fbx\\spin_machine\\spin_machine_dome.fbx",
+            "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\assets\\blender\\out\\fbx\\spin_machine\\spin_machine_dome_LOD1.fbx"
+          ]
+        }
+      },
+      "lod0_tris_total": 3930,
+      "size_studs_WxHxD_all_pieces": [
+        5.856,
+        8.01,
+        4.94
+      ],
+      "size_studs_WxHxD": [
+        5.856,
+        8.01,
+        4.94
+      ],
+      "target_WxHxD": [
+        6,
+        8,
+        5
+      ],
+      "islands": 71,
+      "floating_islands": [],
+      "wheel_sweep_body_vertex_hits": 0,
+      "wheel_spin": "rotate about the wheel pivot's Z axis (Roblox), e.g. pivot * CFrame.Angles(0, 0, theta)",
+      "lod1_tris_total": 1964
+    }
+  },
+  "previews": [
+    "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\assets\\blender\\out\\previews\\feedback2\\heist_snackomatic.png",
+    "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\assets\\blender\\out\\previews\\feedback2\\sell_stand.png",
+    "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\assets\\blender\\out\\previews\\feedback2\\exit_gate.png",
+    "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\assets\\blender\\out\\previews\\feedback2\\spin_machine.png",
+    "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\assets\\blender\\out\\previews\\feedback2\\heist_snackomatic_door_open.png",
+    "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\assets\\blender\\out\\previews\\feedback2\\spin_machine_side.png",
+    "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\assets\\blender\\out\\previews\\feedback2\\exit_gate_top.png",
+    "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\assets\\blender\\out\\previews\\feedback2\\sell_stand_back.png",
+    "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\assets\\blender\\out\\previews\\feedback2\\heist_snackomatic_LOD1.png",
+    "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\assets\\blender\\out\\previews\\feedback2\\sell_stand_LOD1.png",
+    "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\assets\\blender\\out\\previews\\feedback2\\exit_gate_LOD1.png",
+    "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\assets\\blender\\out\\previews\\feedback2\\spin_machine_LOD1.png"
+  ],
+  "contact_sheet": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\assets\\blender\\out\\previews\\feedback2\\contact_sheet.png",
+  "fbx": [
+    "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\assets\\blender\\out\\fbx\\heist_snackomatic\\heist_snackomatic.fbx",
+    "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\assets\\blender\\out\\fbx\\heist_snackomatic\\heist_snackomatic_door.fbx",
+    "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\assets\\blender\\out\\fbx\\heist_snackomatic\\heist_snackomatic_LOD1.fbx",
+    "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\assets\\blender\\out\\fbx\\heist_snackomatic\\heist_snackomatic_door_LOD1.fbx",
+    "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\assets\\blender\\out\\fbx\\sell_stand\\sell_stand.fbx",
+    "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\assets\\blender\\out\\fbx\\sell_stand\\sell_stand_LOD1.fbx",
+    "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\assets\\blender\\out\\fbx\\exit_gate\\exit_gate.fbx",
+    "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\assets\\blender\\out\\fbx\\exit_gate\\exit_gate_ring.fbx",
+    "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\assets\\blender\\out\\fbx\\exit_gate\\exit_gate_LOD1.fbx",
+    "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\assets\\blender\\out\\fbx\\exit_gate\\exit_gate_ring_LOD1.fbx",
+    "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\assets\\blender\\out\\fbx\\spin_machine\\spin_machine.fbx",
+    "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\assets\\blender\\out\\fbx\\spin_machine\\spin_machine_wheel.fbx",
+    "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\assets\\blender\\out\\fbx\\spin_machine\\spin_machine_dome.fbx",
+    "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\assets\\blender\\out\\fbx\\spin_machine\\spin_machine_LOD1.fbx",
+    "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\assets\\blender\\out\\fbx\\spin_machine\\spin_machine_wheel_LOD1.fbx",
+    "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\assets\\blender\\out\\fbx\\spin_machine\\spin_machine_dome_LOD1.fbx"
+  ],
+  "blend": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\assets\\blender\\out\\feedback2_props.blend",
+  "failures": []
+}
