@@ -412,97 +412,97 @@
     "assets": {
       "hol_rock_a": {
         "size": [
-          7.58,
-          2.0,
-          4.72
+          7.51,
+          2.05,
+          4.42
         ],
         "collision": [
           {
             "name": "Body",
             "size": [
-              6.443,
-              1.9,
-              4.012
+              6.383,
+              1.947,
+              3.757
             ],
             "offset": [
-              0.18,
-              0.95,
-              0.05
+              0.245,
+              0.974,
+              0.23
             ]
           }
         ]
       },
       "hol_rock_b": {
         "size": [
-          4.12,
-          5.58,
-          3.74
+          4.1,
+          5.02,
+          3.62
         ],
         "collision": [
           {
             "name": "Body",
             "size": [
-              3.502,
-              5.301,
-              3.179
+              3.485,
+              4.769,
+              3.077
             ],
             "offset": [
               0.15,
-              2.651,
-              -0.25
+              2.384,
+              -0.3
             ]
           }
         ]
       },
       "hol_rock_c": {
         "size": [
-          5.84,
-          2.95,
-          4.11
+          5.68,
+          2.94,
+          3.98
         ],
         "collision": [
           {
             "name": "Body",
             "size": [
-              4.964,
-              2.803,
-              3.494
+              4.828,
+              2.793,
+              3.383
             ],
             "offset": [
-              0.12,
-              1.401,
-              -0.375
+              0.14,
+              1.396,
+              -0.36
             ]
           }
         ]
       },
       "hol_shrub_a": {
         "size": [
-          4.23,
-          2.31,
-          3.94
+          5.26,
+          3.07,
+          4.71
         ],
         "collision": [
           {
             "name": "Body",
             "size": [
-              3.596,
-              2.195,
-              3.349
+              4.471,
+              2.622,
+              4.003
             ],
             "offset": [
-              0.045,
-              1.097,
-              0.23
+              -0.12,
+              1.311,
+              0.055
             ]
           }
         ]
       },
       "hol_shrub_b": {
         "size": [
-          2.95,
-          4.69,
-          2.83
+          5.73,
+          5.0,
+          5.01
         ],
         "collision": [
           {
@@ -522,9 +522,9 @@
       },
       "hol_tumbleweed": {
         "size": [
-          3.05,
-          3.17,
-          3.02
+          2.91,
+          2.78,
+          2.97
         ],
         "collision": []
       },
@@ -738,6 +738,7 @@
     "Visual MeshParts: Anchored, CanCollide/CanTouch/CanQuery false, CollisionFidelity Box, RenderFidelity Automatic",
     "CastShadow false on pieces < 4 studs (crates, barrels, shrubs, succulents, tumbleweed, path tiles, border runs)",
     "*_Bulbs: Material Neon, Color 255,214,150, no SurfaceAppearance",
+    "hol_shrub_a/b *_HollowScrub: SurfaceAppearance AlphaMode Transparency (hollow_scrub_Color.png RGBA 512), MeshPart.DoubleSided true, Transparency 0",
     "Collision: invisible box Parts from den_settlement_Collision.json",
     "Clone kit pieces per placement (never re-import); Atomic per den plot / arena"
   ]

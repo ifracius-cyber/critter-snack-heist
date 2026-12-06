@@ -5,7 +5,7 @@ with a round door into a hillock), settlement dressing and the Burrow Ring arena
     blender --background --factory-startup --python build_den_settlement.py -- --out <dir>
     python build_den_settlement.py --dry-run        (tri counts, budgets, keep-clear checks; no Blender)
 
-Flags (after --): --no-previews  --no-fail  --regen-textures
+Flags (after --): --no-previews  --no-fail  --regen-textures  --before <old den_kit.png> (writes den_kit_polish.png)
 
 Dimensions (docs/world/BLUEPRINT.md section 2 + 8, CONTRACTS BuildVolume/DoorPath/DenDoor):
     DenPlot 40 x 1 x 40, top at Y 1, plot-local -Z faces the ring road (LookVector).
@@ -71,14 +71,21 @@ NEW_TEX = {
     ADOBE: {"Color": "hollow_adobe_Color.png"},
     DES: {"Color": "hollow_desert_Color.png", "Normal": "hollow_desert_Normal.png",
           "Roughness": "hollow_desert_Roughness.png", "Metalness": "hollow_desert_Metalness.png"},
+    "HollowScrub": {"Color": "hollow_scrub_Color.png", "Normal": "hollow_scrub_Normal.png",
+                    "Roughness": "hollow_scrub_Roughness.png"},
 }
 K.ATLASES[DES] = DESERT_REGIONS
+SCRUB = "HollowScrub"
+SCRUB_REGIONS = ["sage_a", "sage_b", "olive_a", "olive_b", "twig"] + ["_s%d" % i for i in range(11)]
+SCRUB_SIZE = 512
+K.ATLASES[SCRUB] = SCRUB_REGIONS
 K.TILING.update({SAND: 12.0, STONE: 8.0, ADOBE: 8.0})
 K.GROUP_MAT.update({"Rotor": DES, "GateLeaf": DES})
 K.TEXSETS[SAND] = dict(NEW_TEX[SAND])
 K.TEXSETS[STONE] = dict(NEW_TEX[STONE])
 K.TEXSETS[ADOBE] = dict(NEW_TEX[ADOBE], Normal=K.TEXSETS[K.CORAL]["Normal"], Roughness=K.TEXSETS[K.CORAL]["Roughness"])
 K.TEXSETS[DES] = dict(NEW_TEX[DES])
+K.TEXSETS[SCRUB] = dict(NEW_TEX[SCRUB])
 
 
 def D(region, group=DES):
@@ -117,17 +124,38 @@ def lumpf(w, d):
     return s / sum(x[3] for x in w)
 
 
-def blob(b, c, r, seg, rings, fam, seed, lump=0.2, zclip=0.0, top=None, st=True):
-    """Lumpy ellipsoid (rocks, hillocks, domes, bush cores). zclip flattens and drops the underside."""
+def blob(b, c, r, seg, rings, fam, seed, lump=0.2, zclip=0.0, top=None, st=True, ledge=None, chips=0, shear=(0.0, 0.0)):
+    """Lumpy ellipsoid (rocks, hillocks, domes, bush cores). zclip flattens and drops the underside.
+    ledge = (amp, bands, tilt): uneven, tilted strata with wind-cut undercuts below each resistant layer.
+    chips = number of flat chipped facets; shear = (dx, dy) lean at the top (wind-worn, asymmetric)."""
     w = waves(seed)
     cx, cy, cz = c
+    rng = random.Random(seed * 7 + 3)
+    planes = []
+    for _ in range(chips):
+        nv = K._norm((rng.gauss(0, 1), rng.gauss(0, 1), rng.uniform(-0.25, 1.0)))
+        planes.append((nv, rng.uniform(0.74, 0.9)))
+    bamp = [rng.uniform(0.25, 1.0) for _ in range(64)]
+    ph = rng.uniform(0, 6.28)
 
     def pt(i, k):
         th = math.pi * k / rings - math.pi / 2
-        ph = 2 * math.pi * (i % seg) / seg
-        d = (math.cos(th) * math.cos(ph), math.cos(th) * math.sin(ph), math.sin(th))
-        s = 1.0 + lump * lumpf(w, d)
-        x, y, z = cx + r[0] * d[0] * s, cy + r[1] * d[1] * s, cz + r[2] * d[2] * s
+        phi = 2 * math.pi * (i % seg) / seg
+        d = (math.cos(th) * math.cos(phi), math.cos(th) * math.sin(phi), math.sin(th))
+        s_ = 1.0 + lump * lumpf(w, d)
+        if ledge:
+            amp, nb, tilt = ledge
+            v = nb * (d[2] * 0.5 + 0.5) + tilt * d[0] + 0.3 * math.sin(2.1 * nb * d[2] + ph)
+            f = v - math.floor(v)
+            s_ *= 1.0 - amp * bamp[int(math.floor(v)) % 64] * f ** 2.5 * (0.3 + 0.7 * math.cos(th))
+        q = [d[0] * s_, d[1] * s_, d[2] * s_]
+        for nv, d0 in planes:
+            e = q[0] * nv[0] + q[1] * nv[1] + q[2] * nv[2]
+            if e > d0:
+                q = [q[0] - (e - d0) * nv[0], q[1] - (e - d0) * nv[1], q[2] - (e - d0) * nv[2]]
+        x, y, z = cx + r[0] * q[0], cy + r[1] * q[1], cz + r[2] * q[2]
+        lift = max(0.0, z - cz) / r[2]
+        x, y = x + shear[0] * lift * lift, y + shear[1] * lift * lift
         if top is not None and z > top:
             z = top + (z - top) * 0.2
         if zclip is not None and z < zclip:
@@ -148,6 +176,12 @@ def blob(b, c, r, seg, rings, fam, seed, lump=0.2, zclip=0.0, top=None, st=True)
                 b.face([a, b2, cc], fam, ("st", uv[1][:3]) if uv else None, mid)
             else:
                 b.face([a, b2, cc, d], fam, uv, mid)
+
+
+def stone(b, c, r, seg, rings, seed, bands=4.0, amp=0.12, chips=3, shear=(0.0, 0.0), lump=0.16, zclip=0.0, top=None):
+    """Wind-worn sandstone: lumpy, leaning, uneven undercut strata, chipped facets."""
+    blob(b, c, r, seg, rings, STONE, seed, lump=lump, zclip=zclip, top=top, ledge=(amp, bands, 0.35), chips=chips,
+         shear=shear)
 
 
 def ell_z(r, x, y, cx=0.0, cy=0.0):
@@ -351,7 +385,8 @@ def tuft(b, x, y, z, s, seed, lod):
 
 
 def rock_on(b, x, y, z, r, seed, lod):
-    blob(b, (x, y, z), r, 10 if lod == 0 else 6, 6 if lod == 0 else 4, STONE, seed, lump=0.22, zclip=z - r[2] * 0.4)
+    stone(b, (x, y, z), r, 10 if lod == 0 else 6, 8 if lod == 0 else 4, seed, bands=2.0, amp=0.12, chips=2,
+          lump=0.2, zclip=z - r[2] * 0.4)
 
 
 def viga(b, x, z, y0, y1, r, lod):
@@ -421,13 +456,24 @@ def den_plot_base(lod):
 
 
 def border_pillar(b, x, lod):
-    """Dry-stacked sandstone pillar centred at (x, 0), 1 x 1, 3.15 tall."""
-    for z0, z1, dx0, dx1, dy0, dy1 in ((0.0, 1.05, 0.0, 0.0, 0.0, 0.0), (1.05, 2.05, 0.05, 0.02, 0.03, 0.0),
-                                        (2.05, 2.85, -0.02, 0.04, 0.0, 0.03)):
-        b.box(x - 0.5 + dx0, -0.5 + dy0, z0, x + 0.5 - dx1, 0.5 - dy1, z1, STONE, "-x+x-y+y+z")
-    b.box(x - 0.62, -0.62, 2.85, x + 0.62, 0.62, 3.15, STONE, "-x+x-y+y+z-z")
+    """Dry-stacked sandstone pillar centred at (x, 0), ~1 x 1, 3.15 tall: courses of uneven height, each slightly
+    turned and offset (hand-laid look), irregular cap slab."""
+    rng = random.Random(int(x * 10) + 77)
+    z = 0.0
+    for k, hgt in enumerate((1.1, 0.85, 0.9)):
+        yaw = math.radians(rng.uniform(-6, 6))
+        hw, hd = 0.5 + rng.uniform(-0.04, 0.04), 0.5 + rng.uniform(-0.04, 0.04)
+        ox, oy = rng.uniform(-0.04, 0.04), rng.uniform(-0.04, 0.04)
+        pts = [(x + ox + (cx * math.cos(yaw) - cy * math.sin(yaw)), oy + (cx * math.sin(yaw) + cy * math.cos(yaw)))
+               for cx, cy in ((-hw, -hd), (hw, -hd), (hw, hd), (-hw, hd))]
+        prism(b, pts, z, z + hgt - 0.02, STONE)
+        z += hgt
+    yaw = math.radians(rng.uniform(-8, 8))
+    cap = [(x + r_ * math.cos(yaw + a_), r_ * math.sin(yaw + a_)) for a_, r_ in
+           ((math.radians(45), 0.9), (math.radians(130), 0.84), (math.radians(222), 0.9), (math.radians(318), 0.86))]
+    prism(b, cap, z - 0.02, z + 0.3, STONE)
     if lod == 0:
-        b.box(x - 0.24, -0.24, 3.15, x + 0.24, 0.24, 3.45, STONE, "-x+x-y+y+z")
+        b.box(x - 0.22, -0.2, z + 0.3, x + 0.24, 0.22, z + 0.55, STONE, "-x+x-y+y+z")
 
 
 def den_border_segment(lod):
@@ -733,70 +779,104 @@ def rib_column(b, cx, cy, z0, z1, r, ribs, rings, fam, dome=3):
                 b.face([P0, P1, P2, P3], fam, uv, (math.cos(am), math.sin(am), (ra - rb) / max(zb - za, 1e-3)))
 
 
-def hol_shrub_a(lod):
-    """Saltbush: dense rounded dry-brush core with twigs poking out. ~4 x 3.6 x 2.3."""
+def _card_pair(b, p, nrm, w, h, reg, rng, single=False):
+    """Two crossed alpha leaf cards (one if single) centred at p, facing roughly along nrm."""
+    nrm = K._norm(nrm)
+    up = K._norm((rng.uniform(-0.3, 0.3), rng.uniform(-0.3, 0.3), 1.0))
+    a = K._cross(up, nrm)
+    if math.sqrt(K._dot(a, a)) < 1e-4:
+        a = (1.0, 0.0, 0.0)
+    a = K._norm(a)
+    bb = K._norm(K._cross(nrm, a))
+    for ax, fac in ((a, nrm),) if single else ((a, nrm), (nrm, a)):
+        pts = [(p[0] - ax[0] * w - bb[0] * h, p[1] - ax[1] * w - bb[1] * h, p[2] - ax[2] * w - bb[2] * h),
+               (p[0] + ax[0] * w - bb[0] * h, p[1] + ax[1] * w - bb[1] * h, p[2] + ax[2] * w - bb[2] * h),
+               (p[0] + ax[0] * w + bb[0] * h, p[1] + ax[1] * w + bb[1] * h, p[2] + ax[2] * w + bb[2] * h),
+               (p[0] - ax[0] * w + bb[0] * h, p[1] - ax[1] * w + bb[1] * h, p[2] - ax[2] * w + bb[2] * h)]
+        b.face(pts, reg, ("st", [(0, 0), (1, 0), (1, 1), (0, 1)]), K._cross(ax, bb) if K._dot(K._cross(ax, bb), fac) >= 0
+               else tuple(-v for v in K._cross(ax, bb)))
+
+
+def scrub_bush(lod, seed, R, trunks, cards, card_wh, regs, wand=False):
+    """Scrubby desert bush: twiggy woody core (forked trunks) + clustered alpha leaf cards over an irregular dome."""
     b = MB()
-    blob(b, (0.0, 0.0, 0.1), (2.0, 1.8, 2.0), 16 if lod == 0 else 8, 10 if lod == 0 else 5, BRUSH, 101, lump=0.32, zclip=0.0)
-    blob(b, (1.1, -0.6, 0.0), (1.1, 1.0, 1.25), 8 if lod == 0 else 6, 6 if lod == 0 else 4, BRUSH, 102, lump=0.3, zclip=0.0)
-    rng = random.Random(103)
-    for k in range(18 if lod == 0 else 6):
-        a = rng.uniform(0, 2 * math.pi)
-        e = rng.uniform(0.25, 1.1)
-        r0, r1 = 1.0, rng.uniform(2.2, 2.7)
-        p0 = (r0 * 0.8 * math.cos(a) * math.cos(e), r0 * 0.8 * math.sin(a) * math.cos(e), 0.4 + r0 * math.sin(e))
-        p1 = (r1 * math.cos(a) * math.cos(e), r1 * math.sin(a) * math.cos(e), 0.2 + r1 * math.sin(e) * 0.9)
-        ttube(b, [p0, p1], [0.06, 0.012], 3, WOOD_G)
+    rng = random.Random(seed)
+    w = waves(seed + 1, 5)
+    tips = []
+    for t in range(trunks):
+        a = 2 * math.pi * t / trunks + rng.uniform(-0.4, 0.4)
+        lean = rng.uniform(0.35, 0.75) if not wand else rng.uniform(0.15, 0.4)
+        base = (rng.uniform(-0.25, 0.25), rng.uniform(-0.25, 0.25), 0.0)
+        hgt = R[2] * rng.uniform(0.55, 0.8) if not wand else R[2] * rng.uniform(0.75, 1.0)
+        n = 3 if lod == 0 else 2
+        pts = [base]
+        for k in range(1, n + 1):
+            f = k / float(n)
+            bend = math.sin(f * 2.0 + t) * 0.25
+            pts.append((base[0] + math.cos(a) * R[0] * lean * f + bend * 0.3, base[1] + math.sin(a) * R[1] * lean * f,
+                        hgt * (f ** 0.85)))
+        ttube(b, pts, [0.11, 0.08, 0.05, 0.03][:len(pts)], 3, "HollowScrub/twig")
+        tips.append(pts[-1])
+        if lod == 0:
+            for _ in range(2):                                              # forks
+                p0 = pts[1 + rng.randrange(len(pts) - 1)]
+                aa = a + rng.uniform(-1.1, 1.1)
+                p1 = (p0[0] + math.cos(aa) * R[0] * 0.38, p0[1] + math.sin(aa) * R[1] * 0.38, p0[2] + R[2] * rng.uniform(0.18, 0.38))
+                ttube(b, [p0, p1], [0.05, 0.02], 3, "HollowScrub/twig")
+                tips.append(p1)
+    nc = cards if lod == 0 else max(6, cards // 2)
+    for k in range(nc):
+        if wand and tips and k % 2 == 0:
+            tp = tips[k % len(tips)]
+            p = (tp[0] + rng.uniform(-0.35, 0.35), tp[1] + rng.uniform(-0.35, 0.35), tp[2] - rng.uniform(0.0, 1.0))
+            nrm = (p[0], p[1], 0.6)
+        else:
+            phi = rng.uniform(0, 2 * math.pi)
+            ct = rng.uniform(0.05, 1.0) ** 0.7
+            d = (math.cos(phi) * math.sqrt(1 - ct * ct), math.sin(phi) * math.sqrt(1 - ct * ct), ct)
+            rr = rng.uniform(0.55, 0.98) * (1.0 + 0.25 * lumpf(w, d))
+            p = (d[0] * R[0] * rr, d[1] * R[1] * rr, max(0.45, d[2] * R[2] * rr))
+            nrm = d
+        sc = rng.uniform(0.8, 1.2)
+        _card_pair(b, p, nrm, card_wh[0] * sc, card_wh[1] * sc, "HollowScrub/" + regs[k % len(regs)], rng, single=(lod != 0))
     return b
+
+
+def hol_shrub_a(lod):
+    """Sagebrush: low irregular dome ~4.4 x 4 x 2.4, dusty grey-green leaf clusters on a forked woody core."""
+    return scrub_bush(lod, 101, (2.2, 2.0, 2.3), 6 if lod == 0 else 4, 60, (0.62, 0.55), ["sage_a", "sage_b", "olive_a"])
 
 
 def hol_shrub_b(lod):
-    """Wand bush (ocotillo-like): low clump with tall curving wands, small leaf bunches along them. h ~4.5."""
-    b = MB()
-    blob(b, (0.0, 0.0, 0.0), (0.95, 0.9, 0.7), 8 if lod == 0 else 6, 6 if lod == 0 else 4, BRUSH, 111, lump=0.3, zclip=0.0)
-    rng = random.Random(112)
-    nw = 8 if lod == 0 else 5
-    for k in range(nw):
-        a = 2 * math.pi * k / nw + rng.uniform(-0.25, 0.25)
-        tilt = rng.uniform(0.18, 0.42)
-        hgt = rng.uniform(3.4, 4.7)
-        n = 5 if lod == 0 else 3
-        pts = []
-        for i in range(n):
-            t = i / float(n - 1)
-            rr = 0.2 + hgt * math.sin(tilt) * (t ** 1.3)
-            pts.append((rr * math.cos(a), rr * math.sin(a), 0.3 + hgt * t))
-        ttube(b, pts, [0.11 - 0.08 * i / (n - 1.0) for i in range(n)], 3, WOOD_G)
-        for t in ((0.5, 0.85) if lod == 0 else (0.7,)):
-            i = t * (n - 1)
-            p = pts[int(i)]
-            q = pts[min(int(i) + 1, n - 1)]
-            f = i - int(i)
-            c = (p[0] + (q[0] - p[0]) * f, p[1] + (q[1] - p[1]) * f, p[2] + (q[2] - p[2]) * f)
-            blob(b, c, (0.3, 0.3, 0.22), 5, 3, BRUSH, int(k * 10 + t * 100), lump=0.3, zclip=None)
-    return b
+    """Creosote bush: taller, airy, olive; leaf clusters crowd the tips of springy wands. ~5 x 5 x 3.5."""
+    return scrub_bush(lod, 111, (2.6, 2.5, 3.4), 8 if lod == 0 else 5, 52, (0.62, 0.6), ["olive_a", "olive_b", "sage_b"],
+                      wand=True)
 
 
 def hol_tumbleweed(lod):
-    """Tumbleweed ball d ~3.2 (rests on the ground; roll it by script). Tangle of twig arcs round a core."""
+    """Tumbleweed d ~3.2: one airy, see-through tangle of thin curved straw twigs (no core). Rests on the ground."""
     b = MB()
-    R, cz = 1.55, 1.5
-    blob(b, (0.0, 0.0, cz), (1.05, 1.05, 1.0), 10 if lod == 0 else 6, 7 if lod == 0 else 4, TUMBLE, 121, lump=0.3, zclip=None)
+    R, cz = 1.55, 1.55
     rng = random.Random(122)
-    for k in range(14 if lod == 0 else 7):
-        n = K._norm((rng.gauss(0, 1), rng.gauss(0, 1), rng.gauss(0, 1)))
-        up = (0.0, 0.0, 1.0) if abs(n[2]) < 0.9 else (1.0, 0.0, 0.0)
-        u = K._norm(K._cross(n, up))
-        v = K._cross(n, u)
-        rr = R * rng.uniform(0.82, 1.03)
-        a0 = rng.uniform(0, 2 * math.pi)
-        span = rng.uniform(3.2, 4.6)
-        m = 6 if lod == 0 else 4
+    ncurve, m = (24, 4) if lod == 0 else (14, 3)
+    for k in range(ncurve):
+        p = [rng.gauss(0, 1) for _ in range(3)]
+        p = K._norm(p)
+        rr = R * rng.uniform(0.45, 1.0)
+        pos = [p[0] * rr, p[1] * rr, p[2] * rr]
+        dirn = K._norm(K._cross(p, K._norm((rng.gauss(0, 1), rng.gauss(0, 1), rng.gauss(0, 1)))))
         pts = []
-        for i in range(m):
-            a = a0 + span * i / (m - 1.0)
-            pts.append((rr * (math.cos(a) * u[0] + math.sin(a) * v[0]), rr * (math.cos(a) * u[1] + math.sin(a) * v[1]),
-                        cz + rr * (math.cos(a) * u[2] + math.sin(a) * v[2])))
-        ttube(b, pts, [0.035] * m, 3, TUMBLE)
+        step = rng.uniform(0.55, 0.85)
+        for i in range(m + 1):
+            pts.append((pos[0], pos[1], cz + pos[2] * 0.92))
+            turn = K._norm((rng.gauss(0, 1), rng.gauss(0, 1), rng.gauss(0, 1)))
+            dirn = K._norm((dirn[0] + 0.55 * turn[0], dirn[1] + 0.55 * turn[1], dirn[2] + 0.55 * turn[2]))
+            pos = [pos[0] + dirn[0] * step, pos[1] + dirn[1] * step, pos[2] + dirn[2] * step]
+            ln = math.sqrt(K._dot(pos, pos))
+            if ln > R:                                          # curl back inside the ball
+                pos = [v * R / ln * 0.97 for v in pos]
+                dirn = K._norm((-pos[0] + dirn[0], -pos[1] + dirn[1], -pos[2] + dirn[2]))
+        ttube(b, pts, [rng.uniform(0.03, 0.045)] * len(pts), 3, TUMBLE)
     return b
 
 
@@ -836,28 +916,30 @@ def hol_succulent_column(lod):
 
 # =============================================================== rocks
 def hol_rock_a(lod):
-    """Flat-topped sandstone slab (mesa) 6.6 x 4.6 x ~2.1, with a broken-off chunk."""
+    """Wind-worn sandstone slab (low mesa) ~6.8 x 4.6 x 2.2 with undercut ledges and a broken-off chunk."""
     b = MB()
-    blob(b, (0.0, 0.0, 0.0), (3.3, 2.3, 2.6), 28 if lod == 0 else 12, 16 if lod == 0 else 8, STONE, 141, lump=0.2, zclip=0.0, top=1.8)
-    blob(b, (3.0, -1.6, 0.0), (1.1, 0.9, 0.9), 8 if lod == 0 else 6, 6 if lod == 0 else 4, STONE, 142, lump=0.25, zclip=0.0)
+    stone(b, (0.0, 0.0, 0.0), (3.3, 2.3, 2.6), 22 if lod == 0 else 11, 22 if lod == 0 else 10, 141, bands=3.2, amp=0.16,
+          chips=4, shear=(0.5, -0.2), top=1.9)
+    stone(b, (3.0, -1.6, 0.0), (1.1, 0.9, 0.9), 8 if lod == 0 else 6, 8 if lod == 0 else 4, 142, bands=2.0, chips=2)
     return b
 
 
 def hol_rock_b(lod):
-    """Tall weathered sandstone spire ~5.2 high with rubble at the foot."""
+    """Leaning hoodoo spire ~5.2 high: soft wind-worn silhouette, stacked uneven ledges, rubble at the foot."""
     b = MB()
-    blob(b, (0.0, 0.0, 0.0), (1.7, 1.45, 5.2), 18 if lod == 0 else 10, 18 if lod == 0 else 10, STONE, 151, lump=0.18, zclip=0.0)
+    stone(b, (0.0, 0.0, 0.0), (1.7, 1.45, 5.2), 14 if lod == 0 else 8, 26 if lod == 0 else 12, 151, bands=5.5, amp=0.2,
+          chips=3, shear=(0.55, 0.3))
     for x, y, r, sd in ((1.6, -0.9, (0.7, 0.6, 0.55), 152), (-1.4, -1.1, (0.5, 0.45, 0.4), 153), (0.4, 1.6, (0.6, 0.5, 0.45), 154)):
-        blob(b, (x, y, 0.0), r, 7 if lod == 0 else 5, 5 if lod == 0 else 4, STONE, sd, lump=0.25, zclip=0.0)
+        stone(b, (x, y, 0.0), r, 7 if lod == 0 else 5, 6 if lod == 0 else 4, sd, bands=1.5, amp=0.08, chips=2)
     return b
 
 
 def hol_rock_c(lod):
-    """Cluster of three rounded sandstone boulders, 6 x 4.5 x 3."""
+    """Cluster of three wind-rounded sandstone boulders, 6 x 4.5 x 3."""
     b = MB()
-    for c, r, sd in (((-0.9, 0.2, 0.0), (2.0, 1.7, 2.9), 161), ((1.5, -0.4, 0.0), (1.5, 1.3, 2.0), 162),
-                     ((0.5, 1.5, 0.0), (1.1, 0.9, 1.3), 163)):
-        blob(b, c, r, 16 if lod == 0 else 9, 12 if lod == 0 else 6, STONE, sd, lump=0.2, zclip=0.0)
+    for c, r, sd, sh in (((-0.9, 0.2, 0.0), (2.0, 1.7, 2.9), 161, (0.3, 0.1)), ((1.5, -0.4, 0.0), (1.5, 1.3, 2.0), 162, (-0.2, 0.2)),
+                         ((0.5, 1.5, 0.0), (1.1, 0.9, 1.3), 163, (0.1, -0.1))):
+        stone(b, c, r, 13 if lod == 0 else 8, 14 if lod == 0 else 6, sd, bands=3.0, amp=0.12, chips=3, shear=sh)
     return b
 
 
@@ -1141,30 +1223,35 @@ def carved_tablet(b, x0, x1, y, z0, z1, depth, lod):
 
 
 def ring_arena_boulder_a(lod):
-    """Tall carved standing stone (~5.6 x 4 x 8.6); carved tablet on the local -Y face (turn it to the centre)."""
+    """Tall carved standing stone (~5.6 x 4 x 8.6), leaning, wind-cut ledges; carved tablet on the local -Y face."""
     b = MB()
-    blob(b, (0.0, 0.0, 0.0), (2.8, 2.0, 8.4), 20 if lod == 0 else 10, 18 if lod == 0 else 10, STONE, 191, lump=0.14, zclip=0.0)
+    stone(b, (0.0, 0.0, 0.0), (2.8, 2.0, 8.4), 16 if lod == 0 else 8, 24 if lod == 0 else 10, 191, bands=6.0, amp=0.13,
+          chips=3, shear=(0.45, 0.25), lump=0.14)
     carved_tablet(b, -1.4, 1.4, -2.15, 1.8, 5.6, 1.1, lod)
-    blob(b, (1.9, -1.3, 0.0), (1.0, 0.8, 0.8), 7 if lod == 0 else 5, 5 if lod == 0 else 4, STONE, 192, lump=0.25, zclip=0.0)
+    stone(b, (1.9, -1.3, 0.0), (1.0, 0.8, 0.8), 7 if lod == 0 else 5, 6 if lod == 0 else 4, 192, bands=1.5, chips=2)
     return b
 
 
 def ring_arena_boulder_b(lod):
     """Leaning twin boulders (~6.6 x 4.2 x 7) with a carved tablet on the taller one (local -Y)."""
     b = MB()
-    blob(b, (-1.2, 0.0, 0.0), (2.3, 2.0, 7.0), 18 if lod == 0 else 9, 16 if lod == 0 else 8, STONE, 201, lump=0.15, zclip=0.0)
-    blob(b, (1.7, 0.3, 0.0), (1.9, 1.8, 4.6), 16 if lod == 0 else 8, 12 if lod == 0 else 6, STONE, 202, lump=0.18, zclip=0.0)
+    stone(b, (-1.2, 0.0, 0.0), (2.3, 2.0, 7.0), 14 if lod == 0 else 8, 20 if lod == 0 else 8, 201, bands=5.0, amp=0.14,
+          chips=3, shear=(-0.5, 0.2), lump=0.15)
+    stone(b, (1.7, 0.3, 0.0), (1.9, 1.8, 4.6), 14 if lod == 0 else 8, 14 if lod == 0 else 6, 202, bands=3.5, amp=0.15,
+          chips=3, shear=(0.4, 0.0), lump=0.18)
     carved_tablet(b, -2.4, 0.0, -2.1, 1.6, 4.8, 1.1, lod)
     return b
 
 
 def ring_arena_arch(lod):
-    """Stone arch for the four arena entrances: two rough pillars + a lintel with a carved tablet.
+    """Stone arch for the four arena entrances: two wind-worn pillars + a lintel with a carved tablet.
     Clear opening ~6.4 wide x 6 high along local Y (the passage)."""
     b = MB()
-    for s, sd in ((-1, 211), (1, 212)):
-        blob(b, (s * 5.0, 0.0, 0.0), (1.6, 1.6, 7.2), 16 if lod == 0 else 8, 16 if lod == 0 else 8, STONE, sd, lump=0.12, zclip=0.0)
-    blob(b, (0.0, 0.0, 7.6), (6.9, 1.6, 1.25), 20 if lod == 0 else 12, 10 if lod == 0 else 6, STONE, 213, lump=0.12, zclip=None)
+    for s_, sd in ((-1, 211), (1, 212)):
+        stone(b, (s_ * 5.0, 0.0, 0.0), (1.6, 1.6, 7.2), 14 if lod == 0 else 8, 20 if lod == 0 else 8, sd, bands=5.0,
+              amp=0.14, chips=3, shear=(-s_ * 0.25, 0.15), lump=0.12)
+    stone(b, (0.0, 0.0, 7.6), (6.9, 1.6, 1.25), 16 if lod == 0 else 10, 8 if lod == 0 else 6, 213, bands=2.0, amp=0.1,
+          chips=4, zclip=None, lump=0.12)
     carved_tablet(b, -1.6, 1.6, -1.75, 6.9, 8.3, 0.8, lod)
     return b
 
@@ -1370,31 +1457,97 @@ def tex_sand(n):
 
 
 def tex_sandstone(n):
+    """Tilted, uneven strata that fade in and out (low-frequency contrast), patchy erosion grooves,
+    vertical cracks, pits, cross-bedding and desert-varnish streaks. Seamless (8-stud tile)."""
     np = K._np()
     X, Y = K._grid(n)
-    warp = K.pnoise(n, 1201, beta=1.7, kmin=1)
+    warp = K.pnoise(n, 1201, beta=1.8, kmin=1)
+    macro = K.pnoise(n, 1208, beta=2.0, kmin=1)
     mid = K.pnoise(n, 1202, beta=1.2, kmin=4)
     fine = K.pnoise(n, 1203, beta=0.5, kmin=60)
-    nb = 12
-    Yb = Y * nb + 0.12 * warp
-    bid = np.floor(Yb).astype(np.int32) % nb
-    fr = Yb - np.floor(Yb)
-    pal = np.array([K.palette.hex_to_srgb(h) for h in ("#C78A5C", "#D29A6A", "#BF8056", "#D8A574", "#C4855A",
-                                                        "#CE9465", "#B87B52", "#D39D6E", "#C28358", "#CB9062",
-                                                        "#BC7E55", "#D6A270")], dtype=np.float32)
-    col = pal[bid] * (1.0 + 0.06 * mid + 0.05 * fine)[..., None]
-    groove = K._ss(0.07, 0.0, np.minimum(fr, 1 - fr)) * (0.6 + 0.4 * K._ss(-1.0, 1.0, mid))
-    lam = np.sin(2 * np.pi * (Y * nb * 5 + X * 3) + 2.0 * K.pnoise(n, 1204, beta=1.5, kmin=2))
+    nb = 9
+    u = Y * nb + X * 1.0 + 0.45 * warp + 0.42 * np.sin(2 * np.pi * 3 * Y + 1.1) + 0.25 * np.sin(2 * np.pi * 5 * Y + 2.3)
+    bid = np.floor(u).astype(np.int32) % nb
+    fr = u - np.floor(u)
+    pal = np.array([K.palette.hex_to_srgb(h) for h in ("#C78A5C", "#D6A06E", "#BE8058", "#DDAD7C", "#C9895B",
+                                                        "#B97A52", "#D29A69", "#C48659", "#E0B484")], dtype=np.float32)
+    avg = pal.mean(0)
+    contrast = 0.4 + 0.75 * K._ss(-1.1, 1.1, macro)
+    col = avg + (pal[bid] - avg) * contrast[..., None]
+    col = col * (1.0 + 0.06 * mid + 0.05 * fine)[..., None]
+    erode = K._ss(-0.2, 1.1, K.pnoise(n, 1209, beta=1.4, kmin=2))
+    groove = K._ss(0.09, 0.0, 1 - fr) * erode * K._ss(0.5, 1.0, contrast)
+    lam = np.sin(2 * np.pi * (Y * nb * 4 + X * 3) + 2.0 * K.pnoise(n, 1204, beta=1.5, kmin=2)) * contrast
+    crack = K._ss(0.05, 0.0, np.abs(K.pnoise(n, 1210, beta=1.2, kmin=3, ax=1.0, ay=4.0))) * \
+        K._ss(0.6, 1.6, K.pnoise(n, 1211, beta=1.6, kmin=2))
     pits = K._ss(1.8, 2.7, K.pnoise(n, 1205, beta=0.2, kmin=70))
     streak = K._ss(0.8, 2.4, K.pnoise(n, 1206, beta=1.0, kmin=3, ax=1.0, ay=12.0))
-    col = K._mix(col, col * 0.72, groove)
-    col = col * (1.0 + 0.035 * lam)[..., None]
-    col = K._mix(col, K._hex("#6E4430"), pits * 0.6)
-    col = K._mix(col, K._hex("#8A5838"), streak * 0.3)
-    col = K._mix(col, K._hex("#E8C79C"), K._ss(1.4, 2.6, K.pnoise(n, 1207, beta=1.2, kmin=3)) * 0.12)
-    h = -0.9 * groove + 0.25 * fine + 0.18 * lam + 0.35 * mid - 0.6 * pits
-    rough = np.clip(0.88 + 0.04 * mid - 0.05 * groove, 0, 1)
-    return np.clip(col, 0, 1), K.normal_map(h, 0.3), rough
+    col = K._mix(col, col * 0.66, groove)
+    col = col * (1.0 + 0.03 * lam)[..., None]
+    col = K._mix(col, K._hex("#5E3A28"), crack * 0.7)
+    col = K._mix(col, K._hex("#6E4430"), pits * 0.55)
+    col = K._mix(col, K._hex("#8A5838"), streak * 0.28)
+    col = K._mix(col, K._hex("#E6C79F"), K._ss(1.3, 2.6, K.pnoise(n, 1207, beta=1.2, kmin=3)) * 0.18)
+    h = -1.0 * groove + 0.25 * fine + 0.12 * lam + 0.35 * mid - 0.6 * pits - 0.9 * crack
+    rough = np.clip(0.88 + 0.04 * mid - 0.05 * groove + 0.04 * crack, 0, 1)
+    return np.clip(col, 0, 1), K.normal_map(h, 0.32), rough
+
+
+def tex_scrub(n):
+    """512 RGBA leaf-cluster atlas (alpha cards) + opaque twig bark. Returns col, alpha, height-normal, rough."""
+    np = K._np()
+    s = n // K.ATLAS_GRID
+    col = np.zeros((n, n, 3), np.float32)
+    alpha = np.zeros((n, n), np.float32)
+    hgt = np.zeros((n, n), np.float32)
+    rough = np.full((n, n), 0.85, np.float32)
+    X, Y = K._grid(s)
+    pals = {"sage_a": ("#8F9B7C", "#A6B092", "#76846A", "#B9BFA4"), "sage_b": ("#879479", "#9DA98A", "#6F7D62", "#AEB79A"),
+            "olive_a": ("#6E7B3F", "#84914A", "#5C6935", "#97A15A"), "olive_b": ("#737F45", "#8A9550", "#62703A", "#A0A866")}
+    for i, name in enumerate(SCRUB_REGIONS):
+        cx, ry = i % K.ATLAS_GRID, K.ATLAS_GRID - 1 - i // K.ATLAS_GRID
+        sl = (slice(ry * s, (ry + 1) * s), slice(cx * s, (cx + 1) * s))
+        rng = random.Random(1700 + i)
+        if name in pals:
+            c = np.zeros((s, s, 3), np.float32)
+            a = np.zeros((s, s), np.float32)
+            hh = np.zeros((s, s), np.float32)
+            for k in range(6):                                         # little twigs behind the leaves
+                x0 = 0.5 + rng.uniform(-0.08, 0.08)
+                x1 = rng.uniform(0.15, 0.85)
+                y1 = rng.uniform(0.5, 0.92)
+                t = np.clip(((X - x0) * (x1 - x0) + (Y - 0.02) * (y1 - 0.02)) / ((x1 - x0) ** 2 + (y1 - 0.02) ** 2), 0, 1)
+                dd = np.sqrt((X - (x0 + t * (x1 - x0))) ** 2 + (Y - (0.02 + t * (y1 - 0.02))) ** 2)
+                m = K._ss(0.012, 0.005, dd)
+                c = np.where(m[..., None] > a[..., None], K._hex("#5A4A38"), c)
+                a = np.maximum(a, m)
+            for k in range(70):
+                ang = rng.uniform(0, 2 * math.pi)
+                rr = 0.42 * math.sqrt(rng.random())
+                lx, ly = 0.5 + rr * math.cos(ang), 0.55 + rr * 0.95 * math.sin(ang)
+                th = rng.uniform(0, math.pi)
+                L, W = rng.uniform(0.045, 0.085), rng.uniform(0.016, 0.03)
+                dx, dy = X - lx, Y - ly
+                u_, v_ = dx * math.cos(th) + dy * math.sin(th), -dx * math.sin(th) + dy * math.cos(th)
+                e = (u_ / L) ** 2 + (v_ / W) ** 2
+                m = K._ss(1.0, 0.75, e)
+                tone = K._hex(pals[name][rng.randrange(4)]) * rng.uniform(0.9, 1.08)
+                shade = (0.82 + 0.18 * np.clip(1 - e, 0, 1))[..., None]
+                c = np.where(m[..., None] > 0.5, tone * shade, c)
+                a = np.maximum(a, m)
+                hh = np.maximum(hh, m * np.clip(1 - e, 0, 1))
+            dust = K._ss(1.4, 2.4, K.pnoise(s, 1750 + i, beta=0.5, kmin=20))
+            c = K._mix(c, K._hex("#C9B994"), dust * 0.25 * a)
+            col[sl], alpha[sl], hgt[sl] = c, a, hh
+            rough[sl] = 0.72 + 0.1 * dust
+        elif name == "twig":
+            g = K.pnoise(s, 1760, beta=0.9, kmin=3, ax=10.0, ay=1.0)
+            col[sl] = K._mix(np.broadcast_to(K._hex("#6A5642"), (s, s, 3)).copy(), K._hex("#9C8A70"), K._ss(-0.5, 1.5, g))
+            alpha[sl], hgt[sl] = 1.0, 0.4 * g
+            rough[sl] = 0.9
+        else:
+            col[sl], alpha[sl] = K._hex("#6A5642"), 1.0
+    return col, alpha, K.normal_map(hgt, 0.25), rough
 
 
 def tex_adobe(n):
@@ -1490,8 +1643,10 @@ def _desert_region(name, s, seed):
             col = K._mix(col, hx("#8E9872") * one[..., None], leafm * 0.75)
             h = lines + 0.6 * leafm
         else:
-            col = K._mix(hx("#4E3E2B") * one[..., None], hx("#D2B47A") * one[..., None], lines)
-            h = lines * 1.2
+            fib = np.sin(X * 2 * np.pi * 40 + 3.0 * K.pnoise(s, seed + 20, beta=1.2, kmin=2))
+            col = K._mix(hx("#B8955C") * one[..., None], hx("#E3CA94") * one[..., None], K._ss(-0.6, 0.9, fib))
+            col = K._mix(col, hx("#7E6340") * one[..., None], K._ss(1.2, 2.4, K.pnoise(s, seed + 21, beta=1.0, kmin=4)) * 0.4)
+            h = 0.5 * fib
         col = col * (1.0 + 0.06 * fine)[..., None]
         rough, tgt = 0.86 * one, 0.3
     elif name == "agave":
@@ -1576,6 +1731,40 @@ def tex_desert(n):
     return col, nrm, rough, metal
 
 
+def save_rgba(path, rgb, alpha):
+    import bpy
+    np = K._np()
+    h, w = alpha.shape
+    rgba = np.ones((h, w, 4), np.float32)
+    rgba[..., :3] = np.clip(rgb, 0, 1)
+    rgba[..., 3] = np.clip(alpha, 0, 1)
+    img = bpy.data.images.new("_tmp_rgba", width=w, height=h, alpha=True)
+    img.pixels.foreach_set(rgba.ravel())
+    img.filepath_raw = path
+    img.file_format = "PNG"
+    img.save()
+    bpy.data.images.remove(img)
+
+
+def scrub_material_alpha():
+    """Preview: wire the scrub atlas alpha into the BSDF (Studio: SurfaceAppearance AlphaMode Transparency,
+    MeshPart.DoubleSided true, like the foliage kit)."""
+    import bpy
+    m = bpy.data.materials.get("crumbton_" + SCRUB)
+    if m is None:
+        return
+    nt = m.node_tree
+    bs = next(nd for nd in nt.nodes if nd.type == "BSDF_PRINCIPLED")
+    for nd in nt.nodes:
+        if nd.type == "TEX_IMAGE" and nd.image and "scrub_Color" in nd.image.name:
+            nt.links.new(nd.outputs["Alpha"], bs.inputs["Alpha"])
+    for attr, val in (("surface_render_method", "DITHERED"), ("blend_method", "HASHED"), ("use_backface_culling", False)):
+        try:
+            setattr(m, attr, val)
+        except (AttributeError, TypeError):
+            pass
+
+
 def register_textures(den_tex, crumb_tex):
     for fam, files in NEW_TEX.items():
         for key, f in files.items():
@@ -1603,6 +1792,12 @@ def generate_textures(den_tex, regen=False):
     if need(ADOBE):
         K.save_png(p(NEW_TEX[ADOBE]["Color"]), tex_adobe(n))
         wrote.append(NEW_TEX[ADOBE]["Color"])
+    if need(SCRUB):
+        c, a, nm, r = tex_scrub(SCRUB_SIZE)
+        save_rgba(p(NEW_TEX[SCRUB]["Color"]), c, a)
+        K.save_png(p(NEW_TEX[SCRUB]["Normal"]), nm, True)
+        K.save_png(p(NEW_TEX[SCRUB]["Roughness"]), r, True)
+        wrote += list(NEW_TEX[SCRUB].values())
     if need(DES):
         c, nm, r, m = tex_desert(n)
         for key, a, nc in (("Color", c, False), ("Normal", nm, True), ("Roughness", r, True), ("Metalness", m, True)):
@@ -1668,6 +1863,7 @@ def run_blender(args):
         if rows[n]["tris_lod0"] > bud:
             errs.append("%s LOD0 %d > %d" % (n, rows[n]["tris_lod0"], bud))
         objs[n] = (c, o0)
+        scrub_material_alpha()
         centres[n] = H.part_entries(m0[n], n)
     errs += checks(m0)
     tr = {n: r["tris_lod0"] for n, r in rows.items()}
@@ -1722,6 +1918,8 @@ def run_blender(args):
             "Visual MeshParts: Anchored, CanCollide/CanTouch/CanQuery false, CollisionFidelity Box, RenderFidelity Automatic",
             "CastShadow false on pieces < 4 studs (crates, barrels, shrubs, succulents, tumbleweed, path tiles, border runs)",
             "*_Bulbs: Material Neon, Color 255,214,150, no SurfaceAppearance",
+            "hol_shrub_a/b *_HollowScrub: SurfaceAppearance AlphaMode Transparency (hollow_scrub_Color.png RGBA 512), "
+            "MeshPart.DoubleSided true, Transparency 0",
             "Collision: invisible box Parts from den_settlement_Collision.json",
             "Clone kit pieces per placement (never re-import); Atomic per den plot / arena",
         ],
@@ -1870,8 +2068,54 @@ def render_previews(out, crumb_tex, objs):
     print("  previews written to", prev)
 
 
+POLISH_SET = ["hol_rock_a", "hol_rock_b", "hol_rock_c", "ring_arena_boulder_a", "ring_arena_boulder_b", "ring_arena_arch",
+              "den_border_pillar", "hol_shrub_a", "hol_shrub_b", "hol_tumbleweed"]
+
+
+def polish_strip(before_png, after_png, out_png, names=POLISH_SET, tile=384, cols=6, out_tile=288):
+    """Before (top row) / after (bottom row) strip cut from two contact sheets with the same ASSETS order."""
+    import bpy
+    np = K._np()
+    order = [n for n, _, _, _ in ASSETS]
+    rows = int(math.ceil(len(order) / float(cols)))
+
+    def load(pth):
+        img = bpy.data.images.load(pth, check_existing=False)
+        w, h = img.size
+        px = np.empty(w * h * 4, np.float32)
+        img.pixels.foreach_get(px)
+        bpy.data.images.remove(img)
+        return px.reshape(h, w, 4)
+    sheets = [load(before_png), load(after_png)]
+    step = tile / float(out_tile)
+    idx = (np.arange(out_tile) * step).astype(np.int32)
+    out = np.zeros((2 * out_tile, len(names) * out_tile, 4), np.float32)
+    out[..., 3] = 1.0
+    for k, n in enumerate(names):
+        i = order.index(n)
+        r, c = divmod(i, cols)
+        y0 = (rows - 1 - r) * tile
+        for row, sh in enumerate(sheets):
+            t = sh[y0:y0 + tile, c * tile:(c + 1) * tile][idx][:, idx]
+            oy = (1 - row) * out_tile                      # bottom-origin: before on top
+            out[oy:oy + out_tile, k * out_tile:(k + 1) * out_tile] = t
+    out[out_tile - 2:out_tile + 2, :, :3] = 0.9
+    img = bpy.data.images.new("_strip", width=out.shape[1], height=out.shape[0], alpha=False)
+    img.pixels.foreach_set(out.ravel())
+    img.filepath_raw = out_png
+    img.file_format = "PNG"
+    img.save()
+    bpy.data.images.remove(img)
+    return out_png
+
+
 def main():
     argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else sys.argv[1:]
+    before = None
+    if "--before" in argv:
+        j = argv.index("--before")
+        before = argv[j + 1]
+        argv = argv[:j] + argv[j + 2:]
     args = H.parse_args(argv, "Build The Hollow den settlement kit.")
     try:
         import bpy  # noqa: F401
@@ -1885,6 +2129,9 @@ def main():
             print("error: --out <dir> is required")
             sys.exit(2)
         failed = run_blender(args)
+        if before and not args.no_previews:
+            prev = os.path.join(os.path.abspath(args.out), "previews")
+            print("  polish strip:", polish_strip(before, os.path.join(prev, "den_kit.png"), os.path.join(prev, "den_kit_polish.png")))
     if failed and not args.no_fail:
         sys.exit(1)
 

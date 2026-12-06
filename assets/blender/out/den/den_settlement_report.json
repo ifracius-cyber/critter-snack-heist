@@ -23,14 +23,14 @@
       "meshparts": 2,
       "parts": {
         "den_border_segment_Desert": 98,
-        "den_border_segment_HollowSandstone": 58
+        "den_border_segment_HollowSandstone": 56
       },
-      "tris_lod0": 156,
-      "tris_lod1": 90,
+      "tris_lod0": 154,
+      "tris_lod1": 88,
       "size_roblox": [
-        8.0,
-        3.45,
-        1.24
+        7.99,
+        3.4,
+        1.35
       ]
     },
     "den_border_pillar": {
@@ -38,14 +38,14 @@
       "budget": 80,
       "meshparts": 1,
       "parts": {
-        "den_border_pillar_HollowSandstone": 52
+        "den_border_pillar_HollowSandstone": 50
       },
-      "tris_lod0": 52,
-      "tris_lod1": 42,
+      "tris_lod0": 50,
+      "tris_lod1": 40,
       "size_roblox": [
-        1.24,
-        3.45,
-        1.24
+        1.3,
+        3.4,
+        1.35
       ]
     },
     "den_gate": {
@@ -56,14 +56,14 @@
         "den_gate_Bulbs": 16,
         "den_gate_Desert": 138,
         "den_gate_GateLeaf": 104,
-        "den_gate_HollowSandstone": 52
+        "den_gate_HollowSandstone": 50
       },
-      "tris_lod0": 310,
-      "tris_lod1": 224,
+      "tris_lod0": 308,
+      "tris_lod1": 222,
       "size_roblox": [
         9.4,
         11.4,
-        1.24
+        1.3
       ]
     },
     "den_shell_a": {
@@ -75,9 +75,9 @@
         "den_shell_a_Desert": 578,
         "den_shell_a_HollowAdobe": 73,
         "den_shell_a_HollowSand": 408,
-        "den_shell_a_HollowSandstone": 148
+        "den_shell_a_HollowSandstone": 228
       },
-      "tris_lod0": 1225,
+      "tris_lod0": 1305,
       "tris_lod1": 510,
       "size_roblox": [
         28.89,
@@ -94,12 +94,12 @@
         "den_shell_b_Desert": 886,
         "den_shell_b_HollowAdobe": 60,
         "den_shell_b_HollowSand": 234,
-        "den_shell_b_HollowSandstone": 148
+        "den_shell_b_HollowSandstone": 228
       },
-      "tris_lod0": 1364,
+      "tris_lod0": 1444,
       "tris_lod1": 658,
       "size_roblox": [
-        29.6,
+        29.51,
         12.3,
         8.95
       ]
@@ -113,9 +113,9 @@
         "den_shell_c_Desert": 788,
         "den_shell_c_HollowAdobe": 433,
         "den_shell_c_HollowSand": 216,
-        "den_shell_c_HollowSandstone": 148
+        "den_shell_c_HollowSandstone": 228
       },
-      "tris_lod0": 1603,
+      "tris_lod0": 1683,
       "tris_lod1": 613,
       "size_roblox": [
         32.46,
@@ -128,14 +128,14 @@
       "budget": 600,
       "meshparts": 1,
       "parts": {
-        "hol_rock_a_HollowSandstone": 460
+        "hol_rock_a_HollowSandstone": 524
       },
-      "tris_lod0": 460,
-      "tris_lod1": 102,
+      "tris_lod0": 524,
+      "tris_lod1": 121,
       "size_roblox": [
-        7.58,
-        2.0,
-        4.72
+        7.51,
+        2.05,
+        4.42
       ]
     },
     "hol_rock_b": {
@@ -143,14 +143,14 @@
       "budget": 600,
       "meshparts": 1,
       "parts": {
-        "hol_rock_b_HollowSandstone": 411
+        "hol_rock_b_HollowSandstone": 477
       },
-      "tris_lod0": 411,
-      "tris_lod1": 135,
+      "tris_lod0": 477,
+      "tris_lod1": 151,
       "size_roblox": [
-        4.12,
-        5.58,
-        3.74
+        4.1,
+        5.02,
+        3.62
       ]
     },
     "hol_rock_c": {
@@ -158,14 +158,14 @@
       "budget": 600,
       "meshparts": 1,
       "parts": {
-        "hol_rock_c_HollowSandstone": 528
+        "hol_rock_c_HollowSandstone": 513
       },
-      "tris_lod0": 528,
-      "tris_lod1": 135,
+      "tris_lod0": 513,
+      "tris_lod1": 124,
       "size_roblox": [
-        5.84,
-        2.95,
-        4.11
+        5.68,
+        2.94,
+        3.98
       ]
     },
     "hol_shrub_a": {
@@ -173,14 +173,14 @@
       "budget": 600,
       "meshparts": 1,
       "parts": {
-        "hol_shrub_a_Desert": 324
+        "hol_shrub_a_HollowScrub": 420
       },
-      "tris_lod0": 324,
-      "tris_lod1": 94,
+      "tris_lod0": 420,
+      "tris_lod1": 108,
       "size_roblox": [
-        4.23,
-        2.31,
-        3.94
+        5.26,
+        3.07,
+        4.71
       ]
     },
     "hol_shrub_b": {
@@ -188,14 +188,14 @@
       "budget": 600,
       "meshparts": 1,
       "parts": {
-        "hol_shrub_b_Desert": 552
+        "hol_shrub_b_HollowScrub": 448
       },
-      "tris_lod0": 552,
-      "tris_lod1": 178,
+      "tris_lod0": 448,
+      "tris_lod1": 112,
       "size_roblox": [
-        2.95,
-        4.69,
-        2.83
+        5.73,
+        5.0,
+        5.01
       ]
     },
     "hol_tumbleweed": {
@@ -203,14 +203,14 @@
       "budget": 600,
       "meshparts": 1,
       "parts": {
-        "hol_tumbleweed_Desert": 540
+        "hol_tumbleweed_Desert": 576
       },
-      "tris_lod0": 540,
-      "tris_lod1": 162,
+      "tris_lod0": 576,
+      "tris_lod1": 252,
       "size_roblox": [
-        3.05,
-        3.17,
-        3.02
+        2.91,
+        2.78,
+        2.97
       ]
     },
     "hol_water_tower": {
@@ -374,14 +374,14 @@
       "meshparts": 2,
       "parts": {
         "ring_arena_boulder_a_Desert": 2,
-        "ring_arena_boulder_a_HollowSandstone": 383
+        "ring_arena_boulder_a_HollowSandstone": 427
       },
-      "tris_lod0": 385,
-      "tris_lod1": 115,
+      "tris_lod0": 429,
+      "tris_lod1": 107,
       "size_roblox": [
-        6.12,
-        8.5,
-        4.22
+        5.77,
+        8.48,
+        4.08
       ]
     },
     "ring_arena_boulder_b": {
@@ -390,14 +390,14 @@
       "meshparts": 2,
       "parts": {
         "ring_arena_boulder_b_Desert": 2,
-        "ring_arena_boulder_b_HollowSandstone": 454
+        "ring_arena_boulder_b_HollowSandstone": 456
       },
-      "tris_lod0": 456,
-      "tris_lod1": 113,
+      "tris_lod0": 458,
+      "tris_lod1": 106,
       "size_roblox": [
         7.05,
-        6.51,
-        4.18
+        6.43,
+        4.05
       ]
     },
     "ring_arena_arch": {
@@ -406,23 +406,23 @@
       "meshparts": 2,
       "parts": {
         "ring_arena_arch_Desert": 2,
-        "ring_arena_arch_HollowSandstone": 848
+        "ring_arena_arch_HollowSandstone": 764
       },
-      "tris_lod0": 850,
-      "tris_lod1": 242,
+      "tris_lod0": 766,
+      "tris_lod1": 222,
       "size_roblox": [
-        14.51,
+        13.59,
         8.79,
         3.45
       ]
     }
   },
   "plot_assembled_tris": {
-    "den_shell_a": 4903,
-    "den_shell_b": 5042,
-    "den_shell_c": 5281
+    "den_shell_a": 4943,
+    "den_shell_b": 5082,
+    "den_shell_c": 5321
   },
-  "arena_assembled_tris": 8982,
+  "arena_assembled_tris": 9006,
   "budgets": {
     "plot": 8000,
     "arena": 10000
@@ -443,7 +443,10 @@
       "den\\textures\\hollow_sand_Roughness.png",
       "den\\textures\\hollow_sandstone_Color.png",
       "den\\textures\\hollow_sandstone_Normal.png",
-      "den\\textures\\hollow_sandstone_Roughness.png"
+      "den\\textures\\hollow_sandstone_Roughness.png",
+      "den\\textures\\hollow_scrub_Color.png",
+      "den\\textures\\hollow_scrub_Normal.png",
+      "den\\textures\\hollow_scrub_Roughness.png"
     ],
     "memory_note": "11 new 1024 maps ~ 58 MB GPU at full res (Hollow place only; Crumbton brick/tile/stucco sets are not needed there)"
   },
@@ -451,7 +454,7 @@
     "den_plot_base": 0.05,
     "den_plot_base_LOD1": 0.04,
     "den_border_segment": 0.04,
-    "den_border_segment_LOD1": 0.03,
+    "den_border_segment_LOD1": 0.04,
     "den_border_pillar": 0.02,
     "den_border_pillar_LOD1": 0.02,
     "den_gate": 0.05,
@@ -462,18 +465,18 @@
     "den_shell_b_LOD1": 0.1,
     "den_shell_c": 0.17,
     "den_shell_c_LOD1": 0.1,
-    "hol_rock_a": 0.05,
+    "hol_rock_a": 0.06,
     "hol_rock_a_LOD1": 0.03,
-    "hol_rock_b": 0.05,
-    "hol_rock_b_LOD1": 0.03,
+    "hol_rock_b": 0.06,
+    "hol_rock_b_LOD1": 0.04,
     "hol_rock_c": 0.06,
     "hol_rock_c_LOD1": 0.03,
-    "hol_shrub_a": 0.05,
+    "hol_shrub_a": 0.06,
     "hol_shrub_a_LOD1": 0.03,
-    "hol_shrub_b": 0.08,
-    "hol_shrub_b_LOD1": 0.04,
+    "hol_shrub_b": 0.06,
+    "hol_shrub_b_LOD1": 0.03,
     "hol_tumbleweed": 0.07,
-    "hol_tumbleweed_LOD1": 0.04,
+    "hol_tumbleweed_LOD1": 0.05,
     "hol_water_tower": 0.06,
     "hol_water_tower_LOD1": 0.04,
     "hol_windmill": 0.07,
@@ -498,7 +501,7 @@
     "ring_arena_boulder_a_LOD1": 0.04,
     "ring_arena_boulder_b": 0.06,
     "ring_arena_boulder_b_LOD1": 0.04,
-    "ring_arena_arch": 0.09,
+    "ring_arena_arch": 0.08,
     "ring_arena_arch_LOD1": 0.05
   },
   "errors": []
