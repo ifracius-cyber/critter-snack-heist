@@ -11,3 +11,7 @@ Known issues from this run:
 - `Workspace.ModelStreamingBehavior` can't be set from a script ("not a valid member" in this Studio build); set it in Workspace properties by hand or via Rojo project.
 - Template `Workspace.Baseplate` still present (owner's call whether to delete).
 - `CatchingAnimalsPack` (35.6k instances, 7 scripts, no risky API use found) overlaps the town's south house row; planned to move into the Assets sub-place.
+| 04 | `04_graybox_clean.jpg` | 2026-12-06 01:24 | Gameplay place after moving `CatchingAnimalsPack` and the template Baseplate to `ServerStorage.PendingAssets` (owner chose to keep the Baseplate parked). |
+| 05 | `05_assets_kit_library.jpg` | 2026-12-06 01:45 | Asset place `12062026_1` (placeId 109324765792238): graybox kit library from `tools/studio/BuildAssetsKitLibrary.luau` (Kit_Hollow, Kit_Crumbton, Kit_Zones, Kit_Den, Kit_Traps, Kit_Props, Characters). |
+| 06 | `06_showroom_props.jpg` | 2026-12-06 02:15 | Showroom: 21 detail-pass PBR props uploaded once (ids in `assets/asset_ids.json`), all textured, anchored, upright, true scale, on labeled pedestals. |
+| 07 | `07_showroom_vfx_gallery.jpg` | 2026-12-06 02:19 | VFX gallery: 8 flipbooks (tier-tinted + color variants) as live ParticleEmitters plus sheet previews, 4 single textures, charge ring + rune disc meshes. Asset place saved (version 6). |
