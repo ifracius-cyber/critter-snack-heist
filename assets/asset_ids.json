@@ -1,0 +1,43 @@
+{
+  "_note": "Roblox Model asset ids uploaded 2026-12-06 from assets/blender/out/fbx (detail pass) and assets/vfx/meshes. Creator user 1165289534. All moderation: Approved.",
+  "props": {
+    "snack_roll": 100321752980339,
+    "snack_donut": 92235719911045,
+    "snack_cookie_choc": 86171605491351,
+    "snack_pretzel": 112193830425778,
+    "snack_gummy": 81413967319805,
+    "snack_corndog": 123746038021638,
+    "snack_cake_slice": 75805972531136,
+    "snack_candy_apple": 113457964169233,
+    "snack_taco": 126981926547881,
+    "snack_cupcake_tower": 140572749514917,
+    "snack_lollipop_giant": 108497150546622,
+    "snack_cheese_wheel": 111058192470872,
+    "snack_sundae_triple": 71092374475462,
+    "snack_golden_pie": 88308184923319,
+    "snack_golden_cheese": 83455438630763,
+    "snack_golden_burger": 113628381835240,
+    "shelf": 79343676582813,
+    "safe_shelf": 114145839177755,
+    "crumb_jar": 100738963933294,
+    "burrow_entrance": 98836521690808,
+    "trap_banana_peel": 77459601762457
+  },
+  "vfx_meshes": {
+    "vfx_charge_ring": 109591291787906,
+    "vfx_rune_disc": 108411925168437
+  },
+  "vfx_images": {
+    "vfx_charge_swirl": 108812583113751, "vfx_charge_swirl_color": 108176187454780,
+    "vfx_energy_ring": 120746375546182, "vfx_energy_ring_color": 90990917910098,
+    "vfx_energy_wisp": 98600496800343, "vfx_energy_wisp_color": 93912751325421,
+    "vfx_paw_print_fade": 105900857013356, "vfx_paw_print_fade_color": 121956884002130,
+    "vfx_rune_circle_spin": 78767106415084, "vfx_rune_circle_spin_color": 123344272196499,
+    "vfx_spark_crackle": 125088938802363, "vfx_spark_crackle_color": 99717550386879,
+    "vfx_sparkle_motes": 96449160776776, "vfx_sparkle_motes_color": 93663108145244,
+    "vfx_star_burst": 72502814392179, "vfx_star_burst_color": 94491411878063,
+    "vfx_glow_soft": 84673126577768, "vfx_paw_print": 87986455541762,
+    "vfx_rune_circle": 107072367931192, "vfx_streak": 119163300239890,
+    "vfx_charge_ring_Color": 97584729120036, "vfx_rune_disc_Color": 71532981049581
+  }
+}
