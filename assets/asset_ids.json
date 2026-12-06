@@ -283,6 +283,34 @@
     "hollow_scrub_v2_Normal_decal": 91691149540087,
     "hollow_scrub_v2_Normal_image": 83286325197268,
     "hollow_scrub_v2_Roughness_decal": 136856948130657,
-    "hollow_scrub_v2_Roughness_image": 87046320984172
+    "hollow_scrub_v2_Roughness_image": 87046320984172,
+    "hollow_cliffs_v2_kit": 75604052795127,
+    "hollow_cliffs_v2_kit_superseded": [
+      112049133444406,
+      120611707149828
+    ],
+    "hollow_cliff_Color_decal": 131485324946186,
+    "hollow_cliff_Color_image": 78013842631335,
+    "hollow_cliff_Normal_decal": 99100078196345,
+    "hollow_cliff_Normal_image": 87195177385492,
+    "hollow_cliff_Roughness_decal": 135305993302384,
+    "hollow_cliff_Roughness_image": 132137277810676
+  },
+  "hollow_cliffs_v2_note": "2026-12-06 v2 cliffs/mesas (build_hollow_dressing.py --cliffs-v2): hollow_cliffs_v2_kit = 10 MeshParts <asset>_HollowCliff (cliff_straight/corner/end, mesa_s/m/l + _mir variants of straight/end/mesa_m/mesa_l), HollowCliff 24-stud tiling set (Color/Normal/Roughness 1024). Superseded uploads: v2a (fan end caps), v2b (squashed taper). All Approved. Swap: tools/studio/PolishHollowLandscape.luau STEPS.cliffsv2.",
+  "water_fx": {
+    "_note": "2026-12-06 row 30, assets/blender/build_water_fx.py. Decal ids -> Image ids (use Image ids in Texture/SurfaceAppearance). Creator 1165289534, all Approved.",
+    "fx_foam_strip_model": 74578945712955,
+    "fx_foam_strip_mesh": "rbxassetid://95116112891870",
+    "water_ripple_color_v2_decal": 102886284897987,
+    "water_ripple_color_v2_image": 139439007958583,
+    "water_ripple_color_v1_decal_unused": 131181621446026,
+    "water_sparkle_color_decal": 92733999275815,
+    "water_sparkle_color_image": 77146415157600,
+    "foam_strip_color_decal": 77198422428235,
+    "foam_strip_color_image": 86950435483965,
+    "foam_strip_normal_decal": 118428205494298,
+    "foam_strip_normal_image": 72269182751708,
+    "foam_strip_roughness_decal": 104992219238565,
+    "foam_strip_roughness_image": 130542794978590
   }
 }

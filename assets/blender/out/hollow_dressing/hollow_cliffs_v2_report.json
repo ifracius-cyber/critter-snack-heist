@@ -1,0 +1,111 @@
+{
+  "assets": {
+    "hd_cliff_straight": {
+      "meshparts": 1,
+      "tris_lod0": 2553,
+      "tris_lod1": 350,
+      "size_roblox": [
+        32.0,
+        25.01,
+        9.23
+      ]
+    },
+    "hd_cliff_corner": {
+      "meshparts": 1,
+      "tris_lod0": 2234,
+      "tris_lod1": 296,
+      "size_roblox": [
+        20.0,
+        25.07,
+        20.0
+      ]
+    },
+    "hd_cliff_end": {
+      "meshparts": 1,
+      "tris_lod0": 1251,
+      "tris_lod1": 204,
+      "size_roblox": [
+        16.0,
+        23.39,
+        9.08
+      ]
+    },
+    "hd_mesa_s": {
+      "meshparts": 1,
+      "tris_lod0": 1168,
+      "tris_lod1": 293,
+      "size_roblox": [
+        19.93,
+        10.14,
+        12.47
+      ]
+    },
+    "hd_mesa_m": {
+      "meshparts": 1,
+      "tris_lod0": 1536,
+      "tris_lod1": 287,
+      "size_roblox": [
+        32.59,
+        17.39,
+        24.04
+      ]
+    },
+    "hd_mesa_l": {
+      "meshparts": 1,
+      "tris_lod0": 1856,
+      "tris_lod1": 291,
+      "size_roblox": [
+        50.68,
+        26.95,
+        34.86
+      ]
+    },
+    "hd_cliff_straight_mir": {
+      "meshparts": 1,
+      "tris_lod0": 2553,
+      "tris_lod1": 350,
+      "size_roblox": [
+        32.0,
+        25.01,
+        9.23
+      ]
+    },
+    "hd_cliff_end_mir": {
+      "meshparts": 1,
+      "tris_lod0": 1251,
+      "tris_lod1": 204,
+      "size_roblox": [
+        16.0,
+        23.39,
+        9.08
+      ]
+    },
+    "hd_mesa_m_mir": {
+      "meshparts": 1,
+      "tris_lod0": 1536,
+      "tris_lod1": 287,
+      "size_roblox": [
+        32.59,
+        17.39,
+        24.04
+      ]
+    },
+    "hd_mesa_l_mir": {
+      "meshparts": 1,
+      "tris_lod0": 1856,
+      "tris_lod1": 291,
+      "size_roblox": [
+        50.68,
+        26.95,
+        34.86
+      ]
+    }
+  },
+  "texture": {
+    "Color": "hollow_cliff_Color.png",
+    "Normal": "hollow_cliff_Normal.png",
+    "Roughness": "hollow_cliff_Roughness.png",
+    "tiling_studs": 24.0,
+    "size": 1024
+  }
+}

@@ -1,0 +1,136 @@
+{
+  "pivot_note": "offsets from each asset pivot (bottom centre); Roblox axes; v2 cliffs/mesas + _mir variants",
+  "axes": "Roblox (X east, Y up, Z south), studs from the pivot",
+  "parts": [
+    {
+      "meshpart": "hd_cliff_straight_HollowCliff",
+      "centre": [
+        0.0,
+        12.504,
+        3.617
+      ],
+      "size": [
+        32.0,
+        25.009,
+        9.233
+      ]
+    },
+    {
+      "meshpart": "hd_cliff_corner_HollowCliff",
+      "centre": [
+        -10.0,
+        12.536,
+        -10.0
+      ],
+      "size": [
+        20.0,
+        25.072,
+        20.0
+      ]
+    },
+    {
+      "meshpart": "hd_cliff_end_HollowCliff",
+      "centre": [
+        -8.0,
+        11.694,
+        3.539
+      ],
+      "size": [
+        16.0,
+        23.388,
+        9.078
+      ]
+    },
+    {
+      "meshpart": "hd_mesa_s_HollowCliff",
+      "centre": [
+        0.23,
+        5.07,
+        -0.497
+      ],
+      "size": [
+        19.93,
+        10.14,
+        12.474
+      ]
+    },
+    {
+      "meshpart": "hd_mesa_m_HollowCliff",
+      "centre": [
+        -0.552,
+        8.696,
+        -1.519
+      ],
+      "size": [
+        32.589,
+        17.392,
+        24.046
+      ]
+    },
+    {
+      "meshpart": "hd_mesa_l_HollowCliff",
+      "centre": [
+        4.029,
+        13.476,
+        -3.069
+      ],
+      "size": [
+        50.681,
+        26.952,
+        34.857
+      ]
+    },
+    {
+      "meshpart": "hd_cliff_straight_mir_HollowCliff",
+      "centre": [
+        0.0,
+        12.504,
+        3.617
+      ],
+      "size": [
+        32.0,
+        25.009,
+        9.233
+      ]
+    },
+    {
+      "meshpart": "hd_cliff_end_mir_HollowCliff",
+      "centre": [
+        8.0,
+        11.694,
+        3.539
+      ],
+      "size": [
+        16.0,
+        23.388,
+        9.078
+      ]
+    },
+    {
+      "meshpart": "hd_mesa_m_mir_HollowCliff",
+      "centre": [
+        0.552,
+        8.696,
+        -1.519
+      ],
+      "size": [
+        32.589,
+        17.392,
+        24.046
+      ]
+    },
+    {
+      "meshpart": "hd_mesa_l_mir_HollowCliff",
+      "centre": [
+        -4.029,
+        13.476,
+        -3.069
+      ],
+      "size": [
+        50.681,
+        26.952,
+        34.857
+      ]
+    }
+  ]
+}

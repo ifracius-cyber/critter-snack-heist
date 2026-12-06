@@ -40,6 +40,11 @@ call  require(ServerStorage.PolishHollowLandscape:Clone())(STEP, ARG)  for each 
   "remesh"      forces Studio to rebuild cached terrain meshes after the colour change (editor-only cosmetic)
   "checks"      keep-clear overlaps, trail-link rays (a hull on a trail is nudged away, parked if that fails),
                 sightlines, totals
+Pass 3 (place v29): the 2026-12-06 run had Destroy()'d removed pieces; they were rebuilt from the same RNG/keep-out
+maps and parked in PendingAssets.HollowPolish_Removed (Scatter 158, RimOuter 70, FormationRocks 36); this script now
+parks (park()) instead. Den floors pass 3 (Floor2 models): talus at every cliff foot, boulder groups, shrubs/grass,
+path-edge rocks around Den 4 and the 5 canyon dens, Den 4 floor undulation; paid for by parking far-desert scatter
+(> 110 from plots, > 35 from trails) in HollowPolish_Removed.FarScatter.
 Pass 2 (review of 29_hollow_after_den04; place v28): "cliffsv2" (v2 Blender cliffs/mesas swapped in place with random
 mirror/yaw/non-uniform scale; rim end pieces -> shortened straights), "oases", "floors", then "trim" {4404} and
 "checks" (one formation mesa was widened x1.12-1.48 on X/Z so den pair 5-19 stays blocked: 61/67).
@@ -127,6 +132,12 @@ local function folder(parent, name)
 	local f = parent:FindFirstChild(name) or Instance.new("Folder"); f.Name = name; f.Parent = parent; return f
 end
 local HD = WS.StaticGeometry.HollowDressing
+-- project rule: never delete placed content, park it (ServerStorage.PendingAssets.HollowPolish_Removed.<group>)
+local function park(inst, group, why)
+	local f = folder(folder(folder(SS, "PendingAssets"), "HollowPolish_Removed"), group)
+	inst:SetAttribute("ParkedWhy", why); inst:SetAttribute("ParkedFrom", inst.Parent and inst.Parent:GetFullName() or "?")
+	inst.Parent = f
+end
 
 ------------------------------------------------------------------------------------------------ shared data
 local rpT = RaycastParams.new(); rpT.FilterType = Enum.RaycastFilterType.Include; rpT.FilterDescendantsInstances = { T }
@@ -609,7 +620,7 @@ function STEPS.formations()
 	for _, m in HD.Scatter:GetChildren() do
 		local p = m:GetPivot()
 		for _, c in circles do
-			if (p.X - c[1]) ^ 2 + (p.Z - c[2]) ^ 2 < (c[3] * 0.95 + 3) ^ 2 then m:Destroy(); removed += 1; break end
+			if (p.X - c[1]) ^ 2 + (p.Z - c[2]) ^ 2 < (c[3] * 0.95 + 3) ^ 2 then park(m, "Scatter", "inside a formation"); removed += 1; break end
 		end
 	end
 	local nf = 0; for _ in F do nf += 1 end
@@ -853,7 +864,7 @@ function STEPS.lights()
 				keep += 1
 				if not l:IsDescendantOf(HD.Hub) then l.Range, l.Brightness = 16, 1 end
 			else
-				l:Destroy(); removed += 1
+				park(l, "Lights", "PointLight cut (perf); the lantern stays a Neon mesh"); removed += 1
 			end
 		end
 	end
@@ -901,7 +912,7 @@ function STEPS.colliders() -- one invisible Col_ box per prop -> the prop's bigg
 			if best and not best.CanCollide and #cols > 0 and (g == HD.Scatter or #cols == 1) then
 				best.CollisionFidelity = Enum.CollisionFidelity.Hull
 				best.CanCollide, best.CanQuery = true, true
-				for _, c in cols do c:Destroy() end
+				for _, c in cols do park(c, "ColliderBoxes", "replaced by the prop's own Hull collision") end
 				merged += 1
 			end
 		end
@@ -924,7 +935,7 @@ function STEPS.trim(arg) -- part budget (<= the v2 4,404 BaseParts): drop the sm
 	local n, i, j = count(), 1, 1
 	local over = n - budget
 	while over > 0 and (small[i] or outer[j]) do
-		if small[i] and (i <= 36 or not outer[j]) then small[i]:Destroy(); i += 1 else outer[j]:Destroy(); j += 1 end
+		if small[i] and (i <= 36 or not outer[j]) then park(small[i], "FormationRocks", "part budget"); i += 1 else park(outer[j], "RimOuter", "part budget"); j += 1 end
 		over -= 1
 	end
 	say(("trim: %d small formation rocks, %d outer-row masses removed; BaseParts %d"):format(i - 1, j - 1, count()))
@@ -1010,7 +1021,7 @@ function STEPS.cliffsv2() -- swap every placed v1 cliff/mesa in place: same pivo
 			local k2 = k * V3(0.6, 1, 1)
 			c.Size = NEW[na].v.Size * k2
 			c.CFrame = pivot * CF(-8 * k.X, 0, 0) * CF(V2C[na] * k2) * ROT
-			c.Parent = p.Parent; p:Destroy()
+			c.Parent = p.Parent; park(p, "RimEnds", "tapered end read as a V notch; shortened straight instead")
 		end
 	end
 	say(("cliffsv2: %d v1 cliffs/mesas swapped (v1 parked in PendingAssets.HollowPolish_V1Rock)"):format(n))
@@ -1147,7 +1158,7 @@ function STEPS.floors() -- canyon + mesa dens: floor undulation, scree clusters,
 		local lone = m.Name:match("^hd_cookie") or m.Name:match("^hd_honey") or m.Name:match("^hd_sugar") or m.Name:match("^hd_clay")
 			or m.Name:match("^hd_shade") or m.Name == "hd_wagon"
 		if ((m.Name == "hd_grass_tuft" or m.Name:match("^hd_wildflowers")) and plotDist(q.X, q.Z) > 90 and pondDist(q.X, q.Z) > 40)
-			or (lone and plotDist(q.X, q.Z) > 60) then m:Destroy(); rem += 1 end
+			or (lone and plotDist(q.X, q.Z) > 60) then park(m, "Scatter", "pass-2 part budget"); rem += 1 end
 	end
 	STEPS.resnap()
 	say(("floors: %d pieces placed, %d open-desert pieces removed (then trim {4404})"):format(np, rem))
