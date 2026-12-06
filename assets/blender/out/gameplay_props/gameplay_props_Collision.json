@@ -1,0 +1,728 @@
+{
+  "pivot_note": "offsets from each asset pivot (bottom centre unless the asset's placement says otherwise); Roblox axes X, Y up, Z = -Blender Y",
+  "boxes": {
+    "gp_bakery_oven": [
+      {
+        "name": "Body",
+        "size": [
+          10,
+          10,
+          6
+        ],
+        "offset": [
+          0.0,
+          5.0,
+          0.0
+        ]
+      }
+    ],
+    "gp_bakery_bread_rack": [
+      {
+        "name": "Body",
+        "size": [
+          3.0,
+          9,
+          16
+        ],
+        "offset": [
+          0.0,
+          4.5,
+          0.0
+        ]
+      }
+    ],
+    "gp_bakery_flour_sacks": [
+      {
+        "name": "Body",
+        "size": [
+          6,
+          3,
+          8
+        ],
+        "offset": [
+          0.0,
+          1.5,
+          0.0
+        ]
+      }
+    ],
+    "gp_bakery_counter": [
+      {
+        "name": "Body",
+        "size": [
+          30,
+          3.5,
+          4
+        ],
+        "offset": [
+          0.0,
+          1.75,
+          0.0
+        ]
+      }
+    ],
+    "gp_bakery_display_island": [
+      {
+        "name": "Body",
+        "size": [
+          14,
+          4,
+          10
+        ],
+        "offset": [
+          0.0,
+          2.0,
+          0.0
+        ]
+      }
+    ],
+    "gp_candy_display_island": [
+      {
+        "name": "Body",
+        "size": [
+          14,
+          4,
+          10
+        ],
+        "offset": [
+          0.0,
+          2.0,
+          0.0
+        ]
+      }
+    ],
+    "gp_yard_crate": [
+      {
+        "name": "Body",
+        "size": [
+          6,
+          5,
+          6
+        ],
+        "offset": [
+          0.0,
+          2.5,
+          0.0
+        ]
+      }
+    ],
+    "gp_candy_bin_wide": [
+      {
+        "name": "Body",
+        "size": [
+          8,
+          3,
+          5.0
+        ],
+        "offset": [
+          0.0,
+          1.5,
+          -0.0
+        ]
+      }
+    ],
+    "gp_candy_bin_long": [
+      {
+        "name": "Body",
+        "size": [
+          5.0,
+          3,
+          10
+        ],
+        "offset": [
+          0.0,
+          1.5,
+          0.0
+        ]
+      }
+    ],
+    "gp_gumball_tower": [
+      {
+        "name": "Base",
+        "size": [
+          10,
+          4.7,
+          10
+        ],
+        "offset": [
+          0.0,
+          2.35,
+          0.0
+        ]
+      },
+      {
+        "name": "Globe",
+        "size": [
+          7.2,
+          7.3,
+          7.2
+        ],
+        "offset": [
+          0.0,
+          8.35,
+          -0.0
+        ]
+      }
+    ],
+    "gp_lollipop_display": [
+      {
+        "name": "Stick",
+        "size": [
+          1.0,
+          10,
+          1.0
+        ],
+        "offset": [
+          0.0,
+          5.0,
+          -0.0
+        ]
+      }
+    ],
+    "gp_candy_shelf_row": [
+      {
+        "name": "Body",
+        "size": [
+          20,
+          8,
+          3.0
+        ],
+        "offset": [
+          0.0,
+          4.0,
+          -0.0
+        ]
+      }
+    ],
+    "gp_candy_counter": [
+      {
+        "name": "Body",
+        "size": [
+          22,
+          3.5,
+          4
+        ],
+        "offset": [
+          0.0,
+          1.75,
+          0.0
+        ]
+      }
+    ],
+    "gp_condiment_kiosk": [
+      {
+        "name": "Counter",
+        "size": [
+          12,
+          3.45,
+          12
+        ],
+        "offset": [
+          0.0,
+          1.725,
+          0.0
+        ]
+      },
+      {
+        "name": "Pole",
+        "size": [
+          0.6,
+          3.55,
+          0.6
+        ],
+        "offset": [
+          0.0,
+          5.225,
+          -0.0
+        ]
+      }
+    ],
+    "gp_ticket_kiosk": [
+      {
+        "name": "Body",
+        "size": [
+          5.6,
+          9,
+          4.6
+        ],
+        "offset": [
+          0.0,
+          4.5,
+          -0.0
+        ]
+      }
+    ],
+    "gp_order_booth": [
+      {
+        "name": "Body",
+        "size": [
+          10,
+          10,
+          6
+        ],
+        "offset": [
+          0.0,
+          5.0,
+          0.0
+        ]
+      }
+    ],
+    "gp_picnic_table": [
+      {
+        "name": "Body",
+        "size": [
+          10,
+          3,
+          6
+        ],
+        "offset": [
+          0.0,
+          1.5,
+          0.0
+        ]
+      }
+    ],
+    "gp_pantry_closet": [
+      {
+        "name": "Closet",
+        "size": [
+          10,
+          10,
+          5
+        ],
+        "offset": [
+          0.0,
+          5.0,
+          2.5
+        ]
+      }
+    ],
+    "gp_swap_cart_frame": [
+      {
+        "name": "Body",
+        "size": [
+          8,
+          4.4,
+          4
+        ],
+        "offset": [
+          0.0,
+          2.2,
+          0.0
+        ]
+      }
+    ],
+    "gp_crumb_jar": [
+      {
+        "name": "Jar",
+        "size": [
+          3.5,
+          4,
+          3.5
+        ],
+        "offset": [
+          0.0,
+          2.0,
+          -0.0
+        ]
+      }
+    ],
+    "gp_snack_swap_counter": [
+      {
+        "name": "Body",
+        "size": [
+          16,
+          4,
+          4
+        ],
+        "offset": [
+          0.0,
+          2.0,
+          0.0
+        ]
+      }
+    ],
+    "gp_pen_corner_post": [
+      {
+        "name": "Post",
+        "size": [
+          1.6,
+          15.2,
+          1.6
+        ],
+        "offset": [
+          0.0,
+          7.6,
+          -0.0
+        ]
+      }
+    ],
+    "gp_pen_exit_gate": [
+      {
+        "name": "PostL",
+        "size": [
+          0.5,
+          6,
+          0.5
+        ],
+        "offset": [
+          -2.5,
+          3.0,
+          -3.2
+        ]
+      },
+      {
+        "name": "PostR",
+        "size": [
+          0.5,
+          6,
+          0.5
+        ],
+        "offset": [
+          2.5,
+          3.0,
+          -3.2
+        ]
+      }
+    ],
+    "gp_tunnel_mouth": [
+      {
+        "name": "PostL",
+        "size": [
+          2,
+          13,
+          2
+        ],
+        "offset": [
+          -13.0,
+          6.5,
+          0.0
+        ]
+      },
+      {
+        "name": "PostR",
+        "size": [
+          2,
+          13,
+          2
+        ],
+        "offset": [
+          13.0,
+          6.5,
+          0.0
+        ]
+      },
+      {
+        "name": "BackPlate",
+        "size": [
+          26,
+          14,
+          1
+        ],
+        "offset": [
+          0.0,
+          7.0,
+          -3.5
+        ]
+      }
+    ],
+    "gp_trolley_stop_pad": [
+      {
+        "name": "Pad",
+        "size": [
+          12,
+          0.35,
+          8
+        ],
+        "offset": [
+          0.0,
+          0.175,
+          0.0
+        ]
+      }
+    ],
+    "gp_trolley_stop_pole": [
+      {
+        "name": "Pole",
+        "size": [
+          0.6,
+          10,
+          0.6
+        ],
+        "offset": [
+          0.0,
+          5.0,
+          -0.0
+        ]
+      }
+    ],
+    "gp_trolley_bench": [
+      {
+        "name": "Seat",
+        "size": [
+          6,
+          1.72,
+          1.8
+        ],
+        "offset": [
+          0.0,
+          0.86,
+          0.1
+        ]
+      },
+      {
+        "name": "Back",
+        "size": [
+          6,
+          1.68,
+          0.45
+        ],
+        "offset": [
+          0.0,
+          2.56,
+          -0.725
+        ]
+      }
+    ],
+    "gp_ride_garage": [
+      {
+        "name": "Post0",
+        "size": [
+          0.9,
+          9.7,
+          0.9
+        ],
+        "offset": [
+          -6.5,
+          4.85,
+          8.5
+        ]
+      },
+      {
+        "name": "Post1",
+        "size": [
+          0.9,
+          9.7,
+          0.9
+        ],
+        "offset": [
+          6.5,
+          4.85,
+          8.5
+        ]
+      },
+      {
+        "name": "Post2",
+        "size": [
+          0.9,
+          9.7,
+          0.9
+        ],
+        "offset": [
+          -6.5,
+          4.85,
+          -8.5
+        ]
+      },
+      {
+        "name": "Post3",
+        "size": [
+          0.9,
+          9.7,
+          0.9
+        ],
+        "offset": [
+          6.5,
+          4.85,
+          -8.5
+        ]
+      }
+    ],
+    "gp_crate_dock": [
+      {
+        "name": "Deck",
+        "size": [
+          24,
+          1,
+          12
+        ],
+        "offset": [
+          0.0,
+          0.5,
+          0.0
+        ]
+      },
+      {
+        "name": "Crane",
+        "size": [
+          1.5,
+          15.2,
+          1.5
+        ],
+        "offset": [
+          10.0,
+          8.6,
+          4.0
+        ]
+      }
+    ],
+    "gp_dock_crate": [
+      {
+        "name": "Body",
+        "size": [
+          4,
+          4,
+          4
+        ],
+        "offset": [
+          0.0,
+          2.0,
+          0.0
+        ]
+      }
+    ],
+    "gp_upgrade_board": [
+      {
+        "name": "PostL",
+        "size": [
+          1.0,
+          14.6,
+          1.0
+        ],
+        "offset": [
+          -6.0,
+          7.3,
+          -0.0
+        ]
+      },
+      {
+        "name": "PostR",
+        "size": [
+          1.0,
+          14.6,
+          1.0
+        ],
+        "offset": [
+          6.0,
+          7.3,
+          -0.0
+        ]
+      },
+      {
+        "name": "Board",
+        "size": [
+          14,
+          8,
+          1.0
+        ],
+        "offset": [
+          0.0,
+          10.0,
+          -0.0
+        ]
+      }
+    ],
+    "gp_ranger_desk": [
+      {
+        "name": "Body",
+        "size": [
+          10,
+          4,
+          4
+        ],
+        "offset": [
+          0.0,
+          2.0,
+          0.0
+        ]
+      }
+    ],
+    "gp_night_light_post": [
+      {
+        "name": "Post",
+        "size": [
+          0.8,
+          9.2,
+          0.8
+        ],
+        "offset": [
+          0.0,
+          4.6,
+          -0.0
+        ]
+      }
+    ],
+    "gp_park_bench": [
+      {
+        "name": "Seat",
+        "size": [
+          6,
+          1.85,
+          1.8
+        ],
+        "offset": [
+          0.0,
+          0.925,
+          0.1
+        ]
+      },
+      {
+        "name": "Back",
+        "size": [
+          6,
+          1.75,
+          0.6
+        ],
+        "offset": [
+          0.0,
+          2.725,
+          -0.8
+        ]
+      }
+    ],
+    "gp_patrol_beacon": [
+      {
+        "name": "Post",
+        "size": [
+          1.5,
+          9.5,
+          1.5
+        ],
+        "offset": [
+          0.0,
+          4.75,
+          -0.0
+        ]
+      }
+    ]
+  },
+  "keep_graybox_part": [
+    "gp_int_ceiling_8",
+    "gp_int_doorway_8x16",
+    "gp_int_floor_check_8",
+    "gp_int_floor_planks_8",
+    "gp_int_wall_8x12",
+    "gp_int_wall_8x16",
+    "gp_lobby_ceiling_7",
+    "gp_lobby_floor_7",
+    "gp_lobby_wall_6",
+    "gp_pen_floor_7",
+    "gp_pen_roof_14",
+    "gp_pen_wall_7"
+  ],
+  "none": [
+    "gp_alarm_bell_box",
+    "gp_alarm_squeak_pad",
+    "gp_int_corner_16",
+    "gp_lobby_lamp",
+    "gp_lobby_sign",
+    "gp_loose_pile",
+    "gp_night_light_head",
+    "gp_pantry_door_gold",
+    "gp_pantry_door_green",
+    "gp_pantry_door_purple",
+    "gp_pen_sign",
+    "gp_swap_cart_canopy"
+  ],
+  "rules": "Box Parts: Anchored, Transparency 1, CanTouch false, CanQuery true only for walls/LOS blockers. keep_graybox_part: the existing graybox Part stays as the collider (set Transparency 1). Visual MeshParts: CanCollide/CanTouch/CanQuery false, CollisionFidelity Box."
+}

@@ -1,0 +1,1467 @@
+{
+  "name": "gameplay_props",
+  "assets": {
+    "gp_bakery_oven": {
+      "family": "Bakery",
+      "tris": 1614,
+      "budget": 5000,
+      "parts": {
+        "Body": 1584,
+        "Glow": 30
+      },
+      "size_roblox": [
+        10.36,
+        11.8,
+        6.94
+      ],
+      "culled_faces": 175,
+      "tris_lod0": 1439,
+      "tris_lod1": 734,
+      "meshparts": {
+        "gp_bakery_oven_Body": 1409,
+        "gp_bakery_oven_Glow": 30
+      }
+    },
+    "gp_bakery_bread_rack": {
+      "family": "Bakery",
+      "tris": 5172,
+      "budget": 6500,
+      "parts": {
+        "Body": 3900,
+        "Body2": 1272
+      },
+      "size_roblox": [
+        3.16,
+        8.95,
+        16.0
+      ],
+      "culled_faces": 118,
+      "tris_lod0": 5054,
+      "tris_lod1": 2524,
+      "meshparts": {
+        "gp_bakery_bread_rack_Body": 3789,
+        "gp_bakery_bread_rack_Body2": 1265
+      }
+    },
+    "gp_bakery_flour_sacks": {
+      "family": "Bakery",
+      "tris": 1556,
+      "budget": 4000,
+      "parts": {
+        "Body": 1556
+      },
+      "size_roblox": [
+        6.07,
+        2.76,
+        8.0
+      ],
+      "culled_faces": 28,
+      "tris_lod0": 1528,
+      "tris_lod1": 764,
+      "meshparts": {
+        "gp_bakery_flour_sacks_Body": 1528
+      }
+    },
+    "gp_bakery_counter": {
+      "family": "Counters",
+      "tris": 1950,
+      "budget": 5000,
+      "parts": {
+        "Body": 1950
+      },
+      "size_roblox": [
+        30.4,
+        5.42,
+        4.37
+      ],
+      "culled_faces": 130,
+      "tris_lod0": 1820,
+      "tris_lod1": 910,
+      "meshparts": {
+        "gp_bakery_counter_Body": 1820
+      }
+    },
+    "gp_bakery_display_island": {
+      "family": "Counters",
+      "tris": 1688,
+      "budget": 5000,
+      "parts": {
+        "Body": 1688
+      },
+      "size_roblox": [
+        14.2,
+        7.25,
+        10.2
+      ],
+      "culled_faces": 90,
+      "tris_lod0": 1598,
+      "tris_lod1": 798,
+      "meshparts": {
+        "gp_bakery_display_island_Body": 1598
+      }
+    },
+    "gp_yard_crate": {
+      "family": "Bakery",
+      "tris": 1714,
+      "budget": 3500,
+      "parts": {
+        "Body": 1714
+      },
+      "size_roblox": [
+        6.12,
+        4.52,
+        6.04
+      ],
+      "culled_faces": 95,
+      "tris_lod0": 1619,
+      "tris_lod1": 809,
+      "meshparts": {
+        "gp_yard_crate_Body": 1619
+      }
+    },
+    "gp_candy_bin_wide": {
+      "family": "Candy",
+      "tris": 1228,
+      "budget": 3500,
+      "parts": {
+        "Body": 1228
+      },
+      "size_roblox": [
+        8.0,
+        3.3,
+        5.16
+      ],
+      "culled_faces": 69,
+      "tris_lod0": 1159,
+      "tris_lod1": 578,
+      "meshparts": {
+        "gp_candy_bin_wide_Body": 1159
+      }
+    },
+    "gp_candy_bin_long": {
+      "family": "Candy",
+      "tris": 1504,
+      "budget": 3500,
+      "parts": {
+        "Body": 1504
+      },
+      "size_roblox": [
+        5.16,
+        3.3,
+        10.0
+      ],
+      "culled_faces": 66,
+      "tris_lod0": 1438,
+      "tris_lod1": 718,
+      "meshparts": {
+        "gp_candy_bin_long_Body": 1438
+      }
+    },
+    "gp_gumball_tower": {
+      "family": "Candy",
+      "tris": 6596,
+      "budget": 10000,
+      "parts": {
+        "Body": 3900,
+        "Body2": 2696
+      },
+      "size_roblox": [
+        11.4,
+        12.72,
+        11.4
+      ],
+      "culled_faces": 81,
+      "tris_lod0": 6515,
+      "tris_lod1": 3255,
+      "meshparts": {
+        "gp_gumball_tower_Body": 3819,
+        "gp_gumball_tower_Body2": 2696
+      }
+    },
+    "gp_lollipop_display": {
+      "family": "Candy",
+      "tris": 1286,
+      "budget": 2500,
+      "parts": {
+        "Body": 1286
+      },
+      "size_roblox": [
+        3.9,
+        9.95,
+        1.4
+      ],
+      "culled_faces": 53,
+      "tris_lod0": 1233,
+      "tris_lod1": 615,
+      "meshparts": {
+        "gp_lollipop_display_Body": 1233
+      }
+    },
+    "gp_candy_display_island": {
+      "family": "Counters",
+      "tris": 1726,
+      "budget": 5000,
+      "parts": {
+        "Body": 1726
+      },
+      "size_roblox": [
+        14.2,
+        7.77,
+        10.2
+      ],
+      "culled_faces": 156,
+      "tris_lod0": 1570,
+      "tris_lod1": 785,
+      "meshparts": {
+        "gp_candy_display_island_Body": 1570
+      }
+    },
+    "gp_candy_shelf_row": {
+      "family": "Candy",
+      "tris": 8328,
+      "budget": 9000,
+      "parts": {
+        "Body": 3900,
+        "Body2": 3900,
+        "Body3": 528
+      },
+      "size_roblox": [
+        20.64,
+        8.0,
+        3.0
+      ],
+      "culled_faces": 845,
+      "tris_lod0": 7483,
+      "tris_lod1": 3739,
+      "meshparts": {
+        "gp_candy_shelf_row_Body": 3484,
+        "gp_candy_shelf_row_Body2": 3500,
+        "gp_candy_shelf_row_Body3": 499
+      }
+    },
+    "gp_candy_counter": {
+      "family": "Counters",
+      "tris": 1242,
+      "budget": 5000,
+      "parts": {
+        "Body": 1242
+      },
+      "size_roblox": [
+        22.4,
+        6.65,
+        4.37
+      ],
+      "culled_faces": 69,
+      "tris_lod0": 1173,
+      "tris_lod1": 586,
+      "meshparts": {
+        "gp_candy_counter_Body": 1173
+      }
+    },
+    "gp_condiment_kiosk": {
+      "family": "Trucks",
+      "tris": 2352,
+      "budget": 5000,
+      "parts": {
+        "Body": 2352
+      },
+      "size_roblox": [
+        11.8,
+        7.28,
+        11.8
+      ],
+      "culled_faces": 70,
+      "tris_lod0": 2258,
+      "tris_lod1": 1129,
+      "meshparts": {
+        "gp_condiment_kiosk_Body": 2258
+      }
+    },
+    "gp_ticket_kiosk": {
+      "family": "Trucks",
+      "tris": 478,
+      "budget": 3000,
+      "parts": {
+        "Body": 478
+      },
+      "size_roblox": [
+        5.8,
+        9.0,
+        6.0
+      ],
+      "culled_faces": 18,
+      "tris_lod0": 430,
+      "tris_lod1": 215,
+      "meshparts": {
+        "gp_ticket_kiosk_Body": 430
+      }
+    },
+    "gp_order_booth": {
+      "family": "Trucks",
+      "tris": 1040,
+      "budget": 3500,
+      "parts": {
+        "Body": 716,
+        "Glow": 324
+      },
+      "size_roblox": [
+        10.3,
+        10.0,
+        8.1
+      ],
+      "culled_faces": 20,
+      "tris_lod0": 980,
+      "tris_lod1": 489,
+      "meshparts": {
+        "gp_order_booth_Body": 656,
+        "gp_order_booth_Glow": 324
+      }
+    },
+    "gp_picnic_table": {
+      "family": "Trucks",
+      "tris": 570,
+      "budget": 2500,
+      "parts": {
+        "Body": 570
+      },
+      "size_roblox": [
+        10.0,
+        3.12,
+        5.5
+      ],
+      "culled_faces": 4,
+      "tris_lod0": 566,
+      "tris_lod1": 282,
+      "meshparts": {
+        "gp_picnic_table_Body": 566
+      }
+    },
+    "gp_int_wall_8x16": {
+      "family": "Interior",
+      "tris": 310,
+      "budget": 1500,
+      "parts": {
+        "Body": 310
+      },
+      "size_roblox": [
+        8.0,
+        16.0,
+        0.72
+      ],
+      "culled_faces": 0,
+      "tris_lod0": 310,
+      "tris_lod1": 155,
+      "meshparts": {
+        "gp_int_wall_8x16_Body": 310
+      }
+    },
+    "gp_int_wall_8x12": {
+      "family": "Interior",
+      "tris": 310,
+      "budget": 1500,
+      "parts": {
+        "Body": 310
+      },
+      "size_roblox": [
+        8.0,
+        12.0,
+        0.72
+      ],
+      "culled_faces": 1,
+      "tris_lod0": 309,
+      "tris_lod1": 154,
+      "meshparts": {
+        "gp_int_wall_8x12_Body": 309
+      }
+    },
+    "gp_int_doorway_8x16": {
+      "family": "Interior",
+      "tris": 250,
+      "budget": 1500,
+      "parts": {
+        "Body": 250
+      },
+      "size_roblox": [
+        9.2,
+        16.0,
+        2.42
+      ],
+      "culled_faces": 32,
+      "tris_lod0": 218,
+      "tris_lod1": 109,
+      "meshparts": {
+        "gp_int_doorway_8x16_Body": 218
+      }
+    },
+    "gp_int_floor_check_8": {
+      "family": "Interior",
+      "tris": 2,
+      "budget": 200,
+      "parts": {
+        "Body": 2
+      },
+      "size_roblox": [
+        8.0,
+        0.0,
+        8.0
+      ],
+      "culled_faces": 0,
+      "tris_lod0": 2,
+      "tris_lod1": 2,
+      "meshparts": {
+        "gp_int_floor_check_8_Body": 2
+      }
+    },
+    "gp_int_floor_planks_8": {
+      "family": "Interior",
+      "tris": 2,
+      "budget": 200,
+      "parts": {
+        "Body": 2
+      },
+      "size_roblox": [
+        8.0,
+        0.0,
+        8.0
+      ],
+      "culled_faces": 0,
+      "tris_lod0": 2,
+      "tris_lod1": 2,
+      "meshparts": {
+        "gp_int_floor_planks_8_Body": 2
+      }
+    },
+    "gp_int_ceiling_8": {
+      "family": "Interior",
+      "tris": 254,
+      "budget": 800,
+      "parts": {
+        "Body": 254
+      },
+      "size_roblox": [
+        8.0,
+        0.24,
+        8.0
+      ],
+      "culled_faces": 2,
+      "tris_lod0": 252,
+      "tris_lod1": 126,
+      "meshparts": {
+        "gp_int_ceiling_8_Body": 252
+      }
+    },
+    "gp_int_corner_16": {
+      "family": "Interior",
+      "tris": 182,
+      "budget": 600,
+      "parts": {
+        "Body": 182
+      },
+      "size_roblox": [
+        1.1,
+        16.0,
+        1.1
+      ],
+      "culled_faces": 24,
+      "tris_lod0": 158,
+      "tris_lod1": 79,
+      "meshparts": {
+        "gp_int_corner_16_Body": 158
+      }
+    },
+    "gp_pantry_closet": {
+      "family": "Interior",
+      "tris": 1902,
+      "budget": 4500,
+      "parts": {
+        "Body": 1902
+      },
+      "size_roblox": [
+        10.2,
+        10.0,
+        5.42
+      ],
+      "culled_faces": 317,
+      "tris_lod0": 1585,
+      "tris_lod1": 792,
+      "meshparts": {
+        "gp_pantry_closet_Body": 1585
+      }
+    },
+    "gp_pantry_door_green": {
+      "family": "Interior",
+      "tris": 740,
+      "budget": 800,
+      "parts": {
+        "Body": 692,
+        "Glow": 48
+      },
+      "size_roblox": [
+        6.08,
+        8.0,
+        0.93
+      ],
+      "culled_faces": 71,
+      "tris_lod0": 669,
+      "tris_lod1": 358,
+      "meshparts": {
+        "gp_pantry_door_green_Body": 621,
+        "gp_pantry_door_green_Glow": 48
+      }
+    },
+    "gp_pantry_door_purple": {
+      "family": "Interior",
+      "tris": 740,
+      "budget": 800,
+      "parts": {
+        "Body": 692,
+        "Glow": 48
+      },
+      "size_roblox": [
+        6.08,
+        8.0,
+        0.93
+      ],
+      "culled_faces": 71,
+      "tris_lod0": 669,
+      "tris_lod1": 358,
+      "meshparts": {
+        "gp_pantry_door_purple_Body": 621,
+        "gp_pantry_door_purple_Glow": 48
+      }
+    },
+    "gp_pantry_door_gold": {
+      "family": "Interior",
+      "tris": 740,
+      "budget": 800,
+      "parts": {
+        "Body": 692,
+        "Glow": 48
+      },
+      "size_roblox": [
+        6.08,
+        8.0,
+        0.93
+      ],
+      "culled_faces": 71,
+      "tris_lod0": 669,
+      "tris_lod1": 358,
+      "meshparts": {
+        "gp_pantry_door_gold_Body": 621,
+        "gp_pantry_door_gold_Glow": 48
+      }
+    },
+    "gp_alarm_squeak_pad": {
+      "family": "Interior",
+      "tris": 328,
+      "budget": 600,
+      "parts": {
+        "Body": 292,
+        "Glow": 36
+      },
+      "size_roblox": [
+        1.48,
+        0.4,
+        1.48
+      ],
+      "culled_faces": 1,
+      "tris_lod0": 327,
+      "tris_lod1": 181,
+      "meshparts": {
+        "gp_alarm_squeak_pad_Body": 291,
+        "gp_alarm_squeak_pad_Glow": 36
+      }
+    },
+    "gp_alarm_bell_box": {
+      "family": "Interior",
+      "tris": 408,
+      "budget": 600,
+      "parts": {
+        "Body": 378,
+        "Glow": 30
+      },
+      "size_roblox": [
+        1.8,
+        2.5,
+        1.25
+      ],
+      "culled_faces": 9,
+      "tris_lod0": 399,
+      "tris_lod1": 213,
+      "meshparts": {
+        "gp_alarm_bell_box_Body": 369,
+        "gp_alarm_bell_box_Glow": 30
+      }
+    },
+    "gp_night_light_head": {
+      "family": "Interior",
+      "tris": 504,
+      "budget": 1200,
+      "parts": {
+        "Body": 452,
+        "Glow": 52
+      },
+      "size_roblox": [
+        1.54,
+        1.4,
+        1.55
+      ],
+      "culled_faces": 8,
+      "tris_lod0": 496,
+      "tris_lod1": 274,
+      "meshparts": {
+        "gp_night_light_head_Body": 444,
+        "gp_night_light_head_Glow": 52
+      }
+    },
+    "gp_swap_cart_frame": {
+      "family": "Swap",
+      "tris": 1904,
+      "budget": 7000,
+      "parts": {
+        "Body": 1904
+      },
+      "size_roblox": [
+        9.39,
+        7.5,
+        5.61
+      ],
+      "culled_faces": 334,
+      "tris_lod0": 1570,
+      "tris_lod1": 784,
+      "meshparts": {
+        "gp_swap_cart_frame_Body": 1570
+      }
+    },
+    "gp_swap_cart_canopy": {
+      "family": "Swap",
+      "tris": 1138,
+      "budget": 2500,
+      "parts": {
+        "Body": 740,
+        "Paint": 398
+      },
+      "size_roblox": [
+        9.32,
+        7.25,
+        6.01
+      ],
+      "culled_faces": 7,
+      "tris_lod0": 1091,
+      "tris_lod1": 543,
+      "meshparts": {
+        "gp_swap_cart_canopy_Body": 714,
+        "gp_swap_cart_canopy_Paint": 377
+      }
+    },
+    "gp_crumb_jar": {
+      "family": "Swap",
+      "tris": 836,
+      "budget": 2500,
+      "parts": {
+        "Body": 546,
+        "Lid": 290
+      },
+      "size_roblox": [
+        3.8,
+        5.69,
+        3.8
+      ],
+      "culled_faces": 23,
+      "tris_lod0": 813,
+      "tris_lod1": 405,
+      "meshparts": {
+        "gp_crumb_jar_Body": 525,
+        "gp_crumb_jar_Lid": 288
+      }
+    },
+    "gp_loose_pile": {
+      "family": "Swap",
+      "tris": 834,
+      "budget": 2000,
+      "parts": {
+        "Body": 834
+      },
+      "size_roblox": [
+        2.9,
+        1.13,
+        2.67
+      ],
+      "culled_faces": 54,
+      "tris_lod0": 780,
+      "tris_lod1": 389,
+      "meshparts": {
+        "gp_loose_pile_Body": 780
+      }
+    },
+    "gp_snack_swap_counter": {
+      "family": "Trucks",
+      "tris": 1268,
+      "budget": 3500,
+      "parts": {
+        "Body": 1268
+      },
+      "size_roblox": [
+        16.4,
+        7.1,
+        4.3
+      ],
+      "culled_faces": 102,
+      "tris_lod0": 1166,
+      "tris_lod1": 583,
+      "meshparts": {
+        "gp_snack_swap_counter_Body": 1166
+      }
+    },
+    "gp_pen_wall_7": {
+      "family": "Pen",
+      "tris": 924,
+      "budget": 2500,
+      "parts": {
+        "Body": 924
+      },
+      "size_roblox": [
+        7.0,
+        15.0,
+        1.24
+      ],
+      "culled_faces": 108,
+      "tris_lod0": 816,
+      "tris_lod1": 408,
+      "meshparts": {
+        "gp_pen_wall_7_Body": 816
+      }
+    },
+    "gp_pen_corner_post": {
+      "family": "Pen",
+      "tris": 378,
+      "budget": 800,
+      "parts": {
+        "Body": 378
+      },
+      "size_roblox": [
+        1.9,
+        16.35,
+        1.9
+      ],
+      "culled_faces": 2,
+      "tris_lod0": 376,
+      "tris_lod1": 188,
+      "meshparts": {
+        "gp_pen_corner_post_Body": 376
+      }
+    },
+    "gp_pen_roof_14": {
+      "family": "Pen",
+      "tris": 1252,
+      "budget": 2500,
+      "parts": {
+        "Body": 748,
+        "Glow": 504
+      },
+      "size_roblox": [
+        14.29,
+        1.59,
+        14.27
+      ],
+      "culled_faces": 170,
+      "tris_lod0": 1078,
+      "tris_lod1": 539,
+      "meshparts": {
+        "gp_pen_roof_14_Body": 574,
+        "gp_pen_roof_14_Glow": 504
+      }
+    },
+    "gp_pen_floor_7": {
+      "family": "Pen",
+      "tris": 18,
+      "budget": 100,
+      "parts": {
+        "Body": 18
+      },
+      "size_roblox": [
+        7.0,
+        1.0,
+        7.0
+      ],
+      "culled_faces": 0,
+      "tris_lod0": 18,
+      "tris_lod1": 18,
+      "meshparts": {
+        "gp_pen_floor_7_Body": 18
+      }
+    },
+    "gp_pen_sign": {
+      "family": "Pen",
+      "tris": 776,
+      "budget": 1200,
+      "parts": {
+        "Body": 308,
+        "Glow": 468
+      },
+      "size_roblox": [
+        20.0,
+        6.0,
+        0.54
+      ],
+      "culled_faces": 11,
+      "tris_lod0": 765,
+      "tris_lod1": 381,
+      "meshparts": {
+        "gp_pen_sign_Body": 297,
+        "gp_pen_sign_Glow": 468
+      }
+    },
+    "gp_pen_exit_gate": {
+      "family": "Pen",
+      "tris": 667,
+      "budget": 1500,
+      "parts": {
+        "Body": 651,
+        "Glow": 16
+      },
+      "size_roblox": [
+        5.6,
+        7.8,
+        6.32
+      ],
+      "culled_faces": 46,
+      "tris_lod0": 621,
+      "tris_lod1": 318,
+      "meshparts": {
+        "gp_pen_exit_gate_Body": 605,
+        "gp_pen_exit_gate_Glow": 16
+      }
+    },
+    "gp_tunnel_mouth": {
+      "family": "Tunnel",
+      "tris": 1168,
+      "budget": 3500,
+      "parts": {
+        "Body": 1136,
+        "Glow": 32
+      },
+      "size_roblox": [
+        28.5,
+        14.25,
+        7.0
+      ],
+      "culled_faces": 98,
+      "tris_lod0": 1070,
+      "tris_lod1": 550,
+      "meshparts": {
+        "gp_tunnel_mouth_Body": 1038,
+        "gp_tunnel_mouth_Glow": 32
+      }
+    },
+    "gp_lobby_wall_6": {
+      "family": "Tunnel",
+      "tris": 184,
+      "budget": 600,
+      "parts": {
+        "Body": 184
+      },
+      "size_roblox": [
+        6.5,
+        13.0,
+        0.9
+      ],
+      "culled_faces": 0,
+      "tris_lod0": 184,
+      "tris_lod1": 92,
+      "meshparts": {
+        "gp_lobby_wall_6_Body": 184
+      }
+    },
+    "gp_lobby_floor_7": {
+      "family": "Tunnel",
+      "tris": 228,
+      "budget": 300,
+      "parts": {
+        "Body": 228
+      },
+      "size_roblox": [
+        7.0,
+        1.0,
+        7.0
+      ],
+      "culled_faces": 0,
+      "tris_lod0": 228,
+      "tris_lod1": 114,
+      "meshparts": {
+        "gp_lobby_floor_7_Body": 228
+      }
+    },
+    "gp_lobby_ceiling_7": {
+      "family": "Tunnel",
+      "tris": 92,
+      "budget": 300,
+      "parts": {
+        "Body": 92
+      },
+      "size_roblox": [
+        7.0,
+        0.6,
+        7.0
+      ],
+      "culled_faces": 0,
+      "tris_lod0": 92,
+      "tris_lod1": 46,
+      "meshparts": {
+        "gp_lobby_ceiling_7_Body": 92
+      }
+    },
+    "gp_lobby_lamp": {
+      "family": "Tunnel",
+      "tris": 172,
+      "budget": 600,
+      "parts": {
+        "Body": 152,
+        "Glow": 20
+      },
+      "size_roblox": [
+        1.46,
+        1.9,
+        1.45
+      ],
+      "culled_faces": 0,
+      "tris_lod0": 172,
+      "tris_lod1": 96,
+      "meshparts": {
+        "gp_lobby_lamp_Body": 152,
+        "gp_lobby_lamp_Glow": 20
+      }
+    },
+    "gp_lobby_sign": {
+      "family": "Tunnel",
+      "tris": 232,
+      "budget": 800,
+      "parts": {
+        "Body": 232
+      },
+      "size_roblox": [
+        14.0,
+        3.5,
+        0.57
+      ],
+      "culled_faces": 4,
+      "tris_lod0": 224,
+      "tris_lod1": 112,
+      "meshparts": {
+        "gp_lobby_sign_Body": 224
+      }
+    },
+    "gp_trolley_stop_pad": {
+      "family": "Pen",
+      "tris": 988,
+      "budget": 2000,
+      "parts": {
+        "Body": 988
+      },
+      "size_roblox": [
+        12.7,
+        0.46,
+        8.7
+      ],
+      "culled_faces": 6,
+      "tris_lod0": 982,
+      "tris_lod1": 491,
+      "meshparts": {
+        "gp_trolley_stop_pad_Body": 982
+      }
+    },
+    "gp_trolley_stop_pole": {
+      "family": "Pen",
+      "tris": 510,
+      "budget": 1200,
+      "parts": {
+        "Body": 510
+      },
+      "size_roblox": [
+        5.0,
+        11.35,
+        1.2
+      ],
+      "culled_faces": 9,
+      "tris_lod0": 501,
+      "tris_lod1": 249,
+      "meshparts": {
+        "gp_trolley_stop_pole_Body": 501
+      }
+    },
+    "gp_trolley_bench": {
+      "family": "Pen",
+      "tris": 396,
+      "budget": 1200,
+      "parts": {
+        "Body": 396
+      },
+      "size_roblox": [
+        6.0,
+        3.37,
+        2.08
+      ],
+      "culled_faces": 18,
+      "tris_lod0": 378,
+      "tris_lod1": 189,
+      "meshparts": {
+        "gp_trolley_bench_Body": 378
+      }
+    },
+    "gp_ride_garage": {
+      "family": "Yard",
+      "tris": 1070,
+      "budget": 3000,
+      "parts": {
+        "Body": 1068,
+        "Glow": 2
+      },
+      "size_roblox": [
+        14.3,
+        10.45,
+        18.35
+      ],
+      "culled_faces": 17,
+      "tris_lod0": 1053,
+      "tris_lod1": 527,
+      "meshparts": {
+        "gp_ride_garage_Body": 1051,
+        "gp_ride_garage_Glow": 2
+      }
+    },
+    "gp_crate_dock": {
+      "family": "Yard",
+      "tris": 1676,
+      "budget": 5000,
+      "parts": {
+        "Body": 1676
+      },
+      "size_roblox": [
+        24.0,
+        16.9,
+        12.5
+      ],
+      "culled_faces": 15,
+      "tris_lod0": 1661,
+      "tris_lod1": 830,
+      "meshparts": {
+        "gp_crate_dock_Body": 1661
+      }
+    },
+    "gp_dock_crate": {
+      "family": "Swap",
+      "tris": 690,
+      "budget": 1500,
+      "parts": {
+        "Body": 690
+      },
+      "size_roblox": [
+        4.53,
+        4.0,
+        4.04
+      ],
+      "culled_faces": 13,
+      "tris_lod0": 677,
+      "tris_lod1": 338,
+      "meshparts": {
+        "gp_dock_crate_Body": 677
+      }
+    },
+    "gp_upgrade_board": {
+      "family": "Swap",
+      "tris": 818,
+      "budget": 2500,
+      "parts": {
+        "Body": 818
+      },
+      "size_roblox": [
+        14.0,
+        15.6,
+        1.4
+      ],
+      "culled_faces": 15,
+      "tris_lod0": 803,
+      "tris_lod1": 400,
+      "meshparts": {
+        "gp_upgrade_board_Body": 803
+      }
+    },
+    "gp_ranger_desk": {
+      "family": "Swap",
+      "tris": 768,
+      "budget": 2500,
+      "parts": {
+        "Body": 732,
+        "Glow": 36
+      },
+      "size_roblox": [
+        10.2,
+        5.7,
+        4.31
+      ],
+      "culled_faces": 25,
+      "tris_lod0": 743,
+      "tris_lod1": 389,
+      "meshparts": {
+        "gp_ranger_desk_Body": 707,
+        "gp_ranger_desk_Glow": 36
+      }
+    },
+    "gp_night_light_post": {
+      "family": "Yard",
+      "tris": 250,
+      "budget": 800,
+      "parts": {
+        "Body": 250
+      },
+      "size_roblox": [
+        1.3,
+        9.25,
+        1.3
+      ],
+      "culled_faces": 9,
+      "tris_lod0": 241,
+      "tris_lod1": 120,
+      "meshparts": {
+        "gp_night_light_post_Body": 241
+      }
+    },
+    "gp_park_bench": {
+      "family": "Yard",
+      "tris": 684,
+      "budget": 1500,
+      "parts": {
+        "Body": 684
+      },
+      "size_roblox": [
+        6.0,
+        3.64,
+        2.26
+      ],
+      "culled_faces": 10,
+      "tris_lod0": 674,
+      "tris_lod1": 337,
+      "meshparts": {
+        "gp_park_bench_Body": 674
+      }
+    },
+    "gp_patrol_beacon": {
+      "family": "Yard",
+      "tris": 1416,
+      "budget": 3500,
+      "parts": {
+        "Body": 1128,
+        "Glow": 288
+      },
+      "size_roblox": [
+        3.03,
+        13.37,
+        3.03
+      ],
+      "culled_faces": 10,
+      "tris_lod0": 1406,
+      "tris_lod1": 702,
+      "meshparts": {
+        "gp_patrol_beacon_Body": 1118,
+        "gp_patrol_beacon_Glow": 288
+      }
+    }
+  },
+  "families": {
+    "Bakery": {
+      "px_per_stud": 13.6,
+      "uv_fill": 0.422,
+      "maps": {
+        "Color": "textures\\gp_bakery_Color.png",
+        "Normal": "textures\\gp_bakery_Normal.png",
+        "Roughness": "textures\\gp_bakery_Roughness.png",
+        "Metalness": "textures\\gp_bakery_Metalness.png"
+      },
+      "assets": [
+        "gp_bakery_oven",
+        "gp_bakery_bread_rack",
+        "gp_bakery_flour_sacks",
+        "gp_yard_crate"
+      ]
+    },
+    "Candy": {
+      "px_per_stud": 11.5,
+      "uv_fill": 0.241,
+      "maps": {
+        "Color": "textures\\gp_candy_Color.png",
+        "Normal": "textures\\gp_candy_Normal.png",
+        "Roughness": "textures\\gp_candy_Roughness.png",
+        "Metalness": "textures\\gp_candy_Metalness.png"
+      },
+      "assets": [
+        "gp_candy_bin_wide",
+        "gp_candy_bin_long",
+        "gp_gumball_tower",
+        "gp_lollipop_display",
+        "gp_candy_shelf_row"
+      ]
+    },
+    "Counters": {
+      "px_per_stud": 15.6,
+      "uv_fill": 0.528,
+      "maps": {
+        "Color": "textures\\gp_counters_Color.png",
+        "Normal": "textures\\gp_counters_Normal.png",
+        "Roughness": "textures\\gp_counters_Roughness.png",
+        "Metalness": "textures\\gp_counters_Metalness.png"
+      },
+      "assets": [
+        "gp_bakery_counter",
+        "gp_bakery_display_island",
+        "gp_candy_display_island",
+        "gp_candy_counter"
+      ]
+    },
+    "Trucks": {
+      "px_per_stud": 15.8,
+      "uv_fill": 0.479,
+      "maps": {
+        "Color": "textures\\gp_trucks_Color.png",
+        "Normal": "textures\\gp_trucks_Normal.png",
+        "Roughness": "textures\\gp_trucks_Roughness.png",
+        "Metalness": "textures\\gp_trucks_Metalness.png"
+      },
+      "assets": [
+        "gp_condiment_kiosk",
+        "gp_ticket_kiosk",
+        "gp_order_booth",
+        "gp_picnic_table",
+        "gp_snack_swap_counter"
+      ]
+    },
+    "Interior": {
+      "px_per_stud": 16.5,
+      "uv_fill": 0.519,
+      "maps": {
+        "Color": "textures\\gp_interior_Color.png",
+        "Normal": "textures\\gp_interior_Normal.png",
+        "Roughness": "textures\\gp_interior_Roughness.png",
+        "Metalness": "textures\\gp_interior_Metalness.png"
+      },
+      "assets": [
+        "gp_int_wall_8x16",
+        "gp_int_wall_8x12",
+        "gp_int_doorway_8x16",
+        "gp_int_floor_check_8",
+        "gp_int_floor_planks_8",
+        "gp_int_ceiling_8",
+        "gp_int_corner_16",
+        "gp_pantry_closet",
+        "gp_pantry_door_green",
+        "gp_pantry_door_purple",
+        "gp_pantry_door_gold",
+        "gp_alarm_squeak_pad",
+        "gp_alarm_bell_box",
+        "gp_night_light_head"
+      ]
+    },
+    "Swap": {
+      "px_per_stud": 17.8,
+      "uv_fill": 0.543,
+      "maps": {
+        "Color": "textures\\gp_swap_Color.png",
+        "Normal": "textures\\gp_swap_Normal.png",
+        "Roughness": "textures\\gp_swap_Roughness.png",
+        "Metalness": "textures\\gp_swap_Metalness.png"
+      },
+      "assets": [
+        "gp_swap_cart_frame",
+        "gp_swap_cart_canopy",
+        "gp_crumb_jar",
+        "gp_loose_pile",
+        "gp_dock_crate",
+        "gp_upgrade_board",
+        "gp_ranger_desk"
+      ]
+    },
+    "Pen": {
+      "px_per_stud": 18.7,
+      "uv_fill": 0.451,
+      "maps": {
+        "Color": "textures\\gp_pen_Color.png",
+        "Normal": "textures\\gp_pen_Normal.png",
+        "Roughness": "textures\\gp_pen_Roughness.png",
+        "Metalness": "textures\\gp_pen_Metalness.png"
+      },
+      "assets": [
+        "gp_pen_wall_7",
+        "gp_pen_corner_post",
+        "gp_pen_roof_14",
+        "gp_pen_floor_7",
+        "gp_pen_sign",
+        "gp_pen_exit_gate",
+        "gp_trolley_stop_pad",
+        "gp_trolley_stop_pole",
+        "gp_trolley_bench"
+      ]
+    },
+    "Tunnel": {
+      "px_per_stud": 17.1,
+      "uv_fill": 0.566,
+      "maps": {
+        "Color": "textures\\gp_tunnel_Color.png",
+        "Normal": "textures\\gp_tunnel_Normal.png",
+        "Roughness": "textures\\gp_tunnel_Roughness.png",
+        "Metalness": "textures\\gp_tunnel_Metalness.png"
+      },
+      "assets": [
+        "gp_tunnel_mouth",
+        "gp_lobby_wall_6",
+        "gp_lobby_floor_7",
+        "gp_lobby_ceiling_7",
+        "gp_lobby_lamp",
+        "gp_lobby_sign"
+      ]
+    },
+    "Yard": {
+      "px_per_stud": 14.4,
+      "uv_fill": 0.483,
+      "maps": {
+        "Color": "textures\\gp_yard_Color.png",
+        "Normal": "textures\\gp_yard_Normal.png",
+        "Roughness": "textures\\gp_yard_Roughness.png",
+        "Metalness": "textures\\gp_yard_Metalness.png"
+      },
+      "assets": [
+        "gp_ride_garage",
+        "gp_crate_dock",
+        "gp_night_light_post",
+        "gp_park_bench",
+        "gp_patrol_beacon"
+      ]
+    }
+  },
+  "total_unique_lod0": 64111,
+  "texture_memory_mb": {
+    "per_family": 13.3,
+    "total": 119.7,
+    "note": "RGBA8 + mips estimate (PERF_BUDGET 6); heist families stream with their zone"
+  },
+  "fbx_mb": {
+    "gp_bakery_oven": 0.13,
+    "gp_bakery_oven_LOD1": 0.1,
+    "gp_bakery_bread_rack": 0.44,
+    "gp_bakery_bread_rack_LOD1": 0.3,
+    "gp_bakery_flour_sacks": 0.16,
+    "gp_bakery_flour_sacks_LOD1": 0.1,
+    "gp_yard_crate": 0.14,
+    "gp_yard_crate_LOD1": 0.11,
+    "gp_candy_bin_wide": 0.11,
+    "gp_candy_bin_wide_LOD1": 0.08,
+    "gp_candy_bin_long": 0.13,
+    "gp_candy_bin_long_LOD1": 0.1,
+    "gp_gumball_tower": 0.54,
+    "gp_gumball_tower_LOD1": 0.4,
+    "gp_lollipop_display": 0.12,
+    "gp_lollipop_display_LOD1": 0.08,
+    "gp_candy_shelf_row": 0.57,
+    "gp_candy_shelf_row_LOD1": 0.44,
+    "gp_bakery_counter": 0.16,
+    "gp_bakery_counter_LOD1": 0.11,
+    "gp_bakery_display_island": 0.15,
+    "gp_bakery_display_island_LOD1": 0.11,
+    "gp_candy_display_island": 0.14,
+    "gp_candy_display_island_LOD1": 0.1,
+    "gp_candy_counter": 0.11,
+    "gp_candy_counter_LOD1": 0.08,
+    "gp_condiment_kiosk": 0.19,
+    "gp_condiment_kiosk_LOD1": 0.14,
+    "gp_ticket_kiosk": 0.05,
+    "gp_ticket_kiosk_LOD1": 0.04,
+    "gp_order_booth": 0.08,
+    "gp_order_booth_LOD1": 0.06,
+    "gp_picnic_table": 0.05,
+    "gp_picnic_table_LOD1": 0.05,
+    "gp_snack_swap_counter": 0.11,
+    "gp_snack_swap_counter_LOD1": 0.08,
+    "gp_int_wall_8x16": 0.04,
+    "gp_int_wall_8x16_LOD1": 0.04,
+    "gp_int_wall_8x12": 0.04,
+    "gp_int_wall_8x12_LOD1": 0.04,
+    "gp_int_doorway_8x16": 0.04,
+    "gp_int_doorway_8x16_LOD1": 0.03,
+    "gp_int_floor_check_8": 0.02,
+    "gp_int_floor_check_8_LOD1": 0.02,
+    "gp_int_floor_planks_8": 0.02,
+    "gp_int_floor_planks_8_LOD1": 0.02,
+    "gp_int_ceiling_8": 0.04,
+    "gp_int_ceiling_8_LOD1": 0.04,
+    "gp_int_corner_16": 0.03,
+    "gp_int_corner_16_LOD1": 0.03,
+    "gp_pantry_closet": 0.13,
+    "gp_pantry_closet_LOD1": 0.1,
+    "gp_pantry_door_green": 0.07,
+    "gp_pantry_door_green_LOD1": 0.06,
+    "gp_pantry_door_purple": 0.07,
+    "gp_pantry_door_purple_LOD1": 0.06,
+    "gp_pantry_door_gold": 0.07,
+    "gp_pantry_door_gold_LOD1": 0.06,
+    "gp_alarm_squeak_pad": 0.05,
+    "gp_alarm_squeak_pad_LOD1": 0.04,
+    "gp_alarm_bell_box": 0.05,
+    "gp_alarm_bell_box_LOD1": 0.04,
+    "gp_night_light_head": 0.06,
+    "gp_night_light_head_LOD1": 0.05,
+    "gp_swap_cart_frame": 0.16,
+    "gp_swap_cart_frame_LOD1": 0.1,
+    "gp_swap_cart_canopy": 0.09,
+    "gp_swap_cart_canopy_LOD1": 0.07,
+    "gp_crumb_jar": 0.08,
+    "gp_crumb_jar_LOD1": 0.06,
+    "gp_loose_pile": 0.08,
+    "gp_loose_pile_LOD1": 0.06,
+    "gp_dock_crate": 0.06,
+    "gp_dock_crate_LOD1": 0.06,
+    "gp_upgrade_board": 0.07,
+    "gp_upgrade_board_LOD1": 0.06,
+    "gp_ranger_desk": 0.08,
+    "gp_ranger_desk_LOD1": 0.06,
+    "gp_pen_wall_7": 0.08,
+    "gp_pen_wall_7_LOD1": 0.06,
+    "gp_pen_corner_post": 0.05,
+    "gp_pen_corner_post_LOD1": 0.04,
+    "gp_pen_roof_14": 0.08,
+    "gp_pen_roof_14_LOD1": 0.07,
+    "gp_pen_floor_7": 0.02,
+    "gp_pen_floor_7_LOD1": 0.02,
+    "gp_pen_sign": 0.06,
+    "gp_pen_sign_LOD1": 0.05,
+    "gp_pen_exit_gate": 0.07,
+    "gp_pen_exit_gate_LOD1": 0.06,
+    "gp_trolley_stop_pad": 0.07,
+    "gp_trolley_stop_pad_LOD1": 0.06,
+    "gp_trolley_stop_pole": 0.05,
+    "gp_trolley_stop_pole_LOD1": 0.05,
+    "gp_trolley_bench": 0.05,
+    "gp_trolley_bench_LOD1": 0.04,
+    "gp_tunnel_mouth": 0.09,
+    "gp_tunnel_mouth_LOD1": 0.08,
+    "gp_lobby_wall_6": 0.04,
+    "gp_lobby_wall_6_LOD1": 0.03,
+    "gp_lobby_floor_7": 0.03,
+    "gp_lobby_floor_7_LOD1": 0.03,
+    "gp_lobby_ceiling_7": 0.03,
+    "gp_lobby_ceiling_7_LOD1": 0.03,
+    "gp_lobby_lamp": 0.04,
+    "gp_lobby_lamp_LOD1": 0.04,
+    "gp_lobby_sign": 0.04,
+    "gp_lobby_sign_LOD1": 0.03,
+    "gp_ride_garage": 0.1,
+    "gp_ride_garage_LOD1": 0.08,
+    "gp_crate_dock": 0.15,
+    "gp_crate_dock_LOD1": 0.1,
+    "gp_night_light_post": 0.04,
+    "gp_night_light_post_LOD1": 0.03,
+    "gp_park_bench": 0.07,
+    "gp_park_bench_LOD1": 0.05,
+    "gp_patrol_beacon": 0.14,
+    "gp_patrol_beacon_LOD1": 0.09
+  },
+  "warnings": [],
+  "errors": []
+}

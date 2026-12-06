@@ -1,0 +1,803 @@
+{
+  "conventions": "1 unit = 1 stud, Z up, origin bottom centre, front = Blender -Y (Roblox +Z at yaw 0), the footprint of the\ngraybox part it replaces, axis-aligned the same way. Exceptions (pivot = the graybox CFrame frame, Blender +Y = the frame's\nLookVector, so place at the frame with no extra yaw): gp_pantry_*, gp_swap_cart_*, gp_crate_dock, gp_ranger_desk,\ngp_tunnel_mouth, gp_night_light_head (pivot = lamp centre). See _Layout.json \"placement\" per asset.",
+  "assets": [
+    {
+      "mesh": "gp_bakery_oven",
+      "family": "Bakery",
+      "replaces": "zone_bakery Oven1-3 (10 x 10 x 6)",
+      "placement": "graybox part bottom centre, yaw 0"
+    },
+    {
+      "mesh": "gp_bakery_bread_rack",
+      "family": "Bakery",
+      "replaces": "zone_bakery BreadRack (3 x 9 x 16)",
+      "placement": "bottom centre, yaw 0"
+    },
+    {
+      "mesh": "gp_bakery_flour_sacks",
+      "family": "Bakery",
+      "replaces": "zone_bakery FlourSacks (6 x 3 x 8)",
+      "placement": "bottom centre, yaw 0"
+    },
+    {
+      "mesh": "gp_bakery_counter",
+      "family": "Counters",
+      "replaces": "zone_bakery Counter (30 x 3.5 x 4)",
+      "placement": "bottom centre, yaw 0"
+    },
+    {
+      "mesh": "gp_bakery_display_island",
+      "family": "Counters",
+      "replaces": "zone_bakery DisplayIsland (14 x 4 x 10)",
+      "placement": "bottom centre, yaw 0"
+    },
+    {
+      "mesh": "gp_yard_crate",
+      "family": "Bakery",
+      "replaces": "zone_bakery YardCrate1-3 (6 x 5 x 6)",
+      "placement": "bottom centre, any yaw"
+    },
+    {
+      "mesh": "gp_candy_bin_wide",
+      "family": "Candy",
+      "replaces": "zone_candy CandyBin1 (8 x 3 x 5)",
+      "placement": "bottom centre, yaw 0"
+    },
+    {
+      "mesh": "gp_candy_bin_long",
+      "family": "Candy",
+      "replaces": "zone_candy CandyBin2 (5 x 3 x 10)",
+      "placement": "bottom centre, yaw 0"
+    },
+    {
+      "mesh": "gp_gumball_tower",
+      "family": "Candy",
+      "replaces": "zone_candy GumballTower (cylinder 12 x 12)",
+      "placement": "bottom centre, yaw 0"
+    },
+    {
+      "mesh": "gp_lollipop_display",
+      "family": "Candy",
+      "replaces": "zone_candy Lollipop (1 x 10 x 1)",
+      "placement": "bottom centre, yaw 0"
+    },
+    {
+      "mesh": "gp_candy_display_island",
+      "family": "Counters",
+      "replaces": "candy display island (14 x 4 x 10)",
+      "placement": "bottom centre"
+    },
+    {
+      "mesh": "gp_candy_shelf_row",
+      "family": "Candy",
+      "replaces": "zone_candy ShelfRow1-3 (20 x 8 x 3)",
+      "placement": "bottom centre, yaw 0"
+    },
+    {
+      "mesh": "gp_candy_counter",
+      "family": "Counters",
+      "replaces": "zone_candy Counter (22 x 3.5 x 4)",
+      "placement": "bottom centre, yaw 0"
+    },
+    {
+      "mesh": "gp_condiment_kiosk",
+      "family": "Trucks",
+      "replaces": "zone_trucks CondimentKiosk (12 x 7 x 12)",
+      "placement": "bottom centre"
+    },
+    {
+      "mesh": "gp_ticket_kiosk",
+      "family": "Trucks",
+      "replaces": "Food Truck Alley Kiosk (new 6 x 9 x 5)",
+      "placement": "bottom centre, front -Y"
+    },
+    {
+      "mesh": "gp_order_booth",
+      "family": "Trucks",
+      "replaces": "Food Truck Alley Booth (new 10 x 10 x 6)",
+      "placement": "bottom centre, front -Y"
+    },
+    {
+      "mesh": "gp_picnic_table",
+      "family": "Trucks",
+      "replaces": "zone_trucks PicnicTable1-2 (10 x 3 x 6)",
+      "placement": "bottom centre, yaw 0"
+    },
+    {
+      "mesh": "gp_int_wall_8x16",
+      "family": "Interior",
+      "replaces": "zone shell Walls (16 high), interior face",
+      "placement": "pivot = inner wall face at floor level (y 0.5), room = local -Z after the wall's yaw; tile every 8"
+    },
+    {
+      "mesh": "gp_int_wall_8x12",
+      "family": "Interior",
+      "replaces": "zone_trucks shell Walls (12 high)",
+      "placement": "as gp_int_wall_8x16"
+    },
+    {
+      "mesh": "gp_int_doorway_8x16",
+      "family": "Interior",
+      "replaces": "zone shell doorways + Lintels (8 x 10 opening)",
+      "placement": "pivot = doorway centre on the inner face"
+    },
+    {
+      "mesh": "gp_int_floor_check_8",
+      "family": "Interior",
+      "replaces": "zone FloorPad (bakery / candy), 8 x 8 tiles",
+      "placement": "bottom at the FloorPad top (y 0.5); tile on an 8 grid"
+    },
+    {
+      "mesh": "gp_int_floor_planks_8",
+      "family": "Interior",
+      "replaces": "zone FloorPad (trucks), 8 x 8 tiles",
+      "placement": "as above"
+    },
+    {
+      "mesh": "gp_int_ceiling_8",
+      "family": "Interior",
+      "replaces": "zone Ceilings, 8 x 8 tiles",
+      "placement": "pivot = ceiling underside"
+    },
+    {
+      "mesh": "gp_int_corner_16",
+      "family": "Interior",
+      "replaces": "zone shell inner corners",
+      "placement": "pivot = room corner"
+    },
+    {
+      "mesh": "gp_pantry_closet",
+      "family": "Interior",
+      "replaces": "PantryDoor Closet (10 x 10 x 5)",
+      "placement": "pivot = the graybox CFrame frame (Blender +Y = LookVector); no extra yaw"
+    },
+    {
+      "mesh": "gp_pantry_door_green",
+      "family": "Interior",
+      "replaces": "PantryDoor Door, KeyColor Green (6 x 8 x 0.4)",
+      "placement": "pivot = the graybox CFrame frame (Blender +Y = LookVector); no extra yaw; hinge on local -X edge"
+    },
+    {
+      "mesh": "gp_pantry_door_purple",
+      "family": "Interior",
+      "replaces": "PantryDoor Door, KeyColor Purple",
+      "placement": "pivot = the graybox CFrame frame (Blender +Y = LookVector); no extra yaw"
+    },
+    {
+      "mesh": "gp_pantry_door_gold",
+      "family": "Interior",
+      "replaces": "PantryDoor Door, KeyColor Gold",
+      "placement": "pivot = the graybox CFrame frame (Blender +Y = LookVector); no extra yaw"
+    },
+    {
+      "mesh": "gp_alarm_squeak_pad",
+      "family": "Interior",
+      "replaces": "AlarmSlot_* squeak pads (1.5 x 0.4 x 1.5)",
+      "placement": "AlarmSlot centre, bottom at the floor"
+    },
+    {
+      "mesh": "gp_alarm_bell_box",
+      "family": "Interior",
+      "replaces": "alarm box (wall decor near squeak pads)",
+      "placement": "pivot = wall surface, box faces local +Z"
+    },
+    {
+      "mesh": "gp_night_light_head",
+      "family": "Interior",
+      "replaces": "NightLight_* heads (1.6 cube)",
+      "placement": "pivot = head centre = the NightLight CFrame (SpotLight Face Front = Blender +Y)"
+    },
+    {
+      "mesh": "gp_swap_cart_frame",
+      "family": "Swap",
+      "replaces": "SnackSwapCart Body/Pole (shared frame)",
+      "placement": "pivot = the graybox CFrame frame (Blender +Y = LookVector); no extra yaw"
+    },
+    {
+      "mesh": "gp_swap_cart_canopy",
+      "family": "Swap",
+      "replaces": "SnackSwapCart Awning/Sign/Body panels (3 colourways by tint)",
+      "placement": "pivot = the graybox CFrame frame (Blender +Y = LookVector); no extra yaw; same pivot as the frame; *_Paint SurfaceAppearance.Color = CART_WAYS a/b/c"
+    },
+    {
+      "mesh": "gp_crumb_jar",
+      "family": "Swap",
+      "replaces": "Den CrumbJar Jar/Lid/Panel (3.5 x 4, lid 3.8)",
+      "placement": "jar bottom centre"
+    },
+    {
+      "mesh": "gp_loose_pile",
+      "family": "Swap",
+      "replaces": "Den LoosePile (3 x 1.5 x 3)",
+      "placement": "bottom centre; scale per SizeTier"
+    },
+    {
+      "mesh": "gp_snack_swap_counter",
+      "family": "Trucks",
+      "replaces": "SnackSwap Counter (16 x 4 x 4)",
+      "placement": "bottom centre, front -Y"
+    },
+    {
+      "mesh": "gp_pen_wall_7",
+      "family": "Pen",
+      "replaces": "LostFoundPen PenWallN/S/E/W (4 modules per side)",
+      "placement": "wall centre line; modules at -10.5, -3.5, 3.5, 10.5 along each side"
+    },
+    {
+      "mesh": "gp_pen_corner_post",
+      "family": "Pen",
+      "replaces": "Pen corners (4)",
+      "placement": "wall corners"
+    },
+    {
+      "mesh": "gp_pen_roof_14",
+      "family": "Pen",
+      "replaces": "PenRoof (4 quarters)",
+      "placement": "pen centre on the ground, yaw 0/90/180/270"
+    },
+    {
+      "mesh": "gp_pen_floor_7",
+      "family": "Pen",
+      "replaces": "PenFloor (16 modules)",
+      "placement": "bottom at y 0, 7-stud grid"
+    },
+    {
+      "mesh": "gp_pen_sign",
+      "family": "Pen",
+      "replaces": "PenSign (20 x 4 at y 16)",
+      "placement": "bottom centre at the PenSign bottom, front -Y"
+    },
+    {
+      "mesh": "gp_pen_exit_gate",
+      "family": "Pen",
+      "replaces": "PenExit_1-3 pads + PenExitSign_1-3",
+      "placement": "PenExit pad centre on the ground; sign side = local -Z (north)"
+    },
+    {
+      "mesh": "gp_tunnel_mouth",
+      "family": "Tunnel",
+      "replaces": "BurrowTunnel Posts/Lintel/BackPlate/MouthFloor",
+      "placement": "pivot = the graybox CFrame frame (Blender +Y = LookVector); no extra yaw"
+    },
+    {
+      "mesh": "gp_lobby_wall_6",
+      "family": "Tunnel",
+      "replaces": "TunnelLobby Walls (4 x 6.5 per side)",
+      "placement": "inner face, floor y -40"
+    },
+    {
+      "mesh": "gp_lobby_floor_7",
+      "family": "Tunnel",
+      "replaces": "TunnelLobby Floor (16 modules)",
+      "placement": "bottom at y -41"
+    },
+    {
+      "mesh": "gp_lobby_ceiling_7",
+      "family": "Tunnel",
+      "replaces": "TunnelLobby Ceiling (16 modules)",
+      "placement": "underside at y -27"
+    },
+    {
+      "mesh": "gp_lobby_lamp",
+      "family": "Tunnel",
+      "replaces": "TunnelLobby Lamp",
+      "placement": "hook at the ceiling (y -27)"
+    },
+    {
+      "mesh": "gp_lobby_sign",
+      "family": "Tunnel",
+      "replaces": "TunnelLobby LobbySign (14 x 3)",
+      "placement": "bottom centre, front -Y"
+    },
+    {
+      "mesh": "gp_trolley_stop_pad",
+      "family": "Pen",
+      "replaces": "TrolleyStop_* pads (12 x 8)",
+      "placement": "pad centre on the ground"
+    },
+    {
+      "mesh": "gp_trolley_stop_pole",
+      "family": "Pen",
+      "replaces": "TrolleyStopPole + TrolleyStopSign, TrolleyPadPole/Sign",
+      "placement": "pole base, sign faces local +Z"
+    },
+    {
+      "mesh": "gp_trolley_bench",
+      "family": "Pen",
+      "replaces": "trolley stop bench (new)",
+      "placement": "bottom centre, front -Y"
+    },
+    {
+      "mesh": "gp_ride_garage",
+      "family": "Yard",
+      "replaces": "RideGarage pad + RideGarageRoof + 4 RideGaragePost",
+      "placement": "RideGarage pad centre on the ground, yaw 0"
+    },
+    {
+      "mesh": "gp_crate_dock",
+      "family": "Yard",
+      "replaces": "CrateDock Deck/CranePost/CraneArm/Sign",
+      "placement": "pivot = the graybox CFrame frame (Blender +Y = LookVector); no extra yaw"
+    },
+    {
+      "mesh": "gp_dock_crate",
+      "family": "Swap",
+      "replaces": "CrateDock CrateStack_1-3 (4 x 4 x 4)",
+      "placement": "bottom centre"
+    },
+    {
+      "mesh": "gp_upgrade_board",
+      "family": "Swap",
+      "replaces": "UpgradeBoard PostL/PostR/Board",
+      "placement": "bottom centre, front -Y"
+    },
+    {
+      "mesh": "gp_ranger_desk",
+      "family": "Swap",
+      "replaces": "RangerHQ Desk (10 x 4 x 4)",
+      "placement": "pivot = the graybox CFrame frame (Blender +Y = LookVector); no extra yaw"
+    },
+    {
+      "mesh": "gp_night_light_post",
+      "family": "Yard",
+      "replaces": "NightLightPost_* (0.8 x 10)",
+      "placement": "bottom centre; head on top"
+    },
+    {
+      "mesh": "gp_park_bench",
+      "family": "Yard",
+      "replaces": "hub / park benches",
+      "placement": "bottom centre, sitter faces local +Z"
+    },
+    {
+      "mesh": "gp_patrol_beacon",
+      "family": "Yard",
+      "replaces": "PatrolBeacon_* + PatrolBeaconTop_* (1.5 x 10, light 3)",
+      "placement": "bottom centre"
+    }
+  ],
+  "text_plates": [
+    {
+      "mesh": "gp_ticket_kiosk",
+      "offset": [
+        0,
+        8.5,
+        2.62
+      ],
+      "size": [
+        3.4,
+        0.7
+      ],
+      "face": "+Z (front)",
+      "text": "TICKETS"
+    },
+    {
+      "mesh": "gp_order_booth",
+      "offset": [
+        0,
+        9.5,
+        3.32
+      ],
+      "size": [
+        6.2,
+        0.7
+      ],
+      "face": "+Z (front)",
+      "text": "PICK-UP"
+    },
+    {
+      "mesh": "gp_pantry_closet",
+      "offset": [
+        0,
+        9.225,
+        -0.42
+      ],
+      "size": [
+        4.0,
+        0.95
+      ],
+      "face": "-Z (back)",
+      "text": "PANTRY (key colour)"
+    },
+    {
+      "mesh": "gp_swap_cart_canopy",
+      "offset": [
+        0,
+        5.8,
+        -2.58
+      ],
+      "size": [
+        6.4,
+        1.6
+      ],
+      "face": "-Z (back)",
+      "text": "SNACK SWAP"
+    },
+    {
+      "mesh": "gp_swap_cart_canopy",
+      "offset": [
+        0,
+        5.8,
+        -2.02
+      ],
+      "size": [
+        6.4,
+        1.6
+      ],
+      "face": "+Z (front)",
+      "text": "SNACK SWAP (back)"
+    },
+    {
+      "mesh": "gp_crumb_jar",
+      "offset": [
+        0,
+        1.95,
+        1.9
+      ],
+      "size": [
+        1.9,
+        1.4
+      ],
+      "face": "+Z (front)",
+      "text": "StoredCrumbs count"
+    },
+    {
+      "mesh": "gp_snack_swap_counter",
+      "offset": [
+        1.8,
+        6.05,
+        -1.2
+      ],
+      "size": [
+        2.6,
+        1.7
+      ],
+      "face": "+Z (front)",
+      "text": "SWAP board"
+    },
+    {
+      "mesh": "gp_candy_shelf_row",
+      "offset": [
+        0,
+        7.6,
+        0.27
+      ],
+      "size": [
+        19.2,
+        0.8
+      ],
+      "face": "+Z (front)",
+      "text": "SWEETS"
+    },
+    {
+      "mesh": "gp_candy_shelf_row",
+      "offset": [
+        0,
+        7.6,
+        -0.27
+      ],
+      "size": [
+        19.2,
+        0.8
+      ],
+      "face": "-Z (back)",
+      "text": "SWEETS"
+    },
+    {
+      "mesh": "gp_pen_sign",
+      "offset": [
+        0,
+        1.6,
+        0.32
+      ],
+      "size": [
+        18.4,
+        2.3
+      ],
+      "face": "+Z (front)",
+      "text": "LOST & FOUND"
+    },
+    {
+      "mesh": "gp_pen_exit_gate",
+      "offset": [
+        0,
+        4.0,
+        -2.95
+      ],
+      "size": [
+        4.0,
+        1.6
+      ],
+      "face": "+Z (front)",
+      "text": "EXIT n"
+    },
+    {
+      "mesh": "gp_tunnel_mouth",
+      "offset": [
+        0,
+        13.1,
+        1.24
+      ],
+      "size": [
+        16.0,
+        1.4
+      ],
+      "face": "+Z (front)",
+      "text": "<NAME> TUNNEL"
+    },
+    {
+      "mesh": "gp_lobby_sign",
+      "offset": [
+        0,
+        1.3,
+        0.32
+      ],
+      "size": [
+        13.0,
+        2.0
+      ],
+      "face": "+Z (front)",
+      "text": "TUNNEL LOBBY"
+    },
+    {
+      "mesh": "gp_trolley_stop_pole",
+      "offset": [
+        0,
+        9.0,
+        0.25
+      ],
+      "size": [
+        4.5,
+        1.6
+      ],
+      "face": "+Z (front)",
+      "text": "TROLLEY"
+    },
+    {
+      "mesh": "gp_trolley_stop_pole",
+      "offset": [
+        0,
+        9.0,
+        -0.25
+      ],
+      "size": [
+        4.5,
+        1.6
+      ],
+      "face": "-Z (back)",
+      "text": "TROLLEY"
+    },
+    {
+      "mesh": "gp_ride_garage",
+      "offset": [
+        0,
+        10.08,
+        9.2
+      ],
+      "size": [
+        6.0,
+        0.6
+      ],
+      "face": "+Z (front)",
+      "text": "RIDES"
+    },
+    {
+      "mesh": "gp_crate_dock",
+      "offset": [
+        0,
+        6.1,
+        5.32
+      ],
+      "size": [
+        11.6,
+        1.8
+      ],
+      "face": "-Z (back)",
+      "text": "CRATE DOCK"
+    },
+    {
+      "mesh": "gp_upgrade_board",
+      "offset": [
+        0,
+        10.0,
+        0.56
+      ],
+      "size": [
+        13.0,
+        7.2
+      ],
+      "face": "+Z (front)",
+      "text": "UPGRADES (board UI)"
+    }
+  ],
+  "glow": "*_Glow MeshParts: Material Neon, no SurfaceAppearance, Color = the bulb tint in the FBX material name (gp_glow_<hex>). Lights: oven embers 255,154,74; night light / beacon lens 255,241,200 / 159,212,255 (+ the existing SpotLight / PointLight, Shadows false); pantry door gem = key colour.",
+  "motion": [
+    "gp_crumb_jar_Lid: separate MeshPart, pop/tilt tween on collect",
+    "gp_pantry_door_*: hinge at local x -3 (left edge), swing 100 deg toward local -Z on open",
+    "gp_patrol_beacon_Glow: client-side slow pulse",
+    "gp_swap_cart_*: frame + one canopy colourway per cart"
+  ],
+  "groupings": {
+    "lost_found_pen": "16 x gp_pen_floor_7 (7-grid), 16 x gp_pen_wall_7 (4 per side, centres at +-10.5 / +-3.5 on the wall line), 4 x gp_pen_corner_post, 4 x gp_pen_roof_14 (yaw 0/90/180/270 about the pen centre), gp_pen_sign at the PenSign, 3 x gp_pen_exit_gate",
+    "tunnel_lobby": "16 x gp_lobby_floor_7, 16 x gp_lobby_ceiling_7, 16 x gp_lobby_wall_6 (4 per side, inner faces at +-13), gp_lobby_lamp, gp_lobby_sign",
+    "zone_interior": "gp_int_wall_* along every shell wall run (8 grid), gp_int_doorway_8x16 at each 8 x 10 doorway, gp_int_floor_* on the FloorPad, gp_int_ceiling_8 at the shell height, gp_int_corner_16 in corners"
+  },
+  "import_checklist": [
+    "Import each FBX with the repo importer preset (scale 0.01 FBX = 1 stud, -Z forward, Y up); LOD1 is optional (RenderFidelity Automatic also makes LODs).",
+    "Upload the 4 maps per family once (textures/gp_<family>_*.png; Color + Normal 1024, Roughness + Metalness 512). One SurfaceAppearance per family, reused by every MeshPart of that family (instancing).",
+    "Visual MeshParts: Anchored, CanCollide/CanTouch/CanQuery false, CollisionFidelity Box, RenderFidelity Automatic, CastShadow off for pieces < 4 studs (pads, jars, crates, lamps, signs).",
+    "Collision from _Collision.json (box Parts, Transparency 1) or keep the listed graybox Parts invisible.",
+    "*_Glow MeshParts: Material Neon, no SurfaceAppearance.",
+    "Signs: invisible plate Parts + SurfaceGui per _Layout.json text_plates (size x 0.05, 0.05 proud of the face).",
+    "Upload each mesh once and Clone() per placement; heist interiors stream with their zone model (Atomic)."
+  ],
+  "families": {
+    "Bakery": {
+      "px_per_stud": 13.6,
+      "uv_fill": 0.422,
+      "maps": {
+        "Color": "textures\\gp_bakery_Color.png",
+        "Normal": "textures\\gp_bakery_Normal.png",
+        "Roughness": "textures\\gp_bakery_Roughness.png",
+        "Metalness": "textures\\gp_bakery_Metalness.png"
+      },
+      "assets": [
+        "gp_bakery_oven",
+        "gp_bakery_bread_rack",
+        "gp_bakery_flour_sacks",
+        "gp_yard_crate"
+      ]
+    },
+    "Candy": {
+      "px_per_stud": 11.5,
+      "uv_fill": 0.241,
+      "maps": {
+        "Color": "textures\\gp_candy_Color.png",
+        "Normal": "textures\\gp_candy_Normal.png",
+        "Roughness": "textures\\gp_candy_Roughness.png",
+        "Metalness": "textures\\gp_candy_Metalness.png"
+      },
+      "assets": [
+        "gp_candy_bin_wide",
+        "gp_candy_bin_long",
+        "gp_gumball_tower",
+        "gp_lollipop_display",
+        "gp_candy_shelf_row"
+      ]
+    },
+    "Counters": {
+      "px_per_stud": 15.6,
+      "uv_fill": 0.528,
+      "maps": {
+        "Color": "textures\\gp_counters_Color.png",
+        "Normal": "textures\\gp_counters_Normal.png",
+        "Roughness": "textures\\gp_counters_Roughness.png",
+        "Metalness": "textures\\gp_counters_Metalness.png"
+      },
+      "assets": [
+        "gp_bakery_counter",
+        "gp_bakery_display_island",
+        "gp_candy_display_island",
+        "gp_candy_counter"
+      ]
+    },
+    "Trucks": {
+      "px_per_stud": 15.8,
+      "uv_fill": 0.479,
+      "maps": {
+        "Color": "textures\\gp_trucks_Color.png",
+        "Normal": "textures\\gp_trucks_Normal.png",
+        "Roughness": "textures\\gp_trucks_Roughness.png",
+        "Metalness": "textures\\gp_trucks_Metalness.png"
+      },
+      "assets": [
+        "gp_condiment_kiosk",
+        "gp_ticket_kiosk",
+        "gp_order_booth",
+        "gp_picnic_table",
+        "gp_snack_swap_counter"
+      ]
+    },
+    "Interior": {
+      "px_per_stud": 16.5,
+      "uv_fill": 0.519,
+      "maps": {
+        "Color": "textures\\gp_interior_Color.png",
+        "Normal": "textures\\gp_interior_Normal.png",
+        "Roughness": "textures\\gp_interior_Roughness.png",
+        "Metalness": "textures\\gp_interior_Metalness.png"
+      },
+      "assets": [
+        "gp_int_wall_8x16",
+        "gp_int_wall_8x12",
+        "gp_int_doorway_8x16",
+        "gp_int_floor_check_8",
+        "gp_int_floor_planks_8",
+        "gp_int_ceiling_8",
+        "gp_int_corner_16",
+        "gp_pantry_closet",
+        "gp_pantry_door_green",
+        "gp_pantry_door_purple",
+        "gp_pantry_door_gold",
+        "gp_alarm_squeak_pad",
+        "gp_alarm_bell_box",
+        "gp_night_light_head"
+      ]
+    },
+    "Swap": {
+      "px_per_stud": 17.8,
+      "uv_fill": 0.543,
+      "maps": {
+        "Color": "textures\\gp_swap_Color.png",
+        "Normal": "textures\\gp_swap_Normal.png",
+        "Roughness": "textures\\gp_swap_Roughness.png",
+        "Metalness": "textures\\gp_swap_Metalness.png"
+      },
+      "assets": [
+        "gp_swap_cart_frame",
+        "gp_swap_cart_canopy",
+        "gp_crumb_jar",
+        "gp_loose_pile",
+        "gp_dock_crate",
+        "gp_upgrade_board",
+        "gp_ranger_desk"
+      ]
+    },
+    "Pen": {
+      "px_per_stud": 18.7,
+      "uv_fill": 0.451,
+      "maps": {
+        "Color": "textures\\gp_pen_Color.png",
+        "Normal": "textures\\gp_pen_Normal.png",
+        "Roughness": "textures\\gp_pen_Roughness.png",
+        "Metalness": "textures\\gp_pen_Metalness.png"
+      },
+      "assets": [
+        "gp_pen_wall_7",
+        "gp_pen_corner_post",
+        "gp_pen_roof_14",
+        "gp_pen_floor_7",
+        "gp_pen_sign",
+        "gp_pen_exit_gate",
+        "gp_trolley_stop_pad",
+        "gp_trolley_stop_pole",
+        "gp_trolley_bench"
+      ]
+    },
+    "Tunnel": {
+      "px_per_stud": 17.1,
+      "uv_fill": 0.566,
+      "maps": {
+        "Color": "textures\\gp_tunnel_Color.png",
+        "Normal": "textures\\gp_tunnel_Normal.png",
+        "Roughness": "textures\\gp_tunnel_Roughness.png",
+        "Metalness": "textures\\gp_tunnel_Metalness.png"
+      },
+      "assets": [
+        "gp_tunnel_mouth",
+        "gp_lobby_wall_6",
+        "gp_lobby_floor_7",
+        "gp_lobby_ceiling_7",
+        "gp_lobby_lamp",
+        "gp_lobby_sign"
+      ]
+    },
+    "Yard": {
+      "px_per_stud": 14.4,
+      "uv_fill": 0.483,
+      "maps": {
+        "Color": "textures\\gp_yard_Color.png",
+        "Normal": "textures\\gp_yard_Normal.png",
+        "Roughness": "textures\\gp_yard_Roughness.png",
+        "Metalness": "textures\\gp_yard_Metalness.png"
+      },
+      "assets": [
+        "gp_ride_garage",
+        "gp_crate_dock",
+        "gp_night_light_post",
+        "gp_park_bench",
+        "gp_patrol_beacon"
+      ]
+    }
+  }
+}

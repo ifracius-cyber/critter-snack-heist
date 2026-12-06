@@ -1,0 +1,1059 @@
+{
+  "pivot_note": "offsets from each asset pivot (bottom centre unless the asset's placement says otherwise); Roblox axes X, Y up, Z = -Blender Y",
+  "axes": "Roblox (X east, Y up, Z south), studs from the pivot",
+  "parts": [
+    {
+      "meshpart": "gp_bakery_oven_Body",
+      "centre": [
+        0.0,
+        5.9,
+        0.29
+      ],
+      "size": [
+        10.36,
+        11.8,
+        6.94
+      ]
+    },
+    {
+      "meshpart": "gp_bakery_oven_Glow",
+      "centre": [
+        0.35,
+        6.185,
+        3.167
+      ],
+      "size": [
+        7.9,
+        5.77,
+        0.295
+      ]
+    },
+    {
+      "meshpart": "gp_bakery_bread_rack_Body",
+      "centre": [
+        0.0,
+        4.3,
+        -0.0
+      ],
+      "size": [
+        3.16,
+        8.6,
+        16.004
+      ]
+    },
+    {
+      "meshpart": "gp_bakery_bread_rack_Body2",
+      "centre": [
+        0.0,
+        7.331,
+        -0.0
+      ],
+      "size": [
+        3.004,
+        3.239,
+        16.004
+      ]
+    },
+    {
+      "meshpart": "gp_bakery_flour_sacks_Body",
+      "centre": [
+        0.033,
+        1.379,
+        -0.0
+      ],
+      "size": [
+        6.066,
+        2.759,
+        8.0
+      ]
+    },
+    {
+      "meshpart": "gp_yard_crate_Body",
+      "centre": [
+        0.0,
+        2.26,
+        -0.0
+      ],
+      "size": [
+        6.12,
+        4.519,
+        6.04
+      ]
+    },
+    {
+      "meshpart": "gp_candy_bin_wide_Body",
+      "centre": [
+        0.0,
+        1.652,
+        -0.0
+      ],
+      "size": [
+        8.0,
+        3.305,
+        5.16
+      ]
+    },
+    {
+      "meshpart": "gp_candy_bin_long_Body",
+      "centre": [
+        0.0,
+        1.652,
+        -0.0
+      ],
+      "size": [
+        5.16,
+        3.305,
+        10.0
+      ]
+    },
+    {
+      "meshpart": "gp_gumball_tower_Body",
+      "centre": [
+        0.0,
+        5.879,
+        -0.0
+      ],
+      "size": [
+        11.4,
+        11.758,
+        11.4
+      ]
+    },
+    {
+      "meshpart": "gp_gumball_tower_Body2",
+      "centre": [
+        0.006,
+        9.016,
+        0.002
+      ],
+      "size": [
+        7.203,
+        7.407,
+        7.049
+      ]
+    },
+    {
+      "meshpart": "gp_lollipop_display_Body",
+      "centre": [
+        0.0,
+        4.975,
+        -0.0
+      ],
+      "size": [
+        3.9,
+        9.95,
+        1.4
+      ]
+    },
+    {
+      "meshpart": "gp_candy_shelf_row_Body",
+      "centre": [
+        0.0,
+        3.925,
+        -0.0
+      ],
+      "size": [
+        20.64,
+        7.85,
+        3.0
+      ]
+    },
+    {
+      "meshpart": "gp_candy_shelf_row_Body2",
+      "centre": [
+        0.0,
+        4.723,
+        -0.0
+      ],
+      "size": [
+        19.5,
+        4.653,
+        2.96
+      ]
+    },
+    {
+      "meshpart": "gp_candy_shelf_row_Body3",
+      "centre": [
+        0.0,
+        6.941,
+        -0.458
+      ],
+      "size": [
+        19.2,
+        2.118,
+        1.476
+      ]
+    },
+    {
+      "meshpart": "gp_bakery_counter_Body",
+      "centre": [
+        0.0,
+        2.71,
+        0.085
+      ],
+      "size": [
+        30.4,
+        5.42,
+        4.37
+      ]
+    },
+    {
+      "meshpart": "gp_bakery_display_island_Body",
+      "centre": [
+        0.0,
+        3.625,
+        -0.0
+      ],
+      "size": [
+        14.2,
+        7.25,
+        10.2
+      ]
+    },
+    {
+      "meshpart": "gp_candy_display_island_Body",
+      "centre": [
+        0.0,
+        3.885,
+        -0.0
+      ],
+      "size": [
+        14.2,
+        7.77,
+        10.2
+      ]
+    },
+    {
+      "meshpart": "gp_candy_counter_Body",
+      "centre": [
+        0.0,
+        3.327,
+        0.085
+      ],
+      "size": [
+        22.4,
+        6.654,
+        4.37
+      ]
+    },
+    {
+      "meshpart": "gp_condiment_kiosk_Body",
+      "centre": [
+        0.0,
+        3.64,
+        -0.0
+      ],
+      "size": [
+        11.8,
+        7.28,
+        11.8
+      ]
+    },
+    {
+      "meshpart": "gp_ticket_kiosk_Body",
+      "centre": [
+        0.0,
+        4.5,
+        0.6
+      ],
+      "size": [
+        5.8,
+        9.0,
+        6.0
+      ]
+    },
+    {
+      "meshpart": "gp_order_booth_Body",
+      "centre": [
+        0.0,
+        5.0,
+        0.95
+      ],
+      "size": [
+        10.3,
+        10.0,
+        8.1
+      ]
+    },
+    {
+      "meshpart": "gp_order_booth_Glow",
+      "centre": [
+        0.0,
+        8.39,
+        3.15
+      ],
+      "size": [
+        9.06,
+        0.46,
+        0.225
+      ]
+    },
+    {
+      "meshpart": "gp_picnic_table_Body",
+      "centre": [
+        0.0,
+        1.468,
+        -0.0
+      ],
+      "size": [
+        10.0,
+        3.125,
+        5.5
+      ]
+    },
+    {
+      "meshpart": "gp_snack_swap_counter_Body",
+      "centre": [
+        0.0,
+        3.55,
+        0.05
+      ],
+      "size": [
+        16.4,
+        7.1,
+        4.3
+      ]
+    },
+    {
+      "meshpart": "gp_int_wall_8x16_Body",
+      "centre": [
+        0.0,
+        8.0,
+        0.06
+      ],
+      "size": [
+        8.0,
+        16.0,
+        0.72
+      ]
+    },
+    {
+      "meshpart": "gp_int_wall_8x12_Body",
+      "centre": [
+        0.0,
+        6.0,
+        0.06
+      ],
+      "size": [
+        8.0,
+        12.0,
+        0.72
+      ]
+    },
+    {
+      "meshpart": "gp_int_doorway_8x16_Body",
+      "centre": [
+        0.0,
+        8.0,
+        -0.79
+      ],
+      "size": [
+        9.2,
+        16.0,
+        2.42
+      ]
+    },
+    {
+      "meshpart": "gp_int_floor_check_8_Body",
+      "centre": [
+        0.0,
+        0.15,
+        -0.0
+      ],
+      "size": [
+        8.0,
+        0.0,
+        8.0
+      ]
+    },
+    {
+      "meshpart": "gp_int_floor_planks_8_Body",
+      "centre": [
+        0.0,
+        0.15,
+        -0.0
+      ],
+      "size": [
+        8.0,
+        0.0,
+        8.0
+      ]
+    },
+    {
+      "meshpart": "gp_int_ceiling_8_Body",
+      "centre": [
+        0.0,
+        -0.12,
+        -0.0
+      ],
+      "size": [
+        8.0,
+        0.24,
+        8.0
+      ]
+    },
+    {
+      "meshpart": "gp_int_corner_16_Body",
+      "centre": [
+        0.0,
+        8.0,
+        -0.0
+      ],
+      "size": [
+        1.1,
+        16.0,
+        1.1
+      ]
+    },
+    {
+      "meshpart": "gp_pantry_closet_Body",
+      "centre": [
+        0.0,
+        5.0,
+        2.29
+      ],
+      "size": [
+        10.2,
+        10.0,
+        5.42
+      ]
+    },
+    {
+      "meshpart": "gp_pantry_door_green_Body",
+      "centre": [
+        -0.04,
+        4.0,
+        -0.517
+      ],
+      "size": [
+        6.08,
+        8.0,
+        0.933
+      ]
+    },
+    {
+      "meshpart": "gp_pantry_door_green_Glow",
+      "centre": [
+        2.2,
+        3.8,
+        -0.58
+      ],
+      "size": [
+        0.18,
+        0.18,
+        0.1
+      ]
+    },
+    {
+      "meshpart": "gp_pantry_door_purple_Body",
+      "centre": [
+        -0.04,
+        4.0,
+        -0.517
+      ],
+      "size": [
+        6.08,
+        8.0,
+        0.933
+      ]
+    },
+    {
+      "meshpart": "gp_pantry_door_purple_Glow",
+      "centre": [
+        2.2,
+        3.8,
+        -0.58
+      ],
+      "size": [
+        0.18,
+        0.18,
+        0.1
+      ]
+    },
+    {
+      "meshpart": "gp_pantry_door_gold_Body",
+      "centre": [
+        -0.04,
+        4.0,
+        -0.517
+      ],
+      "size": [
+        6.08,
+        8.0,
+        0.933
+      ]
+    },
+    {
+      "meshpart": "gp_pantry_door_gold_Glow",
+      "centre": [
+        2.2,
+        3.8,
+        -0.58
+      ],
+      "size": [
+        0.18,
+        0.18,
+        0.1
+      ]
+    },
+    {
+      "meshpart": "gp_alarm_squeak_pad_Body",
+      "centre": [
+        0.0,
+        0.2,
+        -0.0
+      ],
+      "size": [
+        1.48,
+        0.4,
+        1.48
+      ]
+    },
+    {
+      "meshpart": "gp_alarm_squeak_pad_Glow",
+      "centre": [
+        0.52,
+        0.25,
+        -0.0
+      ],
+      "size": [
+        0.1,
+        0.08,
+        0.087
+      ]
+    },
+    {
+      "meshpart": "gp_alarm_bell_box_Body",
+      "centre": [
+        0.0,
+        0.95,
+        0.625
+      ],
+      "size": [
+        1.8,
+        2.1,
+        1.25
+      ]
+    },
+    {
+      "meshpart": "gp_alarm_bell_box_Glow",
+      "centre": [
+        0.0,
+        2.2,
+        0.33
+      ],
+      "size": [
+        0.48,
+        0.4,
+        0.457
+      ]
+    },
+    {
+      "meshpart": "gp_night_light_head_Body",
+      "centre": [
+        0.0,
+        -0.1,
+        0.095
+      ],
+      "size": [
+        1.54,
+        1.4,
+        1.51
+      ]
+    },
+    {
+      "meshpart": "gp_night_light_head_Glow",
+      "centre": [
+        0.0,
+        0.0,
+        -0.68
+      ],
+      "size": [
+        0.916,
+        0.94,
+        0.04
+      ]
+    },
+    {
+      "meshpart": "gp_swap_cart_frame_Body",
+      "centre": [
+        0.0,
+        3.75,
+        0.456
+      ],
+      "size": [
+        9.39,
+        7.5,
+        5.612
+      ]
+    },
+    {
+      "meshpart": "gp_swap_cart_canopy_Body",
+      "centre": [
+        0.0,
+        4.424,
+        -0.5
+      ],
+      "size": [
+        9.321,
+        7.047,
+        6.014
+      ]
+    },
+    {
+      "meshpart": "gp_swap_cart_canopy_Paint",
+      "centre": [
+        -0.3,
+        4.324,
+        -0.5
+      ],
+      "size": [
+        8.6,
+        7.247,
+        6.0
+      ]
+    },
+    {
+      "meshpart": "gp_crumb_jar_Body",
+      "centre": [
+        0.0,
+        2.0,
+        0.055
+      ],
+      "size": [
+        3.58,
+        4.0,
+        3.69
+      ]
+    },
+    {
+      "meshpart": "gp_crumb_jar_Lid",
+      "centre": [
+        0.0,
+        4.818,
+        -0.0
+      ],
+      "size": [
+        3.8,
+        1.736,
+        3.8
+      ]
+    },
+    {
+      "meshpart": "gp_loose_pile_Body",
+      "centre": [
+        0.0,
+        0.55,
+        -0.02
+      ],
+      "size": [
+        2.9,
+        1.128,
+        2.672
+      ]
+    },
+    {
+      "meshpart": "gp_dock_crate_Body",
+      "centre": [
+        0.0,
+        2.0,
+        -0.0
+      ],
+      "size": [
+        4.532,
+        4.0,
+        4.04
+      ]
+    },
+    {
+      "meshpart": "gp_upgrade_board_Body",
+      "centre": [
+        0.0,
+        7.8,
+        -0.0
+      ],
+      "size": [
+        14.0,
+        15.6,
+        1.4
+      ]
+    },
+    {
+      "meshpart": "gp_ranger_desk_Body",
+      "centre": [
+        0.0,
+        2.85,
+        -0.055
+      ],
+      "size": [
+        10.2,
+        5.7,
+        4.31
+      ]
+    },
+    {
+      "meshpart": "gp_ranger_desk_Glow",
+      "centre": [
+        3.2,
+        5.15,
+        0.2
+      ],
+      "size": [
+        0.36,
+        0.3,
+        0.312
+      ]
+    },
+    {
+      "meshpart": "gp_pen_wall_7_Body",
+      "centre": [
+        0.0,
+        7.5,
+        -0.0
+      ],
+      "size": [
+        7.0,
+        15.0,
+        1.24
+      ]
+    },
+    {
+      "meshpart": "gp_pen_corner_post_Body",
+      "centre": [
+        0.0,
+        8.175,
+        -0.0
+      ],
+      "size": [
+        1.9,
+        16.35,
+        1.9
+      ]
+    },
+    {
+      "meshpart": "gp_pen_roof_14_Body",
+      "centre": [
+        7.075,
+        15.5,
+        -7.075
+      ],
+      "size": [
+        14.15,
+        1.4,
+        14.15
+      ]
+    },
+    {
+      "meshpart": "gp_pen_roof_14_Glow",
+      "centre": [
+        7.575,
+        14.75,
+        -7.575
+      ],
+      "size": [
+        13.43,
+        0.28,
+        13.392
+      ]
+    },
+    {
+      "meshpart": "gp_pen_floor_7_Body",
+      "centre": [
+        0.0,
+        0.5,
+        -0.0
+      ],
+      "size": [
+        7.0,
+        1.0,
+        7.0
+      ]
+    },
+    {
+      "meshpart": "gp_pen_sign_Body",
+      "centre": [
+        0.0,
+        1.0,
+        0.06
+      ],
+      "size": [
+        20.0,
+        6.0,
+        0.52
+      ]
+    },
+    {
+      "meshpart": "gp_pen_sign_Glow",
+      "centre": [
+        0.0,
+        3.25,
+        0.25
+      ],
+      "size": [
+        18.26,
+        0.76,
+        0.173
+      ]
+    },
+    {
+      "meshpart": "gp_pen_exit_gate_Body",
+      "centre": [
+        0.0,
+        3.9,
+        -0.36
+      ],
+      "size": [
+        5.6,
+        7.8,
+        6.32
+      ]
+    },
+    {
+      "meshpart": "gp_pen_exit_gate_Glow",
+      "centre": [
+        0.0,
+        7.35,
+        -3.2
+      ],
+      "size": [
+        0.44,
+        0.5,
+        0.44
+      ]
+    },
+    {
+      "meshpart": "gp_trolley_stop_pad_Body",
+      "centre": [
+        0.0,
+        0.23,
+        -0.0
+      ],
+      "size": [
+        12.7,
+        0.46,
+        8.7
+      ]
+    },
+    {
+      "meshpart": "gp_trolley_stop_pole_Body",
+      "centre": [
+        0.0,
+        5.675,
+        -0.0
+      ],
+      "size": [
+        5.0,
+        11.35,
+        1.2
+      ]
+    },
+    {
+      "meshpart": "gp_trolley_bench_Body",
+      "centre": [
+        0.0,
+        1.687,
+        -0.042
+      ],
+      "size": [
+        6.0,
+        3.373,
+        2.084
+      ]
+    },
+    {
+      "meshpart": "gp_tunnel_mouth_Body",
+      "centre": [
+        0.0,
+        7.125,
+        -0.5
+      ],
+      "size": [
+        28.5,
+        14.25,
+        7.0
+      ]
+    },
+    {
+      "meshpart": "gp_tunnel_mouth_Glow",
+      "centre": [
+        0.0,
+        8.9,
+        1.9
+      ],
+      "size": [
+        26.48,
+        0.7,
+        0.48
+      ]
+    },
+    {
+      "meshpart": "gp_lobby_wall_6_Body",
+      "centre": [
+        0.0,
+        6.5,
+        0.15
+      ],
+      "size": [
+        6.5,
+        13.0,
+        0.9
+      ]
+    },
+    {
+      "meshpart": "gp_lobby_floor_7_Body",
+      "centre": [
+        0.0,
+        0.5,
+        -0.0
+      ],
+      "size": [
+        7.0,
+        1.0,
+        7.0
+      ]
+    },
+    {
+      "meshpart": "gp_lobby_ceiling_7_Body",
+      "centre": [
+        0.0,
+        -0.3,
+        -0.0
+      ],
+      "size": [
+        7.0,
+        0.6,
+        7.0
+      ]
+    },
+    {
+      "meshpart": "gp_lobby_lamp_Body",
+      "centre": [
+        0.069,
+        -0.95,
+        0.0
+      ],
+      "size": [
+        1.382,
+        1.9,
+        1.448
+      ]
+    },
+    {
+      "meshpart": "gp_lobby_lamp_Glow",
+      "centre": [
+        0.0,
+        -1.06,
+        -0.0
+      ],
+      "size": [
+        1.4,
+        0.88,
+        1.331
+      ]
+    },
+    {
+      "meshpart": "gp_lobby_sign_Body",
+      "centre": [
+        0.0,
+        1.75,
+        0.083
+      ],
+      "size": [
+        14.0,
+        3.5,
+        0.567
+      ]
+    },
+    {
+      "meshpart": "gp_ride_garage_Body",
+      "centre": [
+        0.0,
+        5.225,
+        0.025
+      ],
+      "size": [
+        14.3,
+        10.45,
+        18.35
+      ]
+    },
+    {
+      "meshpart": "gp_ride_garage_Glow",
+      "centre": [
+        0.0,
+        9.55,
+        -0.0
+      ],
+      "size": [
+        0.4,
+        0.0,
+        11.6
+      ]
+    },
+    {
+      "meshpart": "gp_crate_dock_Body",
+      "centre": [
+        0.0,
+        8.45,
+        -0.25
+      ],
+      "size": [
+        24.0,
+        16.9,
+        12.5
+      ]
+    },
+    {
+      "meshpart": "gp_night_light_post_Body",
+      "centre": [
+        0.0,
+        4.625,
+        -0.0
+      ],
+      "size": [
+        1.3,
+        9.25,
+        1.3
+      ]
+    },
+    {
+      "meshpart": "gp_park_bench_Body",
+      "centre": [
+        0.0,
+        1.803,
+        0.072
+      ],
+      "size": [
+        6.0,
+        3.637,
+        2.26
+      ]
+    },
+    {
+      "meshpart": "gp_patrol_beacon_Body",
+      "centre": [
+        0.0,
+        6.685,
+        -0.0
+      ],
+      "size": [
+        3.03,
+        13.37,
+        3.03
+      ]
+    },
+    {
+      "meshpart": "gp_patrol_beacon_Glow",
+      "centre": [
+        0.0,
+        11.0,
+        -0.0
+      ],
+      "size": [
+        2.5,
+        2.5,
+        2.5
+      ]
+    }
+  ]
+}
