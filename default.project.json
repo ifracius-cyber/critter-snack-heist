@@ -1,0 +1,31 @@
+{
+  "name": "CritterSnackHeist",
+  "tree": {
+    "$className": "DataModel",
+    "ReplicatedStorage": {
+      "Shared":   { "$path": "src/ReplicatedStorage/Shared" },
+      "Packages": { "$path": "src/ReplicatedStorage/Packages" }
+    },
+    "ServerScriptService": {
+      "Server": { "$path": "src/ServerScriptService/Server" }
+    },
+    "StarterPlayer": {
+      "StarterPlayerScripts": {
+        "Client": { "$path": "src/StarterPlayer/StarterPlayerScripts/Client" }
+      }
+    },
+    "Workspace": {
+      "$properties": {
+        "StreamingEnabled": true,
+        "StreamingIntegrityMode": "PauseOutsideLoadedArea",
+        "StreamingMinRadius": 64,
+        "StreamingTargetRadius": 1024,
+        "ModelStreamingBehavior": "Improved",
+        "StreamOutBehavior": "Opportunistic"
+      }
+    },
+    "Lighting": {
+      "$properties": { "LightingStyle": "Soft", "PrioritizeLightingQuality": false }
+    }
+  }
+}

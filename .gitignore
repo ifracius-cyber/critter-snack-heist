@@ -1,0 +1,15 @@
+# Roblox / Rojo
+*.rbxl
+*.rbxlx
+*.rbxl.lock
+*.rbxlx.lock
+sourcemap.json
+Packages/
+!src/ReplicatedStorage/Packages/
+# Blender
+*.blend1
+*.blend2
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
