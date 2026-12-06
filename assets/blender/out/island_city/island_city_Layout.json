@@ -169,7 +169,7 @@
         "note": "House_21 lot (B4)"
       }
     ],
-    "wall_swap": "Walls are one neutral weathered stucco map set (island_wall_* upper floors, island_base_* ground storey with street grime) tinted per family with SurfaceAppearance.Color: Coral #E5866C, Mint #97D3BB, Pink #F4A2B4, Cream #F0E3C8. '*_Walls' + '*_WallsBase' on single-colour buildings: change both tints to recolour; rows keep their mixed pastel fronts (IslWall<Colour> / IslBase<Colour> MeshParts)."
+    "wall_swap": "Walls: weathered stucco with the pastel colour BAKED in, one Color map per family (island_wall_<colour>_Color upper floors, island_base_<colour>_Color darker ground storey with street grime) sharing island_wall/base Normal + Roughness. Families: Coral #EE8569, Mint #86D3B2, Pink #F59DB6, Cream #EFE0C0, Butter #F5D36E, Lilac #C6A2E2, Sky #86C3EC. Recolour a single-colour building by swapping the '*_Walls' and '*_WallsBase' SurfaceAppearances to another family; no SurfaceAppearance.Color tint needed (leave it white)."
   },
   "boardwalk": {
     "width": 12.0,

@@ -68,10 +68,13 @@ TEXFILES = {
 # colour family (SurfaceAppearance.Color in Studio), floor-aligned (20-stud tile: rain streaks hang from the sill lines);
 # ground storeys use the IslBase set (z 0..16 once: street grime, splash, scuffs). Trim = island trim sheet with edge wear.
 ISLTRIM, ISLPLASTER, CREAM_W = "IslTrim", "IslPlaster", "IslWallCream"
-WALL_TINTS = {"Coral": "#E5866C", "Mint": "#97D3BB", "Pink": "#F4A2B4", "Cream": "#F0E3C8"}
+BUTTER_W, LILAC_W, SKY_W = "IslWallButter", "IslWallLilac", "IslWallSky"
+# v2 (review): colour is BAKED into one Color map per pastel family (FBX imports carry no tint), shared Normal/Roughness.
+WALL_TINTS = {"Coral": "#EE8569", "Mint": "#86D3B2", "Pink": "#F59DB6", "Cream": "#EFE0C0", "Butter": "#F5D36E",
+              "Lilac": "#C6A2E2", "Sky": "#86C3EC"}
 TEXFILES.update({
-    "IslWall": {"Color": "island_wall_Color.png", "Normal": "island_wall_Normal.png", "Roughness": "island_wall_Roughness.png"},
-    "IslBase": {"Color": "island_base_Color.png", "Normal": "island_base_Normal.png", "Roughness": "island_base_Roughness.png"},
+    "IslWall": {"Normal": "island_wall_Normal.png", "Roughness": "island_wall_Roughness.png"},
+    "IslBase": {"Normal": "island_base_Normal.png", "Roughness": "island_base_Roughness.png"},
     ISLPLASTER: {"Color": "island_plaster_Color.png", "Normal": "island_plaster_Normal.png",
                  "Roughness": "island_plaster_Roughness.png"},
     ISLTRIM: {"Color": "island_trim_Color.png", "Normal": "island_trim_Normal.png", "Roughness": "island_trim_Roughness.png",
@@ -80,8 +83,10 @@ TEXFILES.update({
 for _f, _d in TEXFILES.items():
     K.TEXSETS[_f] = dict(_d)
 for _c in WALL_TINTS:
-    K.TEXSETS["IslWall" + _c] = K.TEXSETS["IslWall"]
-    K.TEXSETS["IslBase" + _c] = K.TEXSETS["IslBase"]
+    TEXFILES["IslWall" + _c] = dict(TEXFILES["IslWall"], Color="island_wall_%s_Color.png" % _c.lower())
+    TEXFILES["IslBase" + _c] = dict(TEXFILES["IslBase"], Color="island_base_%s_Color.png" % _c.lower())
+    K.TEXSETS["IslWall" + _c] = dict(TEXFILES["IslWall" + _c])
+    K.TEXSETS["IslBase" + _c] = dict(TEXFILES["IslBase" + _c])
     K.TILING["IslWall" + _c] = 20.0
     K.TILING["IslBase" + _c] = 16.0
 K.TILING[ISLPLASTER] = 8.0
@@ -432,7 +437,11 @@ def side(b, L, z0, z1, mode, wall, lod, nfl=0, arc0=0.0, opts=None):
 TIERS = []          # (bbox, z0, z1) of LOD0 tiers, for collision
 
 
-def tier(mb, poly, z0, z1, wall, lod, modes, nfl=0, opts=None, coping=True, roof=True, collide=True):
+BAND = [(0, 0), (-0.32, 0), (-0.32, 1.4), (0, 1.4)]
+SHOP_TRIM = {CORAL: MINT, MINT: CORAL, PINK: SKY_W, BUTTER_W: SKY_W, LILAC_W: BUTTER_W, SKY_W: CORAL, CREAM_W: MINT}
+
+
+def tier(mb, poly, z0, z1, wall, lod, modes, nfl=0, opts=None, coping=True, roof=True, collide=True, band=None):
     E = edges(poly)
     arc = 0.0
     for (p, q, L, a, on) in E:
@@ -443,6 +452,10 @@ def tier(mb, poly, z0, z1, wall, lod, modes, nfl=0, opts=None, coping=True, roof
         mb.add(sub, (p[0], p[1], 0.0), a, (-on[0], -on[1]))
         arc += L
     top = z1
+    if band:                                      # contrasting deco trim bands (read from 300 studs)
+        poly_sweep(mb, poly, BAND, z1 - 2.1, band)
+        for k in range(4, nfl, 4):
+            poly_sweep(mb, poly, BAND, z0 + k * FH + 0.6, band)
     if coping:
         poly_sweep(mb, poly, COPING if lod == 0 else COPING1, z1, PLASTER)
         top = z1 + CAP
@@ -496,6 +509,50 @@ def roof_clutter(mb, lod, spots, z):
             mb.box(x, y, z, x + 3.0, y + 2.0, z + 1.6, RUBBER, "-x+x-y+y+z")
 
 
+def mini_tank(mb, x, y, z, lod, r=1.7, h=3.6):
+    """Compact rooftop water tank on an iron stand (fits setback terraces)."""
+    seg = 10 if lod == 0 else 6
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            mb.box(x + sx * r * 0.7 - 0.15, y + sy * r * 0.7 - 0.15, z, x + sx * r * 0.7 + 0.15, y + sy * r * 0.7 + 0.15, z + 2.2,
+                   IRON, "-x+x-y+y")
+    mb.box(x - r - 0.2, y - r - 0.2, z + 2.2, x + r + 0.2, y + r + 0.2, z + 2.5, IRON, "-x+x-y+y+z-z")
+    H.cyl_z(mb, x, y, z + 2.5, z + 2.5 + h, r, seg, K.TANK)
+    H.cyl_z(mb, x, y, z + 2.5 + h, z + 3.7 + h, r + 0.15, seg, RUBBER, r1=0.1, st=False)
+
+
+def terrace(mb, poly, z, lod, planters=4, seed=0):
+    """Setback roof terrace: iron rail on the coping, planter boxes with clipped shrubs inside."""
+    ring = offset_poly(poly, -0.2)
+    n = len(ring)
+    if lod == 0:
+        for x, y in ring:
+            mb.box(x - 0.1, y - 0.1, z + CAP, x + 0.1, y + 0.1, z + CAP + 2.4, IRON, "-x+x-y+y")
+        S.ttube(mb, [(x, y, z + CAP + 2.4) for x, y in ring + ring[:1]], [0.12] * (n + 1), 4, FMINT)
+        S.ttube(mb, [(x, y, z + CAP + 1.2) for x, y in ring + ring[:1]], [0.06] * (n + 1), 4, IRON)
+    inner = offset_poly(poly, -1.6)
+    E = edges(inner)
+    rng = random.Random(seed)
+    for k in range(planters):
+        p, q, L, a, on = E[k % len(E)]
+        t = 0.25 + 0.5 * rng.random()
+        cx, cy = p[0] + a[0] * L * t, p[1] + a[1] * L * t
+        mb.box(cx - 1.4, cy - 0.7, z, cx + 1.4, cy + 0.7, z + 1.2, STONE, "-x+x-y+y+z")
+        if lod == 0:
+            S.blob(mb, (cx, cy, z + 1.15), (1.35, 0.7, 0.9), 8, 4, CW("hedge"), 900 + seed * 10 + k, lump=0.15, zclip=z + 1.1)
+
+
+def light_fins(mb, cx, cy, hw, z0, z1, lod, n_side=2):
+    """Deco crown lighting fins: plaster blades on the crown faces with a glowing Lamp strip on each outer edge."""
+    for k in range(4):
+        fin = MB()
+        for j in range(n_side):
+            x = -hw * 0.55 + hw * 1.1 * j / max(1, n_side - 1)
+            fin.box(x - 0.25, -hw - 1.4, z0, x + 0.25, -hw + 0.2, z1, PLASTER, "-y-x+x+z")
+            fin.box(x - 0.12, -hw - 1.55, z0 + 0.6, x + 0.12, -hw - 1.4, z1 - 0.3, LAMP, "-y-x+x+z")
+        mb.faces += S.placed(H.rotate_mb(fin, 90 * k), cx, cy).faces
+
+
 # =============================================================== mid-rise blocks (G + 4..7 floors)
 def isl_midrise_a(lod):
     """Streamline corner block, 6 storeys: rounded front corners with ribbon windows, central deco pylon."""
@@ -505,7 +562,7 @@ def isl_midrise_a(lod):
     tier(mb, poly, 0, G, CORAL, lod, dict(S="lobby", E="shop", N="gplain", W="gplain", D="gplain"), coping=False, roof=False)
     belt(mb, poly, G)
     tier(mb, poly, G, top, CORAL, lod, dict(S="bays", E="bays", N="punch", W="bays", D="ribbon"), nfl=nfl,
-         opts=dict(S=dict(bays=[(1.0, 8.0), (16.0, 23.0)])))
+         opts=dict(S=dict(bays=[(1.0, 8.0), (16.0, 23.0)])), band=MINT)
     mb.box(-3, -16.9, G - 0.8, 3, -16, top + 7, PLASTER, "-y-x+x+z")
     if lod == 0:
         mb.box(-1.6, -17.05, G + 2, 1.6, -16.9, top + 4, FMINT, "-y-x+x+z-z")
@@ -523,9 +580,9 @@ def isl_midrise_b(lod):
     poly = rect(-18, 18, -16, 18)
     tier(mb, poly, 0, G, MINT, lod, dict(S="lobby", E="shop", N="gplain", W="gplain"), coping=False, roof=False)
     belt(mb, poly, G)
-    tier(mb, poly, G, G + 50, MINT, lod, dict(S="bays", E="bays", W="bays", N="punch"), nfl=5)
+    tier(mb, poly, G, G + 50, MINT, lod, dict(S="bays", E="bays", W="bays", N="punch"), nfl=5, band=CORAL)
     p2 = rect(-13, 13, -11, 15)
-    tier(mb, p2, 64, 84, MINT, lod, "bays", nfl=2)
+    tier(mb, p2, 64, 84, MINT, lod, "bays", nfl=2, band=CORAL)
     cr = MB()
     K.p_parapet_crown(cr, w=16.0, sunburst=True, lod=lod)
     mb.add(cr, (-8.0, -10.55, 84 + CAP))
@@ -546,15 +603,16 @@ def isl_midrise_c(lod):
     mb = MB()
     nfl, top = 5, G + 50
     poly = rect(-42, 42, -16, 18)
-    tier(mb, poly, 0, G, PINK, lod, dict(S="lobby", E="shop", W="shop", N="gplain"), coping=False, roof=False)
+    tier(mb, poly, 0, G, LILAC_W, lod, dict(S="lobby", E="shop", W="shop", N="gplain"), coping=False, roof=False)
     belt(mb, poly, G)
     left = bays_for(35.0)
     front = left + [(49.0 + a, 49.0 + b) for a, b in left]
-    tier(mb, poly, G, top, PINK, lod, dict(S="bays", E="bays", W="bays", N="punch"), nfl=nfl, opts=dict(S=dict(bays=front)))
+    tier(mb, poly, G, top, LILAC_W, lod, dict(S="bays", E="bays", W="bays", N="punch"), nfl=nfl, opts=dict(S=dict(bays=front)),
+         band=BUTTER_W)
     fp = rect(-7, 7, -18, -16)
     tier(mb, fp, G, top + 8, CREAM_W, lod, dict(S="bays", E="plain", W="plain", N="none"), nfl=nfl,
          opts=dict(S=dict(bays=[(2.5, 11.5)], ribs=False)), collide=False)
-    zt = ziggurat(mb, 0.0, -16.0, 5.0, 2.2, top + 8 + CAP, 3, 1.6, 1.2, MINT, lod)
+    zt = ziggurat(mb, 0.0, -16.0, 5.0, 2.2, top + 8 + CAP, 3, 1.6, 1.2, BUTTER_W, lod)
     H.cyl_z(mb, 0.0, -16.0, zt, zt + 9.0, 0.15, 6, IRON, st=False)
     if lod == 0:
         mb.box(0.15, -16.05, zt + 5.6, 3.2, -15.95, zt + 8.6, P("paint_coral"), "-y+y")
@@ -574,9 +632,9 @@ def isl_midrise_d(lod):
     mb = MB()
     nfl, top = 6, G + 60
     poly = chamfer_rect(-18, 18, -16, 18, 6, (1, 1, 0, 0))
-    tier(mb, poly, 0, G, CREAM_W, lod, dict(S="lobby", D="shop", E="shop", N="gplain", W="gplain"), coping=False, roof=False)
+    tier(mb, poly, 0, G, BUTTER_W, lod, dict(S="lobby", D="shop", E="shop", N="gplain", W="gplain"), coping=False, roof=False)
     belt(mb, poly, G)
-    tier(mb, poly, G, top, CREAM_W, lod, dict(S="bays", D="bays", E="punch", W="punch", N="bays"), nfl=nfl)
+    tier(mb, poly, G, top, BUTTER_W, lod, dict(S="bays", D="bays", E="punch", W="punch", N="bays"), nfl=nfl, band=SKY_W)
     blade = MB()
     z0, z1, ln = G + 5.0, G + 45.0, 4.4
     blade.rect_y(-0.4, 0.3, ln, z0, z1, -1, T("sign_board", "SignBlade"), "fit")
@@ -602,19 +660,23 @@ def isl_tower_a(lod):
     """14 storeys: 3-storey podium, 10-storey shaft with corner pylons, 2-storey setback, stepped crown + needle spire."""
     mb = MB()
     pod = rect(-18, 18, -16, 18)
-    tier(mb, pod, 0, G, CORAL, lod, dict(S="lobby", E="shop", W="shop", N="gplain"), coping=False, roof=False)
+    tier(mb, pod, 0, G, SKY_W, lod, dict(S="lobby", E="shop", W="shop", N="gplain"), coping=False, roof=False)
     belt(mb, pod, G)
-    tier(mb, pod, G, 34, CORAL, lod, dict(S="bays", E="bays", W="bays", N="punch"), nfl=2)
+    tier(mb, pod, G, 34, SKY_W, lod, dict(S="bays", E="bays", W="bays", N="punch"), nfl=2, band=CORAL)
     sh = rect(-14, 14, -12, 16)
-    tier(mb, sh, 34, 134, CORAL, lod, "bays", nfl=10)
+    tier(mb, sh, 34, 134, SKY_W, lod, "bays", nfl=10, band=CORAL)
     for x, y in ((-14, -12), (14, -12), (14, 16), (-14, 16)):
-        mb.box(x - 1.3, y - 1.3, 34, x + 1.3, y + 1.3, 138.5, PLASTER, "-x+x-y+y+z")
+        mb.box(x - 1.3, y - 1.3, 34, x + 1.3, y + 1.3, 138.5, CORAL, "-x+x-y+y+z")
         if lod == 0:
             mb.box(x - 1.45, y - 1.45, 137.9, x + 1.45, y + 1.45, 138.5, GOLD, "-x+x-y+y-z")
     st = rect(-10, 10, -8, 12)
-    tier(mb, st, 134, 154, CORAL, lod, "bays", nfl=2)
-    zt = ziggurat(mb, 0.0, 2.0, 8.0, 8.0, 154 + CAP, 3, 4.0, 2.2, MINT, lod)
+    tier(mb, st, 134, 154, SKY_W, lod, "bays", nfl=2, band=CORAL)
+    zt = ziggurat(mb, 0.0, 2.0, 8.0, 8.0, 154 + CAP, 3, 4.0, 2.2, CORAL, lod)
+    light_fins(mb, 0.0, 2.0, 8.0, 154 + CAP, zt - 1.0, lod)
     spire(mb, 0.0, 2.0, zt, 30.0, 0.8, lod)
+    terrace(mb, sh, 134, lod, planters=4, seed=1)
+    terrace(mb, pod, 34, lod, planters=6, seed=2)
+    mini_tank(mb, 11.6, 13.4, 134.03, lod, r=1.4)
     if lod == 0:
         for k in range(4):
             sb = MB()
@@ -629,14 +691,16 @@ def isl_tower_b(lod):
     mb = MB()
     seg = 4 if lod == 0 else 2
     pod = rounded_rect(-18, 18, -16, 18, 4, seg)
-    tier(mb, pod, 0, G, PINK, lod, dict(S="lobby", E="shop", W="shop", N="gplain", D="gplain"), coping=True, roof=True)
+    tier(mb, pod, 0, G, MINT, lod, dict(S="lobby", E="shop", W="shop", N="gplain", D="gplain"), coping=True, roof=True)
+    terrace(mb, pod, G, lod, planters=5, seed=3)
     shp = rounded_rect(-15, 15, -13, 17, 5, seg)
-    tier(mb, shp, G + CAP, G + CAP + 110, PINK, lod, dict(S="bays", E="bays", W="bays", N="bays", D="ribbon"), nfl=11)
+    tier(mb, shp, G + CAP, G + CAP + 110, MINT, lod, dict(S="bays", E="bays", W="bays", N="bays", D="ribbon"), nfl=11, band=LILAC_W)
     z = G + CAP + 110
     dn = 16 if lod == 0 else 8
-    tier(mb, circle(0.0, 2.0, 9.5, dn, math.pi / dn), z + CAP, z + CAP + 10, PINK, lod, "ribbon", nfl=1)
+    tier(mb, circle(0.0, 2.0, 9.5, dn, math.pi / dn), z + CAP, z + CAP + 10, LILAC_W, lod, "ribbon", nfl=1)
+    mini_tank(mb, 10.8, 12.8, z + 0.03, lod, r=1.3)
     z2 = z + 2 * CAP + 10
-    tier(mb, circle(0.0, 2.0, 7.0, dn, math.pi / dn), z2, z2 + 5, MINT, lod, "plain", roof=False)
+    tier(mb, circle(0.0, 2.0, 7.0, dn, math.pi / dn), z2, z2 + 5, CREAM_W, lod, "plain", roof=False)
     H.sphere(mb, 0.0, 2.0, z2 + 6.8, 7.2, 7.2, 6.5, dn, 6 if lod == 0 else 3, CW("verdigris"), z_min=z2 + 6.6)
     spire(mb, 0.0, 2.0, z2 + 12.8, 26.0, 0.6, lod)
     nf = 8 if lod == 0 else 4
@@ -644,7 +708,7 @@ def isl_tower_b(lod):
         fin = MB()
         fin.box(9.3, -0.3, z - 6, 11.4, 0.3, z + 2 * CAP + 14, PLASTER, "-x+x-y+y+z")
         if lod == 0:
-            fin.box(11.4, -0.15, z - 4, 11.7, 0.15, z + 2 * CAP + 13, GOLD, "+x-y+y+z")
+            fin.box(11.4, -0.15, z - 4, 11.7, 0.15, z + 2 * CAP + 13, LAMP, "+x-y+y+z")
         mb.faces += HD.xform(fin, yaw=360.0 * k / nf + 22.5, origin=(0.0, 2.0, 0.0)).faces
     return mb
 
@@ -653,11 +717,15 @@ def isl_tower_c(lod):
     """16 storeys: chamfered setback tower, stepped crown with four gold sunbursts, tall spire."""
     mb = MB()
     pod = chamfer_rect(-18, 18, -16, 18, 6)
-    tier(mb, pod, 0, G, MINT, lod, dict(S="lobby", D="shop", E="shop", W="shop", N="gplain"), coping=False, roof=False)
+    tier(mb, pod, 0, G, CORAL, lod, dict(S="lobby", D="shop", E="shop", W="shop", N="gplain"), coping=False, roof=False)
     belt(mb, pod, G)
-    tier(mb, pod, G, 24, MINT, lod, dict(S="bays", D="bays", E="bays", W="bays", N="punch"), nfl=1)
-    tier(mb, chamfer_rect(-14, 14, -12, 16, 5), 24, 124, MINT, lod, "bays", nfl=10)
-    tier(mb, chamfer_rect(-11, 11, -9, 13, 4), 124, 154, MINT, lod, "bays", nfl=3)
+    tier(mb, pod, G, 24, CORAL, lod, dict(S="bays", D="bays", E="bays", W="bays", N="punch"), nfl=1, band=MINT)
+    shaft = chamfer_rect(-14, 14, -12, 16, 5)
+    tier(mb, shaft, 24, 124, CORAL, lod, "bays", nfl=10, band=MINT)
+    tier(mb, chamfer_rect(-11, 11, -9, 13, 4), 124, 154, CORAL, lod, "bays", nfl=3, band=MINT)
+    terrace(mb, pod, 24, lod, planters=6, seed=4)
+    terrace(mb, shaft, 124, lod, planters=4, seed=5)
+    mini_tank(mb, 9.6, 12.6, 124.03, lod, r=1.2)
     tier(mb, chamfer_rect(-8, 8, -6, 10, 3), 154, 164, CREAM_W, lod, "bays", nfl=1)
     z = 164 + CAP
     for (h, c, dz) in ((6.0, 2.5, 4.2), (4.0, 1.5, 3.6), (2.5, 1.0, 3.0)):
@@ -669,6 +737,7 @@ def isl_tower_c(lod):
         sb = MB()
         sunburst(sb, 0.0, -8.7, 164 + CAP + 0.2, 1.2, 6.2, 11 if lod == 0 else 5, GOLD)
         mb.faces += S.placed(H.rotate_mb(sb, 90 * k), 0.0, 2.0).faces
+    light_fins(mb, 0.0, 2.0, 6.0, 164 + CAP, z - 1.0, lod)
     spire(mb, 0.0, 2.0, z, 30.0, 0.7, lod)
     return mb
 
@@ -684,6 +753,7 @@ def shoprow(lod, W, nunits, nfl, cols, uw=16.0, turret=False, billboard=False, e
         u = MB()
         shop_unit(u, uw, GZ, col, lod, STRIPES[i % 2])
         side(u, uw, GZ, top, "punch", col, lod, nfl, opts=dict(w=4.6))
+        u.box(0, -0.32, top - 2.1, uw, 0, top - 0.7, SHOP_TRIM.get(col, MINT), "-y+z-z")
         ux = x0 + margin + i * uw
         mb.add(u, (ux, y0, 0.0))
         cr = MB()
@@ -729,17 +799,17 @@ def shoprow(lod, W, nunits, nfl, cols, uw=16.0, turret=False, billboard=False, e
 
 def isl_shoprow_a(lod):
     """Triple-lot row (132 wide): 8 snack shops, 2 storeys, alternating pastel fronts and parapets."""
-    return shoprow(lod, 132.0, 8, 1, [CORAL, MINT, PINK])
+    return shoprow(lod, 132.0, 8, 1, [CORAL, MINT, BUTTER_W, LILAC_W, SKY_W, PINK])
 
 
 def isl_shoprow_b(lod):
     """Double-lot row (84 wide): 4 shops, 3 storeys, round corner turret with mint cupola, apartment door."""
-    return shoprow(lod, 84.0, 4, 2, [PINK, CORAL, MINT, PINK], turret=True)
+    return shoprow(lod, 84.0, 4, 2, [LILAC_W, CORAL, SKY_W, BUTTER_W], turret=True)
 
 
 def isl_shoprow_c(lod):
     """Single-lot corner shop (36 wide): shops on two faces, 2 storeys, rooftop billboard frame (blank board)."""
-    return shoprow(lod, 36.0, 2, 1, [MINT, CORAL], billboard=True, east_shops=True)
+    return shoprow(lod, 36.0, 2, 1, [SKY_W, CORAL], billboard=True, east_shops=True)
 
 
 # =============================================================== plaza
@@ -1529,8 +1599,8 @@ BUDGET = {n: b for n, _, b, _ in ASSETS}
 CATEGORY = {n: c for n, _, _, c in ASSETS}
 MESHPART_MAX_TRIS = 3900
 LOD1_MAX = 0.40                                     # buildings / towers: LOD1 <= 40 % of LOD0
-WALL_RENAME = {"isl_midrise_a": CORAL, "isl_midrise_b": MINT, "isl_midrise_c": PINK, "isl_tower_a": CORAL,
-               "isl_tower_b": PINK, "isl_tower_c": MINT}
+WALL_RENAME = {"isl_midrise_a": CORAL, "isl_midrise_b": MINT, "isl_midrise_c": LILAC_W, "isl_midrise_d": BUTTER_W,
+               "isl_tower_a": SKY_W, "isl_tower_b": MINT, "isl_tower_c": CORAL}
 FOOTPRINT = {"isl_midrise_c": 84.0, "isl_shoprow_a": 132.0, "isl_shoprow_b": 84.0}
 
 
@@ -1560,7 +1630,8 @@ def split_groups(mb, limit=MESHPART_MAX_TRIS):
     return out
 
 
-WALL_COLOUR = {CORAL: "Coral", MINT: "Mint", PINK: "Pink", CREAM_W: "Cream"}
+WALL_COLOUR = {CORAL: "Coral", MINT: "Mint", PINK: "Pink", CREAM_W: "Cream", BUTTER_W: "Butter", LILAC_W: "Lilac",
+               SKY_W: "Sky"}
 
 
 def restyle(mb):
@@ -1900,6 +1971,14 @@ def tex_isl_wall(n):
     tone = (0.955 + 0.075 * rng.random(8))[(by * 4 + bx).astype(np.int32)]
     streak = _streaks(n, 5010, (0.3375, 0.8375, 0.39, 0.89), length=0.16) * 0.9
     streak = np.maximum(streak, _streaks(n, 5013, (0.999,), length=0.35, density=0.6) * 0.6)
+    # v2 macro weathering (reads at 50-300 studs): broad soft rain bands hanging a whole floor, ledge shadows (painted AO)
+    broad = K.pnoise(n, 5014, beta=1.6, kmin=2, ax=1.0, ay=60.0)
+    broad = ss(-0.2, 1.6, broad) * (0.55 + 0.45 * ss(0.0, 0.5, (0.34 - Y) % 0.5))
+    streak = np.clip(np.maximum(streak, broad * 0.75), 0, 1)
+    ledge = np.zeros_like(X)
+    for s0, w in ((0.3375, 0.045), (0.8375, 0.045), (0.17, 0.03), (0.67, 0.03)):
+        dy = (s0 - Y) % 1.0
+        ledge = np.maximum(ledge, np.exp(-dy / w) * (dy < 0.2))
     crack = ss(0.012, 0.0, np.abs(K.pnoise(n, 5020, beta=1.25, kmin=3))) * ss(1.0, 2.0, K.pnoise(n, 5021, beta=1.5, kmin=2))
     chip = ss(2.25, 2.7, K.pnoise(n, 5030, beta=0.55, kmin=18))
     shade = (1.0 + 0.04 * macro + 0.03 * mid + 0.035 * fine + 0.03 * trowel) * tone
@@ -1908,6 +1987,8 @@ def tex_isl_wall(n):
     col = mix(col, hx("#857C70") * one[..., None], crack * 0.55)
     col = mix(col, hx("#BEB6AA") * (1 + 0.05 * fine)[..., None], chip)
     col = mix(col, hx("#8C8276") * one[..., None], ss(1.9, 2.7, speck) * 0.25)
+    col = col * (1.0 - 0.42 * ledge)[..., None]
+    col = col * (1.0 - 0.06 * ss(-1.5, 1.5, macro))[..., None]
     h = 0.35 * mid + 0.35 * fine + 0.6 * trowel - 0.9 * chip - 0.8 * crack
     rough = np.clip(0.86 + 0.04 * mid - 0.07 * trowel + 0.05 * streak + 0.05 * chip, 0, 1)
     return np.clip(col, 0, 1), K.normal_map(h, 0.24), rough
@@ -1923,7 +2004,7 @@ def tex_isl_base(n):
     macro, mid, fine, speck = _grime_fields(n, 5101)
     trowel = np.clip(K.pnoise(n, 5105, beta=1.3, kmin=4, ax=1.0, ay=2.5) - 0.3, 0, None)
     edge = 0.03 * K.pnoise(n, 5106, beta=1.2, kmin=3)
-    foot = ss(0.11, 0.0, Y + edge) * (0.75 + 0.25 * ss(-1, 1.5, mid))
+    foot = np.clip(ss(0.2, 0.0, Y + edge) * (0.75 + 0.25 * ss(-1, 1.5, mid)) + ss(0.5, 0.0, Y) * 0.35, 0, 1)
     splash = ss(1.5, 2.3, speck) * ss(0.3, 0.04, Y)
     scuff = ss(0.9, 2.1, K.pnoise(n, 5107, beta=1.1, kmin=3, ax=9.0, ay=1.0)) * ss(0.03, 0.1, Y) * ss(0.4, 0.22, Y)
     drip = _streaks(n, 5110, (0.84,), length=0.12) * ss(0.5, 0.75, Y)
@@ -2197,13 +2278,24 @@ def _coast_region_v2(name, s, seed):
 
 
 def generate_textures(tex, regen=False):
+    np = K._np()
     p = lambda f: os.path.join(tex, f)  # noqa: E731
     need = lambda fam: regen or any(not os.path.exists(p(f)) for f in TEXFILES[fam].values())  # noqa: E731
     half = lambda a: a[::2, ::2]  # noqa: E731
     wrote = []
     n = K.TEX_SIZE
-    for fam, fn, nfull in (("IslWall", tex_isl_wall, True), ("IslBase", tex_isl_base, False), (ISLPLASTER, tex_isl_plaster, True),
-                           (CWOOD, tex_wood, True), (PAVE, tex_paving, False)):
+    for fam, fn, sz, dark in (("IslWall", tex_isl_wall, n, 1.0), ("IslBase", tex_isl_base, n // 2, 0.8)):
+        fams = [fam] + [fam + c for c in WALL_TINTS]
+        if any(need(f) for f in fams):
+            c, nm, r = fn(n)
+            K.save_png(p(TEXFILES[fam]["Normal"]), nm if fam == "IslWall" else half(nm), True)
+            K.save_png(p(TEXFILES[fam]["Roughness"]), half(r), True)
+            for cname, hexc in WALL_TINTS.items():
+                tint = K._hex(hexc) * dark
+                cc = np.clip(c * tint, 0, 1)
+                K.save_png(p(TEXFILES[fam + cname]["Color"]), cc if sz == n else half(cc))
+            wrote.append(fam + " x%d colours" % len(WALL_TINTS))
+    for fam, fn, nfull in ((ISLPLASTER, tex_isl_plaster, True), (CWOOD, tex_wood, True), (PAVE, tex_paving, False)):
         if need(fam):
             c, nm, r = fn(n)
             K.save_png(p(TEXFILES[fam]["Color"]), c)
@@ -2768,7 +2860,6 @@ def run_blender(args):
         tiers[n] = list(TIERS)
         m1[n] = build(n, 1)
     errs += checks(m0, m1)
-    tint_wall_materials(crumb_tex)
     pending, lod1c, centres1 = {}, {}, {}
     for n, _, bud, cat in ASSETS:
         coll = H.make_collection(n)
@@ -2848,11 +2939,12 @@ def run_blender(args):
                        "pieces sit on the midpoint of two lots, triple-lot pieces on the middle lot. Downtown tower "
                        "cluster = the south-centre block. Suggested assignment:",
                   placements=[dict(id=i, mesh=m, position=list(p_), yaw_deg=y, note=nt) for i, m, p_, y, nt in LOTS],
-                  wall_swap="Walls are one neutral weathered stucco map set (island_wall_* upper floors, island_base_* "
-                            "ground storey with street grime) tinted per family with SurfaceAppearance.Color: "
-                            + ", ".join("%s %s" % (k, v) for k, v in WALL_TINTS.items()) + ". '*_Walls' + '*_WallsBase' "
-                            "on single-colour buildings: change both tints to recolour; rows keep their mixed pastel fronts "
-                            "(IslWall<Colour> / IslBase<Colour> MeshParts)."),
+                  wall_swap="Walls: weathered stucco with the pastel colour BAKED in, one Color map per family "
+                            "(island_wall_<colour>_Color upper floors, island_base_<colour>_Color darker ground storey with "
+                            "street grime) sharing island_wall/base Normal + Roughness. Families: "
+                            + ", ".join("%s %s" % (k, v) for k, v in WALL_TINTS.items()) + ". Recolour a single-colour "
+                            "building by swapping the '*_Walls' and '*_WallsBase' SurfaceAppearances to another family; "
+                            "no SurfaceAppearance.Color tint needed (leave it white)."),
         boardwalk=dict(width=BW_W, deck_z=0.0, post_depth=BW_DEPTH,
                        end_pose={"isl_boardwalk_straight": end_pose(Straight(32.0)), "isl_boardwalk_stairs": end_pose(Straight(32.0)),
                                  "isl_boardwalk_curve_22": end_pose(Arc(48.0, 22.5)), "isl_boardwalk_curve_45": end_pose(Arc(32.0, 45.0))},
@@ -2920,7 +3012,35 @@ def run_blender(args):
                          names=[n for n, _, _, _ in ASSETS])
         render_scene(out, crumb_tex, objs)
         render_closeups(out, crumb_tex, objs)
+        render_towers_far(out, crumb_tex, objs)
     return bool(errs)
+
+
+def render_towers_far(out, crumb_tex, objs):
+    """Far shot (~300 studs) of the downtown tower cluster on its lots, mid-rise neighbours, sea behind."""
+    import bpy
+    for c, o0 in objs.values():
+        for o in o0.values():
+            o.hide_render = True
+    for ob in bpy.data.objects:                  # instances / lights / ground from the earlier preview scenes
+        if ob.name.startswith("_") or ob.name.endswith(("_i", "_c")):
+            ob.hide_render = True
+    cam, text, stage = H.setup_preview(crumb_tex, (-300, 300, -120, 160), sidewalk_fam=PAVE)
+    bpy.context.scene.view_settings.exposure = -0.6
+
+    def inst(name, x, y, yaw=0.0):
+        for o in objs[name][1].values():
+            ob = bpy.data.objects.new(o.name + "_f", o.data)
+            ob.location = (x, y, 0.0)
+            ob.rotation_euler = (0, 0, math.radians(yaw))
+            stage.objects.link(ob)
+    # Blender y = -Roblox z: the south strip (z -282) faces +Z = Blender -y toward the camera
+    for m, x in (("isl_tower_a", -48), ("isl_tower_c", 0), ("isl_tower_b", 48), ("isl_midrise_a", 152), ("isl_shoprow_b", 224),
+                 ("isl_shoprow_a", -192)):
+        inst(m, x, 0.0)
+    for m, x in (("isl_midrise_b", -192), ("isl_midrise_c", -120), ("isl_midrise_d", 0), ("isl_shoprow_c", 48), ("isl_midrise_a", 96)):
+        inst(m, x, 100.0)
+    H.render_view(cam, (-60, -330, 70), (0, 40, 90), 32, os.path.join(out, "previews", NAME + "_towers_far.png"))
 
 
 def texture_memory(tex):

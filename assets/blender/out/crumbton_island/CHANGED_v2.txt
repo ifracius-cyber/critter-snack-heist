@@ -18,3 +18,23 @@ kit/downtown_kit_PartCentres.json
 crumbton_island_report.json
 # UNCHANGED: tiles/*.fbx, tiles/*_Hulls.fbx, textures/*, _Collision.json, _PartCentres.json, _Shoreline.json, other kit pieces
 # NOT TOUCHED (island_city agent's assets): isl_tower_*, isl_midrise_*, isl_shoprow_*, isl_clock_tower
+
+# island_city v2 (2026-12-06, review fix: pastel colour + macro weathering) - files in Assets/blender/out/island_city/
+# Names, pivots, footprints unchanged. Re-upload these meshes (+ _LOD1):
+isl_tower_a      (sky body, coral bands + corner pylons, crown lighting fins (*_Lamp Neon), terraces, water tank)
+isl_tower_b      (mint body, lilac bands, lilac drum, Lamp strips on drum fins, podium terrace, water tank)
+isl_tower_c      (coral body, mint bands, crown lighting fins, terraces, water tank)
+isl_midrise_a    (coral + mint bands)
+isl_midrise_b    (mint + coral bands)
+isl_midrise_c    (lilac + butter bands)
+isl_midrise_d    (butter + sky bands)
+isl_shoprow_a    (coral/mint/butter/lilac/sky/pink fronts + contrasting parapet bands)
+isl_shoprow_b    (lilac/coral/sky/butter fronts)
+isl_shoprow_c    (sky/coral fronts)
+# NEW textures (island_city/textures/): colour BAKED in (no SurfaceAppearance.Color tint needed)
+island_wall_{coral,mint,pink,cream,butter,lilac,sky}_Color.png   (1024; shared island_wall_Normal/Roughness)
+island_base_{coral,mint,pink,cream,butter,lilac,sky}_Color.png   (512, darker ground storey; shared island_base_Normal/Roughness)
+# CHANGED textures: island_wall_Normal.png, island_wall_Roughness.png, island_base_Normal.png, island_base_Roughness.png
+#   (bigger rain streaks, painted ledge shadows / AO, stronger street grime). OBSOLETE: island_wall_Color.png, island_base_Color.png
+# CHANGED data: island_city_PartCentres.json, _Collision.json, _Layout.json (wall_swap note), _report.json
+# UNCHANGED: all other isl_* meshes and maps (plaza, boardwalk, pier, beach, lighthouse, boats, buoys, horizon)
