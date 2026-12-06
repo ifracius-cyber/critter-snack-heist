@@ -97,6 +97,7 @@ Prompts: neutral copy ("View Item", "Open Shop"), real non-resetting timers only
 - **Official Roblox Studio MCP server** is built into Studio (Assistant > Manage MCP Servers > Enable) and connects to Claude Code: run Luau, playtest, screenshots, simulated input, save. [Studio MCP](https://create.roblox.com/docs/studio/mcp)
 
 **Art direction**
+- **Owner decision 2026-12-06: buildings are high-quality Blender models** (modular bpy kits, PBR, LODs); Roblox parts only for collision proxies, graybox blockouts and gameplay markers. Mood: sunny coastal art-deco snack town (Crumbton) + warm dusty outskirts for den settlements (The Hollow); reference images are vibe only, nothing copied.
 - **Owner decision 2026-12-06: realistic world, cartoon critters.** Town, buildings, props and snacks/food use realistic PBR (SurfaceAppearance Color/Normal/Roughness/Metalness, max 1024x1024 maps, LODs, StreamingEnabled to keep phones OK; props 2k-5k tris, hero props up to ~10k). Critters and the Ranger stay cute, stylized, bright and readable: original goofy mascots with silhouettes that read on small phone screens.
 
 ## 6. Open caveats
