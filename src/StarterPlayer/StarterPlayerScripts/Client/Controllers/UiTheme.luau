@@ -207,7 +207,8 @@ function UiTheme.minTouch(parent: Instance)
 	create("UISizeConstraint", { MinSize = Vector2.new(44, 44), Parent = parent })
 end
 
--- Header text: header font, #1A1A2E stroke ~3 that scales with text, Round joins, vertical gradient.
+-- Header text: header font, #1A1A2E stroke ~3, Round joins, flat fill. No UIGradient (owner rule 2026-12-06:
+-- no gradients in UI; depth comes from the stroke and painted sprites, see docs/art/UI_STYLE.md).
 function UiTheme.styleHeader(label: TextLabel | TextButton)
 	label.FontFace = UiTheme.HeaderFont
 	label.TextColor3 = UiTheme.Colors.Text
@@ -219,11 +220,6 @@ function UiTheme.styleHeader(label: TextLabel | TextButton)
 		Thickness = 3,
 		LineJoinMode = Enum.LineJoinMode.Round,
 		ApplyStrokeMode = Enum.ApplyStrokeMode.Contextual,
-		Parent = label,
-	})
-	create("UIGradient", {
-		Rotation = 90,
-		Color = ColorSequence.new(Color3.fromRGB(255, 255, 255), Color3.fromRGB(255, 226, 150)),
 		Parent = label,
 	})
 end
