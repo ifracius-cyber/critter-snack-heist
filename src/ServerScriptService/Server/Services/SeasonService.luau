@@ -18,8 +18,11 @@ type Override = { seasonId: number, endsAt: number }
 
 local SeasonService = {}
 
--- TODO("v0.4 multi-place"): live-rollover side effects on world objects (remove carried snacks in City via
--- SnackService.clearCarried, rebuild den in Hollow via DenService.rebuild) are not wired yet; subscribe here per place.
+-- v2 reset list (SPEC §4.8): the whole season block (Crumbs Loose + Safe, levels, shelves, pantry, jar, safes,
+-- rides, gadgets, tools, denGear, charms, kitchen, raids) and the carry block (a Pending carry is discarded; Heat
+-- resets). Kept: permanent.* incl. denLayout (functional placements become free ghost blueprints), furniture,
+-- robuxRides, skins. Live side effects subscribe to RolledOver: PickupService (carried items vanish), RideService
+-- (ride goes home), DenService (den re-render).
 local RolledOver: Util.Signal<Player> = Util.signal()
 SeasonService.RolledOver = RolledOver   -- live or on-load reset of a player's season block
 
@@ -67,13 +70,16 @@ local function rollover(player: Player, p: Profile, live: boolean)
 	local leftovers = Formulas.leftovers(old.crumbsEarned)
 	-- 4. fresh season block (trap blueprints in permanent are kept)
 	local fresh = DataService.defaultSeason(SeasonService.currentId())
+	fresh.looseCrumbs = leftovers
 	fresh.crumbs = leftovers
 	p.season = fresh
+	p.carry = DataService.defaultCarry()
+	DataService.markChanged(player, { "carry" })
 	DataService.markChanged(player, { "season" })
 	DataService.markChanged(player, { "permanent", "shinyCaps" })
 	-- 5. notify (live only; on load the snapshot carries the new state)
 	if live and leftovers > 0 then
-		local payout: Types.PayoutPayload = { source = "Leftovers", amount = leftovers, newBalance = fresh.crumbs }
+		local payout: Types.PayoutPayload = { source = "Leftovers", amount = leftovers, newBalance = fresh.crumbs, wallet = "Banked" }
 		Remotes.event("NotifyPayout"):FireClient(player, payout)
 	end
 	RolledOver.fire(player)

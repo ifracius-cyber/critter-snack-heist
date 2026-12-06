@@ -1,5 +1,5 @@
 --!strict
--- RemoteGuard (CONTRACTS §3.1): loaded check, payload type checks, per-remote token buckets,
+-- RemoteGuard (CONTRACTS v2 §3.1): loaded check, payload type checks, per-remote token buckets,
 -- 30 req/s global cap, strike log (> 200 strikes/min = friendly kick, never a ban).
 local Players = game:GetService("Players")
 local CollectionService = game:GetService("CollectionService")
@@ -215,7 +215,56 @@ function V.empty(v: any): boolean?
 	return nil
 end
 
+-- Unit direction vector (±0.02).
+function V.dir(v: any): Vector3?
+	if typeof(v) == "Vector3" then
+		local m = v.Magnitude
+		if m == m and m >= 0.98 and m <= 1.02 then
+			return v.Unit
+		end
+	end
+	return nil
+end
+
+-- Any Instance carrying the tag (class not checked).
+function V.taggedAny(v: any, tag: string): Instance?
+	if typeof(v) == "Instance" and CollectionService:HasTag(v, tag) then
+		return v
+	end
+	return nil
+end
+
+-- Array of ints in [lo, hi], unique, at most maxLen entries.
+function V.intList(v: any, lo: number, hi: number, maxLen: number): { number }?
+	if type(v) ~= "table" then
+		return nil
+	end
+	local out: { number } = {}
+	local seen: { [number]: boolean } = {}
+	for _, raw in v do
+		local i = V.int(raw, lo, hi)
+		if not i or seen[i] or #out >= maxLen then
+			return nil
+		end
+		seen[i] = true
+		table.insert(out, i)
+	end
+	return out
+end
+
 RemoteGuard.V = V
+
+-- Remotes in the v2 registry whose feature is not built yet: RF answers Unavailable, RE is ignored.
+-- Rate limits and payload-is-a-table checks still apply. Each call site carries a TODO.
+function RemoteGuard.stubInvoke(name: string)
+	RemoteGuard.onInvoke(name, V.table, function(_player: Player, _payload: { [any]: any }): any
+		return fail("Unavailable")
+	end)
+end
+
+function RemoteGuard.stubEvent(name: string)
+	RemoteGuard.onEvent(name, V.table, function(_player: Player, _payload: { [any]: any }) end)
+end
 
 function RemoteGuard.init()
 	Players.PlayerRemoving:Connect(function(player: Player)

@@ -1,14 +1,20 @@
 --!strict
--- CritterService: CritterState machine (SPEC §2.1), Scurry, Hide, Newbie Glow, species pick, cosmetic equip.
--- Priority: InPen > Bubbled > Hidden > Immune (Fresh Start) > Safe/Sneaking (Hollow, HeistZone, carrying).
+-- CritterService (SPEC v0.4 §2.1 + owner rule "teams by place"): Team (Civilian / Bandit; Ranger is set by RoleService)
+-- + CritterState machine. Civilian exists only in Crumbton; everyone in The Hollow is always Team=Bandit (set on
+-- arrival / on entering the Hollow volumes, no bandana there).
+-- Snack Bandana toggle (server-timed 0.75 s up / 1.5 s down, cd 5 s), Newbie Glow by cityVisits, Hide,
+-- hot/calm disconnect test, species pick, cosmetic equip. Scurry is gone (Charge Dash lives in CombatService).
+-- State priority: InPen > KO > Traveling > Bubbled > Hidden > Immune > Safe (no-combat zone) > Free.
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Shared = ReplicatedStorage.Shared
 local Types = require(Shared.Types)
 local Constants = require(Shared.Constants)
+local PlaceRole = require(Shared.PlaceRole)
 local Cosmetics = require(Shared.Config.Cosmetics)
 local Util = require(script.Parent.Parent.Util)
+local Status = require(script.Parent.Parent.Status)
 local DataService = require(script.Parent.DataService)
 local RemoteGuard = require(script.Parent.RemoteGuard)
 local MovementService = require(script.Parent.MovementService)
@@ -16,42 +22,36 @@ local ZoneService = require(script.Parent.ZoneService)
 
 type Override = {
 	inPen: boolean,
+	koUntil: number,
+	traveling: boolean,
 	bubbledUntil: number,
 	hideSpot: Instance?,
 	hiddenUntil: number,
 	immuneUntil: number,
-	scurryReadyAt: number,
 	hideReadyAt: number,
+	bandanaReadyAt: number,
+	bandanaPending: number,      -- os.clock() token of a running toggle animation, 0 = none
+	lastRevealOrBubble: number,
 }
 
 local CritterService = {}
 local overrides: { [Player]: Override } = {}
 
+local TeamChanged: Util.Signal<Player> = Util.signal()
+CritterService.TeamChanged = TeamChanged
+-- Set by HeatService: Heat start + trip reset on bandana-up.
+CritterService.onBanditStart = function(_player: Player) end
+
 local function ov(player: Player): Override
 	local o = overrides[player]
 	if not o then
 		o = {
-			inPen = false, bubbledUntil = 0, hideSpot = nil, hiddenUntil = 0,
-			immuneUntil = 0, scurryReadyAt = 0, hideReadyAt = 0,
+			inPen = false, koUntil = 0, traveling = false, bubbledUntil = 0, hideSpot = nil, hiddenUntil = 0,
+			immuneUntil = 0, hideReadyAt = 0, bandanaReadyAt = 0, bandanaPending = 0, lastRevealOrBubble = -math.huge,
 		}
 		overrides[player] = o
 	end
 	return o :: Override
-end
-
-local function baseState(player: Player): Types.CritterState
-	local root = Util.getRoot(player)
-	if not root then
-		return "Safe"
-	end
-	local pos = root.Position
-	if Util.inHollow(pos) then
-		return "Safe"
-	end
-	if Util.numAttr(player, "CarryWeight", 0) > 0 or ZoneService.zoneAt(pos) ~= nil then
-		return "Sneaking"
-	end
-	return "Safe"
 end
 
 function CritterService.computeState(player: Player): Types.CritterState
@@ -60,6 +60,12 @@ function CritterService.computeState(player: Player): Types.CritterState
 	if o then
 		if o.inPen then
 			return "InPen"
+		end
+		if now < o.koUntil then
+			return "KO"
+		end
+		if o.traveling then
+			return "Traveling"
 		end
 		if now < o.bubbledUntil then
 			return "Bubbled"
@@ -71,15 +77,134 @@ function CritterService.computeState(player: Player): Types.CritterState
 			return "Immune"
 		end
 	end
-	return baseState(player)
+	local root = Util.getRoot(player)
+	if root and (Util.inNoCombat(root.Position) or (Util.isHollow(root.Position) and Util.inTagged("BurrowRing", root.Position) == nil)) then
+		return "Safe"
+	end
+	return "Free"
 end
 
 function CritterService.refresh(player: Player)
-	local state: Types.CritterState = "Safe"
-	if Util.strAttr(player, "Role", "Critter") == "Critter" then
-		state = CritterService.computeState(player)
+	Util.setAttr(player, "CritterState", CritterService.computeState(player))
+end
+
+------------------------------------------------------------------ team
+function CritterService.setTeam(player: Player, team: Types.Team)
+	if Util.team(player) == team then
+		return
 	end
-	Util.setAttr(player, "CritterState", state)
+	player:SetAttribute("Team", team)
+	player:SetAttribute("Role", if team == "Ranger" then "Ranger" else "Critter")
+	ov(player).bandanaPending = 0
+	CritterService.refresh(player)
+	MovementService.refresh(player)
+	TeamChanged.fire(player)
+end
+
+-- Pending-carry resume / den raids by script: straight to Bandit (no animation, no Heat start change).
+function CritterService.forceBandit(player: Player)
+	CritterService.setTeam(player, "Bandit")
+end
+
+local function carryingAnything(player: Player): boolean
+	return Util.numAttr(player, "CarryCount", 0) > 0 or Util.numAttr(player, "PocketCrumbs", 0) > 0
+		or Util.strAttr(player, "Keys", "") ~= "" or Util.numAttr(player, "SaddleCount", 0) > 0
+end
+CritterService.carryingAnything = carryingAnything
+
+local function bandanaPlaceOk(pos: Vector3): boolean
+	return Util.isCity(pos)   -- no bandana in The Hollow: everyone there is always a Bandit
+end
+
+local function handleBandana(player: Player, up: boolean)
+	local o = ov(player)
+	local now = Util.now()
+	local team = Util.team(player)
+	local state = CritterService.computeState(player)
+	local root = Util.getRoot(player)
+	if not root or team == "Ranger" or o.bandanaPending ~= 0 or now < o.bandanaReadyAt then
+		return
+	end
+	if state == "KO" or state == "InPen" or state == "Traveling" or state == "Bubbled" then
+		return
+	end
+	if up then
+		if team ~= "Civilian" or not bandanaPlaceOk(root.Position) then
+			return
+		end
+	else
+		if team ~= "Bandit" or not bandanaPlaceOk(root.Position) then
+			return
+		end
+		if carryingAnything(player) then
+			Util.toast(player, "bandana_locked_carrying")
+			return
+		end
+		if ZoneService.zoneAt(root.Position) ~= nil then
+			Util.toast(player, "bandana_locked_zone")
+			return
+		end
+		if Status.sinceCombat(player) < Constants.BANDANA_CALM or now - o.lastRevealOrBubble < Constants.BANDANA_CALM then
+			Util.toast(player, "bandana_locked_calm")
+			return
+		end
+	end
+	o.bandanaReadyAt = now + Constants.BANDANA_CD
+	local token = os.clock()
+	o.bandanaPending = token
+	Util.effect(if up then "bandana_up" else "bandana_down", root.Position, player.UserId)
+	task.delay(if up then Constants.BANDANA_UP else Constants.BANDANA_DOWN, function()
+		local cur = overrides[player]
+		if not cur or cur.bandanaPending ~= token or not player.Parent then
+			return
+		end
+		cur.bandanaPending = 0
+		local st = CritterService.computeState(player)
+		if st == "KO" or st == "InPen" or st == "Traveling" then
+			return
+		end
+		if up then
+			if Util.team(player) == "Civilian" then
+				CritterService.setTeam(player, "Bandit")
+				CritterService.onBanditStart(player)
+			end
+		elseif Util.team(player) == "Bandit" and not carryingAnything(player) then
+			CritterService.setTeam(player, "Civilian")
+		end
+	end)
+end
+
+------------------------------------------------------------------ hot / calm (disconnect rule)
+-- Hot = Bandit and any of: took damage, a Ranger or hostile Bandit within 60 studs, revealed/bubbled in the last 20 s.
+function CritterService.isHot(player: Player): boolean
+	if Util.team(player) ~= "Bandit" then
+		return false
+	end
+	if Status.sinceDamaged(player) < Constants.HOT_WINDOW then
+		return true
+	end
+	local o = overrides[player]
+	if o and Util.now() - o.lastRevealOrBubble < Constants.HOT_WINDOW then
+		return true
+	end
+	local root = Util.getRoot(player)
+	if not root then
+		return false
+	end
+	for _, other in Players:GetPlayers() do
+		local t = Util.team(other)
+		if other ~= player and (t == "Ranger" or (t == "Bandit" and not Util.sameCrew(player, other))) then
+			local r = Util.getRoot(other)
+			if r and (r.Position - root.Position).Magnitude <= Constants.HOT_RADIUS then
+				return true
+			end
+		end
+	end
+	return false
+end
+
+function CritterService.noteRevealed(player: Player)
+	ov(player).lastRevealOrBubble = Util.now()
 end
 
 ------------------------------------------------------------------ hide
@@ -102,7 +227,7 @@ function CritterService.unhide(player: Player)
 end
 
 local function handleHide(player: Player, spot: Instance?)
-	if Util.strAttr(player, "Role", "") ~= "Critter" then
+	if Util.team(player) == "Ranger" then
 		return
 	end
 	local o = ov(player)
@@ -112,7 +237,10 @@ local function handleHide(player: Player, spot: Instance?)
 	end
 	local now = Util.now()
 	local state = CritterService.computeState(player)
-	if state == "Bubbled" or state == "InPen" or state == "Hidden" or now < o.hideReadyAt then
+	if state ~= "Free" and state ~= "Safe" and state ~= "Immune" then
+		return
+	end
+	if now < o.hideReadyAt or Util.boolAttr(player, "CarryingCrate", false) or Util.strAttr(player, "RideId", "") ~= "" then
 		return
 	end
 	if Util.boolAttr(spot, "Occupied", false) then
@@ -146,6 +274,7 @@ function CritterService.setBubbled(player: Player, untilT: number)
 	CritterService.unhide(player)
 	local o = ov(player)
 	o.bubbledUntil = untilT
+	o.lastRevealOrBubble = Util.now()
 	MovementService.setFrozen(player, math.max(untilT - Util.now(), 0))
 	CritterService.refresh(player)
 end
@@ -163,45 +292,78 @@ function CritterService.setImmune(player: Player, untilT: number)
 	CritterService.refresh(player)
 end
 
+function CritterService.setKO(player: Player, untilT: number)
+	CritterService.unhide(player)
+	local o = ov(player)
+	o.koUntil = untilT
+	o.bubbledUntil = 0
+	o.bandanaPending = 0
+	player:SetAttribute("KOUntil", untilT)
+	MovementService.setFrozen(player, math.max(untilT - Util.now(), 0))
+	CritterService.refresh(player)
+end
+
+function CritterService.setTraveling(player: Player, traveling: boolean)
+	local o = ov(player)
+	o.traveling = traveling
+	if traveling then
+		CritterService.unhide(player)
+		o.bandanaPending = 0
+	end
+	MovementService.setFrozen(player, if traveling then 3600 else 0)
+	CritterService.refresh(player)
+end
+
 function CritterService.isHidden(player: Player): boolean
 	local o = overrides[player]
 	return o ~= nil and o.hideSpot ~= nil and Util.now() < o.hiddenUntil
 end
 
+function CritterService.isNewbie(player: Player): boolean
+	return Util.numAttr(player, "NewbieUntil", 0) > Util.now()
+end
+
 ------------------------------------------------------------------ lifecycle
 function CritterService.init()
+	-- Newbie Glow: first 120 s of each of the first 3 city visits.
+	DataService.addLoadStep(50, "CityVisits", function(_player: Player, p: Types.PlayerProfile)
+		if PlaceRole.kind == "City" then
+			p.permanent.cityVisits += 1
+		end
+	end)
+
 	DataService.ProfileLoaded.connect(function(player: Player)
 		local p = DataService.get(player)
 		if not p then
 			return
 		end
 		player:SetAttribute("Species", p.permanent.species)
-		player:SetAttribute("CritterState", "Safe")
+		-- Crumbton: Civilian on join / arrival. The Hollow: always Bandit.
+		player:SetAttribute("Team", if PlaceRole.kind == "Hollow" then "Bandit" else "Civilian")
+		player:SetAttribute("Role", "Critter")
+		player:SetAttribute("CritterState", "Free")
 		player:SetAttribute("PenUntil", 0)
 		player:SetAttribute("ImmuneUntil", 0)
 		player:SetAttribute("RevealedUntil", 0)
-		player:SetAttribute("NewbieUntil", if DataService.isNewProfile(player) then Util.now() + Constants.NEWBIE_GLOW else 0)
+		player:SetAttribute("KOUntil", 0)
+		local newbie = PlaceRole.kind == "City" and p.permanent.cityVisits <= Constants.NEWBIE_VISITS
+		player:SetAttribute("NewbieUntil", if newbie then Util.now() + Constants.NEWBIE_GLOW else 0)
+		CritterService.refresh(player)
 	end)
 
-	RemoteGuard.onEvent("RequestScurry", RemoteGuard.V.empty, function(player: Player, _: boolean)
-		if Util.strAttr(player, "Role", "") ~= "Critter" then
-			return
+	RemoteGuard.onEvent("RequestToggleBandana", function(v: any): Types.ToggleBandanaPayload?
+		if type(v) ~= "table" then
+			return nil
 		end
-		local o = ov(player)
-		local now = Util.now()
-		local state = CritterService.computeState(player)
-		if state == "Bubbled" or state == "InPen" or state == "Hidden" or now < o.scurryReadyAt then
-			return
+		local up = RemoteGuard.V.bool(v.up)
+		if up == nil then
+			return nil
 		end
-		o.scurryReadyAt = now + Constants.SCURRY_COOLDOWN
-		MovementService.setBoost(player, Constants.SCURRY_SPEED, Constants.SCURRY_TIME)
-		local root = Util.getRoot(player)
-		if root then
-			Util.effect("scurry", root.Position, player.UserId)
-		end
+		return { up = up }
+	end, function(player: Player, payload: Types.ToggleBandanaPayload)
+		handleBandana(player, payload.up)
 	end)
 
-	-- spot = nil leaves the hide spot; a non-nil spot must be a tagged HideSpot model.
 	RemoteGuard.onEvent("RequestHide", function(v: any): { spot: Instance? }?
 		if type(v) ~= "table" then
 			return nil
@@ -229,7 +391,8 @@ function CritterService.init()
 		return { species = species :: any }
 	end, function(player: Player, payload: Types.SetSpeciesPayload)
 		local p = DataService.get(player)
-		if not p or Util.strAttr(player, "CritterState", "Safe") ~= "Safe" then
+		local root = Util.getRoot(player)
+		if not p or not root or (Util.team(player) ~= "Civilian" and not Util.isHollow(root.Position)) then
 			return
 		end
 		p.permanent.species = payload.species
@@ -270,7 +433,6 @@ function CritterService.init()
 			perm.equipped[payload.slot] = payload.itemId
 		end
 		DataService.markChanged(player, { "permanent", "equipped" })
-		-- TODO: apply appearance server-side once cosmetic assets exist.
 	end)
 
 	Players.PlayerRemoving:Connect(function(player: Player)
@@ -291,6 +453,14 @@ function CritterService.start()
 				local o = overrides[player]
 				if o and o.hideSpot and now >= o.hiddenUntil then
 					CritterService.unhide(player)
+				end
+				local root = Util.getRoot(player)
+				if root and Util.team(player) == "Civilian" and Util.isHollow(root.Position)
+					and Util.strAttr(player, "CritterState", "Free") ~= "Traveling" then
+					CritterService.setTeam(player, "Bandit")   -- AllInOne graybox: walking into the Hollow volumes
+				end
+				if Util.numAttr(player, "RevealedUntil", 0) > now then
+					ov(player).lastRevealOrBubble = now
 				end
 				CritterService.refresh(player)
 			end

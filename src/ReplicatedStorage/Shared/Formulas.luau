@@ -1,9 +1,14 @@
 --!strict
--- Pure math shared by server and UI previews (SPEC §3.4, §4.3–§4.9, §6.1).
+-- Pure math shared by server and UI previews (SPEC v0.4 §2.5–§2.7, §3.4–§3.8, §4.3–§4.9, §5.3–§5.5, §6.1).
 local Constants = require(script.Parent.Constants)
 local Economy = require(script.Parent.Config.Economy)
 local Power = require(script.Parent.Config.Power)
 local Snacks = require(script.Parent.Config.Snacks)
+local Gadgets = require(script.Parent.Config.Gadgets)
+local Rides = require(script.Parent.Config.Rides)
+local Safes = require(script.Parent.Config.Safes)
+local Charms = require(script.Parent.Config.Charms)
+local BuildItems = require(script.Parent.Config.BuildItems)
 
 local Formulas = {}
 
@@ -67,7 +72,7 @@ function Formulas.mStars(stars: number): number
 	return 1 + 0.2 * math.min(stars, 10) + 0.1 * math.max(stars - 10, 0)
 end
 
-function Formulas.shelfValueSum(shelves: { string }): number
+function Formulas.shelfValueSum(shelves: { [string]: string }): number
 	local sum = 0
 	for _, id in shelves do
 		local def = Snacks[id]
@@ -145,6 +150,158 @@ end
 ------------------------------------------------------------------ Gumdrops (§6.1)
 function Formulas.crumbBoost(gumdrops: number, denLevel: number): number
 	return math.floor(gumdrops * Economy.CrumbBoostRate * (1 + Economy.CrumbBoostDenFactor * denLevel))
+end
+
+------------------------------------------------------------------ Heat (§2.5)
+function Formulas.heatLevel(heatPts: number): number
+	return 1 + math.floor(math.clamp(heatPts, 0, 99) / 20)
+end
+
+function Formulas.heatSellMult(heatPts: number): number
+	return Constants.HEAT_SELL[Formulas.heatLevel(heatPts)] or 1
+end
+
+function Formulas.heatBountyMult(heatPts: number): number
+	return 1 + Constants.HEAT_BOUNTY_STEP * (Formulas.heatLevel(heatPts) - 1)
+end
+
+-- Live Bandit bounty B (§4.7), before streak / badge / KO fraction.
+function Formulas.bounty(carriedValue: number, pocketCrumbs: number, grabbedThisTrip: number, heatPts: number): number
+	local raw = (Economy.BountyBase + Economy.BountyValueFactor * (carriedValue + 0.5 * pocketCrumbs)
+		+ 0.1 * grabbedThisTrip) * Formulas.heatBountyMult(heatPts)
+	return math.floor(math.min(raw, Constants.BOUNTY_CAP))
+end
+
+-- Ranger payout for a live bounty: net arrest = 1.0, KO = KO_BOUNTY_FRACTION.
+function Formulas.bountyPayout(bounty: number, streak: number, badgeLevel: number, fraction: number): number
+	local streakMult = math.min(1 + Economy.BountyStreakStep * streak, Economy.BountyStreakMax)
+	return math.floor(bounty * streakMult * fraction * Formulas.rangerBadgeMult(badgeLevel))
+end
+
+------------------------------------------------------------------ rides (§3.8)
+-- Highest Crumb ride tier this Den Level unlocks this Season (0 = Starter only).
+function Formulas.denRideTier(denLevel: number): number
+	local best = 0
+	for tier = 1, Rides.MaxTier do
+		local def = Rides.ByTier[tier]
+		if def and denLevel >= def.denLevel then
+			best = tier
+		end
+	end
+	return best
+end
+
+-- (topSpeed, saddleCap) for a ride def; Robux rides use min(matchesTier, Den-unlocked tier).
+function Formulas.rideStats(rideId: string, denLevel: number): (number, number)
+	local def = Rides.Rides[rideId]
+	if not def then
+		return 0, 0
+	end
+	if def.kind == "Robux" then
+		local tier = math.min(def.tier, Formulas.denRideTier(denLevel))
+		local src = Rides.ByTier[tier]
+		if not src then
+			return 0, 0
+		end
+		return src.speed, src.saddle
+	end
+	return def.speed, def.saddle
+end
+
+-- Top x (1 - 0.15 x saddleFill); personal carry never slows a ride.
+function Formulas.rideSpeed(top: number, saddleWeight: number, saddleCap: number): number
+	local fill = if saddleCap > 0 then math.clamp(saddleWeight / saddleCap, 0, 1) else 0
+	return top * (1 - Constants.SADDLE_SLOW * fill)
+end
+
+------------------------------------------------------------------ gadgets (§2.7)
+function Formulas.rarityMult(rarity: string): (number, number)
+	local r = Gadgets.Rarity[rarity] or Gadgets.Rarity.Common
+	return r.dmg, r.cd
+end
+
+function Formulas.nextRarity(rarity: string): string?
+	local r = Gadgets.Rarity[rarity]
+	if not r then
+		return nil
+	end
+	return Gadgets.RarityOrder[r.order + 1]
+end
+
+------------------------------------------------------------------ Hollow (§3.7, §5)
+-- 0.05 per other occupied Home den in the same district, max +0.20.
+function Formulas.districtBonus(otherHomeDens: number): number
+	return math.min(otherHomeDens * Constants.DISTRICT_BONUS_EACH, Constants.DISTRICT_BONUS_MAX)
+end
+
+function Formulas.round5(x: number): number
+	return math.floor(x / 5 + 0.5) * 5
+end
+
+function Formulas.kitchenValue(inputValueSum: number, denLevel: number): number
+	return Formulas.round5(Constants.KITCHEN_MULT * inputValueSum * (1 + 0.05 * denLevel))
+end
+
+-- Safe crack seconds: tier base + installed charms.
+function Formulas.crackTime(safeTier: string, charms: { Green: boolean, Purple: boolean, Gold: boolean }): number
+	local def = Safes[safeTier]
+	local t = if def then def.crackTime else 20
+	for color, on in charms :: any do
+		local c = Charms[color]
+		if on and c then
+			t += c.crack
+		end
+	end
+	return t
+end
+
+-- Nibble Picks needed on a den door: 1 + charms (max 7).
+function Formulas.doorPicks(charms: { Green: boolean, Purple: boolean, Gold: boolean }): number
+	local n = 1
+	for color, on in charms :: any do
+		local c = Charms[color]
+		if on and c then
+			n += c.picks
+		end
+	end
+	return n
+end
+
+-- Raidable Crumb Sack from Loose Crumbs: 10 %, min 50, max 3,000, never more than the pile.
+function Formulas.looseGrab(loose: number): number
+	local amount = math.clamp(math.floor(loose * Constants.LOOSE_GRAB_FRACTION), Constants.LOOSE_GRAB_MIN, Constants.LOOSE_GRAB_MAX)
+	return math.min(amount, math.floor(loose))
+end
+
+------------------------------------------------------------------ build caps (§4.3, §5.4)
+function Formulas.buildItemCap(denLevel: number, hasBasement: boolean): number
+	return math.min(60 + 10 * denLevel, Constants.BUILD_ITEM_MAX) + (if hasBasement then Constants.BUILD_BASEMENT_ITEMS else 0)
+end
+
+local function stepCap(steps: { { lv: number, n: number } }, denLevel: number): number
+	local n = 0
+	for _, s in steps do
+		if denLevel >= s.lv then
+			n = s.n
+		end
+	end
+	return n
+end
+
+-- Max placed functional items of a category at this Den Level. nil = no category cap.
+function Formulas.functionalCap(category: string, denLevel: number, hasBasement: boolean): number?
+	if category == "Oven" then
+		return stepCap(BuildItems.OvenCap, denLevel) + (if hasBasement then 1 else 0)
+	elseif category == "Safe" then
+		return stepCap(BuildItems.SafeCap, denLevel)
+	elseif category == "Stash" then
+		return stepCap(BuildItems.StashCap, denLevel)
+	elseif category == "Trap" then
+		return Formulas.trapSlots(denLevel)
+	elseif category == "Shelf" then
+		return math.ceil(Formulas.shelfCount(denLevel, hasBasement) / Constants.SHELF_SLOTS)
+	end
+	return nil
 end
 
 return Formulas

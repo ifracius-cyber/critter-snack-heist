@@ -1,7 +1,8 @@
 --!strict
--- Server bootstrap: build Remotes + ServerState from the registry, then init/start only the services this
--- place runs (Shared/PlaceRole: "City" | "Hollow" | "Assets"). Init runs in dependency order; DataService
--- starts last so ProfileLoaded fires only after every listener is connected.
+-- Server bootstrap (CONTRACTS v2 §1): build Remotes + ServerState from the registry, then init/start only the
+-- services this place runs (Shared/PlaceRole: City = Crumbton, Hollow = The Hollow, Assets = library, nothing runs).
+-- Init runs in dependency order (lower layers first; higher layers fill the hooks of lower ones during init).
+-- DataService starts last so ProfileLoaded fires only after every listener is connected.
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Shared = ReplicatedStorage.Shared
@@ -10,72 +11,76 @@ local Remotes = require(Shared.Remotes)
 local PlaceRole = require(Shared.PlaceRole)
 local Util = require(script.Parent.Util)
 
-local Services = script.Parent.Services
-local TelemetryService = require(Services.TelemetryService)
-local RemoteGuard = require(Services.RemoteGuard)
-local DataService = require(Services.DataService)
-local ShopService = require(Services.ShopService)
-local EconomyService = require(Services.EconomyService)
-local SeasonService = require(Services.SeasonService)
-local MovementService = require(Services.MovementService)
-local ZoneService = require(Services.ZoneService)
-local CritterService = require(Services.CritterService)
-local SnackService = require(Services.SnackService)
-local GoldenService = require(Services.GoldenService)
-local PenService = require(Services.PenService)
-local RoleService = require(Services.RoleService)
-local RangerService = require(Services.RangerService)
-local DenService = require(Services.DenService)
-local RaidService = require(Services.RaidService)
-local TrapService = require(Services.TrapService)
-local CrewService = require(Services.CrewService)
-local SocialService = require(Services.SocialService)
-local RideService = require(Services.RideService)
-local TutorialService = require(Services.TutorialService)
-local RewardService = require(Services.RewardService)
-local RewardedAdService = require(Services.RewardedAdService)
-local LeaderboardService = require(Services.LeaderboardService)
-
-type Service = { name: string, init: () -> (), start: () -> () }
-
-local function svc(name: string, init: () -> (), start: () -> ()): Service
-	return { name = name, init = init, start = start }
+-- Assets refuses gameplay: nothing below is even required.
+Remotes.build()
+local state = Util.serverState()
+state:SetAttribute("ContractVersion", Constants.CONTRACT_VERSION)
+state:SetAttribute("PlaceKind", PlaceRole.kind)
+state:SetAttribute("PlaceRole", PlaceRole.kind)   -- v1 name
+state:SetAttribute("AllInOne", PlaceRole.allInOne)
+for _, attr in { "SeasonId", "SeasonEndsAt", "SnackRushUntil", "SnackRushBuyerUserId", "NextGoldenTickAt", "RangerCount" } do
+	if state:GetAttribute(attr) == nil then
+		state:SetAttribute(attr, 0)
+	end
+end
+if state:GetAttribute("RangerCap") == nil then
+	state:SetAttribute("RangerCap", 1)
+end
+if PlaceRole.kind == "Assets" then
+	print("[Main] Assets library place: no gameplay services started")
+	return
 end
 
--- Common to every gameplay place, in dependency order.
+local Services = script.Parent.Services
+type Service = { name: string, init: () -> (), start: () -> () }
+
+local function svc(name: string): Service
+	local mod: any = require(Services:FindFirstChild(name) :: ModuleScript)
+	return { name = name, init = mod.init, start = mod.start }
+end
+
+-- Both places, in dependency order.
 local core: { Service } = {
-	svc("TelemetryService", TelemetryService.init, TelemetryService.start),
-	svc("RemoteGuard", RemoteGuard.init, RemoteGuard.start),
-	svc("DataService", DataService.init, DataService.start),
-	svc("ShopService", ShopService.init, ShopService.start),
-	svc("EconomyService", EconomyService.init, EconomyService.start),
-	svc("SeasonService", SeasonService.init, SeasonService.start),
-	svc("MovementService", MovementService.init, MovementService.start),
-	svc("ZoneService", ZoneService.init, ZoneService.start),
-	svc("CritterService", CritterService.init, CritterService.start),
-	svc("RoleService", RoleService.init, RoleService.start),
-	svc("CrewService", CrewService.init, CrewService.start),
-	svc("SocialService", SocialService.init, SocialService.start),
-	svc("RideService", RideService.init, RideService.start),
-	svc("RewardService", RewardService.init, RewardService.start),
-	svc("RewardedAdService", RewardedAdService.init, RewardedAdService.start),
-	svc("LeaderboardService", LeaderboardService.init, LeaderboardService.start),
+	svc("TelemetryService"),
+	svc("RemoteGuard"),
+	svc("DataService"),
+	svc("ShopService"),
+	svc("EconomyService"),
+	svc("SeasonService"),
+	svc("PresenceService"),
+	svc("MovementService"),
+	svc("CritterService"),
+	svc("RoleService"),
+	svc("PickupService"),
+	svc("HeatService"),
+	svc("CombatService"),
+	svc("TravelService"),
+	svc("RideService"),
+	svc("GadgetService"),
+	svc("CrewService"),
+	svc("SocialService"),
+	svc("RewardService"),
+	svc("RewardedAdService"),
+	svc("LeaderboardService"),
 }
 
--- Heists, Rangers, Pen, Golden Snacks.
+-- Crumbton: heist zones, Golden Snacks, Pen, Rangers, tutorial.
 local city: { Service } = {
-	svc("SnackService", SnackService.init, SnackService.start),
-	svc("GoldenService", GoldenService.init, GoldenService.start),
-	svc("PenService", PenService.init, PenService.start),
-	svc("RangerService", RangerService.init, RangerService.start),
-	svc("TutorialService", TutorialService.init, TutorialService.start),
+	svc("ZoneService"),
+	svc("GoldenService"),
+	svc("PenService"),
+	svc("RangerService"),
+	svc("TutorialService"),
 }
 
--- Dens, selling/upgrades (EconomyService in core), raids, traps.
+-- The Hollow: dens, Build Mode, raids, safes, kitchen, traps.
 local hollow: { Service } = {
-	svc("DenService", DenService.init, DenService.start),
-	svc("RaidService", RaidService.init, RaidService.start),
-	svc("TrapService", TrapService.init, TrapService.start),
+	svc("DenService"),
+	svc("BuildService"),
+	svc("RaidService"),
+	svc("SafeService"),
+	svc("KitchenService"),
+	svc("TrapService"),
 }
 
 local function run(list: { Service }, phase: "init" | "start")
@@ -88,35 +93,32 @@ local function run(list: { Service }, phase: "init" | "start")
 	end
 end
 
--- Remotes + ServerState first: services bind remotes and write ServerState during init.
-Remotes.build()
-local state = Util.serverState()
-state:SetAttribute("ContractVersion", Constants.CONTRACT_VERSION)
-state:SetAttribute("PlaceRole", PlaceRole)
-for _, attr in { "SeasonId", "SeasonEndsAt", "SnackRushUntil", "SnackRushBuyerUserId", "NextGoldenTickAt", "RangerCount" } do
-	if state:GetAttribute(attr) == nil then
-		state:SetAttribute(attr, 0)
-	end
-end
-if state:GetAttribute("RangerCap") == nil then
-	state:SetAttribute("RangerCap", 1)
-end
-
-if PlaceRole == "Assets" then
-	print("[Main] Assets library place: no gameplay services started")
-	return
-end
-
 local active: { Service } = table.clone(core)
-local extra = if PlaceRole == "Hollow" then hollow else city
+local extra = if PlaceRole.kind == "Hollow" then hollow else city
 for _, s in extra do
 	table.insert(active, s)
 end
--- Single-place Studio graybox: workspace attribute "PlaceRole" = "City" also runs the Hollow den services
--- when "AllInOne" is true, so the old one-map loop stays testable until the places are split.
-if workspace:GetAttribute("AllInOne") == true and PlaceRole == "City" then
+-- Single-map Studio graybox: workspace attributes PlaceRole = "City" + AllInOne = true also run the Hollow den
+-- services on the same map (Hollow volumes decide which rules apply where).
+if PlaceRole.allInOne then
 	for _, s in hollow do
 		table.insert(active, s)
+	end
+end
+
+local RemoteGuard = require(Services.RemoteGuard)
+
+-- Registry remotes whose feature is not built yet answer safely (RF -> Unavailable). Each has a TODO owner.
+local function stubIfUnbound()
+	-- TODO(v2 NibbleService): pantry-door Nibble Lock minigame (server-timed windows, NotifyNibble).
+	RemoteGuard.stubEvent("RequestNibble")
+	if PlaceRole.kind ~= "Hollow" and not PlaceRole.allInOne then
+		-- Hollow-only RemoteFunctions must still answer in Crumbton.
+		for _, name in { "RequestBuildPlace", "RequestBuildMove", "RequestBuildRemove", "RequestBuyBuildItem",
+			"RequestSafeDeposit", "RequestSafeWithdraw", "RequestInstallCharm", "RequestKitchenStart",
+			"RequestKitchenCollect", "RequestSkipOven", "RequestPlaceTrap" } do
+			RemoteGuard.stubInvoke(name)
+		end
 	end
 end
 
@@ -132,8 +134,10 @@ for _, s in active do
 end
 
 run(active, "init")
+stubIfUnbound()
 run(others, "start")
 if dataStart then
 	run({ dataStart }, "start")
 end
-print(string.format("[Main] %s server ready (contract v%d, %d services)", PlaceRole, Constants.CONTRACT_VERSION, #active))
+print(string.format("[Main] %s server ready (contract v%d, %d services%s)", PlaceRole.kind, Constants.CONTRACT_VERSION,
+	#active, if PlaceRole.allInOne then ", AllInOne" else ""))

@@ -351,7 +351,7 @@ local shownPrompt: ProximityPrompt? = nil
 local function snackOfPrompt(prompt: ProximityPrompt): Model?
 	local node: Instance? = prompt.Parent
 	while node and node ~= workspace do
-		if node:IsA("Model") and CollectionService:HasTag(node, "Snack") then
+		if node:IsA("Model") and CollectionService:HasTag(node, "Pickup") then
 			return node
 		end
 		node = node.Parent
@@ -447,11 +447,11 @@ local function refreshAllSnackPrompts()
 end
 
 local function setupGrabFlow()
-	for _, inst in CollectionService:GetTagged("Snack") do
+	for _, inst in CollectionService:GetTagged("Pickup") do
 		trackSnack(inst)
 	end
-	CollectionService:GetInstanceAddedSignal("Snack"):Connect(trackSnack)
-	CollectionService:GetInstanceRemovedSignal("Snack"):Connect(untrackSnack)
+	CollectionService:GetInstanceAddedSignal("Pickup"):Connect(trackSnack)
+	CollectionService:GetInstanceRemovedSignal("Pickup"):Connect(untrackSnack)
 
 	ProximityPromptService.PromptShown:Connect(function(prompt: ProximityPrompt)
 		if snackOfPrompt(prompt) then
@@ -473,7 +473,7 @@ local function setupGrabFlow()
 		local snack = snackOfPrompt(prompt)
 		if snack then
 			holding[prompt] = true
-			Net.fire("RequestGrabSnack", { phase = "Begin", snack = snack })
+			Net.fire("RequestGrabPickup", { phase = "Begin", pickup = snack })
 		end
 	end)
 	ProximityPromptService.PromptTriggered:Connect(function(prompt: ProximityPrompt, who: Player)
@@ -483,7 +483,7 @@ local function setupGrabFlow()
 		holding[prompt] = nil
 		local snack = snackOfPrompt(prompt)
 		if snack then
-			Net.fire("RequestGrabSnack", { phase = "Complete", snack = snack })
+			Net.fire("RequestGrabPickup", { phase = "Complete", pickup = snack })
 		end
 	end)
 	ProximityPromptService.PromptButtonHoldEnded:Connect(function(prompt: ProximityPrompt, who: Player)
@@ -496,7 +496,7 @@ local function setupGrabFlow()
 				holding[prompt] = nil
 				local snack = snackOfPrompt(prompt)
 				if snack then
-					Net.fire("RequestGrabSnack", { phase = "Cancel", snack = snack })
+					Net.fire("RequestGrabPickup", { phase = "Cancel", pickup = snack })
 				end
 			end
 		end)
@@ -538,7 +538,8 @@ local function nearestNetTarget(): Player?
 		if other ~= player and other:GetAttribute("Role") ~= "Ranger" then
 			local st = other:GetAttribute("CritterState")
 			local revealed = (tonumber(other:GetAttribute("RevealedUntil")) or 0) > now
-			local catchable = st == "Sneaking" or st == "Bubbled" or (st == "Hidden" and revealed)
+			-- v2 (CONTRACTS §3.2): only Bandits can be netted (server also needs Bubbled or <= 40 Health)
+			local catchable = other:GetAttribute("Team") == "Bandit" and (st ~= "Hidden" or revealed)
 			local char = other.Character
 			local ohrp = char and char:FindFirstChild("HumanoidRootPart")
 			if catchable and ohrp and ohrp:IsA("BasePart") then
@@ -581,8 +582,11 @@ local function registerHandlers()
 			if st == "Bubbled" or st == "InPen" or st == "Hidden" then
 				return
 			end
-			if tryCooldown("Critter", "Scurry", const("SCURRY_COOLDOWN", 8)) then
-				Net.fire("RequestScurry", {})
+			if tryCooldown("Critter", "Scurry", 8) then
+				-- v2: Scurry is now the Charge Dash power (server-simulated)
+				local hrp = rootPart()
+				local dir = if hrp then hrp.CFrame.LookVector else Vector3.new(0, 0, -1)
+				Net.fire("RequestAttack", { power = "ChargeDash", direction = dir })
 			end
 		end,
 	}
@@ -690,7 +694,7 @@ end
 ------------------------------------------------------------------ init
 function InputController.init()
 	Net.preload({
-		"RequestGrabSnack", "RequestDropSnack", "RequestScurry", "RequestHide", "RequestPing", "RequestEmote",
+		"RequestGrabPickup", "RequestDropSnack", "RequestAttack", "RequestHide", "RequestPing", "RequestEmote",
 		"RequestNetSwing", "RequestBubbleShot", "RequestWhistle", "RequestSprint",
 	})
 

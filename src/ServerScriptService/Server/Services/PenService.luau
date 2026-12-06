@@ -1,8 +1,6 @@
 --!strict
--- PenService (SPEC §2.1): catch resolution. Drop ceil(DROP_FRACTION x carried) at random + every Golden,
--- 15 s in the LostFoundPen (position enforced), release at a random PenExit with 5 s Fresh Start.
--- NOTE: owner direction for SPEC v0.4 is "caught = lose ALL carried snacks"; set Constants.DROP_FRACTION = 1
--- when CONTRACTS is updated. Nothing else here changes.
+-- PenService (SPEC v0.4 §2.1): Ranger Net arrest. Everything carried is returned (no partial drop), 15 s in the
+-- LostFoundPen (position enforced), release at a random PenExit as Civilian with 5 s Fresh Start.
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
@@ -13,12 +11,16 @@ local Remotes = require(Shared.Remotes)
 local Util = require(script.Parent.Parent.Util)
 local MovementService = require(script.Parent.MovementService)
 local CritterService = require(script.Parent.CritterService)
-local SnackService = require(script.Parent.SnackService)
+local PickupService = require(script.Parent.PickupService)
+local EconomyService = require(script.Parent.EconomyService)
+local HeatService = require(script.Parent.HeatService)
 
 local PEN_MARGIN = 4
 
 local PenService = {}
 local penned: { [Player]: number } = {}   -- player -> penUntil (server time)
+local Arrested: Util.Signal<Player> = Util.signal()
+PenService.Arrested = Arrested
 
 local function penInstance(): Instance?
 	return Util.tagged("LostFoundPen")[1]
@@ -38,6 +40,7 @@ local function release(player: Player, untilT: number)
 		return
 	end
 	CritterService.setInPen(player, false)
+	CritterService.setTeam(player, "Civilian")
 	CritterService.setImmune(player, Util.now() + Constants.FRESH_START)
 	local exits = Util.tagged("PenExit")
 	if #exits > 0 then
@@ -48,25 +51,16 @@ local function release(player: Player, untilT: number)
 	end
 end
 
--- Returns (droppedCount, carriedValueBeforeDrop). Caller (RangerService) has already validated the catch.
+-- v2 arrest (SPEC §2.1): ALL carried loot (snacks, crates, ingredients, keys, found gadgets, saddlebag) and Pocket
+-- Crumbs are returned = removed from play. Heat resets. Released as Civilian with Fresh Start.
+-- Returns (returnedCount, bountyBeforeArrest). Caller (RangerService) has already validated the arrest.
 function PenService.catch(target: Player, catcher: Player?): (number, number)
-	local uids = SnackService.getCarried(target)
-	local carriedValue = SnackService.carriedValue(target)
-	local shuffled = table.clone(uids)
-	Util.shuffle(shuffled)
-	local drop: { string } = {}
-	for i = 1, math.min(math.ceil(#uids * Constants.DROP_FRACTION), #shuffled) do
-		table.insert(drop, shuffled[i])
-	end
-	for _, uid in uids do
-		local item = SnackService.itemOf(uid)
-		if item and item.isGolden and not table.find(drop, uid) then
-			table.insert(drop, uid)
-		end
-	end
-	if #drop > 0 then
-		SnackService.dropSnacks(target, drop, nil)
-	end
+	local bounty = HeatService.bountyOf(target)
+	local items = PickupService.takeAll(target, "Arrest")
+	local pocket = EconomyService.takePocket(target)
+	local returned = #items + (if pocket > 0 then 1 else 0)
+	Arrested.fire(target)   -- RideService: saddlebag returned, ride goes home (60 s)
+	HeatService.reset(target)
 
 	local untilT = Util.now() + Constants.PEN_TIME
 	penned[target] = untilT
@@ -79,12 +73,12 @@ function PenService.catch(target: Player, catcher: Player?): (number, number)
 	end
 	local payload: Types.CaughtPayload = {
 		catcherUserId = if catcher then catcher.UserId else 0,
-		droppedCount = #drop,
+		returnedCount = returned,
 		penUntil = untilT,
 	}
 	Remotes.event("NotifyCaught"):FireClient(target, payload)
 	task.delay(Constants.PEN_TIME, release, target, untilT)
-	return #drop, carriedValue
+	return returned, bounty
 end
 
 function PenService.init()

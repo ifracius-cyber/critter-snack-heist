@@ -1,22 +1,26 @@
 --!strict
--- DenService (SPEC §5, Hollow place): DenPlot assignment by PlotIndex, ShelfSlot/TrapSlot/CrumbJar attributes,
--- display/remove, Crumb Jar tick + collect (Autopilot pays the wallet), shields Offline/Grace/Lock.
--- TODO("v0.4 multi-place"): den income while the owner is in the City place is paid on return via the
--- offline step in DataService for now; season-rollover den rebuild and raids/traps wait for SPEC v0.4.
+-- DenService (SPEC v0.4 §5, Hollow): DenPlot assignment (DenState Home), districts + district bonus, den door
+-- (Lock Charms -> PicksNeeded), shelf display on runtime ShelfSlots of placed shelves ("pid:slot"), Safe Shelves
+-- (2 best displayed snacks never raidable), Crumb Jar tick + collect (never raidable), Door Lock, den-door respawn.
+-- Layout rendering lives in BuildService. Every den action requires Team = Bandit (everyone in The Hollow is one).
+-- TODO(v2): DenLeaseService (Away / Snoozing dens loaded into free plots, DenLease_v1, RaidableDens_v1, ledger).
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Shared = ReplicatedStorage.Shared
 local Types = require(Shared.Types)
 local Constants = require(Shared.Constants)
+local Formulas = require(Shared.Formulas)
 local Snacks = require(Shared.Config.Snacks)
+local Charms = require(Shared.Config.Charms)
 local Util = require(script.Parent.Parent.Util)
 local DataService = require(script.Parent.DataService)
 local RemoteGuard = require(script.Parent.RemoteGuard)
 local ShopService = require(script.Parent.ShopService)
 local EconomyService = require(script.Parent.EconomyService)
-local SnackService = require(script.Parent.SnackService)
-
-type Profile = Types.PlayerProfile
+local SeasonService = require(script.Parent.SeasonService)
+local PickupService = require(script.Parent.PickupService)
+local CombatService = require(script.Parent.CombatService)
+local BuildService = require(script.Parent.BuildService)
 
 local AUTOPILOT_PAY_EVERY = 10
 local JAR_SYNC_EVERY = 5
@@ -29,7 +33,7 @@ local lockReadyAt: { [Player]: number } = {}
 local remainder: { [Player]: { boosted: number, base: number, pending: number, pendingBase: number } } = {}
 local displays: { [Instance]: Model } = {}
 
-local function plotModel(index: number): Instance?
+function DenService.plotModel(index: number): Instance?
 	for _, inst in Util.tagged("DenPlot") do
 		if Util.numAttr(inst, "PlotIndex", 0) == index then
 			return inst
@@ -38,7 +42,7 @@ local function plotModel(index: number): Instance?
 	return nil
 end
 
-local function slotsOf(index: number, tag: string): { Instance }
+local function tagged(index: number, tag: string): { Instance }
 	local list: { Instance } = {}
 	for _, inst in Util.tagged(tag) do
 		if Util.numAttr(inst, "PlotIndex", 0) == index then
@@ -48,28 +52,31 @@ local function slotsOf(index: number, tag: string): { Instance }
 	return list
 end
 
-local function slotPart(index: number, slotIndex: number): BasePart?
-	for _, inst in slotsOf(index, "ShelfSlot") do
-		if inst:IsA("BasePart") and Util.numAttr(inst, "SlotIndex", 0) == slotIndex then
-			return inst :: BasePart
-		end
-	end
-	return nil
+function DenService.ownerOf(index: number): Player?
+	return owners[index]
 end
 
-local function jarOf(index: number): Instance?
-	return slotsOf(index, "CrumbJar")[1]
+function DenService.plotIndexOf(player: Player): number
+	return plotOf[player] or 0
 end
 
--- The SAFE_SHELVES highest-value shelves can never be raided.
-local function safeSet(shelves: { string }): { [number]: boolean }
-	local order: { number } = {}
-	for i, id in shelves do
-		if id ~= "" then
-			table.insert(order, i)
-		end
+function DenService.doorOf(index: number): Instance?
+	return tagged(index, "DenDoor")[1]
+end
+
+local function districtOf(index: number): number
+	local plot = DenService.plotModel(index)
+	local d = if plot then Util.numAttr(plot, "District", 0) else 0
+	return if d > 0 then d else math.ceil(index / Constants.DISTRICT_SIZE)
+end
+
+-- The SAFE_SHELVES highest-value displayed snacks can never be raided. Returns the set of "pid:slot" keys.
+function DenService.safeShelfKeys(shelves: { [string]: string }): { [string]: boolean }
+	local keys: { string } = {}
+	for key in shelves do
+		table.insert(keys, key)
 	end
-	table.sort(order, function(a: number, b: number): boolean
+	table.sort(keys, function(a: string, b: string): boolean
 		local va = (Snacks[shelves[a]] and Snacks[shelves[a]].value) or 0
 		local vb = (Snacks[shelves[b]] and Snacks[shelves[b]].value) or 0
 		if va == vb then
@@ -77,9 +84,9 @@ local function safeSet(shelves: { string }): { [number]: boolean }
 		end
 		return va > vb
 	end)
-	local set: { [number]: boolean } = {}
-	for i = 1, math.min(Constants.SAFE_SHELVES, #order) do
-		set[order[i]] = true
+	local set: { [string]: boolean } = {}
+	for i = 1, math.min(Constants.SAFE_SHELVES, #keys) do
+		set[keys[i]] = true
 	end
 	return set
 end
@@ -95,42 +102,67 @@ local function setDisplay(slot: Instance, snackId: string)
 		return
 	end
 	local part = slot :: BasePart
-	local model, root = SnackService.buildModel(def, false)
+	local model, root = PickupService.buildModel(def, false)
 	model:PivotTo(part.CFrame * CFrame.new(0, part.Size.Y / 2 + root.Size.Y / 2, 0))
 	model.Parent = part
 	displays[slot] = model
 end
 
-local function rebuild(player: Player)
+local function writeDoor(player: Player)
+	local p = DataService.get(player)
+	local index = plotOf[player]
+	local door = index and DenService.doorOf(index)
+	if not p or not door then
+		return
+	end
+	Util.setAttr(door, "PicksNeeded", Formulas.doorPicks(p.season.charms))
+	Util.setAttr(door, "CharmGreen", p.season.charms.Green)
+	Util.setAttr(door, "CharmPurple", p.season.charms.Purple)
+	Util.setAttr(door, "CharmGold", p.season.charms.Gold)
+end
+
+-- Re-decorates shelves, jar, plot attributes. Called after BuildService renders and on any den change.
+local function decorate(player: Player)
 	local p = DataService.get(player)
 	local index = plotOf[player]
 	if not p or not index then
 		return
 	end
 	local den = p.season.den
-	local plot = plotModel(index)
+	local plot = DenService.plotModel(index)
 	if plot then
 		Util.setAttr(plot, "DenLevel", den.denLevel)
+		Util.setAttr(plot, "RaidCooldownUntil", p.season.raids.cooldownUntil)
+		local hourAgo = Util.unix() - 3600
+		local n = 0
+		for _, t in p.season.raids.recent do
+			if t > hourAgo then
+				n += 1
+			end
+		end
+		Util.setAttr(plot, "RaidsThisHour", n)
 	end
-	local safe = safeSet(den.shelves)
-	for _, slot in slotsOf(index, "ShelfSlot") do
-		local si = Util.numAttr(slot, "SlotIndex", 0)
-		local id = den.shelves[si] or ""
+	local safe = DenService.safeShelfKeys(den.shelves)
+	for _, slot in tagged(index, "ShelfSlot") do
+		local key = Util.numAttr(slot, "Pid", 0) .. ":" .. Util.numAttr(slot, "SlotIndex", 0)
+		local id = den.shelves[key] or ""
 		Util.setAttr(slot, "SnackId", id)
-		Util.setAttr(slot, "IsSafeShelf", safe[si] == true)
+		Util.setAttr(slot, "IsSafeShelf", safe[key] == true)
 		setDisplay(slot, id)
 	end
-	for _, slot in slotsOf(index, "TrapSlot") do
-		local t = den.traps[Util.numAttr(slot, "SlotIndex", 0)] or ""
-		Util.setAttr(slot, "TrapType", t)
-		Util.setAttr(slot, "Armed", t ~= "")
-	end
-	local jar = jarOf(index)
+	local jar = tagged(index, "CrumbJar")[1]
 	if jar then
 		Util.setAttr(jar, "StoredCrumbs", math.floor(den.jarCrumbs))
 	end
+	for _, pile in tagged(index, "LoosePile") do
+		local loose = p.season.looseCrumbs
+		Util.setAttr(pile, "SizeTier", if loose >= 10000 then 3 elseif loose >= 1000 then 2 elseif loose > 0 then 1 else 0)
+	end
+	writeDoor(player)
 end
-DenService.rebuild = rebuild
+DenService.rebuild = function(player: Player)
+	BuildService.render(player)   -- fires BuildService.Changed -> decorate
+end
 
 local function assign(player: Player)
 	local p = DataService.get(player)
@@ -147,14 +179,15 @@ local function assign(player: Player)
 		if index > 0 and not owners[index] then
 			owners[index] = player
 			plotOf[player] = index
-			local plot = plotModel(index)
+			local plot = DenService.plotModel(index)
 			if plot then
 				plot:SetAttribute("OwnerUserId", player.UserId)
-				plot:SetAttribute("ShieldUntil", Util.now() + Constants.LOGIN_GRACE)
-				plot:SetAttribute("ShieldReason", "Grace")
+				plot:SetAttribute("DenState", "Home")
+				plot:SetAttribute("District", districtOf(index))
+				plot:SetAttribute("RaidInProgress", false)
 			end
 			player:SetAttribute("DenPlotIndex", index)
-			rebuild(player)
+			BuildService.render(player)
 			return
 		end
 	end
@@ -168,34 +201,55 @@ local function unassign(player: Player)
 	end
 	plotOf[player] = nil
 	owners[index] = nil
-	local plot = plotModel(index)
+	local plot = DenService.plotModel(index)
 	if plot then
 		plot:SetAttribute("OwnerUserId", 0)
 		plot:SetAttribute("DenLevel", 0)
+		plot:SetAttribute("DenState", "Empty")
 		plot:SetAttribute("ShieldUntil", 0)
-		plot:SetAttribute("ShieldReason", "Offline")
+		plot:SetAttribute("RaidInProgress", false)
 	end
-	for _, slot in slotsOf(index, "ShelfSlot") do
-		slot:SetAttribute("SnackId", "")
-		slot:SetAttribute("IsSafeShelf", false)
+	for _, slot in tagged(index, "ShelfSlot") do
 		setDisplay(slot, "")
 	end
-	for _, slot in slotsOf(index, "TrapSlot") do
-		slot:SetAttribute("TrapType", "")
-		slot:SetAttribute("Armed", false)
-	end
-	local jar = jarOf(index)
+	BuildService.clear(index)
+	local jar = tagged(index, "CrumbJar")[1]
 	if jar then
 		jar:SetAttribute("StoredCrumbs", 0)
 	end
 end
 
-local function nearOwnSlot(player: Player, slotIndex: number): boolean
+local function slotOf(index: number, pid: number, slot: number): BasePart?
+	for _, inst in tagged(index, "ShelfSlot") do
+		if inst:IsA("BasePart") and Util.numAttr(inst, "Pid", 0) == pid and Util.numAttr(inst, "SlotIndex", 0) == slot then
+			return inst :: BasePart
+		end
+	end
+	return nil
+end
+
+local function nearOwnSlot(player: Player, pid: number, slot: number): boolean
 	local index = plotOf[player]
 	local root = Util.getRoot(player)
-	local part = index and slotPart(index, slotIndex)
-	return root ~= nil and part ~= nil and Util.inTagged("BurrowRing", root.Position) ~= nil
+	local part = index and slotOf(index, pid, slot)
+	return root ~= nil and part ~= nil and Util.team(player) == "Bandit"
 		and (part.Position - root.Position).Magnitude <= Constants.SHELF_RANGE + Constants.RANGE_SLACK
+end
+
+------------------------------------------------------------------ district bonus (§3.7)
+function DenService.districtBonus(player: Player): number
+	local index = plotOf[player]
+	if not index then
+		return 0
+	end
+	local d = districtOf(index)
+	local n = 0
+	for other, i in plotOf do
+		if other ~= player and districtOf(i) == d then
+			n += 1
+		end
+	end
+	return Formulas.districtBonus(n)
 end
 
 ------------------------------------------------------------------ income
@@ -220,7 +274,7 @@ local function incomeTick(player: Player, tickNo: number)
 		rem.pending += whole
 		rem.pendingBase += wholeBase
 		if tickNo % AUTOPILOT_PAY_EVERY == 0 and rem.pending > 0 then
-			EconomyService.addCrumbs(player, rem.pending, "DenIncomeAuto", rem.pendingBase)
+			EconomyService.addBanked(player, rem.pending, "DenIncomeAuto", rem.pendingBase)
 			rem.pending, rem.pendingBase = 0, 0
 		end
 	elseif whole > 0 then
@@ -230,7 +284,7 @@ local function incomeTick(player: Player, tickNo: number)
 			DataService.markChanged(player, { "season", "den", "jarCrumbs" })
 			DataService.markChanged(player, { "season", "crumbsEarned" })
 			local index = plotOf[player]
-			local jar = index and jarOf(index)
+			local jar = index and tagged(index, "CrumbJar")[1]
 			if jar then
 				Util.setAttr(jar, "StoredCrumbs", math.floor(p.season.den.jarCrumbs))
 			end
@@ -240,81 +294,109 @@ end
 
 ------------------------------------------------------------------ lifecycle
 function DenService.init()
+	EconomyService.districtBonusOf = DenService.districtBonus
+	CombatService.denDoorCFrame = function(player: Player): CFrame?
+		local index = plotOf[player]
+		if not index then
+			return nil
+		end
+		local door = DenService.doorOf(index) or DenService.plotModel(index)
+		local cf = door and Util.pivotOf(door)
+		return if cf then cf * CFrame.new(0, 3, -5) else nil
+	end
+
 	DataService.ProfileLoaded.connect(assign)
 	DataService.ProfileReleasing.connect(function(player: Player)
 		local r = remainder[player]
 		if r and r.pending > 0 then
-			EconomyService.addCrumbs(player, r.pending, "DenIncomeAuto", r.pendingBase)
+			EconomyService.addBanked(player, r.pending, "DenIncomeAuto", r.pendingBase)
 		end
 		remainder[player] = nil
 		lockReadyAt[player] = nil
 		unassign(player)
 	end)
-	EconomyService.DenChanged.connect(rebuild)
+	EconomyService.DenChanged.connect(DenService.rebuild)
+	SeasonService.RolledOver.connect(function(player: Player)
+		if plotOf[player] then
+			DenService.rebuild(player)
+		end
+	end)
+	BuildService.Changed.connect(decorate)
 
 	RemoteGuard.onEvent("RequestDisplaySnack", function(v: any): Types.DisplaySnackPayload?
 		if type(v) ~= "table" then
 			return nil
 		end
 		local pi = RemoteGuard.V.int(v.pantryIndex, 1, Constants.PANTRY_MAX)
-		local si = RemoteGuard.V.int(v.slotIndex, 1, Constants.SHELF_CAP + Constants.BASEMENT_SHELVES)
-		if not pi or not si then
+		local pid = RemoteGuard.V.int(v.pid, 1, 1e6)
+		local slot = RemoteGuard.V.int(v.slot, 1, Constants.SHELF_SLOTS)
+		if not pi or not pid or not slot then
 			return nil
 		end
-		return { pantryIndex = pi, slotIndex = si }
+		return { pantryIndex = pi, pid = pid, slot = slot }
 	end, function(player: Player, payload: Types.DisplaySnackPayload)
 		local p = DataService.get(player)
-		if not p or not nearOwnSlot(player, payload.slotIndex) then
+		if not p or not nearOwnSlot(player, payload.pid, payload.slot) then
 			return
 		end
 		local den = p.season.den
+		local key = payload.pid .. ":" .. payload.slot
 		local item = den.pantry[payload.pantryIndex]
-		if not item or den.shelves[payload.slotIndex] ~= "" then
+		if not item or item.kind ~= "Snack" or den.shelves[key] then
 			return
 		end
-		den.shelves[payload.slotIndex] = item.snackId
+		local count = 0
+		for _ in den.shelves do
+			count += 1
+		end
+		if count >= Formulas.shelfCount(den.denLevel, ShopService.ownsPass(player, "BurrowBasement")) then
+			Util.toast(player, "shelves_full")
+			return
+		end
+		den.shelves[key] = item.itemId
 		table.remove(den.pantry, payload.pantryIndex)
 		DataService.markChanged(player, { "season", "den" })
-		rebuild(player)
+		decorate(player)
 	end)
 
 	RemoteGuard.onEvent("RequestRemoveDisplay", function(v: any): Types.RemoveDisplayPayload?
 		if type(v) ~= "table" then
 			return nil
 		end
-		local si = RemoteGuard.V.int(v.slotIndex, 1, Constants.SHELF_CAP + Constants.BASEMENT_SHELVES)
-		if not si then
+		local pid = RemoteGuard.V.int(v.pid, 1, 1e6)
+		local slot = RemoteGuard.V.int(v.slot, 1, Constants.SHELF_SLOTS)
+		if not pid or not slot then
 			return nil
 		end
-		return { slotIndex = si }
+		return { pid = pid, slot = slot }
 	end, function(player: Player, payload: Types.RemoveDisplayPayload)
 		local p = DataService.get(player)
-		if not p or not nearOwnSlot(player, payload.slotIndex) then
+		if not p or not nearOwnSlot(player, payload.pid, payload.slot) then
 			return
 		end
 		local den = p.season.den
-		local id = den.shelves[payload.slotIndex]
-		if not id or id == "" then
+		local key = payload.pid .. ":" .. payload.slot
+		local id = den.shelves[key]
+		if not id then
 			return
 		end
 		if #den.pantry >= Constants.PANTRY_MAX then
 			Util.toast(player, "pantry_full")
 			return
 		end
-		den.shelves[payload.slotIndex] = ""
-		local item: Types.PantryItem = { snackId = id, crewBonus = 0 }
-		table.insert(den.pantry, item)
+		den.shelves[key] = nil
+		table.insert(den.pantry, { kind = "Snack", itemId = id, crewBonus = 0 })
 		DataService.markChanged(player, { "season", "den" })
-		rebuild(player)
+		decorate(player)
 	end)
 
 	RemoteGuard.onEvent("RequestCollectJar", RemoteGuard.V.empty, function(player: Player, _: boolean)
 		local p = DataService.get(player)
 		local index = plotOf[player]
-		local jar = index and jarOf(index)
+		local jar = index and tagged(index, "CrumbJar")[1]
 		local root = Util.getRoot(player)
 		local cf = jar and Util.pivotOf(jar)
-		if not p or not jar or not root or not cf
+		if not p or not jar or not root or not cf or Util.team(player) ~= "Bandit"
 			or (cf.Position - root.Position).Magnitude > Constants.JAR_RANGE + Constants.RANGE_SLACK then
 			return
 		end
@@ -325,12 +407,12 @@ function DenService.init()
 		p.season.den.jarCrumbs -= amount
 		DataService.markChanged(player, { "season", "den", "jarCrumbs" })
 		jar:SetAttribute("StoredCrumbs", 0)
-		EconomyService.addCrumbs(player, amount, "DenJar", 0)   -- already counted in crumbsEarned at accrual
+		EconomyService.addBanked(player, amount, "DenJar", 0)   -- already counted in crumbsEarned at accrual
 	end)
 
 	RemoteGuard.onEvent("RequestDenLock", RemoteGuard.V.empty, function(player: Player, _: boolean)
 		local index = plotOf[player]
-		local plot = index and plotModel(index)
+		local plot = index and DenService.plotModel(index)
 		local now = Util.now()
 		if not plot or now < (lockReadyAt[player] or 0) then
 			return
@@ -339,12 +421,43 @@ function DenService.init()
 		plot:SetAttribute("ShieldUntil", now + Constants.DOOR_LOCK)
 		plot:SetAttribute("ShieldReason", "Lock")
 	end)
+
+	RemoteGuard.onInvoke("RequestInstallCharm", function(v: any): Types.InstallCharmPayload?
+		local color = if type(v) == "table" then RemoteGuard.V.enum(v.color, { "Green", "Purple", "Gold" }) else nil
+		return if color then { color = color :: any } else nil
+	end, function(player: Player, payload: Types.InstallCharmPayload): any
+		local p = DataService.get(player)
+		local def = Charms[payload.color]
+		local index = plotOf[player]
+		local door = index and DenService.doorOf(index)
+		if not p or not def or not door then
+			return RemoteGuard.fail("Unavailable")
+		end
+		if not Util.playerNearTagged(player, "DenDoor", Constants.STATION_RANGE) or Util.team(player) ~= "Bandit" then
+			return RemoteGuard.fail("TooFar")
+		end
+		if (p.season.charms :: any)[payload.color] then
+			return RemoteGuard.fail("AlreadyClaimed")
+		end
+		if p.season.den.denLevel < def.denLevel then
+			return RemoteGuard.fail("Locked")
+		end
+		if not EconomyService.spendBanked(player, def.price) then
+			return RemoteGuard.fail("NotEnoughCrumbs")
+		end
+		(p.season.charms :: any)[payload.color] = true
+		DataService.markChanged(player, { "season", "charms" })
+		writeDoor(player)
+		return RemoteGuard.ok({ color = payload.color })
+	end)
+
 end
 
 function DenService.start()
 	for _, inst in Util.tagged("DenPlot") do
 		Util.setAttr(inst, "OwnerUserId", 0)
-		Util.setAttr(inst, "ShieldReason", "Offline")
+		Util.setAttr(inst, "DenState", "Empty")
+		Util.setAttr(inst, "ShieldReason", "None")
 	end
 	task.spawn(function()
 		local tickNo = 0
@@ -356,7 +469,7 @@ function DenService.start()
 			end
 			local now = Util.now()
 			for index in owners do
-				local plot = plotModel(index)
+				local plot = DenService.plotModel(index)
 				if plot and Util.numAttr(plot, "ShieldUntil", 0) < now and Util.strAttr(plot, "ShieldReason", "None") ~= "None" then
 					plot:SetAttribute("ShieldReason", "None")
 				end

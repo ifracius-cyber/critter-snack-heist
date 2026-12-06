@@ -1,6 +1,7 @@
 --!strict
--- RoleService (SPEC §2.2–2.3): Ranger cap max(1, floor(0.3 x players)), FIFO queue, swap only at a RangerStation,
--- not while carrying or Sneaking, 3 s outfit delay, 60 s cooldown, auto-Critter on join, Rangers kept out of BurrowRing.
+-- RoleService (SPEC v0.4 §2.2–2.3): Ranger cap max(1, floor(0.3 x players)), FIFO queue, swap only at RangerHQ
+-- (City), only as a Civilian carrying nothing, 3 s outfit delay, 60 s cooldown. Writes Team = Ranger / Civilian
+-- (and Role for v1 code). Ranger-intent Trolley arrivals use requestOnArrival.
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
@@ -46,7 +47,7 @@ local function publish()
 	for i, player in queue do
 		Util.setAttr(player, "RangerQueuePos", i)
 	end
-	for _, station in Util.tagged("RangerStation") do
+	for _, station in Util.tagged("RangerHQ") do
 		Util.setAttr(station, "QueueLength", #queue)
 	end
 end
@@ -60,14 +61,17 @@ local function removeFromQueue(player: Player)
 end
 
 local function canSwapNow(player: Player): boolean
-	return Util.numAttr(player, "CarryWeight", 0) <= 0 and Util.strAttr(player, "CritterState", "Safe") ~= "Sneaking"
+	local team = Util.team(player)
+	local state = Util.strAttr(player, "CritterState", "Free")
+	return team ~= "Bandit" and not CritterService.carryingAnything(player)
+		and state ~= "KO" and state ~= "InPen" and state ~= "Traveling"
 end
 
 local function setRole(player: Player, role: Types.Role)
 	if role == "Ranger" then
 		CritterService.unhide(player)
 	end
-	player:SetAttribute("Role", role)
+	CritterService.setTeam(player, if role == "Ranger" then "Ranger" else "Civilian")
 	lastSwap[player] = Util.now()
 	CritterService.refresh(player)
 	MovementService.refresh(player)
@@ -111,10 +115,14 @@ end
 local function handleSwap(player: Player, payload: Types.RoleSwapPayload): any
 	local current = Util.strAttr(player, "Role", "Critter")
 	local to = payload.to
+	local root = Util.getRoot(player)
+	if not root or not Util.isCity(root.Position) then
+		return fail("WrongState")
+	end
 	if swapping[player] then
 		return fail("WrongState")
 	end
-	if not Util.playerNearTagged(player, "RangerStation", Constants.STATION_RANGE) then
+	if not Util.playerNearTagged(player, "RangerHQ", Constants.STATION_RANGE) then
 		return fail("TooFar")
 	end
 	if to == current then
@@ -148,6 +156,16 @@ local function handleSwap(player: Player, payload: Types.RoleSwapPayload): any
 	beginSwap(player, to)
 	local r: Types.RoleSwapResult = { role = to, queuePosition = 0 }
 	return okResult(r)
+end
+
+-- Trolley arrival with Ranger intent (TravelService): Ranger now if the cap allows, else Civilian + queue.
+function RoleService.requestOnArrival(player: Player)
+	if rangerCount() < rangerCap() and #queue == 0 then
+		setRole(player, "Ranger")
+	elseif not table.find(queue, player) then
+		table.insert(queue, player)
+	end
+	publish()
 end
 
 function RoleService.init()
@@ -188,7 +206,7 @@ function RoleService.start()
 				if Util.strAttr(player, "Role", "") == "Ranger" then
 					local root = Util.getRoot(player)
 					if root and Util.inTagged("BurrowRing", root.Position) then
-						local station = Util.tagged("RangerStation")[1]
+						local station = Util.tagged("RangerHQ")[1]
 						local cf = station and Util.pivotOf(station)
 						if cf then
 							MovementService.teleport(player, cf * CFrame.new(0, 3, -6))

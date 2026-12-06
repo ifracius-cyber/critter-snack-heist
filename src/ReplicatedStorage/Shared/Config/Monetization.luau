@@ -4,7 +4,7 @@
 -- ShopService skips every id of 0.
 
 export type LadderKey = "CrumbMult" | "DenMult" | "Backpack"
-export type PassDef = { id: number, giftProduct: string?, ladder: LadderKey?, tierValue: number? }
+export type PassDef = { id: number, giftProduct: string?, ladder: LadderKey?, tierValue: number?, matchesTier: number?, rideId: string? }
 export type Grant =
 	{ kind: "Crumbs", amount: number }
 	| { kind: "Gumdrops", amount: number }
@@ -14,6 +14,7 @@ export type Grant =
 	| { kind: "SnackRush", seconds: number }
 	| { kind: "AdDoubleHaul" }
 	| { kind: "PassLevelSkip", levels: number }
+	| { kind: "Skin", skinId: string }
 export type Phase = "MVP" | "Update1"
 export type ProductDef = { id: number, grant: Grant, oncePerAccount: boolean?, phase: Phase }
 export type SubscriptionDef = { id: string, phase: Phase }
@@ -35,6 +36,12 @@ local Passes: { [string]: PassDef } = {
 	CrumbJarAutopilot = { id = 0, giftProduct = "Gift_CrumbJarAutopilot" },
 	ZoomiesRidePack = { id = 0, giftProduct = "Gift_ZoomiesRidePack" },
 	SnackPassPremium = { id = 0, giftProduct = "Gift_SnackPassPremium" },   -- Update1
+	-- Robux rides (SPEC §6.4): premium look, stats = Crumb tier matchesTier, clamped by the Den-unlocked tier.
+	Ride_CometKoiCruiser = { id = 0, giftProduct = "Gift_Ride_CometKoiCruiser", matchesTier = 1, rideId = "ride_koi" },
+	Ride_DiscoDachshundLimo = { id = 0, giftProduct = "Gift_Ride_DiscoDachshundLimo", matchesTier = 2, rideId = "ride_dachshund" },
+	Ride_ThunderPonyChariot = { id = 0, giftProduct = "Gift_Ride_ThunderPonyChariot", matchesTier = 3, rideId = "ride_pony" },
+	Ride_AuroraNarwhalSled = { id = 0, giftProduct = "Gift_Ride_AuroraNarwhalSled", matchesTier = 4, rideId = "ride_narwhal" },
+	Ride_StardustAlpacaCoach = { id = 0, giftProduct = "Gift_Ride_StardustAlpacaCoach", matchesTier = 5, rideId = "ride_alpaca" },
 }
 
 local Products: { [string]: ProductDef } = {
@@ -67,6 +74,14 @@ local Products: { [string]: ProductDef } = {
 	Gift_ZoomiesRidePack = { id = 0, phase = "MVP", grant = { kind = "GiftPass", passKey = "ZoomiesRidePack" } },
 	Gift_SnackPassPremium = { id = 0, phase = "Update1", grant = { kind = "GiftPass", passKey = "SnackPassPremium" } },
 	SnackPassSkip = { id = 0, phase = "Update1", grant = { kind = "PassLevelSkip", levels = 1 } },
+	Gift_Ride_CometKoiCruiser = { id = 0, phase = "MVP", grant = { kind = "GiftPass", passKey = "Ride_CometKoiCruiser" } },
+	Gift_Ride_DiscoDachshundLimo = { id = 0, phase = "MVP", grant = { kind = "GiftPass", passKey = "Ride_DiscoDachshundLimo" } },
+	Gift_Ride_ThunderPonyChariot = { id = 0, phase = "MVP", grant = { kind = "GiftPass", passKey = "Ride_ThunderPonyChariot" } },
+	Gift_Ride_AuroraNarwhalSled = { id = 0, phase = "MVP", grant = { kind = "GiftPass", passKey = "Ride_AuroraNarwhalSled" } },
+	Gift_Ride_StardustAlpacaCoach = { id = 0, phase = "MVP", grant = { kind = "GiftPass", passKey = "Ride_StardustAlpacaCoach" } },
+	-- Gadget / power-VFX skin bundles: same stats, looks only (SPEC §6.3).
+	Skin_RainbowSlingshot = { id = 0, phase = "MVP", grant = { kind = "Skin", skinId = "skin_rainbow_slingshot" } },
+	Skin_CloudBat = { id = 0, phase = "MVP", grant = { kind = "Skin", skinId = "skin_cloud_bat" } },
 }
 
 local Subscriptions: { [string]: SubscriptionDef } = {

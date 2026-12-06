@@ -1,7 +1,9 @@
 --!strict
 -- ZoneService (SPEC §3.3): deterministic Open 3:30 / Closing 0:30 / Restocking 1:00 cycle per zone
 -- (offsets from Config/Zones), drives HeistZone attributes + ZoneStateChanged, rotates Squeak Alarms each restock,
--- and reports alarm trips. Zones run from config even if the HeistZone model hasn't been built yet.
+-- and reports Squeak Pad trips (v2: Bandits moving faster than TIPTOE_SPEED; Tiptoe passes). Zones run from config
+-- even if the HeistZone model hasn't been built yet.
+-- TODO(v2): Night-Light sweep (NIGHTLIGHT_TRIP), zone Alert state (AlertUntil), pantry doors + NibbleService.
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
@@ -142,12 +144,16 @@ end
 local function checkAlarms()
 	local now = Util.now()
 	for _, player in Players:GetPlayers() do
-		if Util.strAttr(player, "Role", "") ~= "Critter" or Util.strAttr(player, "CritterState", "") ~= "Sneaking" then
+		if Util.strAttr(player, "Team", "Civilian") ~= "Bandit" or Util.strAttr(player, "CritterState", "") ~= "Free" then
 			continue
 		end
 		local root = Util.getRoot(player)
 		if not root then
 			continue
+		end
+		local v = root.AssemblyLinearVelocity
+		if Vector3.new(v.X, 0, v.Z).Magnitude <= Constants.TIPTOE_SPEED + 0.5 then
+			continue   -- Tiptoe passes
 		end
 		for zoneId, slots in activeAlarms do
 			for _, slot in slots do

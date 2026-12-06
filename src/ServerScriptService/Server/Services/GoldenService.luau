@@ -9,7 +9,7 @@ local Remotes = require(Shared.Remotes)
 local Snacks = require(Shared.Config.Snacks)
 local Util = require(script.Parent.Parent.Util)
 local ZoneService = require(script.Parent.ZoneService)
-local SnackService = require(script.Parent.SnackService)
+local PickupService = require(script.Parent.PickupService)
 
 type Pending = { zoneId: string, part: BasePart, def: Types.SnackDef }
 
@@ -87,7 +87,7 @@ local function tick()
 		local pend = pending
 		if pend then
 			local cf = pend.part.CFrame * CFrame.new(0, pend.part.Size.Y / 2 + 1, 0)
-			local uid = SnackService.spawnSnack(pend.def, cf, { zoneId = pend.zoneId, isGolden = true })
+			local uid = PickupService.spawnSnack(pend.def, cf, { zoneId = pend.zoneId, isGolden = true })
 			goldenZone[uid] = pend.zoneId
 			lastGoldenAt = now
 			broadcast("Spawned", pend.zoneId, cf.Position, now, 0)
@@ -100,22 +100,22 @@ local function tick()
 end
 
 function GoldenService.init()
-	SnackService.Grabbed.connect(function(ev: SnackService.SnackEvent)
+	PickupService.Grabbed.connect(function(ev: PickupService.PickupEvent)
 		if ev.item.isGolden then
 			broadcast("Grabbed", ev.zoneId, ev.position, Util.now(), if ev.player then ev.player.UserId else 0)
 		end
 	end)
-	SnackService.Delivered.connect(function(ev: SnackService.SnackEvent)
+	PickupService.Delivered.connect(function(ev: PickupService.PickupEvent)
 		if ev.item.isGolden then
 			goldenZone[ev.item.uid] = nil
 			broadcast("Delivered", ev.zoneId, ev.position, Util.now(), if ev.player then ev.player.UserId else 0)
 		end
 	end)
-	SnackService.Removed.connect(function(ev: SnackService.SnackEvent)
+	PickupService.Removed.connect(function(ev: PickupService.PickupEvent)
 		if ev.item.isGolden then
 			local zoneId = goldenZone[ev.item.uid] or ev.zoneId
 			goldenZone[ev.item.uid] = nil
-			local phase = if ev.reason == "Returned" then "Returned" else "Expired"
+			local phase = if ev.reason == "Returned" or ev.reason == "Arrest" then "Returned" else "Expired"
 			broadcast(phase, zoneId, ev.position, Util.now(), if ev.player then ev.player.UserId else 0)
 		end
 	end)

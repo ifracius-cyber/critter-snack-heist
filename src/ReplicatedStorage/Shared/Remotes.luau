@@ -1,5 +1,5 @@
 --!strict
--- Remote registry (CONTRACTS §3.2, §3.3, §8b, §8c). The only list of remotes.
+-- Remote registry (CONTRACTS v2 §3.2, §3.3). The only list of remotes; payloads are documented there.
 -- Server: Remotes.build() creates ReplicatedStorage.Remotes; Remotes.get(name) creates on demand.
 -- Client: Remotes.get(name) waits for the instance.
 -- rate = sustained requests/s for client->server remotes (burst defaults to max(2 x rate, 1)).
@@ -10,35 +10,74 @@ export type RemoteKind = "RE" | "RF" | "URE"
 export type RemoteSpec = { kind: RemoteKind, rate: number?, burst: number? }
 
 local Registry: { [string]: RemoteSpec } = {
-	------------------------------------------------ client -> server (§3.2)
-	RequestGrabSnack = { kind = "RE", rate = 4 },
+	------------------------------------------------ client -> server (CONTRACTS v2 §3.2)
+	-- pickups / carry
+	RequestGrabPickup = { kind = "RE", rate = 4 },        -- v2: replaces RequestGrabSnack
 	RequestDropSnack = { kind = "RE", rate = 2 },
+	RequestHandOff = { kind = "RE", rate = 2 },
+	RequestReturnSnack = { kind = "RE", rate = 4 },
+	RequestPendingCarry = { kind = "RF", rate = 0.2 },
+	-- selling / economy
 	RequestSellSnacks = { kind = "RF", rate = 1 },
-	RequestDisplaySnack = { kind = "RE", rate = 4 },
-	RequestRemoveDisplay = { kind = "RE", rate = 4 },
-	RequestCollectJar = { kind = "RE", rate = 1 },
 	RequestUpgrade = { kind = "RF", rate = 2 },
-	RequestPlaceTrap = { kind = "RF", rate = 2 },
-	RequestDenLock = { kind = "RE", rate = 0.5 },
-	RequestRaidGrab = { kind = "RE", rate = 2 },
-	RequestBoop = { kind = "RE", rate = 2 },
+	RequestHibernate = { kind = "RF", rate = 0.2 },
+	RequestSpendGumdrops = { kind = "RF", rate = 2 },
+	RequestUpgradePower = { kind = "RF", rate = 2 },
+	-- teams / combat / movement
+	RequestToggleBandana = { kind = "RE", rate = 1 },
+	RequestAttack = { kind = "RE", rate = 6 },            -- global attack cap 6/s
+	RequestHide = { kind = "RE", rate = 1 },
+	RequestPopBubble = { kind = "RE", rate = 2 },
 	RequestRoleSwap = { kind = "RF", rate = 0.5 },
 	RequestNetSwing = { kind = "RE", rate = 2 },
 	RequestBubbleShot = { kind = "RE", rate = 1 },
 	RequestWhistle = { kind = "RE", rate = 0.5 },
 	RequestSprint = { kind = "RE", rate = 1 },
-	RequestScurry = { kind = "RE", rate = 1 },
-	RequestHide = { kind = "RE", rate = 1 },
-	RequestPopBubble = { kind = "RE", rate = 2 },
-	RequestHandOff = { kind = "RE", rate = 2 },
-	RequestReturnSnack = { kind = "RE", rate = 4 },
+	-- heist depth
+	RequestNibble = { kind = "RE", rate = 8 },
+	RequestScan = { kind = "RE", rate = 0.5 },
+	RequestOpenCrate = { kind = "RF", rate = 1 },
+	-- travel
+	RequestTravel = { kind = "RF", rate = 0.2 },
+	RequestTravelRespond = { kind = "RE", rate = 1 },
+	-- gadgets
+	RequestGadgetBuy = { kind = "RF", rate = 1 },
+	RequestGadgetSell = { kind = "RF", rate = 1 },
+	RequestGadgetCraft = { kind = "RF", rate = 0.5 },
+	RequestEquipGadget = { kind = "RE", rate = 1 },
+	RequestScannerTradeUp = { kind = "RF", rate = 0.5 },
+	-- rides
+	RequestRide = { kind = "RE", rate = 0.5 },
+	RequestBuyRide = { kind = "RF", rate = 0.5 },
+	RequestLoadSaddle = { kind = "RE", rate = 1 },
+	-- den / raids / safes
+	RequestDisplaySnack = { kind = "RE", rate = 4 },
+	RequestRemoveDisplay = { kind = "RE", rate = 4 },
+	RequestCollectJar = { kind = "RE", rate = 1 },
+	RequestPlaceTrap = { kind = "RF", rate = 2 },
+	RequestDenLock = { kind = "RE", rate = 0.5 },
+	RequestDoorPick = { kind = "RE", rate = 1 },
+	RequestRaidGrab = { kind = "RE", rate = 2 },
+	RequestBoop = { kind = "RE", rate = 2 },
+	RequestSafeDeposit = { kind = "RF", rate = 2 },
+	RequestSafeWithdraw = { kind = "RF", rate = 2 },
+	RequestSafeCrack = { kind = "RE", rate = 1 },
+	RequestInstallCharm = { kind = "RF", rate = 0.5 },
+	-- build / kitchen
+	RequestBuildMode = { kind = "RE", rate = 0.5 },
+	RequestBuildPlace = { kind = "RF", rate = 5 },
+	RequestBuildMove = { kind = "RF", rate = 5 },
+	RequestBuildRemove = { kind = "RF", rate = 5 },
+	RequestBuyBuildItem = { kind = "RF", rate = 2 },
+	RequestKitchenStart = { kind = "RF", rate = 1 },
+	RequestKitchenCollect = { kind = "RF", rate = 1 },
+	RequestSkipOven = { kind = "RF", rate = 1 },          -- D5 = B
+	-- social / meta
 	RequestPing = { kind = "RE", rate = 0.67, burst = 3 },
 	RequestEmote = { kind = "RE", rate = 0.5 },
 	RequestCrewInvite = { kind = "RE", rate = 0.33 },
 	RequestCrewRespond = { kind = "RE", rate = 1 },
 	RequestCrewLeave = { kind = "RE", rate = 0.2 },
-	RequestHibernate = { kind = "RF", rate = 0.2 },
-	RequestRide = { kind = "RE", rate = 0.5 },
 	RequestTutorialStep = { kind = "RE", rate = 1 },
 	RequestClaimReward = { kind = "RF", rate = 1 },
 	RequestRewardedAd = { kind = "RF", rate = 0.2 },
@@ -50,10 +89,8 @@ local Registry: { [string]: RemoteSpec } = {
 	RequestEquipCosmetic = { kind = "RE", rate = 2 },
 	RequestSaveSettings = { kind = "RE", rate = 1 },
 	RequestCapShopBuy = { kind = "RF", rate = 1 },
-	RequestSpendGumdrops = { kind = "RF", rate = 2 },     -- §8b
-	RequestUpgradePower = { kind = "RF", rate = 2 },      -- §8c
 
-	------------------------------------------------ server -> client (§3.3)
+	------------------------------------------------ server -> client (CONTRACTS v2 §3.3)
 	PlayerDataChanged = { kind = "RE" },
 	ZoneStateChanged = { kind = "RE" },
 	NotifyGoldenSnack = { kind = "RE" },
@@ -65,8 +102,15 @@ local Registry: { [string]: RemoteSpec } = {
 	NotifyCrewInvite = { kind = "RE" },
 	SnackRushChanged = { kind = "RE" },
 	SeasonChanged = { kind = "RE" },
+	NotifyTravel = { kind = "RE" },
+	NotifyTravelInvite = { kind = "RE" },
+	NotifyNibble = { kind = "RE" },
+	NotifyScan = { kind = "RE" },
+	NotifyRaidAlert = { kind = "RE" },
+	NotifyKO = { kind = "RE" },
 	NotifyRangerRadar = { kind = "URE" },
 	NotifyEffect = { kind = "URE" },
+	NotifyHit = { kind = "URE" },
 }
 
 local FOLDER_NAME = "Remotes"

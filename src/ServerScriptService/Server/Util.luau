@@ -7,6 +7,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Types = require(ReplicatedStorage.Shared.Types)
 local Constants = require(ReplicatedStorage.Shared.Constants)
 local Remotes = require(ReplicatedStorage.Shared.Remotes)
+local PlaceRole = require(ReplicatedStorage.Shared.PlaceRole)
 
 export type Signal<T> = {
 	connect: (fn: (T) -> ()) -> (),
@@ -179,6 +180,56 @@ end
 -- The Hollow = hub (HollowSafeZone) + Burrow Ring. Rangers can't act and critters are Safe here.
 function Util.inHollow(pos: Vector3): boolean
 	return Util.inTagged("HollowSafeZone", pos) ~= nil or Util.inTagged("BurrowRing", pos) ~= nil
+end
+
+-- Place-aware: true when pos is in The Hollow (Hollow place, or the Hollow volumes of an AllInOne graybox).
+function Util.isHollow(pos: Vector3): boolean
+	if PlaceRole.kind == "Hollow" then
+		return true
+	end
+	return PlaceRole.allInOne and Util.inHollow(pos)
+end
+
+-- Place-aware: true when pos is in Crumbton.
+function Util.isCity(pos: Vector3): boolean
+	return PlaceRole.kind == "City" and not (PlaceRole.allInOne and Util.inHollow(pos))
+end
+
+-- Within radius of any tagged instance's pivot.
+function Util.nearAnyTagged(tag: string, pos: Vector3, radius: number): boolean
+	return Util.nearestTagged(tag, pos, radius) ~= nil
+end
+
+-- No-combat zones (SPEC §2.1): Plaza, NoCombatZone volumes, Tunnel Lobby, the Hollow hub, and 15 studs around
+-- PenExit / RespawnPoint / TrolleyStop. (Den plots in The Hollow are handled by CombatService Home Defense.)
+function Util.inNoCombat(pos: Vector3): boolean
+	if Util.inTagged("PlazaSafeZone", pos) or Util.inTagged("NoCombatZone", pos) or Util.inTagged("TunnelLobby", pos)
+		or Util.inTagged("HollowSafeZone", pos) then
+		return true
+	end
+	local r = Constants.NO_COMBAT_RADIUS
+	return Util.nearAnyTagged("PenExit", pos, r) or Util.nearAnyTagged("RespawnPoint", pos, r)
+		or Util.nearAnyTagged("TrolleyStop", pos, r)
+end
+
+------------------------------------------------------------------ teams / crews
+function Util.team(player: Player): string
+	return Util.strAttr(player, "Team", "Civilian")
+end
+
+function Util.sameCrew(a: Player, b: Player): boolean
+	local ca = Util.strAttr(a, "CrewId", "")
+	return ca ~= "" and ca == Util.strAttr(b, "CrewId", "")
+end
+
+function Util.crewmates(player: Player): { Player }
+	local list: { Player } = {}
+	for _, other in Players:GetPlayers() do
+		if other ~= player and Util.sameCrew(player, other) then
+			table.insert(list, other)
+		end
+	end
+	return list
 end
 
 -- Nearest tagged instance whose pivot is within `range` of pos.

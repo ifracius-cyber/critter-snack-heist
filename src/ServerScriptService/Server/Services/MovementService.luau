@@ -1,6 +1,7 @@
 --!strict
 -- MovementService (CONTRACTS §7): WalkSpeed is computed only on the server from carry (SPEC §3.4),
--- role, Scurry/Sprint boosts, trap slows and freezes; plus a simple speed/teleport audit.
+-- team, ride (RideService sets the mounted top speed), Charge Dash / Sprint / Gallop boosts, gadget + trap slows,
+-- knockback and freezes; plus a simple speed/teleport audit (v2: SPEC v0.4 §2.6, §3.8).
 -- TODO(Q6): enable Server Authority for character movement once the exact property is pinned.
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -17,6 +18,7 @@ type MoveState = {
 	boostSpeed: number, boostUntil: number,
 	slowMult: number, slowUntil: number,
 	frozenUntil: number,
+	rideSpeed: number,
 	recentMax: number, recentMaxUntil: number,
 	lastPos: Vector3?, lastT: number, lastValid: CFrame?,
 	exemptUntil: number, violations: { number },
@@ -36,7 +38,8 @@ local function stateFor(player: Player): MoveState
 			boostSpeed = 0, boostUntil = 0,
 			slowMult = 1, slowUntil = 0,
 			frozenUntil = 0,
-			recentMax = Constants.SCURRY_SPEED, recentMaxUntil = os.clock() + 3,
+			rideSpeed = 0,
+			recentMax = Constants.DASH_DISTANCE / Constants.DASH_TIME, recentMaxUntil = os.clock() + 3,
 			lastPos = nil, lastT = os.clock(), lastValid = nil,
 			exemptUntil = os.clock() + 3, violations = {},
 		}
@@ -47,7 +50,9 @@ end
 
 local function computeSpeed(player: Player, st: MoveState, now: number): number
 	local speed: number
-	if Util.strAttr(player, "Role", "Critter") == "Ranger" then
+	if st.rideSpeed > 0 then
+		speed = st.rideSpeed
+	elseif Util.strAttr(player, "Team", "Civilian") == "Ranger" then
 		speed = Constants.RANGER_WALK
 	else
 		local p = DataService.get(player)
@@ -83,7 +88,7 @@ function MovementService.refresh(player: Player)
 	end
 end
 
--- Scurry (26 for 0.6 s) / Sprint (22 for 3 s). Absolute speed while active.
+-- Charge Dash (40 for 0.35 s) / Sprint (22 for 3 s) / Gallop. Absolute speed while active.
 function MovementService.setBoost(player: Player, speed: number, duration: number)
 	local st = stateFor(player)
 	st.boostSpeed = speed
@@ -91,7 +96,15 @@ function MovementService.setBoost(player: Player, speed: number, duration: numbe
 	MovementService.refresh(player)
 end
 
--- Trap slows (Sticky Honey 0.4 for 3 s, Sprinkler 0.7 for 4 s).
+-- Mounted ride top speed (0 = on foot). RideService owns the value (saddle fill + Robux clamp applied).
+function MovementService.setRideSpeed(player: Player, speed: number)
+	local st = stateFor(player)
+	st.rideSpeed = math.max(speed, 0)
+	st.exemptUntil = math.max(st.exemptUntil, os.clock() + 1)
+	MovementService.refresh(player)
+end
+
+-- Trap / gadget slows (Sticky Honey 0.4 for 3 s, Sprinkler 0.7 for 4 s, Soggy 0.8 for 2 s, Jelly 0.6 for 2 s).
 function MovementService.setSlow(player: Player, mult: number, duration: number)
 	local st = stateFor(player)
 	st.slowMult = mult

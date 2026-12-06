@@ -67,7 +67,8 @@ local NAMES: { [string]: string } = {
 	SnackRush_30 = "Snack Rush (30 min)",
 	DenClub = "Den Club",
 }
-local BLOCKED_STATES: { [string]: boolean } = { Sneaking = true, Bubbled = true, InPen = true, Hidden = true }
+-- v2 (CONTRACTS §3.2 RequestPurchase): Bandits are blocked too (checked in buyBlocked)
+local BLOCKED_STATES: { [string]: boolean } = { Bubbled = true, InPen = true, Hidden = true, KO = true, Traveling = true }
 
 type Tile = { entry: CatalogEntry, frame: Frame, buy: TextButton, price: TextLabel }
 
@@ -154,7 +155,10 @@ end
 
 local function buyBlocked(): boolean
 	local state = tostring(player:GetAttribute("CritterState") or "Safe")
-	return BLOCKED_STATES[state] == true or not promptsAllowed
+	local serverState = game:GetService("ReplicatedStorage"):FindFirstChild("ServerState")
+	local inHollow = serverState ~= nil and serverState:GetAttribute("PlaceKind") == "Hollow"
+	local bandit = player:GetAttribute("Team") == "Bandit" and not inHollow   -- everyone in The Hollow is a Bandit
+	return BLOCKED_STATES[state] == true or bandit or not promptsAllowed
 end
 
 local function entryBuyable(entry: CatalogEntry): boolean

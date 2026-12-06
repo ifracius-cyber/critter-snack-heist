@@ -2,7 +2,7 @@
 name: SPEC — Critter Snack Heist (working title)
 owner: game-director
 status: v0.4, 2026-12-06. Owner questions Q6–Q12 all final. Director defaults D1–D5 open to owner veto (§11).
-reads-with: docs/PLAYBOOK.md (rules there win on conflict), docs/CONTRACTS.md + docs/CONTRACTS_v0.4_delta.md
+reads-with: docs/PLAYBOOK.md (rules there win on conflict), docs/CONTRACTS.md + docs/CONTRACTS.md (v2)
 ---
 
 # Critter Snack Heist — Game Spec v0.4
@@ -596,7 +596,7 @@ Removed: `HollowGate`, `SnackSwap`, `RangerStation`, fixed `ShelfSlot`/`TrapSlot
 **Player Attributes:** Team (Civilian/Bandit/Ranger), Role (Critter/Ranger, kept for compatibility), CritterState (Free/Hidden/Bubbled/InPen/Immune/KO/Traveling/Safe), Health, MaxHealth, KOUntil, IFramesUntil, SpawnProtectedUntil, Heat, HeatPts, Bounty, PocketCrumbs, Crumbs (banked), Keys, Species, CarryWeight, CarryCapacity, CarryValue, GadgetId, GadgetRarity, RideId, RideReadyAt, ScannerTier, ScannerCharge, NibblePicks, CrewId, DenPlotIndex, SnoozeStars, RangerRank, CatchStreak, OnPatrol, NewbieUntil, PenUntil, ImmuneUntil, RevealedUntil, CoffeeBreak, RangerQueuePos, BuildMode, Gumdrops, PawXp, PowerLevel, RangerBadge.
 
 ### 8.2 Remotes
-Full list and payloads in `docs/CONTRACTS_v0.4_delta.md`. New: `RequestToggleBandana`, `RequestAttack`, `RequestTravel`, `RequestTravelRespond`, `RequestNibble`, `RequestScan`, `RequestGadgetBuy`, `RequestGadgetSell`, `RequestGadgetCraft`, `RequestEquipGadget`, `RequestScannerTradeUp`, `RequestLoadSaddle`, `RequestBuyRide`, `RequestKitchenStart`, `RequestKitchenCollect`, `RequestOpenCrate`, `RequestBuildMode`, `RequestBuildPlace`, `RequestBuildMove`, `RequestBuildRemove`, `RequestBuyBuildItem`, `RequestSafeDeposit`, `RequestSafeWithdraw`, `RequestSafeCrack`, `RequestDoorPick`, `RequestInstallCharm`, `RequestPendingCarry`; `NotifyTravel`, `NotifyTravelInvite`, `NotifyNibble`, `NotifyScan`, `NotifyRaidAlert`, `NotifyKO`, `NotifyHit` (URE). Renamed: `RequestGrabSnack` → `RequestGrabPickup`, `RequestScurry` → dash via `RequestAttack{power="ChargeDash"}`. Changed: `RequestSellSnacks` (+venue), `RequestRide` (+rideId), `RequestRaidGrab` (shelf/pile/stash), `RequestNetSwing` (HP/Bubble rule).
+Full list and payloads in `docs/CONTRACTS.md (v2)`. New: `RequestToggleBandana`, `RequestAttack`, `RequestTravel`, `RequestTravelRespond`, `RequestNibble`, `RequestScan`, `RequestGadgetBuy`, `RequestGadgetSell`, `RequestGadgetCraft`, `RequestEquipGadget`, `RequestScannerTradeUp`, `RequestLoadSaddle`, `RequestBuyRide`, `RequestKitchenStart`, `RequestKitchenCollect`, `RequestOpenCrate`, `RequestBuildMode`, `RequestBuildPlace`, `RequestBuildMove`, `RequestBuildRemove`, `RequestBuyBuildItem`, `RequestSafeDeposit`, `RequestSafeWithdraw`, `RequestSafeCrack`, `RequestDoorPick`, `RequestInstallCharm`, `RequestPendingCarry`; `NotifyTravel`, `NotifyTravelInvite`, `NotifyNibble`, `NotifyScan`, `NotifyRaidAlert`, `NotifyKO`, `NotifyHit` (URE). Renamed: `RequestGrabSnack` → `RequestGrabPickup`, `RequestScurry` → dash via `RequestAttack{power="ChargeDash"}`. Changed: `RequestSellSnacks` (+venue), `RequestRide` (+rideId), `RequestRaidGrab` (shelf/pile/stash), `RequestNetSwing` (HP/Bubble rule).
 
 ### 8.3 DataStores / MemoryStores
 | Store | Key | Holds |

@@ -23,7 +23,8 @@ local GIFT_MEMO_TTL = 300
 local RECEIPTS_STORE = "Receipts_v1"
 local GIFTS_STORE = "Gifts_v1"
 local SNACK_PASS_MAX_LEVEL = 40
-local BLOCKED_STATES = { "Sneaking", "Bubbled", "InPen", "Hidden" }
+-- v2: no prompts while a Bandit in Crumbton (everyone in The Hollow is a Bandit), Bubbled, KO'd, InPen, Hidden or Traveling (SPEC §6.4).
+local BLOCKED_STATES = { "Bubbled", "InPen", "Hidden", "KO", "Traveling" }
 
 local ShopService = {}
 
@@ -159,6 +160,7 @@ local function drainMailbox(player: Player)
 		passCache[player] = nil
 		DataService.markChanged(player, { "permanent", "giftedPasses" })
 		DataService.pushRaw(player, { "ownedPasses" }, ShopService.ownedPasses(player))
+		ShopService.syncRobuxRides(player)
 	end
 	task.spawn(function()
 		-- Remove only after the profile (with giftIds) is saved; giftIds dedupe covers a failed removal.
@@ -212,14 +214,16 @@ local function applyGrant(player: Player, p: Profile, key: string, def: Monetiza
 		}
 	elseif g.kind == "Crumbs" then
 		local amount = g.amount
-		p.season.crumbs += amount
+		p.season.looseCrumbs += amount
+		DataService.recomputeBanked(nil, p)
 		return {
 			undo = function()
-				p.season.crumbs -= amount
+				p.season.looseCrumbs -= amount
+				DataService.recomputeBanked(nil, p)
 			end,
 			after = function()
-				DataService.markChanged(player, { "season", "crumbs" })
-				local payout: Types.PayoutPayload = { source = "Purchase", amount = amount, newBalance = p.season.crumbs }
+				DataService.recomputeBanked(player, p)
+				local payout: Types.PayoutPayload = { source = "Purchase", amount = amount, newBalance = p.season.crumbs, wallet = "Banked" }
 				Remotes.event("NotifyPayout"):FireClient(player, payout)
 			end,
 		}
@@ -305,17 +309,33 @@ local function applyGrant(player: Player, p: Profile, key: string, def: Monetiza
 		}
 	elseif g.kind == "AdDoubleHaul" then
 		local amount = math.max(math.floor(ShopService.adDoubleHaulAmount(player)), 0)
-		p.season.crumbs += amount
+		p.season.looseCrumbs += amount
+		DataService.recomputeBanked(nil, p)
 		return {
 			undo = function()
-				p.season.crumbs -= amount
+				p.season.looseCrumbs -= amount
+				DataService.recomputeBanked(nil, p)
 			end,
 			after = function()
 				if amount > 0 then
-					DataService.markChanged(player, { "season", "crumbs" })
-					local payout: Types.PayoutPayload = { source = "AdDouble", amount = amount, newBalance = p.season.crumbs }
+					DataService.recomputeBanked(player, p)
+					local payout: Types.PayoutPayload = { source = "AdDouble", amount = amount, newBalance = p.season.crumbs, wallet = "Banked" }
 					Remotes.event("NotifyPayout"):FireClient(player, payout)
 				end
+			end,
+		}
+	elseif g.kind == "Skin" then
+		local skinId = g.skinId
+		local had = perm.skins[skinId] == true
+		perm.skins[skinId] = true
+		return {
+			undo = function()
+				if not had then
+					perm.skins[skinId] = nil
+				end
+			end,
+			after = function()
+				DataService.markChanged(player, { "permanent", "skins" })
 			end,
 		}
 	elseif g.kind == "PassLevelSkip" then
@@ -390,7 +410,27 @@ end
 
 ------------------------------------------------------------------ catalog / prompts
 local function promptsAllowed(player: Player): boolean
-	return table.find(BLOCKED_STATES, Util.strAttr(player, "CritterState", "Safe")) == nil
+	local root = Util.getRoot(player)
+	local cityBandit = Util.strAttr(player, "Team", "Civilian") == "Bandit" and root ~= nil and Util.isCity(root.Position)
+	return table.find(BLOCKED_STATES, Util.strAttr(player, "CritterState", "Free")) == nil and not cityBandit
+end
+
+-- Robux rides (SPEC §6.4): permanent.robuxRides mirrors pass ownership + gifts (RideService reads it).
+function ShopService.syncRobuxRides(player: Player)
+	local p = DataService.get(player)
+	if not p then
+		return
+	end
+	local changed = false
+	for key, def in Monetization.Passes do
+		if def.rideId and not p.permanent.robuxRides[key] and ShopService.ownsPass(player, key) then
+			p.permanent.robuxRides[key] = true
+			changed = true
+		end
+	end
+	if changed then
+		DataService.markChanged(player, { "permanent", "robuxRides" })
+	end
 end
 
 local function buildCatalog(player: Player): Types.ShopCatalog
@@ -552,6 +592,7 @@ function ShopService.init()
 	end)
 	DataService.addLoadStep(30, "GiftMailbox", function(player: Player, _p: Profile)
 		drainMailbox(player)
+		ShopService.syncRobuxRides(player)
 	end)
 
 	MarketplaceService.ProcessReceipt = processReceipt

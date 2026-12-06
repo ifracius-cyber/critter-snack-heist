@@ -1,339 +1,448 @@
 ---
 name: CONTRACTS — Critter Snack Heist remote & data contracts
 owner: lead-scripter
-status: v1 draft, 2026-12-05
-reads-with: docs/PLAYBOOK.md (wins on conflict), docs/SPEC.md v0.1 (names come from §8; deviations listed in §8 below)
+status: v2, 2026-12-06 (SPEC v0.4 + owner decisions Q6–Q12, D1–D5, "teams by place")
+reads-with: docs/PLAYBOOK.md (wins on conflict), docs/SPEC.md v0.4
 ---
 
-# Remote & Data Contracts v1
+# Remote & Data Contracts v2
 
-Single source of truth for names shared by server, client and assets. If code or assets disagree with this file, this file wins. Change it via lead-scripter only. Every change goes in §8.
+Single source of truth for names shared by server, client and assets. If code or assets disagree with this file, this file wins. Change it via lead-scripter only. Every change goes in §8. (`CONTRACTS_v0.4_delta.md` is folded in here and deleted.)
 
 **Global rules**
-- `--!strict` in every file. `UseNewLuauTypeSolver` pinned ON in the place's Studio beta settings and recorded here when it changes.
-- Server owns all state. The client sends **intents** (`Request*`) only; it never sends amounts, prices, positions to teleport to, or results.
-- Times: unix seconds. Replicated timers use `workspace:GetServerTimeNow()`. Saved timestamps use `DateTime.now().UnixTimestamp` (both are unix-based).
-- Ids: lower_snake strings (`snack_cookie_choc`, `zone_bakery`, `trap_banana_peel`). Tags, Attributes, Remotes, config keys: PascalCase.
-- Instances referenced in payloads (snack models, shelves, hide spots, players) are sent as Instance refs. The server re-checks the tag and every attribute; it never trusts a ref's attributes as the client sees them.
+- `--!strict` in every file. `UseNewLuauTypeSolver` pinned ON in each place's Studio beta settings and recorded here when it changes.
+- Server owns all state. The client sends **intents** (`Request*`) only; it never sends amounts, prices, positions to teleport to, hits, or results.
+- Times: replicated/runtime timers use `workspace:GetServerTimeNow()`; saved timestamps (`meta.*`, `carry.pendingUntil`, `season.raids`, `season.kitchen[].readyAt`, travel tickets) use unix seconds (`DateTime.now().UnixTimestamp`).
+- Ids: lower_snake strings (`snack_cookie_choc`, `ride_corgi`, `gadget_FoamBonkBat_Rare` skus, `safe_pantry`, `furn_rug_round`). Tags, Attributes, Remotes, config keys: PascalCase.
+- Instances in payloads (pickups, doors, safes, shelves, players) are Instance refs. The server re-checks the tag and every attribute; it never trusts a ref's attributes as the client sees them.
+- **TeleportData is never trusted** (loading-art hint only). Cross-place state moves only through the profile (`meta.travel`, `carry`).
+- **Teams by place (owner rule):** Civilian exists only in Crumbton (and the Plaza before a den is unlocked). Everyone in The Hollow is always `Team = Bandit` (set on arrival, no bandana there). Hollow → Crumbton arrival = Civilian.
 
 ---
 
-## 1. Rojo layout
+## 1. Places, Rojo layout, bootstrap
 
-Repo paths follow the existing `src/<Service>/...` folders.
+| Place | PlaceKind | Place id (`Shared/Config/Places.luau`) | Runs |
+|---|---|---|---|
+| **Crumbton** (START place) | `City` | 105269257402040 | core + city services |
+| **The Hollow** | `Hollow` | 0 until created (TravelService logs instead of teleporting) | core + hollow services |
+| **Assets** | `Assets` | 109324765792238 | nothing (Main returns after building Remotes); never a teleport destination |
+
+`Shared/PlaceRole.luau` resolves `{ kind, allInOne, placeIds }`: in Studio the workspace attribute `PlaceRole` (`City`/`Hollow`/`Assets`) wins; live, `game.PlaceId` is matched against `Config/Places`; unknown → attribute or `City`. `workspace.AllInOne = true` on a City server also runs the hollow services on the same map (single-map graybox); place-aware helpers `Util.isCity(pos)` / `Util.isHollow(pos)` then decide by the Hollow volumes (`HollowSafeZone`, `BurrowRing`).
+
+**Rojo:** one `default.project.json` (unchanged, §1 of v1) is synced into every gameplay place; `PlaceRole` picks the services. The delta's split into `city.project.json` / `hollow.project.json` + `src/Places/*` is deferred until place-only world scripts exist (see §8 v2 #2).
 
 ```
-default.project.json
-src/
-  ReplicatedStorage/
-    Shared/                              -> ReplicatedStorage.Shared
-      Types.luau                         -- §2, the type contract
-      Constants.luau                     -- §2.2, tuning numbers from SPEC
-      Remotes.luau                       -- registry: name -> kind; Remotes.get(name) (client WaitForChild, server create)
-      Formulas.luau                      -- pure math (walk speed, costs, income, Ranger pay); UI preview + server
-      SeasonClock.luau                   -- seasonId / seasonEndsAt from unix time (§5.4)
-      Config/
-        Economy.luau                     -- cost curves, sell multipliers, offline caps
-        Snacks.luau                      -- SnackDef table keyed by SnackId
-        Zones.luau                       -- ZoneDef table keyed by ZoneId
-        Traps.luau                       -- TrapDef table keyed by TrapType
-        Cosmetics.luau                   -- CosmeticDef table (species, outfits, trails, emotes, net/bubble colors, ride skins, decor)
-        Monetization.luau                -- §6 registry (ids only, never prices)
-        Rewards.luau                     -- daily, season milestones, Snack Pass tracks (later)
-    Packages/                            -- vendored (Wally status unconfirmed): Janitor, Signal
-  ServerScriptService/
-    Server/                              -> ServerScriptService.Server
-      Main.server.luau                   -- bootstrap: build Remotes folder from registry, init services in order, start loops
-      Packages/                          -- vendored ProfileStore
-      Services/
-        DataService.luau                 -- ProfileStore wrapper, migrations, autosave 60 s, PlayerDataChanged batching
-        SeasonService.luau               -- rollover on load + live rollover at SeasonEndsAt
-        RemoteGuard.luau                 -- payload type checks, token-bucket rate limits, strike log
-        MovementService.luau             -- WalkSpeed from carry (Server Authority), teleport/speed audit
-        ZoneService.luau                 -- Open/Closing/Restocking cycle, AlarmSlot rotation
-        SnackService.luau                -- spawn, grab, drop, carry stack, hand-off, extraction at HollowGate
-        GoldenService.luau               -- 5-min tick, 25 % roll, 15-min pity, warnings
-        RoleService.luau                 -- Ranger cap, queue, swap, auto-Critter on join
-        CritterService.luau              -- Scurry, Hide, Pop, Newbie Glow, CritterState machine
-        RangerService.luau               -- Net, Bubble projectile, Whistle, Sprint, Coffee Break, beacons, salary
-        PenService.luau                  -- catch resolution, drop 30 %, Pen timer, exits, Fresh Start
-        EconomyService.luau              -- sell, upgrades, Hibernate, MedianCritterRate
-        DenService.luau                  -- plot assignment, shelves, Crumb Jar, income, shield, Door Lock
-        RaidService.luau                 -- raid grab, Boop, 3/hour cap, delivery
-        TrapService.luau                 -- unlock, place, trigger, re-arm
-        CrewService.luau                 -- invites, crews, crew/friend bonus
-        SocialService.luau               -- pings, emotes relay
-        RideService.luau
-        TutorialService.luau
-        RewardService.luau               -- daily, VIP daily, Den Club stipend, season milestones, invites, Cap Shop
-        ShopService.luau                 -- catalog, server-side prompts, ProcessReceipt, gifts, pass cache
-        RewardedAdService.luau           -- "Double this haul" (named to avoid clashing with Roblox AdService)
-        LeaderboardService.luau
-        TelemetryService.luau
-  StarterPlayer/
-    StarterPlayerScripts/
-      Client/                            -> StarterPlayer.StarterPlayerScripts.Client
-        Main.client.luau                 -- bootstrap: RequestPlayerSnapshot, start controllers
-        Controllers/
-          DataController.luau            -- local mirror of snapshot + PlayerDataChanged deltas
-          InputController.luau           -- Input Action System: InputContexts "Critter", "Ranger", "Menu"
-          HudController.luau  ZoneHudController.luau  ToastController.luau
-          CarryController.luau           -- head stack / sack visuals only
-          CritterController.luau  RangerController.luau  DenController.luau
-          ShopController.luau            -- reads prices via MarketplaceService, never from config
-          CrewController.luau  PingWheelController.luau  EmoteWheelController.luau
-          TutorialController.luau  VfxController.luau  CameraFeelController.luau  SettingsController.luau
+src/ReplicatedStorage/Shared/
+  Types.luau  Constants.luau  Remotes.luau  Formulas.luau  SeasonClock.luau  PlaceRole.luau
+  Config/ Economy Snacks Zones Traps Cosmetics Monetization GumdropShop Power          (v1)
+          Places Powers Gadgets Rides Ingredients(+Crates) Recipes Safes Charms Scanner BuildItems   (v2)
+src/ServerScriptService/Server/
+  Main.server.luau  Util.luau  Status.luau(per-player i-frames / spawn protection / recent damage)
+  Services/ (table below)
+src/StarterPlayer/StarterPlayerScripts/Client/   (ui-gameplay-scripter)
 ```
 
-`default.project.json` (core; UI/StyleSheets are owned by ui-gameplay-scripter and added under `StarterGui`/`Shared/UI` later):
+**Services per place** (`Main.server.luau`, init in this order; DataService starts last):
 
-```json
-{
-  "name": "CritterSnackHeist",
-  "tree": {
-    "$className": "DataModel",
-    "ReplicatedStorage": {
-      "Shared":   { "$path": "src/ReplicatedStorage/Shared" },
-      "Packages": { "$path": "src/ReplicatedStorage/Packages" }
-    },
-    "ServerScriptService": {
-      "Server": { "$path": "src/ServerScriptService/Server" }
-    },
-    "StarterPlayer": {
-      "StarterPlayerScripts": {
-        "Client": { "$path": "src/StarterPlayer/StarterPlayerScripts/Client" }
-      }
-    },
-    "Workspace": {
-      "$properties": {
-        "StreamingEnabled": true,
-        "StreamingIntegrityMode": "PauseOutsideLoadedArea",
-        "StreamingMinRadius": 64,
-        "StreamingTargetRadius": 1024,
-        "ModelStreamingBehavior": "Improved",
-        "StreamOutBehavior": "Opportunistic"
-      }
-    },
-    "Lighting": {
-      "$properties": { "LightingStyle": "Soft", "PrioritizeLightingQuality": false }
-    }
-  }
-}
-```
-`ReplicatedStorage.Remotes` (Folder) and `ReplicatedStorage.ServerState` (Configuration) are **created at runtime by `Main.server.luau`** from `Shared/Remotes.luau`, so the registry is the only list. Clients `WaitForChild("Remotes")`.
+| Layer | Service | City | Hollow | Notes |
+|---|---|---|---|---|
+| core | TelemetryService, RemoteGuard, DataService, ShopService, EconomyService, SeasonService | ✓ | ✓ | |
+| core | PresenceService | ✓ | ✓ | `Presence_v1` heartbeats, cross-server safe/raid alerts |
+| core | MovementService, CritterService, RoleService | ✓ | ✓ | RoleSwap only acts in the City |
+| core | PickupService (replaces SnackService), HeatService, CombatService | ✓ | ✓ | |
+| core | TravelService, RideService, GadgetService | ✓ | ✓ | tunnels only scanned in the City |
+| core | CrewService, SocialService, RewardService, RewardedAdService, LeaderboardService | ✓ | ✓ | stubs (v1) |
+| city | ZoneService, GoldenService, PenService, RangerService, TutorialService | ✓ | | Tutorial = stub |
+| hollow | DenService, BuildService, RaidService, SafeService, KitchenService, TrapService | (AllInOne) | ✓ | TrapService = stub |
+
+Higher layers fill hooks of lower ones during init (e.g. `CombatService.banditRespawn ← TravelService.koRespawn`, `HeatService.blip ← RangerService`, `BuildService.raidLocked ← RaidService`, `TravelService.takeSaddle ← RideService`) so there are no require cycles. Not built yet (planned): MatchmakingService, DenLeaseService, NibbleService (`RequestNibble` is bound to a no-op stub).
 
 ---
 
 ## 2. Shared types and constants
 
-### 2.1 `Shared/Types.luau` (contract; copy verbatim into the repo)
+### 2.1 `Shared/Types.luau` (contract version 2; verbatim copy of the repo file)
 
 ```lua
 --!strict
--- Critter Snack Heist: shared types. Contract version 1. See docs/CONTRACTS.md.
+-- Critter Snack Heist: shared types. Contract version 2 (SPEC v0.4). See docs/CONTRACTS.md §2.1.
 
 ------------------------------------------------------------------ enums
-export type Role = "Critter" | "Ranger"
-export type CritterState = "Safe" | "Sneaking" | "Hidden" | "Bubbled" | "InPen" | "Immune"
+export type Role = "Critter" | "Ranger"                          -- kept for v1 code paths; Team is the source of truth
+export type Team = "Civilian" | "Bandit" | "Ranger"
+export type CritterState = "Free" | "Safe" | "Hidden" | "Bubbled" | "InPen" | "Immune" | "KO" | "Traveling"
 export type Species = "Raccoon" | "Possum" | "Squirrel" | "Hedgehog"
 export type Tier = "Common" | "Rare" | "Epic" | "Legendary"
+export type Rarity = "Common" | "Rare" | "Epic" | "Legendary"
 export type ZoneState = "Open" | "Closing" | "Restocking"
-export type ShieldReason = "None" | "Offline" | "Grace" | "Lock" | "PostRaid"
 export type TrapType = "AlarmSqueaker" | "BananaPeel" | "StickyHoney" | "Sprinkler"
 export type HideType = "Bin" | "Bush"
 export type HoldPhase = "Begin" | "Complete" | "Cancel"
 export type UpgradeKind = "Bag" | "Den"
+export type PickupKind = "Snack" | "Ingredient" | "Crate" | "Key" | "CrumbPouch" | "Gadget"
+export type KeyColor = "Green" | "Purple" | "Gold"
+export type PowerId = "PawSwipe" | "ChargeDash" | "EnergyBolt" | "Gadget"
+export type AttackPhase = "Tap" | "Release"
+export type GadgetType = "GumballSlingshot" | "WaterBalloonBag" | "FoamBonkBat" | "JellyBlobLauncher" | "BubbleWrapShield"
+export type SellVenue = "SnackSwapCart" | "CrateDock" | "HollowMarket"
+export type DenState = "Empty" | "Home" | "Away" | "Snoozing"
+export type SafeTier = "CookieTin" | "PantrySafe" | "VaultBox"
+export type TravelIntent = "Critter" | "Ranger" | "KORespawn"
+export type TravelRoute = "Trolley" | "RangerTrolley" | "TunnelRetry" | "BackToTown"
+export type PlaceKind = "City" | "Hollow" | "Assets"
+export type RaidHaulKind = "Shelf" | "LoosePile" | "Stash" | "Safe"
+export type RespawnKind = "Town" | "Den" | "RangerHQ"
+export type Wallet = "Pocket" | "Banked"
+export type CarryStatus = "None" | "InCity" | "Pending"
 export type PingType = "GoHere" | "Snacks" | "Ranger" | "Help" | "Golden" | "FollowMe" | "Wait" | "Nice"
 export type CosmeticSlot = "Outfit" | "Trail" | "Emote" | "NetColor" | "BubbleColor" | "RideSkin" | "Decor" | "NameTag"
 export type PayoutSource = "Sell" | "FirstHaul" | "DenJar" | "DenIncomeAuto" | "RangerSalary" | "CatchBounty"
-	| "ReturnBonus" | "PatrolBeacon" | "GoldenAssist" | "Purchase" | "Gift" | "Reward" | "AdDouble" | "Leftovers"
+	| "KOBounty" | "ReturnBonus" | "PatrolBeacon" | "GoldenAssist" | "Purchase" | "Gift" | "Reward" | "AdDouble"
+	| "Leftovers" | "Banked" | "Pickup" | "Raid" | "GadgetSale" | "BuildSale" | "Safe"
 export type ClaimKind = "Daily" | "VipDaily" | "DenClubStipend" | "SeasonMilestone" | "InviteReward" | "SnackPass"
 export type ErrorCode = "RateLimited" | "BadPayload" | "WrongRole" | "WrongState" | "TooFar" | "OnCooldown"
 	| "NotOwner" | "NotEnoughCrumbs" | "NotEnoughCaps" | "BagFull" | "PantryFull" | "MaxLevel" | "Locked"
 	| "ZoneClosed" | "RangerCapFull" | "NotEligible" | "AlreadyClaimed" | "Unavailable" | "DataNotLoaded"
+	-- v2
+	| "NoCombatZone" | "WrongTeam" | "OutOfRange" | "NoLineOfSight" | "Carrying" | "NoKey" | "NoPicks"
+	| "RaidCooldown" | "RaidCap" | "OwnerNotHome" | "BuildInvalid" | "BuildCap" | "TravelFailed" | "RideCooldown"
+	| "NotEnoughGumdrops" | "InventoryFull"
 
 export type SnackId = string      -- "snack_cookie_choc"
 export type ZoneId = string       -- "zone_bakery"
 export type CosmeticId = string   -- "outfit_picnic"
 export type ProductKey = string   -- key in Config/Monetization.Products
-export type PassKey = "GoldenWhiskerClub" | "DoubleCrumbs" | "BottomlessBackpack" | "BurrowBasement"
-	| "CrumbJarAutopilot" | "ZoomiesRidePack" | "SnackPassPremium"
+export type PassKey = "GoldenWhiskerClub"
+	| "CrumbMult2x" | "CrumbMult4x" | "CrumbMult8x" | "CrumbMult16x"
+	| "DenMult2x" | "DenMult4x" | "DenMult8x"
+	| "Backpack150" | "Backpack200" | "Backpack300"
+	| "BurrowBasement" | "CrumbJarAutopilot" | "ZoomiesRidePack" | "SnackPassPremium"
+	| "Ride_CometKoiCruiser" | "Ride_DiscoDachshundLimo" | "Ride_ThunderPonyChariot"
+	| "Ride_AuroraNarwhalSled" | "Ride_StardustAlpacaCoach"
+export type LadderKey = "CrumbMult" | "DenMult" | "Backpack"
 
 export type Result<T> = { ok: true, data: T } | { ok: false, err: ErrorCode }
 
 ------------------------------------------------------------------ config shapes
 export type SnackDef = {
 	id: SnackId, displayName: string, tier: Tier,
-	value: number, weight: number,          -- from SPEC §4.2 via tier
-	isGoldenOnly: boolean,                  -- Golden variants only spawn through GoldenService
-	zoneIds: { ZoneId }, modelName: string, -- ReplicatedStorage.Assets.Snacks[modelName]
+	value: number, weight: number,
+	isGoldenOnly: boolean,
+	zoneIds: { ZoneId }, modelName: string,   -- ReplicatedStorage.Assets.Snacks[modelName]
 	bookPage: number,
 }
 export type ZoneDef = {
 	id: ZoneId, displayName: string, tier: number, unlockDenLevel: number,
 	odds: { C: number, R: number, E: number, L: number }, alarmCount: number, cycleOffset: number,
+	gadgetOdds: { C: number, R: number, E: number, L: number },
 }
 export type TrapDef = { type: TrapType, unlockCost: number, rearmSeconds: number }
 
 ------------------------------------------------------------------ runtime
--- A snack that exists in the world or on a critter's head (mirrors `Snack` tag attributes).
-export type SnackItem = {
-	uid: string,              -- HttpService:GenerateGUID(false); stable while the snack exists
-	snackId: SnackId, tier: Tier, value: number, weight: number,
-	isGolden: boolean,
+-- What a player carries (saved in the carry block). itemId: SnackId, ingredient id, crate id,
+-- "key_<color>", "pouch", or GadgetType for a found gadget.
+export type CarryItem = {
+	kind: PickupKind, itemId: string, tier: string, value: number, weight: number, isGolden: boolean,
+	rarity: string?, crateContents: { string }?,
+}
+
+-- A pickup in the world or on a carrier (mirrors `Pickup` tag attributes). Server registry entry.
+export type PickupItem = {
+	uid: string,
+	kind: PickupKind, itemId: string, tier: string, value: number, weight: number, isGolden: boolean,
+	rarity: string?, crateContents: { string }?,
+	keyColor: string?,        -- Key only
+	crumbs: number,           -- CrumbPouch only (Pocket Crumbs inside)
 	carrierUserId: number,    -- 0 = in world
-	fromPlotIndex: number,    -- 0 = not raided; else den it was raided from
-	crewBonus: number,        -- 0..0.30, captured at extraction
+	fromPlotIndex: number,    -- 0 = not raided
+	crewBonus: number,        -- 0..0.30, captured at tunnel banking
 }
 
------------------------------------------------------------------- save data (PlayerData_v1)
-export type PantryItem = { snackId: SnackId, crewBonus: number }   -- crewBonus captured at HollowGate
+------------------------------------------------------------------ save data (PlayerData_v1, schemaVersion 2)
+export type PantryItem = {
+	kind: PickupKind,         -- Snack | Ingredient | Crate (gadgets go to season.gadgets, keys never banked)
+	itemId: string,
+	crewBonus: number,        -- captured at tunnel banking
+	contents: { string }?,    -- Crate only: rolled SnackIds
+	value: number?,           -- Kitchen treats only (baked value); others read value from config
+}
 
-export type DenState = {
-	denLevel: number,                 -- 0..12 (MVP)
+export type DenBlock = {
+	denLevel: number,                 -- 0..12
 	bagLevel: number,                 -- 0..25
-	shelves: { SnackId },             -- index = ShelfSlot.SlotIndex, "" = empty; length = shelf count
-	traps: { string },                -- index = TrapSlot.SlotIndex, TrapType or "" (string for DataStore safety)
+	shelves: { [string]: string },    -- "<pid>:<slot>" -> SnackId (runtime ShelfSlot of a placed shelf)
 	pantry: { PantryItem },           -- max Constants.PANTRY_MAX
-	jarCrumbs: number,                -- uncollected Crumb Jar
+	jarCrumbs: number,                -- uncollected Crumb Jar (never raidable)
 }
+
+export type SafeData = { tier: SafeTier, crumbs: number, items: { PantryItem } }
+export type GadgetItem = { type: GadgetType, rarity: Rarity, gid: string }
+export type KitchenBatch = { recipeId: string, readyAt: number, outValue: number }
 
 export type SeasonBlock = {           -- everything here resets weekly (SPEC §4.8)
 	seasonId: number,
-	crumbs: number,
-	crumbsEarned: number,             -- gross earned this season; drives Leftovers + LB_Crumbs
-	hibernates: number,               -- n in H(n)
-	den: DenState,
+	crumbs: number,                   -- DERIVED cache: Banked total = looseCrumbs + Σ safes[].crumbs
+	looseCrumbs: number,              -- Banked, raidable pile
+	crumbsEarned: number,             -- gross UNBOOSTED earned this season (Leftovers, LB, milestones)
+	hibernates: number,
+	den: DenBlock,
 	catches: number, goldenFinds: number,
-	milestonesClaimed: { [string]: boolean },  -- "10" | "25" | "50"
+	milestonesClaimed: { [string]: boolean },
+	safes: { [string]: SafeData },    -- pid -> safe contents
+	rides: { owned: { [string]: boolean }, readyAt: { [string]: number } },  -- Crumb tiers; Starter implicit
+	gadgets: { items: { GadgetItem }, equipped: string },                   -- max 6; equipped = gid or ""
+	tools: { scannerTier: number, scannerCharge: number, nibblePicks: number, whisk: boolean },
+	denGear: { [string]: number },    -- owned functional build items (shelf, oven, safe_*, trap_*, stash_*)
+	charms: { Green: boolean, Purple: boolean, Gold: boolean },
+	kitchen: { [string]: KitchenBatch },  -- oven pid -> batch
+	raids: { cooldownUntil: number, recent: { number } },  -- den-side successful raid timestamps (unix)
 }
 
 export type Settings = {
-	reducedMotion: boolean, musicVolume: number, sfxVolume: number,   -- volumes 0..1
-	showKeyHints: boolean,
+	reducedMotion: boolean, musicVolume: number, sfxVolume: number,
+	showKeyHints: boolean, easyNibble: boolean,
 }
 
-export type SnackPassState = {       -- later (update 1); present in v1 so no migration is needed
+export type SnackPassState = {
 	chapterId: number, xp: number, level: number, premium: boolean,
 	claimedFree: { [string]: boolean }, claimedPremium: { [string]: boolean },
 }
 
+export type DenLayout = { v: number, nextPid: number, items: { string } }   -- item = "pid,itemId,x,y,z,r,layer"
+export type FurnitureOwned = { count: number, boughtSeason: { number } }
+
 export type PermanentBlock = {        -- never reset by Season or Hibernate
 	snoozeStars: number,
 	shinyCaps: number,
-	snackBook: { [SnackId]: number },             -- times delivered home
-	cosmetics: { [CosmeticId]: boolean },          -- owned
-	equipped: { [string]: CosmeticId },           -- CosmeticSlot -> id
+	snackBook: { [SnackId]: number },
+	cosmetics: { [CosmeticId]: boolean },
+	equipped: { [string]: CosmeticId },
 	species: Species,
-	trapsUnlocked: { [string]: boolean },          -- TrapType -> true (blueprints)
+	trapsUnlocked: { [string]: boolean },
 	rangerRank: number, rangerXp: number,
 	snackPass: SnackPassState,
-	giftedPasses: { [string]: boolean },           -- PassKey -> true (gift grants; real passes come from MarketplaceService)
-	giftTokens: { [string]: number },              -- PassKey -> unsent gift copies (§6.3)
-	seasonBadges: { [string]: boolean },           -- "S<id>_<board>" top-100 badges
+	giftedPasses: { [string]: boolean },
+	giftTokens: { [string]: number },
+	seasonBadges: { [string]: boolean },
 	tutorialStep: number, tutorialDone: boolean, firstHaulPaid: boolean,
 	starterSackBought: boolean,
 	invitedByUserId: number, inviteRewardClaimed: boolean,
-	lastDailyDay: number, lastVipDailyDay: number, lastDenClubDay: number,   -- floor(unix/86400)
+	lastDailyDay: number, lastVipDailyDay: number, lastDenClubDay: number,
 	settings: Settings,
+	gumdrops: number,
+	pawXp: number,
+	power: { [string]: number },
+	rangerBadge: number,
+	-- v2
+	denLayout: DenLayout,
+	furniture: { [string]: FurnitureOwned },
+	robuxRides: { [string]: boolean },   -- rideKey -> true (mirror of pass ownership + gifts)
+	skins: { [string]: boolean },
+	cityVisits: number,
+	denUnlocked: boolean,                 -- first den unlock at the end of the tutorial heist; needed to enter The Hollow
 }
+
+export type CarryBlock = {            -- autosaved in Crumbton; never applied in The Hollow
+	status: CarryStatus,
+	items: { CarryItem },
+	pocketCrumbs: number,
+	keys: { KeyColor },
+	heatPts: number,
+	lastPos: { x: number, z: number },
+	pendingUntil: number,             -- unix; Pending carry expires
+	saddle: { CarryItem },
+}
+
+export type TravelTicket = { ticket: string, toPlace: PlaceKind, intent: TravelIntent, crewId: string, at: number }
 
 export type ProfileMeta = {
-	schemaVersion: number,            -- 1
+	schemaVersion: number,            -- 2
 	createdAt: number, lastOnlineAt: number, lastSaveAt: number,
-	purchaseIds: { string },          -- ring buffer, last 100 PurchaseIds granted (idempotency authority)
-	giftIds: { string },              -- ring buffer, last 100 gift PurchaseIds received
+	purchaseIds: { string },
+	giftIds: { string },
+	travel: TravelTicket?,
+	appliedRaidIds: { string },       -- ring buffer (100) for DenRaidLedger_v1 idempotency
 }
 
-export type PlayerProfile = { meta: ProfileMeta, season: SeasonBlock, permanent: PermanentBlock }
+export type PlayerProfile = { meta: ProfileMeta, season: SeasonBlock, permanent: PermanentBlock, carry: CarryBlock }
 
 ------------------------------------------------------------------ client views
 export type PlayerSnapshot = {
 	serverTime: number,
+	placeKind: PlaceKind,
 	season: SeasonBlock,
 	permanent: PermanentBlock,
-	ownedPasses: { [string]: boolean },   -- PassKey -> owned (purchase or gift)
+	carry: CarryBlock,
+	ownedPasses: { [string]: boolean },
 	denClubActive: boolean,
 	plotIndex: number,
 }
-export type DataDelta = { path: { string }, value: unknown }   -- e.g. {"season","crumbs"} = 1650
+export type DataDelta = { path: { string }, value: unknown }
 
 export type CatalogEntry = {
 	key: ProductKey, kind: "Pass" | "Product" | "Subscription",
-	assetId: number | string,             -- pass id, product id, or subscription id "EXP-..."
-	owned: boolean, eligible: boolean,    -- eligibility only; price is read client-side
+	assetId: number | string,
+	owned: boolean, eligible: boolean,
 	giftKey: ProductKey?,
 }
 export type ShopCatalog = { entries: { CatalogEntry }, promptsAllowed: boolean }
 
-export type SellResult = { crumbs: number, sold: number, newBalance: number }
+export type SellResult = { crumbs: number, sold: number, newBalance: number, wallet: Wallet }
 export type UpgradeResult = { kind: UpgradeKind, newLevel: number, newBalance: number }
-export type RoleSwapResult = { role: Role, queuePosition: number }   -- 0 = not queued
+export type RoleSwapResult = { role: Role, queuePosition: number }
 export type HibernateResult = { snoozeStars: number, shinyCaps: number }
 
 ------------------------------------------------------------------ remote payloads (client -> server)
-export type GrabSnackPayload = { phase: HoldPhase, snack: Model }
-export type DropSnackPayload = { uid: string? }                          -- nil = top of stack
-export type SellSnacksPayload = { pantryIndices: { number }? }           -- nil = sell all
-export type DisplaySnackPayload = { pantryIndex: number, slotIndex: number }
-export type RemoveDisplayPayload = { slotIndex: number }
+export type GrabPickupPayload = { phase: HoldPhase, pickup: Model }
+export type DropSnackPayload = { uid: string? }
+export type SellSnacksPayload = { venue: SellVenue, indices: { number }? }   -- carried indices (city) or pantry indices (Market)
+export type DisplaySnackPayload = { pantryIndex: number, pid: number, slot: number }
+export type RemoveDisplayPayload = { pid: number, slot: number }
 export type UpgradePayload = { kind: UpgradeKind }
-export type PlaceTrapPayload = { slotIndex: number, trapType: string }    -- "" = remove
-export type RaidGrabPayload = { phase: HoldPhase, shelf: BasePart }
-export type TargetPayload = { target: Player }                            -- Boop, CrewInvite, NetSwing hint
-export type HoldTargetPayload = { phase: HoldPhase, target: Player }      -- PopBubble
+export type PlaceTrapPayload = { pid: number, trapType: string }
+export type RaidGrabPayload = { phase: HoldPhase, target: Instance, kind: RaidHaulKind }
+export type TargetPayload = { target: Player }
+export type HoldTargetPayload = { phase: HoldPhase, target: Player }
 export type HandOffPayload = { phase: HoldPhase, target: Player, uid: string? }
-export type BubbleShotPayload = { direction: Vector3 }                    -- unit vector; origin is server-side
-export type HidePayload = { spot: Model? }                                -- nil = leave hide spot
-export type ReturnSnackPayload = { snack: Model }
+export type BubbleShotPayload = { direction: Vector3 }
+export type HidePayload = { spot: Model? }
+export type ReturnSnackPayload = { pickup: Model }
 export type PingPayload = { pingType: PingType, position: Vector3 }
 export type EmotePayload = { emoteId: CosmeticId }
 export type CrewRespondPayload = { inviteId: string, accept: boolean }
-export type RidePayload = { action: "Spawn" | "Dismount", skin: CosmeticId? }
+export type RidePayload = { action: "Spawn" | "Dismount", rideId: string }
 export type TutorialStepPayload = { step: number }
 export type ClaimPayload = { kind: ClaimKind, id: string }
 export type PurchasePayload = { key: ProductKey, giftTo: Player? }
 export type SendGiftPayload = { passKey: PassKey, target: Player }
-export type EquipPayload = { slot: CosmeticSlot, itemId: CosmeticId }     -- "" = unequip
+export type EquipPayload = { slot: CosmeticSlot, itemId: CosmeticId }
 export type CapShopPayload = { itemId: CosmeticId }
+export type RoleSwapPayload = { to: Role }
+export type SetSpeciesPayload = { species: Species }
+export type SaveSettingsPayload = { settings: Settings }
+export type RewardedAdPayload = { placement: "DoubleHaul" }
+export type SpendGumdropsPayload = { sku: string }
+export type SpendGumdropsResult = { ok: boolean, newGumdrops: number, reason: string? }
+export type PowerTarget = Species | "Ranger"
+export type UpgradePowerPayload = { target: PowerTarget }
+export type UpgradePowerResult = { ok: boolean, newLevel: number, pawXp: number, gumdrops: number, reason: string? }
+-- v2
+export type ToggleBandanaPayload = { up: boolean }
+export type AttackPayload = { power: PowerId, direction: Vector3, target: Player?, phase: AttackPhase? }
+export type TravelPayload = { route: TravelRoute }
+export type TravelRespondPayload = { inviteId: string, accept: boolean }
+export type NibblePayload = { phase: "Begin" | "Tap" | "Cancel", door: Model }
+export type DoorPickPayload = { door: Model }
+export type GadgetBuyPayload = { sku: string }
+export type GadgetSellPayload = { gid: string }
+export type GadgetCraftPayload = { gids: { string } }
+export type EquipGadgetPayload = { gid: string }
+export type BuyRidePayload = { rideId: string }
+export type OpenCratePayload = { pantryIndex: number }
+export type KitchenStartPayload = { pid: number, recipeId: string, pantryIndices: { number } }
+export type KitchenCollectPayload = { pid: number }
+export type SkipOvenPayload = { pid: number }                              -- D5 = B: Gumdrop skip (PvE only)
+export type SkipOvenResult = { gumdrops: number, newGumdrops: number }
+export type BuildModePayload = { on: boolean }
+export type BuildPlacePayload = { itemId: string, x: number, y: number, z: number, r: number }
+export type BuildMovePayload = { pid: number, x: number, y: number, z: number, r: number }
+export type BuildRemovePayload = { pid: number, sell: boolean }
+export type BuyBuildItemPayload = { itemId: string, qty: number }
+export type SafeMovePayload = { pid: number, crumbs: number?, pantryIndex: number?, slot: number? }
+export type SafeCrackPayload = { phase: HoldPhase, safe: Instance }   -- runtime Safe part (tag Safe)
+export type InstallCharmPayload = { color: KeyColor }
+export type PendingCarryPayload = { choice: "Resume" | "Abandon" }
 
 ------------------------------------------------------------------ remote payloads (server -> client)
 export type ZoneStatePayload = { zoneId: ZoneId, state: ZoneState, nextStateAt: number }
 export type GoldenPayload = {
 	phase: "Warning" | "Spawned" | "Grabbed" | "Delivered" | "Returned" | "Expired",
-	zoneId: ZoneId, position: Vector3, at: number, byUserId: number,   -- byUserId 0 if none
+	zoneId: ZoneId, position: Vector3, at: number, byUserId: number,
 }
-export type CaughtPayload = { catcherUserId: number, droppedCount: number, penUntil: number }
-export type PayoutPayload = { source: PayoutSource, amount: number, newBalance: number }
-export type ToastPayload = { code: string, args: { [string]: string | number }? }   -- code = localization key
+export type CaughtPayload = { catcherUserId: number, returnedCount: number, penUntil: number }
+export type PayoutPayload = { source: PayoutSource, amount: number, newBalance: number, wallet: Wallet }
+export type ToastPayload = { code: string, args: { [string]: string | number }? }
 export type PingBroadcastPayload = { fromUserId: number, pingType: PingType, position: Vector3 }
 export type EmoteBroadcastPayload = { fromUserId: number, emoteId: CosmeticId }
 export type CrewInvitePayload = { inviteId: string, fromUserId: number, expiresAt: number }
 export type SnackRushPayload = { activeUntil: number, buyerUserId: number }
 export type SeasonPayload = { seasonId: number, endsAt: number, rolledOver: boolean }
-export type RadarBlip = { userId: number, position: Vector3, kind: "Alarm" | "Whistle" | "Squeaker", untilAt: number }
-export type EffectPayload = { effect: string, position: Vector3, userId: number }   -- effect = VFX id
+export type RadarBlip = { userId: number, position: Vector3, kind: "Alarm" | "Whistle" | "Squeaker" | "Heat", untilAt: number, radius: number }
+export type EffectPayload = { effect: string, position: Vector3, userId: number }
+-- v2
+export type TravelPhase = "Boarding" | "Teleporting" | "Failed" | "Retry" | "Lobby" | "Banked"
+export type NotifyTravelPayload = { phase: TravelPhase, reason: string?, boardingEndsAt: number?, banked: { [string]: number }? }
+export type TravelInvitePayload = { inviteId: string, fromUserId: number, expiresAt: number }
+export type NibbleNotifyPayload = {
+	door: Model, startAt: number, period: number, windowDeg: number, tapsNeeded: number, progress: number,
+	result: ("Open" | "Miss" | "Cancel")?,
+}
+export type ScanMark = { kind: string, position: Vector3, tier: string? }
+export type ScanPayload = { untilAt: number, marks: { ScanMark } }   -- `until` is a Luau keyword
+export type RaidAlertPhase = "DoorJiggle" | "DoorOpen" | "SafeCrack" | "Taken" | "Booped"
+export type RaidAlertPayload = { plotIndex: number, raiderUserId: number, phase: RaidAlertPhase, endsAt: number?, rushHome: boolean? }
+export type KOPayload = { byUserId: number, dropped: number, respawnAt: number, respawnKind: RespawnKind }
+export type HitPayload = { attackerUserId: number, targetUserId: number, power: PowerId, amount: number, position: Vector3 }
 
 return {}
 ```
 
-### 2.2 `Shared/Constants.luau` (example; numbers are SPEC values, tuned only here)
+### 2.2 `Shared/Constants.luau` (verbatim)
 
 ```lua
 --!strict
+-- Tuning numbers from SPEC v0.4 (CONTRACTS v2 §2.2). Tune only here.
+-- Removed in v2: DROP_FRACTION, SCURRY_*, POST_RAID_LOCK (replaced by RAID_COOLDOWN).
 local Constants = {
-	CONTRACT_VERSION = 1,
-	SCHEMA_VERSION = 1,
+	CONTRACT_VERSION = 2,
+	SCHEMA_VERSION = 2,
 
 	-- movement (SPEC §2, §3.4)
 	CRITTER_BASE_SPEED = 18, LOAD_SLOW_TO_FULL = 0.30, LOAD_SLOW_OVER = 0.30,
-	SCURRY_SPEED = 26, SCURRY_TIME = 0.6, SCURRY_COOLDOWN = 8,
 	RANGER_WALK = 17, RANGER_SPRINT = 22, SPRINT_TIME = 3, SPRINT_COOLDOWN = 6,
 	BAG_BASE = 6, BAG_PER_LEVEL = 2, BACKPACK_MULT = 1.5, HEAD_STACK_SACK_AT = 10,
+	TIPTOE_SPEED = 8,
 
 	-- critter actions
-	GRAB_HOLD = 0.3, HIDE_MAX = 6, HIDE_COOLDOWN = 10, POP_HOLD = 1, HANDOFF_HOLD = 0.5,
-	RAID_HOLD = 2, BOOP_RANGE = 6, NEWBIE_GLOW = 120,
+	GRAB_HOLD = 0.3, CRATE_HOLD = 1.5, HIDE_MAX = 6, HIDE_COOLDOWN = 10, POP_HOLD = 1, HANDOFF_HOLD = 0.5,
+	RAID_HOLD = 2, STASH_HOLD = 3, BOOP_RANGE = 6, NEWBIE_GLOW = 120, NEWBIE_VISITS = 3,
+
+	-- teams / bandana (SPEC §2.1)
+	BANDANA_UP = 0.75, BANDANA_DOWN = 1.5, BANDANA_CD = 5, BANDANA_CALM = 15,
+
+	-- heat (SPEC §2.5)
+	HEAT_MAX = 100, HEAT_START_SOLO = 40, HEAT_DECAY_PER_S = 0.5, HEAT_SELL = { 1.0, 1.1, 1.25, 1.45, 1.7 },
+	HEAT_BOUNTY_STEP = 0.15,
+	HEAT_GAIN = {
+		Common = 2, Rare = 4, Epic = 8, Legendary = 16, Ingredient = 1, Key = 2, Crate = 6, Gadget = 4,
+		SqueakPad = 10, NightLight = 6, NibbleMiss = 2, NibbleOpen = 3,
+		KOBandit = 6, KOCivilian = 10, KORanger = 12, Raid = 10,
+	},
+	-- radar cadence per Heat level: { interval s, fuzz radius studs } (0 = sensor pings only)
+	HEAT_RADAR = { { 0, 0 }, { 0, 0 }, { 20, 40 }, { 10, 25 }, { 3, 12 } },
+
+	-- combat (SPEC §2.6)
+	MAX_HEALTH = 100, REGEN_PER_S = 5, REGEN_DELAY = 6, KO_DIZZY = 3, RANGER_RESPAWN = 5, IFRAMES = 4,
+	SPAWN_PROTECT_TIME = 10, SPAWN_PROTECT_RADIUS = 20, NO_COMBAT_RADIUS = 15, DEN_DOOR_PROTECT = 12,
+	ATTACK_RATE_MAX = 6, MELEE_CONE_DEG = 120, NET_HP_THRESHOLD = 40, KO_BOUNTY_FRACTION = 0.6, BOUNTY_CAP = 2000,
+	KO_FARM_WINDOW = 180, KO_FARM_MAX = 2, BOLT_HOLD = 0.4, DASH_WINDUP = 0.25, DASH_HIT_RADIUS = 3.5,
+	HOT_DAMAGE_WINDOW = 20,
+
+	-- heist depth (SPEC §3.6)
+	NIGHTLIGHT_TRIP = 0.4, NIBBLE_PERIOD = 1.6, NIBBLE_WINDOW = 60, NIBBLE_WINDOW_EASY = 90,
+	NIBBLE_PING_CLAMP = 0.15, DOOR_OPEN = 20, ALERT_TIME = 30, SCAN_TIME = 8, CRATE_WEIGHT = 6, CRATE_DOCK_MULT = 1.3,
+
+	-- travel (SPEC §1.1)
+	TRAVEL_TICKET_TTL = 120, TELEPORT_RETRIES = 3, PARTY_WINDOW = 10, BOARDING = 3, PENDING_CARRY = 300,
+	HOT_RADIUS = 60, HOT_WINDOW = 20, TUNNEL_SLIDE = 1, TRAVEL_INVITE_TIME = 5, TRAVEL_INVITE_RANGE = 20,
+	TROLLEY_PAD_RANGE = 8,
+	CITY_MAX_PLAYERS = 30, HOLLOW_PLOTS = 20, DISTRICT_SIZE = 5, DISTRICT_BONUS_EACH = 0.05, DISTRICT_BONUS_MAX = 0.20,
+
+	-- rides (SPEC §3.8)
+	RIDE_RESPAWN = 60, SADDLE_SLOW = 0.15, RIDE_KNOCKOFF_DMG = 25, RIDE_KNOCKOFF_WINDOW = 2,
+	OSTRICH_SPEED = 34, OSTRICH_GALLOP = 40, GALLOP_TIME = 3, GALLOP_CD = 10,
+	RIDE_SPAWN_RANGE = 15, LOAD_RANGE = 6, LOAD_HOLD = 1,
 
 	-- ranger kit
 	NET_RANGE = 8, NET_COOLDOWN = 1.2,
@@ -343,22 +452,30 @@ local Constants = {
 	COFFEE_RADIUS = 25, COFFEE_TIME = 20, BEACON_PAY = 15, BEACON_COOLDOWN = 60,
 	ON_PATROL_MOVE = 60, ON_PATROL_WINDOW = 30, STREAK_RESET = 180,
 
-	-- catch / pen
-	PEN_TIME = 15, DROP_FRACTION = 0.30, FRESH_START = 5, DROPPED_LIFETIME = 20, RETURN_FRACTION = 0.20,
+	-- arrest / pen
+	PEN_TIME = 15, FRESH_START = 5, DROPPED_LIFETIME = 20, RETURN_FRACTION = 0.20,
 
 	-- zones / golden
 	ZONE_OPEN = 210, ZONE_CLOSING = 30, ZONE_RESTOCK = 60,
 	GOLDEN_TICK = 300, GOLDEN_CHANCE = 0.25, GOLDEN_PITY = 900, GOLDEN_WARNING = 10,
 
 	-- den / economy
-	PANTRY_MAX = 40, SHELF_CAP = 20, BASEMENT_SHELVES = 6, TRAP_SLOT_CAP = 8, SAFE_SHELVES = 2,
+	PANTRY_MAX = 40, SHELF_CAP = 20, BASEMENT_SHELVES = 6, TRAP_SLOT_CAP = 8, SAFE_SHELVES = 2, SHELF_SLOTS = 3,
 	INCOME_RATE = 0.0004, OFFLINE_FRACTION = 0.25, OFFLINE_CAP = 8 * 3600,
-	RAIDABLE_DEN_LEVEL = 3, RAID_MAX_PER_HOUR = 3, LOGIN_GRACE = 60,
-	DOOR_LOCK = 60, DOOR_LOCK_COOLDOWN = 180, POST_RAID_LOCK = 180,
+	RAIDABLE_DEN_LEVEL = 3, DOOR_LOCK = 60, DOOR_LOCK_COOLDOWN = 180,
 	HIBERNATE_DEN_LEVEL = 8, HIBERNATE_BASE = 40000, HIBERNATE_GROWTH = 2.5, HIBERNATE_CRUMBS_AFTER = 150,
 	LEFTOVERS_FRACTION = 0.05, LEFTOVERS_CAP = 10000,
 	CREW_MAX = 4, CREW_BONUS_EACH = 0.10, CREW_BONUS_MAX = 0.30, CREW_RANGE = 60,
 	FRIEND_BONUS_EACH = 0.10, FRIEND_BONUS_MAX = 0.20, GOLDEN_ASSIST_RANGE = 30, GOLDEN_ASSIST = 0.10,
+	GADGET_INVENTORY = 6, NIBBLE_PICKS_MAX = 10,
+
+	-- raids / safes / build / kitchen (SPEC §5)
+	RAID_COOLDOWN = 600, RAID_MAX_PER_HOUR = 3, RAID_DOOR_OPEN = 25, RAID_LOCKOUT = 30, LOOSE_GRAB_FRACTION = 0.10,
+	LOOSE_GRAB_MIN = 50, LOOSE_GRAB_MAX = 3000, WHISK_RANGE = 4, CHARM_PICKS = { 1, 2, 3 }, CHARM_CRACK = { 10, 20, 30 },
+	DOOR_PICK_TIME = 3, DOOR_RANGE = 6, SAFE_RANGE = 8, RAID_ALERT_LOCK = 30,
+	BUILD_GRID = 1, BUILD_ROT_STEPS = 8, BUILD_OPS_PER_S = 5, LAYOUT_MAX_BYTES = 12288, BUILD_ITEM_MAX = 200,
+	BUILD_BASEMENT_ITEMS = 40, COZY_BUDGET = 3000, SAFE_FRONT_CLEAR = 3, BUILD_SELL_BACK = 0.5,
+	KITCHEN_TIME = 1800, KITCHEN_MULT = 2.5,
 
 	-- season (SPEC §4.8): Season 1 epoch = Mon 2026-01-05 17:00:00 UTC
 	SEASON_EPOCH = 1767632400, SEASON_LENGTH = 7 * 86400,
@@ -367,314 +484,288 @@ local Constants = {
 	AUTOSAVE_INTERVAL = 60, LEADERBOARD_WRITE_INTERVAL = 120, RING_BUFFER = 100,
 
 	-- server-side validation slack
-	RANGE_SLACK = 2.0,        -- studs added to every proximity check
-	HOLD_SLACK = 0.05,        -- seconds a hold may complete early
+	RANGE_SLACK = 2.0,
+	HOLD_SLACK = 0.05,
+
+	-- implementation numbers (lead-scripter)
+	GRAB_RANGE = 6, SELL_RANGE = 12, STATION_RANGE = 12, SHELF_RANGE = 20, JAR_RANGE = 10,
+	HIDE_RANGE = 6, RETURN_RANGE = 8,
+	MIN_WALK_SPEED = 6,
+	DASH_DISTANCE = 14, DASH_TIME = 0.35,
+	BOUNTY_REPEAT_WINDOW = 60,
+	ALARM_TRIP_RANGE = 6, RADAR_ALARM_TIME = 10, RADAR_MAX_BLIPS = 12, RADAR_HZ = 4,
+	BEACON_RANGE = 10, SALARY_TICK = 10, MEDIAN_WINDOW = 600,
+	EFFECT_RANGE = 150, NOTIFY_RANGE = 80,
+	GLOBAL_RATE = 30, STRIKE_KICK = 200, MAX_STRING = 64, MAX_ARRAY = 40,
+	SPEED_AUDIT_HZ = 4, SPEED_AUDIT_TOLERANCE = 1.25, SPEED_AUDIT_EXTRA = 3,
+	BUILD_COORD_MAX = 256,
 }
 return table.freeze(Constants)
 ```
+
+### 2.3 Config modules (v2)
+| Module | Shape | Source |
+|---|---|---|
+| `Places` | `{ City, Hollow, Assets }` place ids | §1 |
+| `Powers` | `PawSwipe {12 dmg, 6 studs, 0.6 s, knockback 2}`, `ChargeDash {18, 14 studs in 0.35 s, 8 s}`, `EnergyBolt {15, 50 studs @ 80/s, 3 s, hold 0.4}` | SPEC §2.6 |
+| `Gadgets` | `Types[GadgetType]` stats, `Rarity` ×dmg/×cd (1.0/1.1/1.2/1.3, 1/0.95/0.9/0.85), `BuyBack`, `CraftCost`, `Shop` skus (`gadget_<Type>_Common/Rare`, `nibble_pick`, `wiggle_whisk`, `scanner_pocket`) | SPEC §2.7, §3.6 |
+| `Rides` | `Rides[rideId] = {tier, speed, saddle, price, denLevel, kind = Starter/Crumb/Robux/Ranger, passKey?}`, `ByTier`, `MaxTier = 5` | SPEC §3.8, §6.4 |
+| `Ingredients` | `Ingredients[id] = {tier, value, weight}`, `Crates[crate_t1..3] = {zoneTier, weight 6, snacks 5}` | SPEC §3.6, §4.2 (crate defs live here, not in `Snacks`, so Snacks stays a pure SnackDef map) |
+| `Recipes` | 6 treats `{tier, weight}` | SPEC §5.5 |
+| `Safes` | `CookieTin/PantrySafe/VaultBox {itemId, capacity, slots, protectedShare, protectedItems, raidCap, crackTime}` | SPEC §5.3 |
+| `Charms` | `Green/Purple/Gold {price, denLevel, picks, crack}` | SPEC §5.3 |
+| `Scanner` | tiers 1..3 `{tradeUpCost, charges, radius, showsCrates, showsGolden}` | SPEC §3.6 |
+| `BuildItems` | `Items[id] = {category, layer, size{x,y,z}, cozyPoints, currency Crumbs/Gumdrops, price, functional, safeTier?, trapType?}`, `OvenCap/SafeCap/StashCap/SafeUnlock` | SPEC §4.3, §5.4 |
+| `Zones` | adds `gadgetOdds` (T1 C80/R20, T2 C55/R35/E10, T3 C35/R40/E20/L5) | SPEC §2.7 |
+| `Monetization` | adds Robux ride passes `Ride_* {id = 0, giftProduct, matchesTier, rideId}`, their `Gift_Ride_*` products, `Skin_*` products (grant `{kind = "Skin", skinId}`) | SPEC §6.3–6.4 |
+
+`Formulas` adds: `heatLevel`, `heatSellMult`, `heatBountyMult`, `bounty`, `bountyPayout`, `denRideTier`, `rideStats`, `rideSpeed`, `rarityMult`, `nextRarity`, `districtBonus`, `round5`, `kitchenValue`, `crackTime`, `doorPicks`, `looseGrab`, `buildItemCap`, `functionalCap`.
 
 ---
 
 ## 3. Remotes
 
-Defined in `Shared/Remotes.luau`; instances in `ReplicatedStorage.Remotes`. RE = RemoteEvent, RF = RemoteFunction, URE = UnreliableRemoteEvent.
+Defined in `Shared/Remotes.luau`; instances in `ReplicatedStorage.Remotes` (created at runtime by `Main`). RE = RemoteEvent, RF = RemoteFunction, URE = UnreliableRemoteEvent.
 
-### 3.1 Server pipeline for every client→server remote (`RemoteGuard.wrap`)
-1. Profile loaded, else drop (RF returns `{ok=false, err="DataNotLoaded"}`).
-2. Payload is a table; every field passes a runtime type check (`typeof`, finite numbers, `Vector3` magnitude bounds, Instance `IsA` + `CollectionService:HasTag`, strings ≤ 64 chars). Fail → drop + strike.
-3. Per-player, per-remote token bucket (table below: sustained/s, burst = 2×). Over limit → drop silently (RF: `RateLimited`) + strike.
-4. Global per-player cap: 30 requests/s across all remotes. Strikes are logged to TelemetryService; > 200 strikes/min → kick with a friendly reconnect message (never ban automatically).
-5. Handler validates game rules. Failure → no state change, `NotifyToast` with an error code where the player would be confused otherwise.
+### 3.1 Server pipeline (`RemoteGuard.onEvent` / `onInvoke`) — unchanged from v1
+1. Profile loaded, else drop (RF `{ok=false, err="DataNotLoaded"}`).
+2. Payload validated field by field (`V.num/int/bool/str/enum/vec/dir/tagged/taggedAny/player/intList`); fail → drop + strike (RF `BadPayload`).
+3. Per-remote token bucket (rate below, burst 2×) + 30 req/s global; over → drop + strike (RF `RateLimited`). > 200 strikes/min → friendly kick, never a ban.
+4. Handler re-validates game rules; failure = no state change (+ `NotifyToast` code where useful). RF errors → `Unavailable`.
 
-**Hold actions** (`phase`): `Begin` records `{t = now, target}` server-side; `Complete` succeeds only if the same target, `now − t ≥ hold − HOLD_SLACK`, and range/state still valid; `Cancel` or any state change clears it.
+RF results are `Result<T>` = `{ok = true, data}` or `{ok = false, err: ErrorCode, reason = err}` unless a row says otherwise. Hold actions (`phase`): server records `Begin`, `Complete` succeeds only on the same target after the server-timed hold (− `HOLD_SLACK`), `Cancel`/state change clears. Ranges: server HRP vs target pivot, `+ RANGE_SLACK` (2).
 
-**Range checks** use server positions of `HumanoidRootPart` vs. the target's pivot, `range + RANGE_SLACK`.
+Feature not built yet → `RemoteGuard.stubEvent/stubInvoke` (RF answers `Unavailable`). In Crumbton the Hollow-only RFs are stubbed so clients never hang.
 
-### 3.2 Client → server intents
+### 3.2 Client → server
 
-| Remote | Kind | Payload | Rate /s | Server validation | Response / broadcast |
-|---|---|---|---|---|---|
-| `RequestGrabSnack` | RE | `GrabSnackPayload` | 4 | Critter; not InPen/Bubbled/Hidden; snack tagged `Snack`, `CarrierUserId==0`, `ReservedForUserId` 0 or self; zone not `Restocking`; ≤ 6 + slack studs; hold 0.3 s; `CarryWeight + Weight ≤ C_max` | Sets `CarrierUserId`, player `Carry*` attrs, `CritterState=Sneaking`; Golden → `NotifyGoldenSnack{Grabbed}`. Fail: `BagFull` toast |
-| `RequestDropSnack` | RE | `DropSnackPayload` | 2 | Carrying that uid (or any) | Snack spills as world pickup, `IsDropped=true`, `DespawnAt=now+20` |
-| `RequestSellSnacks` | RF | `SellSnacksPayload` | 1 | Critter; Safe; ≤ 12 studs of a `SnackSwap`; indices valid & unique | `Result<SellResult>` + `NotifyPayout{Sell}`; first ever sale also `FirstHaul` +55 |
-| `RequestDisplaySnack` | RE | `DisplaySnackPayload` | 4 | Owns plot; inside `BurrowRing` ≤ 20 studs of the slot; slot ≤ shelf count & empty; pantry index valid | `ShelfSlot.SnackId` set; `PlayerDataChanged` |
-| `RequestRemoveDisplay` | RE | `RemoveDisplayPayload` | 4 | Owns plot; ≤ 20 studs; pantry < 40 | Snack back to pantry |
-| `RequestCollectJar` | RE | `{}` | 1 | ≤ 10 studs of own `CrumbJar` | `NotifyPayout{DenJar}`; `StoredCrumbs=0` |
-| `RequestUpgrade` | RF | `UpgradePayload` | 2 | In `HollowSafeZone`/`BurrowRing`; not max level; crumbs ≥ `Formulas.cost(kind, lv+1)` | `Result<UpgradeResult>`; den rebuild if Den |
-| `RequestPlaceTrap` | RF | `PlaceTrapPayload` | 2 | Owns plot; slot ≤ trap slots; trap type valid; unlocked or crumbs ≥ `unlockCost` (first time unlocks blueprint) | `Result<{}>`; `TrapSlot.TrapType/Armed` |
-| `RequestDenLock` | RE | `{}` | 0.5 | Owner online; cooldown 180 s | `DenPlot.ShieldUntil=now+60`, `ShieldReason=Lock` |
-| `RequestRaidGrab` | RE | `RaidGrabPayload` | 2 | Critter; in `BurrowRing`; shelf's den: owner online, `DenLevel≥3`, `ShieldUntil<now`, not own/crew den, slot not `IsSafeShelf`, den raid count < 3 in last hour; raider holds no other raided snack; ≤ 6 studs; hold 2 s | Snack moves to raider (`FromPlotIndex` set), raider Sneaking; owner + crew `NotifyToast{den_raided}`; traps evaluated server-side |
-| `RequestBoop` | RE | `TargetPayload` | 2 | Caller is owner or owner's crew of the target's `FromPlotIndex` snack; ≤ 6 studs | Snack returns to its shelf; `NotifyEffect{boop}` |
-| `RequestRoleSwap` | RF | `{ to: Role }` | 0.5 | ≤ 12 studs of `RangerStation`; not carrying; not Sneaking; 60 s cooldown; to Ranger: cap `max(1, floor(0.3×players))` else queue | `Result<RoleSwapResult>`; `Role` attr after 3 s anim |
-| `RequestNetSwing` | RE | `TargetPayload` (target is a hint, may be nil) | 2 | Ranger; cooldown 1.2 s; Ranger & target outside `HollowSafeZone`/`BurrowRing`; target `Sneaking` or `Bubbled` (Hidden only while `RevealedUntil>now`); not Immune/Newbie; not same crew; target > 15 studs from every `PenExit`; ≤ 8 + slack studs; LOS raycast | Catch → `PenService` → `NotifyCaught` (critter), `NotifyPayout{CatchBounty}` (ranger); always `NotifyEffect{net_swing}` |
-| `RequestBubbleShot` | RE | `BubbleShotPayload` | 1 | Ranger; cooldown 6 s; `direction` unit (±0.01); same zone restrictions | Server simulates projectile from Ranger head (40 studs, 60 studs/s); hit → `Bubbled` 2.5 s |
-| `RequestWhistle` | RE | `{}` | 0.5 | Ranger; cooldown 20 s | Critters ≤ 30 studs get `RevealedUntil=now+3`; Hidden ones popped out; `NotifyRangerRadar` |
-| `RequestSprint` | RE | `{}` | 1 | Ranger; cooldown 6 s | Server sets speed 22 for 3 s |
-| `RequestScurry` | RE | `{}` | 1 | Critter; not Bubbled/InPen/Hidden; cooldown 8 s | Server sets speed 26 for 0.6 s |
-| `RequestHide` | RE | `HidePayload` | 1 | Critter; spot tagged `HideSpot`, `Occupied=false`; ≤ 6 studs; cooldown 10 s; not Bubbled/InPen | `CritterState=Hidden`, `Occupied=true`; auto-exit at 6 s |
-| `RequestPopBubble` | RE | `HoldTargetPayload` | 2 | Critter; target crewmate & `Bubbled`; ≤ 6 studs; hold 1 s | Target back to Sneaking |
-| `RequestHandOff` | RE | `HandOffPayload` | 2 | Both crew Critters; ≤ 8 studs; hold 0.5 s; receiver capacity ok; Golden allowed | Snack carrier changes |
-| `RequestReturnSnack` | RE | `ReturnSnackPayload` | 4 | Ranger; snack `IsDropped=true`, `CarrierUserId==0`; ≤ 8 studs | Snack removed; `NotifyPayout{ReturnBonus}` 20 % value |
-| `RequestPing` | RE | `PingPayload` | 0.67 (burst 3) | `position` ≤ 500 studs from caller | `NotifyPing` to crew, or players ≤ 80 studs if no crew |
-| `RequestEmote` | RE | `EmotePayload` | 0.5 | Emote owned or free | Server plays animation; `NotifyEmote` to ≤ 80 studs |
-| `RequestCrewInvite` | RE | `TargetPayload` | 0.33 | Target not self, not in full crew; caller crew < 4; ≤ 3 pending invites; 30 s expiry | `NotifyCrewInvite` to target |
-| `RequestCrewRespond` | RE | `CrewRespondPayload` | 1 | Invite exists, not expired, addressed to caller | `CrewId` attr on members; toast |
-| `RequestCrewLeave` | RE | `{}` | 0.2 | In a crew | `CrewId=""` |
-| `RequestHibernate` | RF | `{}` | 0.2 | Den ≥ 8; crumbs ≥ `H(n)`; Safe | `Result<HibernateResult>`; full snapshot push |
-| `RequestRide` | RE | `RidePayload` | 0.5 | Critter; Den ≥ 3; skin owned/free; Spawn only ≤ 15 studs of own `RideDock` or in Hollow; 5 s cooldown | Server spawns ride (server-owned physics) |
-| `RequestTutorialStep` | RE | `TutorialStepPayload` | 1 | `step == tutorialStep + 1` AND server-observed condition for that step (e.g. grabbed 6, crossed gate) | `PlayerDataChanged`; rewards granted by the gameplay event, never by this remote |
-| `RequestClaimReward` | RF | `ClaimPayload` | 1 | Per kind: day index advanced, VIP/Den Club ownership, milestone reached & unclaimed, invite pending | `Result<{}>` + `NotifyPayout{Reward}` |
-| `RequestRewardedAd` | RF | `{ placement: "DoubleHaul" }` | 0.2 | Ad availability (`GetAdAvailabilityNowAsync`), age-eligible per PolicyService, last sell ≤ 120 s ago, ≤ 1 per 10 min | `Result<{}>`; reward granted via ProcessReceipt of `Ad_DoubleHaul` |
-| `RequestPlayerSnapshot` | RF | `{}` | 0.2 | — | `PlayerSnapshot` |
-| `RequestShopCatalog` | RF | `{}` | 0.2 | — | `ShopCatalog` (ids + owned/eligible; **no prices**) |
-| `RequestPurchase` | RE | `PurchasePayload` | 0.5 | `CritterState` not Sneaking/Bubbled/InPen/Hidden; key exists; eligibility (once-per-account, not owned); gift: target in server, not self, doesn't own | Server calls `PromptProductPurchase` / `PromptGamePassPurchase` / `PromptSubscriptionPurchase`; remembers `giftTo` for 5 min |
-| `RequestSendGift` | RE | `SendGiftPayload` | 0.2 | `giftTokens[passKey] ≥ 1`; target in server, doesn't own | Writes `Gifts_v1` mailbox; token −1 |
-| `RequestSetSpecies` | RE | `{ species: Species }` | 0.5 | Safe | `Species` attr + rebuild character |
-| `RequestEquipCosmetic` | RE | `EquipPayload` | 2 | Owned (or `""`) and slot matches item | `PlayerDataChanged`; appearance applied server-side |
-| `RequestSaveSettings` | RE | `{ settings: Settings }` | 1 | Booleans/numbers clamped 0..1 | Saved; no broadcast |
-| `RequestCapShopBuy` | RF | `CapShopPayload` | 1 | Item in this week's rotation; caps ≥ cost; not owned | `Result<{}>` |
+| Remote | Kind | Payload | Rate | Where | Server validation | Response |
+|---|---|---|---|---|---|---|
+| `RequestGrabPickup` | RE | `{phase: HoldPhase, pickup: Model}` (tag `Pickup`) | 4 | City (+Hollow raid hauls are given, not grabbed) | Team Bandit; state Free/Immune; not mounted; pickup free, not reserved for another; zone not Restocking + unlocked; ≤ 6+2 studs; hold 0.3 s (Crate 1.5 s); weight ≤ capacity; 1 key per color; 1 crate | Carried (CrumbPouch → Pocket Crumbs); Heat gain; `Pickup` attrs |
+| `RequestDropSnack` | RE | `{uid: string?}` (nil = top) | 2 | both | carrying that uid | spills as dropped pickup (20 s) |
+| `RequestHandOff` | RE | `{phase, target: Player, uid?}` | 2 | City | TODO (CrewService) | |
+| `RequestReturnSnack` | RE | `{pickup: Model}` | 4 | City | Ranger; pickup `IsDropped`, in world; ≤ 8+2 | removed; 20 % value Banked (`ReturnBonus`) |
+| `RequestPendingCarry` | RF | `{choice: "Resume"\|"Abandon"}` | 0.2 | City | `carry.status == "Pending"`, not expired | Resume: items + keys + saddle back as carried, Bandit, at nearest `RespawnPoint` to `lastPos`, 5 s spawn protection |
+| `RequestSellSnacks` | RF | `{venue: SellVenue, indices: {int}?}` | 1 | per venue | `SnackSwapCart`/`CrateDock`: City, Bandit, not mounted, ≤ 12 studs of the tag, indices = carried-list indices of Snacks (cart) / Crates (Dock), nil = all. `HollowMarket`: Hollow, ≤ 12 studs, pantry indices. Blocked while KO/InPen/Traveling/Bubbled/Hidden | `Result<SellResult>` (`wallet` Pocket or Banked) + `NotifyPayout`; first ever sale adds FirstHaul +55 (Pocket) and unlocks the den (stopgap until TutorialService) |
+| `RequestUpgrade` | RF | `{kind: "Bag"\|"Den"}` | 2 | Hollow | not max; Banked ≥ cost (Loose then Safes) | `Result<UpgradeResult>` |
+| `RequestHibernate` | RF | `{}` | 0.2 | Hollow | Den ≥ 8; Banked ≥ H(n) | `Result<HibernateResult>`; Loose = 150, Safe crumbs 0, shelves → Pantry; rides/gadgets/safes/charms/furniture kept |
+| `RequestSpendGumdrops` | RF | `{sku}` | 2 | both | §8b (unchanged) | `SpendGumdropsResult` |
+| `RequestUpgradePower` | RF | `{target: Species\|"Ranger"}` | 2 | both | §8c (unchanged) | `UpgradePowerResult` |
+| `RequestToggleBandana` | RE | `{up: boolean}` | 1 | **City only** | not Ranger, not KO/InPen/Traveling/Bubbled; cd 5 s; up: Civilian; down: Bandit, carrying nothing (`CarryCount`, Pocket, Keys, `SaddleCount` all 0), outside HeistZones, no damage dealt/taken and not revealed/bubbled for 15 s | server-timed 0.75 s up / 1.5 s down → `Team`; bandana-up sets Heat start (solo 40, crewmate in server / Newbie / Den Lv < 3 → 0) |
+| `RequestAttack` | RE | `{power: PowerId, direction: Vector3 (unit), target: Player?, phase: "Tap"\|"Release"?}` | 6 (= global attack cap) | both | §3.4 combat rules; `target` is only a hint; EnergyBolt: `Tap` starts the charge, `Release` fires if held ≥ 0.4 s | server damage → `NotifyHit` (URE), KO → `NotifyKO` |
+| `RequestHide` | RE | `{spot: Model?}` (`HideSpot`; nil = leave) | 1 | City | not Ranger; Free/Safe/Immune; not holding a crate or mounted; cd 10 s; ≤ 6+2 | `CritterState = Hidden` ≤ 6 s |
+| `RequestPopBubble` | RE | `{phase, target}` | 2 | City | TODO (CrewService) | |
+| `RequestRoleSwap` | RF | `{to: Role}` | 0.5 | City | ≤ 12 of `RangerHQ`; not Bandit, carrying nothing; 60 s cd; cap `max(1, floor(0.3 × players))` else queue | `Result<RoleSwapResult>`; `Team`/`Role` after 3 s |
+| `RequestNetSwing` | RE | `{target: Player?}` | 2 | City | Ranger, not mounted; cd 1.2 s; target `Team = Bandit`, Free/Bubbled (Hidden only while revealed), not Immune/Newbie/crew, > 15 studs from a `PenExit`, outside no-combat zones, ≤ 8+2, LOS. **Arrest only if Bubbled or Health ≤ 40**, else "wiggle free" (cd spent) | arrest → `PenService` (everything carried returned, Pocket removed, Heat reset, ride home) + bounty × streak Banked |
+| `RequestBubbleShot` | RE | `{direction: unit Vector3}` | 1 | City | Ranger; cd 6 s | server projectile 40 studs @ 60; Bandit hit → Bubbled 2.5 s (knocks a rider off) |
+| `RequestWhistle` | RE | `{}` | 0.5 | City | Ranger; cd 20 s | Bandits/hidden ≤ 30 studs revealed 3 s |
+| `RequestSprint` | RE | `{}` | 1 | City | Ranger; cd 6 s | 22 for 3 s |
+| `RequestNibble` | RE | `{phase: "Begin"\|"Tap"\|"Cancel", door: Model}` | 8 | City | **stub (NibbleService TODO)**: Bandit, ≤ 6 of `PantryDoor`, key for colored pantries, server angle at `receiveTime − ping/2` (clamped 0–150 ms) inside the window; damage cancels | `NotifyNibble` |
+| `RequestScan` | RE | `{}` | 0.5 | both | Scanner owned, charge ≥ 1, cd 8 s | charge −1; `NotifyScan` to self + crew (City: pickups by tier rules, Squeak Pads, Night-Lights within radius; Hollow: Stashes ≤ 20) |
+| `RequestOpenCrate` | RF | `{pantryIndex}` | 1 | Hollow | Bandit; pantry item is a Crate; room for its contents | crate → its rolled snacks (keep crewBonus) |
+| `RequestTravel` | RF | `{route: "Trolley"\|"RangerTrolley"\|"TunnelRetry"\|"BackToTown"}` | 0.2 | Trolley: Hollow ≤ 8 of a `TrolleyPad` with matching `Mode`, not raiding/carrying. TunnelRetry/BackToTown: inside `TunnelLobby` | `Result<{boardingEndsAt}>`; 3 s boarding, invites crew ≤ 20 studs, then save + teleport |
+| `RequestTravelRespond` | RE | `{inviteId, accept}` | 1 | Hollow | invite exists, addressed to caller, not expired, same crew, ≤ 20 of the pad | joins the party |
+| `RequestGadgetBuy` | RF | `{sku}` | 1 | Hollow ≤ 12 `GadgetBurrow` | sku in `Gadgets.Shop`; Den Lv; inventory < 6 / picks ≤ 10 / whisk & scanner not owned; Banked | `Result<{sku}>` |
+| `RequestGadgetSell` | RF | `{gid}` | 1 | Hollow ≤ 12 `GadgetBurrow` | owns gid (unequips) | `Result<{crumbs}>` (buy-back, Banked) |
+| `RequestGadgetCraft` | RF | `{gids: {string}}` (3) | 0.5 | Hollow ≤ 12 `GadgetBench`/`GadgetBurrow` | 3 owned, unique, same type + rarity, < Legendary; Banked ≥ CraftCost | `Result<GadgetItem>` |
+| `RequestEquipGadget` | RE | `{gid}` ("" = none) | 1 | Hollow or Plaza | owned | `GadgetId`/`GadgetRarity` attrs |
+| `RequestScannerTradeUp` | RF | `{}` | 0.5 | Hollow ≤ 12 `GadgetBurrow` | full charge, tier < 3, Banked | `Result<{scannerTier}>` |
+| `RequestRide` | RE | `{action: "Spawn"\|"Dismount", rideId}` | 0.5 | both | Spawn: owned (Starter; Crumb `season.rides.owned`; Robux `permanent.robuxRides`/pass; Ostrich = Ranger), `now ≥ readyAt`, at own `RideDock` (Hollow) or any `RideGarage` (Ostrich also `RangerHQ`) ≤ 15+2, not in a HeistZone/Plaza, not holding a crate; remount own parked ride ≤ 6 | mounted; `RideId` attr; server WalkSpeed = `rideSpeed` (Robux clamped to Den-unlocked tier) |
+| `RequestBuyRide` | RF | `{rideId}` | 0.5 | Hollow ≤ 12 `RideDock`/`UpgradeBoard` | Crumb tier only; Den Lv; not owned; Banked | `Result<{rideId}>` |
+| `RequestLoadSaddle` | RE | `{}` | 1 | City | Bandit; own parked ride ≤ 6, not mounted; server-timed 1 s | carried Snacks/Crates/Ingredients → saddlebag up to cap (`SaddleCount/SaddleWeight`) |
+| `RequestDisplaySnack` | RE | `{pantryIndex, pid, slot}` | 4 | Hollow | own den, Bandit, ≤ 20 of that `ShelfSlot`; slot empty; pantry item kind Snack; displayed < `shelfCount(DenLv)` | `season.den.shelves["pid:slot"]` |
+| `RequestRemoveDisplay` | RE | `{pid, slot}` | 4 | Hollow | own slot ≤ 20; pantry < 40 | back to pantry |
+| `RequestCollectJar` | RE | `{}` | 1 | Hollow | ≤ 10 of own `CrumbJar` | Banked (`DenJar`) |
+| `RequestPlaceTrap` | RF | `{pid, trapType}` | 2 | Hollow | **stub** (traps are placed as Build items; triggers TODO) | `Unavailable` |
+| `RequestDenLock` | RE | `{}` | 0.5 | Hollow | own den; cd 180 s | `ShieldUntil = now + 60` (raids refused) |
+| `RequestDoorPick` | RE | `{door: Model}` (`DenDoor`) | 1 | Hollow | raid eligibility (§3.5); `nibblePicks ≥ 1`; ≤ 6+2; server-timed 3 s round (stand-in for the Nibble round); damage or leaving range cancels | −1 pick, progress +1; first round alerts `DoorJiggle`; progress ≥ `PicksNeeded` → door open 25 s for the raider's crew (`DoorOpen`) |
+| `RequestRaidGrab` | RE | `{phase, target: Instance, kind: RaidHaulKind}` | 2 | Hollow | eligibility, door open for caller's crew, ≤ 6+2; Shelf (tag `ShelfSlot`, 2 s, never a Safe Shelf) / LoosePile (2 s, `looseGrab`) / Stash (3 s, **TODO**) / Safe → `RequestSafeCrack` | one haul carried (`FromPlotIndex`); owner alert `Taken` |
+| `RequestBoop` | RE | `{target: Player}` | 2 | Hollow | caller = owner or owner's crew of the raided plot; ≤ 6+2 | haul returns; crack interrupted; raider 30 s lockout; `Booped` alert |
+| `RequestSafeDeposit` / `RequestSafeWithdraw` | RF | `{pid, crumbs: int?, pantryIndex: int?, slot: int?}` | 2 | Hollow | own safe (owned `denGear`), Bandit, ≤ 8+2, capacity / slots, not being cracked | `Result<{crumbs, items}>` |
+| `RequestSafeCrack` | RE | `{phase: HoldPhase, safe: Instance}` (tag `Safe`) | 1 | Hollow | raid eligibility, door open for caller's crew, Wiggle Whisk, ≤ 4+2, **owner online anywhere** (D4 = B; Presence), safe not being cracked. `Begin` starts the server timer `crackTime(tier, charms)`; `Cancel` stops; `Complete` ignored | owner + crew alerted at once (`SafeCrack`, cross-server with Rush home); Boop/damage/distance > 4 interrupt; success = Crumb Sack `min(unprotected, raidCap)` + 1 random unprotected item as the haul |
+| `RequestInstallCharm` | RF | `{color: KeyColor}` | 0.5 | Hollow ≤ 12 own `DenDoor` | Bandit; one per color; Den Lv; Banked | door `PicksNeeded`/`Charm*` attrs |
+| `RequestBuildMode` | RE | `{on: boolean}` | 0.5 | Hollow | on: own plot, Bandit, carrying nothing, no raid in progress/alert in 30 s | `BuildMode` attr |
+| `RequestBuildPlace` | RF | `{itemId, x, y, z, r}` ints (|x|,|z| ≤ 256, 0 ≤ y ≤ 256, r 0–7) | 5 | Hollow | Build Mode on, Bandit, own plot, not raid-locked; owned count > placed; inside `BuildVolume`; rotated AABB no overlap on the same layer; `DoorPath` clear (non-Wall); Safes keep 3 studs clear around them; item cap `60 + 10 × DenLv` (≤ 200, +40 Basement), cozy ≤ 3,000, functional category caps; layout ≤ 12 KB | `Result<{pid}>`; safes create `season.safes[pid]` |
+| `RequestBuildMove` | RF | `{pid, x, y, z, r}` | 5 | Hollow | same checks excluding itself | `Result<{pid}>` |
+| `RequestBuildRemove` | RF | `{pid, sell: boolean}` | 5 | Hollow | safe empty, oven collected, shelf empty; sell: functional → 50 %; furniture → 50 % only if a `boughtSeason` entry is the current Season; Gumdrop items never sold (stored) | `Result<{refund}>` |
+| `RequestBuyBuildItem` | RF | `{itemId, qty 1–10}` | 2 | Hollow, Bandit | safe tier unlock; functional category cap on owned count; Crumbs (Banked) or Gumdrops per item | `Result<{itemId, qty}>` |
+| `RequestKitchenStart` | RF | `{pid, recipeId, pantryIndices: {int} (3)}` | 1 | Hollow | own placed oven ≤ 8, Bandit, idle; 3 Ingredients of the recipe's tier | `Result<KitchenBatch>`; ready in 30 real min |
+| `RequestKitchenCollect` | RF | `{pid}` | 1 | Hollow | `readyAt ≤ now`, pantry space | treat → pantry `{kind = "Snack", itemId = treat_*, value}` |
+| `RequestSkipOven` | RF | `{pid}` | 1 | Hollow | own running oven; Gumdrops ≥ `max(2, ceil(minutesLeft / 2))` (D5 = B, PvE only) | `Result<SkipOvenResult>`; `readyAt = now` |
+| `RequestPing`, `RequestEmote`, `RequestCrewInvite`, `RequestCrewRespond`, `RequestCrewLeave`, `RequestTutorialStep`, `RequestClaimReward`, `RequestRewardedAd`, `RequestPlayerSnapshot`, `RequestShopCatalog`, `RequestSendGift`, `RequestSetSpecies`, `RequestEquipCosmetic`, `RequestSaveSettings`, `RequestCapShopBuy` | | v1 payloads | v1 | | v1 rules; `RequestPurchase` blocked states = Bubbled/InPen/Hidden/KO/Traveling **+ Bandit in Crumbton**; `RequestSetSpecies` as Civilian or in The Hollow; `RequestSaveSettings.settings` adds `easyNibble: boolean` (optional, default false) | v1; snapshot adds `placeKind`, `carry` |
+
+Removed: `RequestGrabSnack` (→ `RequestGrabPickup`), `RequestScurry` (→ `RequestAttack{power = "ChargeDash"}`).
 
 ### 3.3 Server → client
 
-| Remote | Kind | Payload | To | When |
-|---|---|---|---|---|
-| `PlayerDataChanged` | RE | `{ DataDelta }` | owner | Batched once per Heartbeat when profile fields change |
-| `ZoneStateChanged` | RE | `ZoneStatePayload` | all | Each zone transition (needed because zones stream Atomic and may not be loaded) |
-| `NotifyGoldenSnack` | RE | `GoldenPayload` | all | Warning (−10 s), Spawned, Grabbed, Delivered, Returned, Expired |
-| `NotifyCaught` | RE | `CaughtPayload` | caught critter | On catch |
-| `NotifyPayout` | RE | `PayoutPayload` | owner | Any crumbs/caps gain |
-| `NotifyToast` | RE | `ToastPayload` | one or all | Info and error codes (localization keys) |
-| `NotifyPing` | RE | `PingBroadcastPayload` | crew / nearby | Relay of `RequestPing` |
-| `NotifyEmote` | RE | `EmoteBroadcastPayload` | ≤ 80 studs | Emote icon bubble |
-| `NotifyCrewInvite` | RE | `CrewInvitePayload` | invitee | Crew invite card |
-| `SnackRushChanged` | RE | `SnackRushPayload` | all | Rush start/extend/end |
-| `SeasonChanged` | RE | `SeasonPayload` | all | Server start (sync) and live rollover |
-| `NotifyRangerRadar` | **URE** | `{ RadarBlip }` (≤ 12) | Rangers; den owner + crew for Squeaker | 4 Hz while any blip is active |
-| `NotifyEffect` | **URE** | `EffectPayload` | players ≤ 150 studs | Cosmetic VFX/SFX only (net whoosh, bubble pop, trap trigger). Never game state |
+| Remote | Kind | Payload | To |
+|---|---|---|---|
+| `PlayerDataChanged` | RE | `{DataDelta}` (paths now include `carry.*`) | owner |
+| `ZoneStateChanged`, `NotifyGoldenSnack`, `NotifyToast`, `NotifyPing`, `NotifyEmote`, `NotifyCrewInvite`, `SnackRushChanged`, `SeasonChanged` | RE | v1 | v1 |
+| `NotifyCaught` | RE | `{catcherUserId, returnedCount, penUntil}` (v1 `droppedCount` renamed: arrest returns everything) | arrested Bandit |
+| `NotifyPayout` | RE | `{source: PayoutSource, amount, newBalance, wallet: "Pocket"\|"Banked"}` | owner |
+| `NotifyTravel` | RE | `{phase: "Boarding"\|"Teleporting"\|"Failed"\|"Retry"\|"Lobby"\|"Banked", reason?, boardingEndsAt?, banked: {items, value, crumbs}?}` | traveler |
+| `NotifyTravelInvite` | RE | `{inviteId, fromUserId, expiresAt}` | crewmates near the pad |
+| `NotifyNibble` | RE | `{door, startAt, period, windowDeg, tapsNeeded, progress, result: "Open"\|"Miss"\|"Cancel"?}` | nibbler (NibbleService TODO) |
+| `NotifyScan` | RE | `{untilAt, marks: {{kind, position, tier?}}}` (≤ 60; v2 renamed `until` → `untilAt`, a Luau keyword) | scanner + crew |
+| `NotifyRaidAlert` | RE | `{plotIndex, raiderUserId, phase: "DoorJiggle"\|"DoorOpen"\|"SafeCrack"\|"Taken"\|"Booped", endsAt?, rushHome?}` | owner + crew (cross-server via MessagingService `SafeAlert_<ownerUserId>`, delivered with `rushHome = true` → client shows a "Rush home" travel button) |
+| `NotifyKO` | RE | `{byUserId, dropped, respawnAt, respawnKind: "Town"\|"Den"\|"RangerHQ"}` | KO'd player |
+| `NotifyRangerRadar` | **URE** | `{RadarBlip}` ≤ 12, `RadarBlip.kind` adds `"Heat"`, adds `radius` (fuzzy circle; 0 = exact) | Rangers, 4 Hz while any blip is active |
+| `NotifyEffect` | **URE** | v1 (effects add `paw_swipe`, `dash_windup`, `energy_bolt`, `gadget_<Type>`, `ko_dizzy`, `bandana_up/down`, `tunnel_banked`, `net_wiggle_free`, `boop`) | ≤ 150 studs |
+| `NotifyHit` | **URE** | `{attackerUserId, targetUserId, power, amount, position}` | ≤ 150 studs; cosmetic only |
 
-Unreliable payloads stay under ~900 bytes; losing one must never matter.
+### 3.4 Combat rules (CombatService)
+| Rule | Value |
+|---|---|
+| Health | attribute `Health`/`MaxHealth` = 100; regen 5/s after 6 s without damage; the Humanoid never dies from combat |
+| Who hits whom (City) | Civilian → nobody; Bandit → Civilian/Bandit/Ranger; Ranger → Bandit only. Never crewmates, Newbie Glow, i-frames/spawn protection (≤ 20 studs of the spawn, 10 s), targets KO/InPen/Traveling/Hidden/Immune; attacker not KO/InPen/Traveling/Bubbled/Hidden; both outside no-combat zones (`PlazaSafeZone`, `NoCombatZone`, `TunnelLobby`, `HollowSafeZone`, 15 studs around `PenExit`/`RespawnPoint`/`TrolleyStop`) |
+| The Hollow | everyone is a Bandit; any two non-crew players **both inside the `BurrowRing`** (not the hub) may fight; den-door respawn protection |
+| Validation | per-power cooldowns (gadget cd × rarity), melee range + 2 slack from server HRP, 120° cone on the server HRP facing, LOS raycast; projectiles + dash simulated on the server; rate 6/s; attacking ends your own i-frames; mounted: Energy Bolt only |
+| KO | dizzy 3 s (`KOUntil`, state KO). Civilian: nearest `RespawnPoint`. Bandit (City): all carried loot + Pocket (as a `CrumbPouch`) drop for 20 s, ride goes home (60 s), Heat reset, then KORespawn travel to The Hollow (no den yet → town). Ranger: `RangerHQ` after 5 s. Hollow: own den door as Bandit. All: 4 s i-frames + 10 s spawn protection |
+| KO farming | > 2 KOs of the same victim by the same attacker in 3 min → no Heat, no bounty |
+| Heat on KO (Bandit attacker, City) | KO Bandit +6, Civilian +10, Ranger +12 |
+| Ranger pay | arrest = bounty × streak mult × badge; KO by Ranger = 0.6 × that; Return 20 % |
+
+### 3.5 Raid eligibility
+Den Lv ≥ 3; not own/crew den; owner's `season.raids.cooldownUntil` passed and < 3 successful raids in the last hour; Door Lock (`ShieldUntil`) not active; raider inside the `BurrowRing`; raider not Newbie, not in a 30 s lockout, not already carrying a haul; owner past their first 3 city visits. Raids today only target dens whose owner is in the same Hollow server (Away/Snoozing dens need DenLeaseService, TODO). Safes additionally need the owner online anywhere (Presence).
 
 ---
 
 ## 4. Attributes the client may read
 
-All are **written by the server only**. Clients may set local-only attributes (they don't replicate); the server never reads client attributes. Prefix any client-local attribute with `Local`.
+All written by the server only. Client-local attributes are prefixed `Local`.
 
 ### 4.1 Player attributes
-| Name | Type | Writer | Notes |
-|---|---|---|---|
-| `Role` | string | RoleService | `Critter` / `Ranger` |
-| `CritterState` | string | CritterService | Safe/Sneaking/Hidden/Bubbled/InPen/Immune |
-| `Species` | string | CritterService | |
-| `CarryWeight` / `CarryCapacity` / `CarryValue` | number | SnackService | `CarryCapacity` = `C_max` |
-| `CrewId` | string | CrewService | `""` = no crew |
-| `DenPlotIndex` | number | DenService | |
-| `SnoozeStars` | number | EconomyService | |
-| `RangerRank` | number | RangerService | |
-| `CatchStreak` | number | RangerService | |
-| `OnPatrol` | bool | RangerService | |
-| `NewbieUntil` | number | CritterService | server time |
-| `PenUntil` | number | PenService | new; Pen countdown |
-| `ImmuneUntil` | number | PenService | new; Fresh Start countdown |
-| `RevealedUntil` | number | RangerService / TrapService | new; Whistle or Alarm Squeaker outline |
-| `CoffeeBreak` | bool | RangerService | new; "Go patrol!" nudge |
-| `RangerQueuePos` | number | RoleService | new; 0 = not queued |
-
-`leaderstats` (IntValues, player list only): `Crumbs`, `Stars`.
-
-### 4.2 Instance attributes
-SPEC §8.1 table applies unchanged, plus:
-
-| Tag | Added / changed attribute | Type | Purpose |
-|---|---|---|---|
-| `Snack` | `Uid` | string | Payload key for drop/hand-off; stable id |
-| `Snack` | `ReservedForUserId` | number | Tutorial personal snacks; 0 = anyone |
-| `Snack` | `IsDropped` | bool | Only dropped snacks can be Returned |
-| `Snack` | `FromPlotIndex` | number | Raided snack origin; 0 = not raided |
-| `Snack` | `Tier` | string | Values fixed to `Common`/`Rare`/`Epic`/`Legendary` |
-| `DenPlot` | `ShieldReason` | string | Adds `None` |
-| `TrapSlot` | `TrapType` | string | Values are `TrapType` enum or `""` |
-
-### 4.3 `ReplicatedStorage.ServerState` (Configuration, new)
-| Attribute | Type | Writer |
+| Name | Type | Writer |
 |---|---|---|
-| `SeasonId` / `SeasonEndsAt` | number | SeasonService |
-| `SnackRushUntil` / `SnackRushBuyerUserId` | number | ShopService |
-| `NextGoldenTickAt` | number | GoldenService |
-| `RangerCount` / `RangerCap` | number | RoleService |
-| `ContractVersion` | number | Main |
+| `Team` | `Civilian`/`Bandit`/`Ranger` | CritterService / RoleService |
+| `Role` | `Critter`/`Ranger` (v1 compatibility) | CritterService |
+| `CritterState` | `Free/Safe/Hidden/Bubbled/InPen/Immune/KO/Traveling` (`Safe` = in a no-combat zone or the Hollow hub) | CritterService |
+| `Health`, `MaxHealth`, `KOUntil`, `IFramesUntil`, `SpawnProtectedUntil`, `ShieldUntil`, `ShieldMult` | number | CombatService / Status |
+| `Heat` (1–5), `HeatPts`, `Bounty` | number | HeatService |
+| `Crumbs` (Banked), `PocketCrumbs` | number | DataService / EconomyService |
+| `CarryWeight`, `CarryCapacity`, `CarryValue`, `CarryCount` | number | PickupService |
+| `CarryingCrate` | bool | PickupService |
+| `Keys` | string, comma list of KeyColor | PickupService |
+| `PendingCarryUntil` | number (unix; 0 = none) | PickupService |
+| `RideId` (mounted ride, "" = on foot), `RideReadyAt`, `SaddleCount`, `SaddleWeight` | | RideService |
+| `GadgetId`, `GadgetRarity`, `ScannerTier`, `ScannerCharge`, `NibblePicks` | | DataService (refreshDerived) |
+| `BuildMode` | bool | BuildService |
+| `RaidingPlot` | number (plot being safe-cracked, 0 = none) | SafeService |
+| `Species`, `CrewId`, `DenPlotIndex`, `SnoozeStars`, `RangerRank`, `CatchStreak`, `OnPatrol`, `NewbieUntil`, `PenUntil`, `ImmuneUntil`, `RevealedUntil`, `CoffeeBreak`, `RangerQueuePos`, `Gumdrops`, `PawXp`, `PowerLevel`, `RangerBadge` | | v1 writers (`NewbieUntil`: first 120 s of each of the first 3 city visits) |
+
+`leaderstats`: `Crumbs` (Banked), `Stars`.
+
+### 4.2 Tags & instance attributes (SPEC §8.1 applies; implementation notes)
+| Tag | Attributes | Notes |
+|---|---|---|
+| `Pickup` (runtime, replaces `Snack`) | `Uid, Kind, ItemId, SnackId (Snack only, v1 compat), Tier, Value, Weight, IsGolden, CarrierUserId, ReservedForUserId, IsDropped, FromPlotIndex, DespawnAt, KeyColor, Crumbs, Rarity` | folder `workspace.RuntimePickups` |
+| `KeySpawn` / `CrateSpawn` / `IngredientSpawn` / `GadgetSpawn` | `ZoneId` + `KeyColor` / – / `Odds` / `RarityOdds` | one pickup per spawn per restock |
+| `BurrowTunnel`, `TunnelLobby`, `TunnelArrival`, `TrolleyPad{Mode}`, `TrolleyStop`, `RespawnPoint`, `PlazaSafeZone`, `NoCombatZone`, `RangerHQ`, `RideGarage`, `RideDock{PlotIndex}`, `SnackSwapCart`, `CrateDock`, `HollowMarket`, `GadgetBurrow`, `GadgetBench`, `UpgradeBoard` | SPEC §8.1 | volumes are BaseParts or Models (PrimaryPart / child `Volume` / bounding box) |
+| `DenPlot` | `PlotIndex, District, OwnerUserId, DenLevel, DenState, RaidCooldownUntil, RaidsThisHour, RaidInProgress, ShieldUntil, ShieldReason` | `District` defaults to `ceil(PlotIndex / 5)` |
+| `BuildVolume`, `DoorPath` | `PlotIndex` | BaseParts; layout coords are BuildVolume-local, y from the volume floor |
+| `DenDoor` | `PlotIndex, PicksNeeded, CharmGreen, CharmPurple, CharmGold, OpenUntil, OpenForCrewId` | Model |
+| `PlacedItem` (runtime part) | `PlotIndex, Pid, ItemId, Category, Ghost` | folder `workspace.RuntimeDens.Den_<plot>` |
+| `ShelfSlot` (runtime, child of a shelf) | `PlotIndex, Pid, SlotIndex (1–3), SnackId, IsSafeShelf` | |
+| `Safe` / `Oven` / `TrapSlot` / `Stash` (runtime parts) | `SafeTier, CrackingByUserId, CrackEndsAt` / `RecipeId, ReadyAt` (unix) / `TrapType, Armed` / – | |
+| `CrumbJar`, `LoosePile` | `PlotIndex`, `StoredCrumbs` / `SizeTier` 0–3 | |
+| `Ride` (runtime) | `RideId, OwnerUserId, SaddleWeight, SaddleCap, IsRobux` | parked in `workspace.RuntimeRides`, mounted inside the character |
+
+### 4.3 `ReplicatedStorage.ServerState`
+v1 attributes plus `PlaceKind` (`City`/`Hollow`/`Assets`), `AllInOne` (bool), `ContractVersion = 2` (`PlaceRole` kept as an alias of `PlaceKind`).
 
 ---
 
-## 5. DataStores
+## 5. Data
 
 ### 5.1 Stores
-| Store | Type | Key | Holds | Writes |
+| Store | Kind | Key | Value | Status |
 |---|---|---|---|---|
-| `PlayerData_v1` | DataStore via ProfileStore | `u_<UserId>` | `PlayerProfile` (§2.1) | Session-locked; autosave 60 s, on leave, on `BindToClose` |
-| `Receipts_v1` | DataStore | `r_<PurchaseId>` | `{userId, productKey, grantedAt, giftTo}` audit + secondary dedupe | After grant, best effort |
-| `Gifts_v1` | DataStore | `g_<TargetUserId>` | Mailbox `{ {purchaseId, passKey, fromUserId, at} }` | `UpdateAsync` append; target's server drains |
-| `SeasonMeta_v1` | DataStore | `current` | Optional override `{seasonId, endsAt}` for emergencies | Manual only |
-| `LB_Crumbs_S<n>` / `LB_Catches_S<n>` / `LB_Golden_S<n>` | OrderedDataStore | `u_<UserId>` | Integers: `crumbsEarned`, `catches`, `goldenFinds` | Every 120 s if changed, and on leave |
-| `LB_Stars_All` | OrderedDataStore | `u_<UserId>` | `snoozeStars` | Same |
+| `PlayerData_v1` | DataStore (own session lock on UpdateAsync, §5.3) | `u_<UserId>` | `{v = 1, data = PlayerProfile (schemaVersion 2), lock}` | live |
+| `Receipts_v1`, `Gifts_v1`, `SeasonMeta_v1`, `LB_*` | | | v1 | live / LB stub |
+| `PrivateCodes_v1` | DataStore | `p_<PrivateServerId>` | `{City: code, Hollow: code}` (`ReserveServer` once per place, race-safe UpdateAsync) | live (TravelService) |
+| `Presence_v1` | MemoryStore HashMap | `tostring(UserId)` | `{placeRole, jobId, at, offline?}`, heartbeat 30 s, TTL 90 s; on leave only the writing job marks `offline` (TTL 10 s) | live (PresenceService) |
+| `DenRaidLedger_v1` | DataStore | `d_<OwnerId>` | `{entries: {{raidId, kind, pid?, slotIndex?, snackId?, crumbs, layoutV, at}}}`, applied once via `meta.appliedRaidIds` | planned (DenLeaseService) |
+| `CityServers_v1` / `HollowServers_v1` | MemoryStore SortedMap | JobId | `{players, rangers, freePlots, placeVersion, privateKey}` heartbeat 10 s, TTL 30 s | planned (MatchmakingService) |
+| `DenLease_v1` | MemoryStore HashMap | OwnerId | `{jobId, state, at}` TTL 120 s | planned |
+| `RaidableDens_v1` | MemoryStore SortedMap | OwnerId | `{denLv, value}` | planned |
 
-### 5.2 Profile v1 defaults
-| Field | Default |
-|---|---|
-| `meta` | `schemaVersion=1, createdAt=now, lastOnlineAt=now, lastSaveAt=0, purchaseIds={}, giftIds={}` |
-| `season` | `seasonId=current, crumbs=0, crumbsEarned=0, hibernates=0, catches=0, goldenFinds=0, milestonesClaimed={}` |
-| `season.den` | `denLevel=0, bagLevel=0, shelves={"","","",""}, traps={"",""}, pantry={}, jarCrumbs=0` |
-| `permanent` | `snoozeStars=0, shinyCaps=0, snackBook={}, cosmetics={}, equipped={}, species=<random>, trapsUnlocked={}, rangerRank=1, rangerXp=0, giftedPasses={}, giftTokens={}, seasonBadges={}, tutorialStep=0, tutorialDone=false, firstHaulPaid=false, starterSackBought=false, invitedByUserId=0, inviteRewardClaimed=false, lastDailyDay=0, lastVipDailyDay=0, lastDenClubDay=0` |
-| `permanent.settings` | `reducedMotion=false, musicVolume=0.6, sfxVolume=0.8, showKeyHints=true` |
-| `permanent.snackPass` | `chapterId=0, xp=0, level=0, premium=false, claimedFree={}, claimedPremium={}` |
+MessagingService topics: `SafeAlert_<ownerUserId>` (live: raid/safe alerts to an owner in another server; each server subscribes for its own players), `DenRelease`, `DenLedger` (planned).
 
-DataStore safety: no `Vector3`/Instances, no sparse arrays (empty shelves are `""`), string keys in all dictionaries, numbers finite.
+### 5.2 Profile v2 (`meta.schemaVersion = 2`) — defaults
+Everything in Types §2.1. New fields and defaults:
 
-### 5.3 Session locking and load order
-ProfileStore (loleris) handles the lock (session metadata + MessagingService steal request). On `PlayerAdded`:
-1. `StartSessionAsync("u_"..UserId, {Cancel = player left})`. Failure → kick with "Couldn't load your den, please rejoin".
-2. `Migrations.run(data)` (§5.6), then `profile:Reconcile()` to fill defaults.
-3. **Offline income:** `dt = min(now − lastOnlineAt, 8 h)`, clipped to end at the stored season's end. `jarCrumbs += rate(shelves, denLevel, stars) × 0.25 × dt` (to `crumbs` with Autopilot). Counts toward `crumbsEarned`.
-4. **Season rollover** if `season.seasonId ≠ SeasonClock.current()` (§5.4).
-5. Drain `Gifts_v1` mailbox; dedupe by `meta.giftIds`.
-6. Set `lastOnlineAt=now`; assign `DenPlot`; set shield `Grace` 60 s; set attributes; client may now call `RequestPlayerSnapshot`.
+| Path | Default | Notes |
+|---|---|---|
+| `meta.travel` | nil | written + `saveAndWait` before every teleport; applied only if `toPlace` = this place and `at` < 120 s; always cleared on load |
+| `meta.appliedRaidIds` | `{}` | ring 100 |
+| `carry` | `{status = "None", items = {}, pocketCrumbs = 0, keys = {}, heatPts = 0, lastPos = {x = 0, z = 0}, pendingUntil = 0, saddle = {}}` | mirrored live in the City; never applied or banked in The Hollow |
+| `season.crumbs` | derived | Banked cache = `looseCrumbs + Σ safes[].crumbs` (`DataService.recomputeBanked`) |
+| `season.looseCrumbs` | 0 | |
+| `season.den.shelves` | `{}` | map `"pid:slot" → SnackId` (was an array) |
+| `season.den.pantry[]` | | `{kind, itemId, crewBonus, contents?, value?}` (was `{snackId, crewBonus}`) |
+| `season.den.traps` | removed | traps are Build items |
+| `season.safes` | `{}` | `[pid] = {tier, crumbs, items}` |
+| `season.rides` | `{owned = {}, readyAt = {}}` | Crumb tiers; `readyAt` server time |
+| `season.gadgets` | `{items = {}, equipped = ""}` | max 6 |
+| `season.tools` | `{scannerTier = 0, scannerCharge = 0, nibblePicks = 0, whisk = false}` | |
+| `season.denGear` | `{}` | owned functional build items |
+| `season.charms` | `{Green = false, Purple = false, Gold = false}` | |
+| `season.kitchen` | `{}` | `[pid] = {recipeId, readyAt (unix), outValue}` |
+| `season.raids` | `{cooldownUntil = 0, recent = {}}` | unix |
+| `permanent.denLayout` | `{v = 1, nextPid = 1, items = {}}` | `"pid,itemId,x,y,z,r,layer"` ints, layer 0 Floor / 1 Wall / 2 Surface; ≤ 200 (+40) items, ≤ 12 KB JSON; a failing save keeps the last good layout |
+| `permanent.furniture` | `{}` | `[itemId] = {count, boughtSeason = {seasonId...}}` |
+| `permanent.robuxRides` | `{}` | `[passKey] = true` |
+| `permanent.skins` | `{}` | |
+| `permanent.cityVisits` | 0 | +1 per City load |
+| `permanent.denUnlocked` | false | required to enter The Hollow (tunnel refuses, Hollow arrival bounces to Crumbton); set by the tutorial end (TODO) — stopgap: first cart sale |
+| `permanent.settings.easyNibble` | false | |
 
-On leave: drop carried snacks if Sneaking (SPEC §10), `lastOnlineAt=now`, write leaderboards, `profile:EndSession()`. `BindToClose` ends all sessions (≤ 25 s budget).
+### 5.3 Session lock, load order, saves
+Own UpdateAsync session lock (ProfileStore not vendored): `{lock = {jobId, at}}`, foreign lock respected until 120 s stale; load retries 15 × 2 s, then steals. Schema guard: a server never overwrites data with a higher `schemaVersion` (kick "Update available").
+Load steps (priority): 5 PassPrefetch → 10 OfflineIncome → 20 SeasonRollover → 30 GiftMailbox + Robux-ride sync → 40 PendingCarry (an `InCity` carry left by a crash becomes `Pending` until `lastSaveAt + 300`; expired pending is cleared) → 50 CityVisits → 60 TravelTicket. Then `ProfileLoaded`: Team (Hollow → Bandit, City → Civilian), Health, plot assignment (Hollow), arrival placement.
+Saves: autosave 60 s, `saveAndWait` before every teleport, on leave, on `BindToClose` (shutdown banks everything carried at 100 % first).
+On leave (City): shutdown → bank; **hot** (Bandit and damaged/revealed/bubbled in 20 s or a Ranger/hostile Bandit ≤ 60 studs) → KO-style spill; **calm** → `carry.status = "Pending"` for 300 s.
 
 ### 5.4 Weekly Season
-- `SeasonClock.current(t) = floor((t − SEASON_EPOCH) / SEASON_LENGTH) + 1` (Season 1 = Mon 2026-01-05 17:00 UTC). `endsAt = SEASON_EPOCH + current × SEASON_LENGTH`. Deterministic on every server, no DataStore read. `SeasonMeta_v1.current` is only read at server start as an override.
-- **Rollover function** (same code on load and live at `SeasonEndsAt` for everyone in the server):
+Clock and steps as v1. Reset list v2: the whole `season` block (Pocket, Loose, Safe crumbs; Bag/Den; shelves; pantry; jar; safes; Crumb rides (D1 = A); gadgets; tools; denGear; charms; kitchen; raids) and the `carry` block (Pending discarded, Heat reset). Kept: everything in `permanent` (Starter + Robux rides, furniture (D3 = A), `denLayout` — functional placements render as free ghost blueprints until re-bought — skins, Stars, Caps, Gumdrops, Paw XP, Power). Leftovers go to Loose Crumbs. Live rollover: carried pickups vanish, rides go home, dens re-render.
 
-| Step | Action |
-|---|---|
-| 1 | Season milestone Shiny Caps for unclaimed milestones reached in the old season (auto-granted) |
-| 2 | `leftovers = min(floor(0.05 × crumbsEarned), 10000)` |
-| 3 | Snack Book entries are already permanent (written at delivery) |
-| 4 | Replace `season` with defaults: `seasonId=current`, `crumbs=leftovers`; den/bag 0, shelves, pantry, traps, jar, hibernates, catches, goldenFinds, milestones cleared. `trapsUnlocked` kept (free re-place) |
-| 5 | `NotifyPayout{Leftovers}` and `SeasonChanged{rolledOver=true}`; live: world/carried snacks of this player removed, den rebuilt |
-| 6 | Top-100 badge: LeaderboardService caches `GetSortedAsync` top 100 of the previous season's boards once per server; grants `seasonBadges["S<n>_<Board>"]` on load |
-
-Never reset: everything in `permanent` and `meta`.
-
-### 5.5 Purchase idempotency
-Authority = `meta.purchaseIds` in the profile, saved atomically with the grant (ProfileStore pattern). `Receipts_v1` is the audit trail and a second check for ids older than the 100-entry ring. Flow in §6.2.
-
-### 5.6 Migrations
-| Rule | Detail |
-|---|---|
-| Version field | `meta.schemaVersion` |
-| Code | `Server/Services/DataService/Migrations.luau`: ordered `{[from]: (data) -> data}`; run `while v < SCHEMA_VERSION` then Reconcile |
-| Additive changes | Add field + default; bump version only when a transform is needed |
-| Renames/semantic changes | Migration function; old field removed in the same step |
-| Breaking change | New store `PlayerData_v2`; on first load read `v1`, migrate, write `v2`; keep `v1` read-only 90 days |
-| Guard | A server whose `SCHEMA_VERSION` is lower than the loaded data's refuses to save (kick "Update available, rejoin") so old servers never downgrade data |
-| Test | Migrations unit-tested with saved v1 fixtures in Studio MCP playtests |
+### 5.5 Migration v1 → v2 (`DataService` `Migrations[1]`)
+`looseCrumbs = crumbs`; every 3 old shelf slots → one `shelf_basic` placement (grid near the BuildVolume centre: `x = -6 + 5·col`, `z = -8 + 3·row`, 4 per row) with its snacks moved to `"pid:slot"`; each old trap → its `trap_*` placement; `denGear` counts those items (so they are owned, not ghosts); pantry → `{kind = "Snack", itemId}`; `denLayout` set; `denUnlocked = true`; then Reconcile fills all new blocks. Legacy placements outside a smaller BuildVolume stay in the layout and render; they can be moved.
 
 ---
 
 ## 6. Monetization
-
-### 6.1 Registry shape (`Shared/Config/Monetization.luau`)
-IDs are `0` placeholders until the owner creates the items. **No price fields exist by design**: UI reads prices with `MarketplaceService:GetProductInfoAsync(id, infoType)` on the client (shows that viewer's regional/Plus price).
-
-```lua
---!strict
-export type PassDef = { id: number, giftProduct: string?, ladder: ("CrumbMult" | "DenMult" | "Backpack")?, tierValue: number? }
-export type Grant =
-	{ kind: "Crumbs", amount: number }
-	| { kind: "Bundle", gumdrops: number, cosmetics: { string } }
-	| { kind: "Cosmetic", itemId: string }
-	| { kind: "GiftPass", passKey: string }
-	| { kind: "SnackRush", seconds: number }
-	| { kind: "AdDoubleHaul" }
-	| { kind: "PassLevelSkip", levels: number }
-export type ProductDef = { id: number, grant: Grant, oncePerAccount: boolean?, phase: "MVP" | "Update1" }
-
-local M = {}
-M.Passes = {
-	GoldenWhiskerClub  = { id = 0, giftProduct = "Gift_GoldenWhiskerClub" },
-	-- Tiered ladders (SPEC §6.2): highest owned tier in a ladder applies; tiers never stack.
-	CrumbMult2x  = { id = 0, giftProduct = "Gift_CrumbMult2x",  ladder = "CrumbMult", tierValue = 2 },
-	CrumbMult4x  = { id = 0, giftProduct = "Gift_CrumbMult4x",  ladder = "CrumbMult", tierValue = 4 },
-	CrumbMult8x  = { id = 0, giftProduct = "Gift_CrumbMult8x",  ladder = "CrumbMult", tierValue = 8 },
-	CrumbMult16x = { id = 0, giftProduct = "Gift_CrumbMult16x", ladder = "CrumbMult", tierValue = 16 },
-	DenMult2x    = { id = 0, giftProduct = "Gift_DenMult2x", ladder = "DenMult", tierValue = 2 },
-	DenMult4x    = { id = 0, giftProduct = "Gift_DenMult4x", ladder = "DenMult", tierValue = 4 },
-	DenMult8x    = { id = 0, giftProduct = "Gift_DenMult8x", ladder = "DenMult", tierValue = 8 },
-	Backpack150  = { id = 0, giftProduct = "Gift_Backpack150", ladder = "Backpack", tierValue = 1.5 },
-	Backpack200  = { id = 0, giftProduct = "Gift_Backpack200", ladder = "Backpack", tierValue = 2 },
-	Backpack300  = { id = 0, giftProduct = "Gift_Backpack300", ladder = "Backpack", tierValue = 3 },
-	BurrowBasement     = { id = 0, giftProduct = "Gift_BurrowBasement" },
-	CrumbJarAutopilot  = { id = 0, giftProduct = "Gift_CrumbJarAutopilot" },
-	ZoomiesRidePack    = { id = 0, giftProduct = "Gift_ZoomiesRidePack" },
-	SnackPassPremium   = { id = 0, giftProduct = "Gift_SnackPassPremium" },   -- Update1
-} :: { [string]: PassDef }
-M.Products = {
-	StarterSnackSack = { id = 0, oncePerAccount = true, phase = "MVP",
-		grant = { kind = "Bundle", gumdrops = 1000, cosmetics = { "outfit_picnic", "ridepaint_picnic" } } },
-	-- Gumdrops value ladder (SPEC §6.1). Gumdrops are permanent (profile.permanent.gumdrops), never Season-reset.
-	Gumdrops_Handful = { id = 0, phase = "MVP", grant = { kind = "Gumdrops", amount = 250 } },
-	Gumdrops_Pouch   = { id = 0, phase = "MVP", grant = { kind = "Gumdrops", amount = 550 } },
-	Gumdrops_Basket  = { id = 0, phase = "MVP", grant = { kind = "Gumdrops", amount = 1600 } },
-	Gumdrops_Crate   = { id = 0, phase = "MVP", grant = { kind = "Gumdrops", amount = 3500 } },
-	Gumdrops_Wagon   = { id = 0, phase = "MVP", grant = { kind = "Gumdrops", amount = 8000 } },
-	Gumdrops_Trove   = { id = 0, phase = "MVP", grant = { kind = "Gumdrops", amount = 23000 } },
-	SnackRush_10 = { id = 0, phase = "MVP", grant = { kind = "SnackRush", seconds = 600 } },
-	SnackRush_30 = { id = 0, phase = "MVP", grant = { kind = "SnackRush", seconds = 1800 } },
-	Ad_DoubleHaul = { id = 0, phase = "MVP", grant = { kind = "AdDoubleHaul" } },   -- rewarded-ad reward product
-	Gift_GoldenWhiskerClub = { id = 0, phase = "MVP", grant = { kind = "GiftPass", passKey = "GoldenWhiskerClub" } },
-	-- ...one Gift_<PassKey> per pass above
-	SnackPassSkip = { id = 0, phase = "Update1", grant = { kind = "PassLevelSkip", levels = 1 } },
-	-- Cosmetic_<itemId> entries are generated from Config/Cosmetics (each CosmeticDef has productId)
-} :: { [string]: ProductDef }
-M.Subscriptions = { DenClub = { id = "EXP-0000000000", phase = "Update1" } }
-M.PlusPrompt = { placement = "CrewServerMenu" }   -- PromptRobloxSubscriptionPurchase only there
-return M
-```
-
-Pass ownership = cached `UserOwnsGamePassAsync` (refreshed on `PromptGamePassPurchaseFinished`) **or** `permanent.giftedPasses[key]`. Den Club = `GetUserSubscriptionStatusAsync`. A startup check asserts every MVP id ≠ 0 in live places (warn in Studio).
-
-### 6.2 `ProcessReceipt` flow (ShopService)
-| # | Step |
-|---|---|
-| 1 | Find loaded profile for `receipt.PlayerId`. Not loaded → `NotProcessedYet` |
-| 2 | `PurchaseId ∈ meta.purchaseIds` → `PurchaseGranted` |
-| 3 | Not in ring → read `Receipts_v1 r_<PurchaseId>`; exists → add to ring, `PurchaseGranted`. Read error → `NotProcessedYet` |
-| 4 | Resolve `ProductId` → `ProductDef`. Unknown → log, `NotProcessedYet` |
-| 5 | Apply grant to profile (Gift: `UpdateAsync Gifts_v1 g_<target>` appending `{purchaseId,…}`, skipping if already present; target from the 5-min `giftTo` memo, else +1 `giftTokens` for the buyer). Push `purchaseId` to ring (drop oldest past 100) |
-| 6 | `profile:Save()` and wait for success. Failure → roll back in-memory grant, `NotProcessedYet` |
-| 7 | Best-effort `SetAsync Receipts_v1 r_<PurchaseId>`; `NotifyPayout{Purchase/Gift}`; Snack Rush → `SnackRushChanged` + banner thanking buyer |
-| 8 | Return `PurchaseGranted` |
-
-Prompts are only ever issued by the server in response to `RequestPurchase`, so state gates (no prompt while Sneaking/Bubbled/InPen) can't be bypassed by UI bugs.
+v1 §6.1–6.2 unchanged (registry ids 0 until created, no prices in config, idempotent `ProcessReceipt`, gifts mailbox). Additions:
+- Robux ride passes `Ride_CometKoiCruiser` (matchesTier 1), `Ride_DiscoDachshundLimo` (2), `Ride_ThunderPonyChariot` (3), `Ride_AuroraNarwhalSled` (4), `Ride_StardustAlpacaCoach` (5), each with a `Gift_Ride_*` product. Ownership is mirrored into `permanent.robuxRides` (load + purchase + gift). Stats never exceed the Crumb tier the owner's Den Lv unlocks this Season.
+- `Skin_*` products grant `permanent.skins[skinId]` (same stats).
+- Gumdrops additionally buy oven skips (`RequestSkipOven`, D5 = B, PvE only).
+- Never sold: Health, damage, cooldowns, gadgets/rarity, powers, Heat, keys, picks, whisk, Scanner charges, charms, safes, functional build items, raid/crack time, ride stats above Crumb tiers.
+- Prompts blocked while Bubbled, InPen, Hidden, KO, Traveling, or a Bandit in Crumbton.
 
 ---
 
-## 7. Anti-exploit checklist
-
-| Area | Check | Owner service |
+## 7. Anti-exploit checklist (v1 rows still apply; v2 rows)
+| Area | Check | Owner |
 |---|---|---|
-| Carry speed | WalkSpeed computed only on the server from `CarryWeight`/`C_base` (SPEC §3.4); Server Authority enabled for character movement; client WalkSpeed changes have no effect | MovementService |
-| Speed/teleport audit | Every 0.25 s compare HRP displacement to `maxSpeed × dt × 1.25 + 3` (maxSpeed includes Scurry/Sprint/ride/trap push). 3 violations in 5 s → pull back to last valid position; persistent → strike log | MovementService |
-| Fling / noclip | Ride and projectile physics server-owned; raycast between samples through `CanCollide` walls → rubber-band | MovementService |
-| Extraction | `HollowGate` crossing detected server-side (spatial query at 5 Hz) and requires a valid path sample outside → inside; teleport into the Hollow while carrying = snacks dropped at last valid position | SnackService |
-| Catch range | Net ≤ 8 + 2 studs from server positions, LOS raycast, cooldown, target state, exit-zone and safe-zone rules (§3.2); bubble is a server projectile; client never reports a hit | RangerService |
-| Catch farming | No catch if same crew; no bounty within 60 s of catching the same critter twice; Newbie Glow and tutorial immune | RangerService |
-| Den raid | Raider must be in `BurrowRing`, ≤ 6 studs, 2 s server-timed hold, den raidable checks, 3/hour cap, one raided snack at a time; delivery only by entering own `DenPlot` volume | RaidService |
-| Den teleport | Entering a plot's interior from outside the Burrow Ring without passing the ring boundary → raid grabs refused for 10 s | RaidService |
-| Pen | Pen position server-enforced; leaving the Pen volume early → returned; exit chosen by server | PenService |
-| Remote spam | Token buckets per remote (§3.2), 30/s global, payload type checks, strings ≤ 64, numbers finite, arrays ≤ 40 | RemoteGuard |
-| Currency | All crumb/caps math on server; client never sends amounts; integer-rounded; negative or NaN guards on every mutation | EconomyService |
-| Duping | Single session lock; hand-off/drop/sell all operate on server uids; a uid can be in exactly one place (world, carrier, pantry, shelf) enforced by SnackService registry | SnackService |
-| Role swap laundering | Blocked while carrying or Sneaking; 60 s cooldown; Rangers forced out of `BurrowRing` | RoleService |
-| Purchases | Idempotent receipts (§6.2); server-issued prompts only; gifts via mailbox with purchaseId dedupe | ShopService |
-| Tutorial/reward farming | Steps advance only on server-observed events; rewards from events, not from `RequestTutorialStep`/claims without server condition | TutorialService |
-| Ads | Availability + age policy checked server-side; reward only through receipt | RewardedAdService |
-| Telemetry | Strikes, rubber-bands, rejected catches logged per player for tuning (no auto-bans for kids) | TelemetryService |
+| Tunnel banking | Bank only on server-detected entry with an outside → inside 5 Hz path (step ≤ dash speed × 0.3 + 4); teleport-into-tunnel → loot spills at the last valid position, strike, pushed back | TravelService |
+| TeleportData | Ignored; `meta.travel` ticket + age + place check | TravelService |
+| Combat | Server-only damage, range/cone/LOS/cooldown/rate, server projectiles + dash, client never reports hits; Civilian attack attempts are struck | CombatService |
+| KO farming | > 2× same victim in 3 min: no bounty/Heat; crew/Newbie immune; Civilian KO gives no loot | CombatService, RangerService |
+| Arrest | Net needs Bubbled or ≤ 40 HP; everything carried returned server-side | RangerService, PenService |
+| Raids | Eligibility + door picks + server-timed hauls; one haul at a time; delivery only into your own DenPlot volume; Boop/KO/drop/leave returns the haul; 30 s lockout | RaidService |
+| Safes | Owner online (Presence) required; server crack timer; interrupts on Boop/damage/distance; protected share never taken | SafeService |
+| Build | Every placement server-validated; layout size cap; decode failure keeps the last good layout | BuildService |
+| Rides | Ownership + `readyAt` server-side; Robux clamp; ride speed only via server WalkSpeed; audit exempt 1 s on mount changes | RideService, MovementService |
+| Disconnect | Hot/calm from server-observed flags only | PickupService, CritterService |
+| Kitchen skip | Gumdrop price from the server's remaining time; PvE only | KitchenService |
 
 ---
 
-## 8. Changes vs SPEC v0.1
+## 8. Change log
+
+### v1 (SPEC v0.1), v0.2 (§8b), v0.3 (§8c)
+#### 8. Changes vs SPEC v0.1
 
 | # | SPEC | Change | Why |
 |---|---|---|---|
@@ -697,13 +788,13 @@ Prompts are only ever issued by the server in response to `RequestPurchase`, so 
 | 17 | Remotes folder | Created at runtime from `Shared/Remotes.luau` | One registry, no drift with the place file |
 | 18 | Leftovers when weeks are skipped | Based on the profile's last played season | Simple and generous; see Q3 |
 
-## 8b. Changes in v0.2 (owner direction 2026-12-05)
+#### 8b. Changes in v0.2 (owner direction 2026-12-05)
 - Paid currency is now **Gumdrops**, stored in `profile.permanent.gumdrops: number` (default 0), never reset by Season. Crumb Bags removed; Q1/Q2 below are resolved.
 - New Remote `RequestSpendGumdrops` (RF, client -> server): `{ sku: string }` where sku is a key in `Config/GumdropShop` (cosmetics, Snack Rush, Pass skips, Crumb Boost). Server validates price from config, balance, and rate limit 2/s; returns `{ ok: boolean, newGumdrops: number, reason: string? }`.
 - Player Attribute `Gumdrops: number` (server-written) for the HUD.
 - Multiplier passes form ladders; server computes `effectiveTier(ladder) = max(tierValue of owned passes in ladder)`, default 1. Ranger median and leaderboards keep using unboosted crumbs.
 
-## 8c. Changes in v0.3: Critter Power Levels (SPEC §4.9)
+#### 8c. Changes in v0.3: Critter Power Levels (SPEC §4.9)
 - Profile (permanent): `pawXp: number` (default 0), `power: { [Species]: number }` (default 1 each), `rangerBadge: number` (default 1). Never Season-reset.
 - Shared config `Config/Power.luau`: arrays `XpCost[1..10]`, `GumdropCost[1..10]` from SPEC table; `SellBonusPerLv = 0.04`, `DenBonusPerLv = 0.03`, `RangerPayPerLv = 0.03`.
 - New Remote `RequestUpgradePower` (RF, client -> server): `{ target: Species | "Ranger" }`. Server checks level < 11, `pawXp >= XpCost[lv]`, `gumdrops >= GumdropCost[lv]`, rate limit 2/s; deducts both atomically in the profile; returns `{ ok: boolean, newLevel: number, pawXp: number, gumdrops: number, reason: string? }`.
@@ -711,7 +802,8 @@ Prompts are only ever issued by the server in response to `RequestPurchase`, so 
 - Power bonuses apply in SellService/DenService only; Ranger median and leaderboard writes use unboosted crumbs. Power must never feed drop or spawn odds.
 - Gumdrop grants from play go through one `EconomyService:GrantGumdrops(player, amount, source)` with a per-source daily cap and analytics event, so free earn rates can be tuned live.
 
-## 9. Open questions (owner / game-director)
+
+#### v1 open questions (kept for reference)
 | # | Question | Default until answered |
 |---|---|---|
 | Q1 | **Crumb Bags sell a currency that resets every Monday.** That's a fairness risk for kids (a purchase vanishing). Options: sell Crumb Bags only as "this week" with clear copy, scale amounts to the current den level, or drop them | Block Crumb Bags from MVP purchase UI until decided; amounts left 0 |
@@ -725,3 +817,38 @@ Prompts are only ever issued by the server in response to `RequestPurchase`, so 
 | Q9 | Ranger Rank XP curve, and do Rangers trigger Squeak Alarms? | XP curve TBD by game-director; Rangers don't trigger alarms |
 | Q10 | Top-100 badge: which boards? | Crumbs and Catches |
 | Q11 | Snack Pass 28-day chapter vs 7-day seasons | Chapter = 4 seasons (`chapterId = ceil(seasonId/4)`) |
+
+### v2 (SPEC v0.4)
+| # | Change | Why |
+|---|---|---|
+| 1 | Three places; `PlaceRole` returns `{kind, allInOne, placeIds}`; services per place (§1); `ServerState.PlaceKind` | SPEC §1.1 Q6 = A |
+| 2 | Kept one Rojo project shared by both places instead of `city/hollow.project.json` + `src/Places/*` | No place-only scripts exist yet; the sync tool mirrors one project. Split when world scripts arrive |
+| 3 | `Team` (Civilian/Bandit/Ranger) is the source of truth; `CritterState` drops `Sneaking`, adds `Free`, `KO`, `Traveling` (`Safe` = no-combat zone) | SPEC §2 |
+| 4 | Owner rule "teams by place": Hollow = always Bandit, no bandana there; Civilian only in Crumbton; Hollow combat = any non-crew pair inside the Burrow Ring (replaces the delta's Home Defense matrix); den actions/build/kitchen validate Bandit; no den → no Hollow | Owner decision log, last rows |
+| 5 | New combat: Health attribute, powers, gadget slot, KO/respawn per team, `RequestAttack` (+ `phase` Tap/Release for Energy Bolt), `NotifyHit`, `NotifyKO` | SPEC §2.6–2.7 |
+| 6 | `Snack` tag → `Pickup` (all kinds); `RequestGrabSnack` → `RequestGrabPickup {pickup}`; `RequestReturnSnack {pickup}`; SnackService → PickupService | SPEC §8 |
+| 7 | Arrest returns everything; `NotifyCaught.droppedCount` → `returnedCount`; `DROP_FRACTION` removed | SPEC §2.1 |
+| 8 | Pocket vs Banked crumbs; Banked = Loose + Safes; `season.crumbs` kept as a derived cache so v1 HUD paths keep working; `NotifyPayout.wallet` | SPEC §3.7 |
+| 9 | Heat 1–5 in `carry.heatPts` (city-only gains; decays as Civilian or in The Hollow), bounty, Heat radar blips (`RadarBlip.kind = "Heat"`, `radius`) | SPEC §2.5, D2 = A |
+| 10 | Travel: tunnel banking before teleport, Trolley + invites, KORespawn, Tunnel Lobby; `RequestTravel.route` adds `TunnelRetry`/`BackToTown` (lobby buttons); `NotifyTravel.phase` adds `Banked`; tunnel party = crewmates entering within the 1 s slide (not the full 10 s window, to keep the slide snappy) | SPEC §1.1 |
+| 11 | Rides with saddlebags, never lost, 60 s respawn; `RequestRide.rideId`; placeholder chassis | SPEC §3.8, D1 = A |
+| 12 | Dens: runtime `ShelfSlot`s of placed shelves keyed `pid:slot`; `RequestDisplaySnack {pantryIndex, pid, slot}`, `RequestRemoveDisplay {pid, slot}`; `RequestPlaceTrap {pid, trapType}` (stub) | SPEC §5.4 |
+| 13 | Safes crackable whenever the owner is online anywhere (D4 = B, overrides the delta's "Home only"); `Presence_v1` + `SafeAlert_<id>`; `NotifyRaidAlert.rushHome` | Owner decision D4 = B |
+| 14 | Kitchen + `RequestSkipOven` (Gumdrops, `max(2, ceil(min/2))`) | Owner decision D5 = B |
+| 15 | Furniture permanent, functional items ghost after reset | D3 = A |
+| 16 | `NotifyScan.until` → `untilAt` | `until` is a Luau keyword |
+| 17 | `permanent.denUnlocked` (not in the delta) | "no den → no Hollow" rule |
+| 18 | Crate defs in `Config/Ingredients.Crates` (delta said `Snacks`) | Keeps `Snacks` a pure SnackDef map iterated by spawners |
+| 19 | Remote stubs: unbuilt RFs answer `Unavailable`; Hollow-only RFs stubbed in Crumbton | Clients never hang |
+
+## 9. Implementation status (2026-12-06)
+| Built | Stubbed / TODO |
+|---|---|
+| Types/Constants/Config/Formulas v2; Remotes registry; schema v2 + migration; PlaceRole; Teams + bandana + Newbie; Health/CombatService (powers, 5 gadgets, rarity, KO/respawn, i-frames, spawn protection, no-combat zones, Hollow ring combat); Heat + bounty + radar; Pocket/Banked + venues + district bonus; PickupService (all kinds, zone spawns, KO spill, pending carry); PenService arrest; RangerService (Net HP/Bubble rule, KO bounty); TravelService (tunnels, Trolley + invites, KORespawn, retries, lobby, private codes, Studio log); RideService; GadgetService (+Scanner); BuildService; DenService; RaidService (door picks, shelf + loose hauls, Boop, deliver, caps/cooldown); SafeService; KitchenService (+skip); PresenceService | NibbleService (`RequestNibble`), pantry doors / Night-Lights / zone Alert, MatchmakingService, DenLeaseService + raid ledger (Away/Snoozing dens), Stash hauls, trap triggers (TrapService), Hand-Off / Pop Bubble / Crew / Social / Tutorial (den unlock), Ostrich Gallop, real ride rigs, cross-server crew alerts |
+
+## 10. Open questions
+| # | Question | Default |
+|---|---|---|
+| Q3, Q5–Q11 (v1) | see v1 log above; Q5 superseded by SPEC §3.8 rides | as before |
+| Q13 | Den unlock moment before TutorialService exists | First cart sale sets `denUnlocked` |
+| Q14 | Den-door protection radius: SPEC says 12 studs; Status uses the generic 20-stud spawn radius | 20 until tuned |

@@ -1,6 +1,8 @@
 --!strict
--- RangerService (SPEC §2.2, §4.7, CONTRACTS §3.2): Net (server range + LOS), Bubble (server projectile),
--- Whistle, Sprint, Return, catch bounty + streak, salary tick (On Patrol, Coffee Break), patrol beacons, radar.
+-- RangerService (SPEC v0.4 §2.2, §4.7): Net arrests a Bandit who is Bubbled or at <= 40 Health (else "wiggle free",
+-- full cooldown), Bubble (server projectile, Bandits only), Whistle, Sprint, Return (20 % of pickup value),
+-- bounty x streak (arrest 100 %, KO by a Ranger 60 %), salary tick (On Patrol, Coffee Break), patrol beacons, radar
+-- (alarms, whistles, Heat blips).
 -- The client never reports hits; `target` in RequestNetSwing is only a hint.
 local Players = game:GetService("Players")
 local RunService = game:GetService("RunService")
@@ -20,9 +22,10 @@ local EconomyService = require(script.Parent.EconomyService)
 local MovementService = require(script.Parent.MovementService)
 local ZoneService = require(script.Parent.ZoneService)
 local CritterService = require(script.Parent.CritterService)
-local SnackService = require(script.Parent.SnackService)
+local PickupService = require(script.Parent.PickupService)
 local PenService = require(script.Parent.PenService)
-local RoleService = require(script.Parent.RoleService)
+local HeatService = require(script.Parent.HeatService)
+local CombatService = require(script.Parent.CombatService)
 
 type Sample = { t: number, pos: Vector3 }
 type RangerRt = {
@@ -31,7 +34,7 @@ type RangerRt = {
 	lastCatchT: number, streak: number, catchTimes: { [number]: number },
 	beaconReady: { [Instance]: number }, salaryClock: number, salaryRemainder: number,
 }
-type Blip = { userId: number, position: Vector3, kind: "Alarm" | "Whistle" | "Squeaker", untilAt: number }
+type Blip = { userId: number, position: Vector3, kind: "Alarm" | "Whistle" | "Squeaker" | "Heat", untilAt: number, radius: number }
 
 local BUBBLE_RADIUS = 1.5
 
@@ -55,19 +58,20 @@ local function rt(player: Player): RangerRt
 end
 
 local function isRanger(player: Player): boolean
-	return Util.strAttr(player, "Role", "") == "Ranger"
+	return Util.team(player) == "Ranger"
 end
 
 ------------------------------------------------------------------ radar
-function RangerService.addBlip(userId: number, position: Vector3, kind: "Alarm" | "Whistle" | "Squeaker", untilAt: number)
+function RangerService.addBlip(userId: number, position: Vector3, kind: "Alarm" | "Whistle" | "Squeaker" | "Heat", untilAt: number, radius: number?)
 	for _, b in blips do
 		if b.userId == userId and b.kind == kind then
 			b.position = position
 			b.untilAt = math.max(b.untilAt, untilAt)
+			b.radius = radius or 0
 			return
 		end
 	end
-	table.insert(blips, { userId = userId, position = position, kind = kind, untilAt = untilAt })
+	table.insert(blips, { userId = userId, position = position, kind = kind, untilAt = untilAt, radius = radius or 0 })
 end
 
 local function broadcastRadar()
@@ -90,8 +94,11 @@ local function broadcastRadar()
 		end
 		local plr = Players:GetPlayerByUserId(b.userId)
 		local root = plr and Util.getRoot(plr)
+		-- Heat blips stay fuzzy (sampled position); sensor/whistle blips track the critter.
+		local live = b.kind ~= "Heat" and root ~= nil
 		local blip: Types.RadarBlip = {
-			userId = b.userId, position = if root then root.Position else b.position, kind = b.kind, untilAt = b.untilAt,
+			userId = b.userId, position = if live and root then root.Position else b.position, kind = b.kind,
+			untilAt = b.untilAt, radius = b.radius,
 		}
 		table.insert(payload, blip)
 	end
@@ -106,14 +113,17 @@ end
 ------------------------------------------------------------------ catch rules
 -- Rules shared by Net and Bubble. checkRange adds Net range + LOS + pen-exit rule.
 local function catchError(ranger: Player, target: Player, checkRange: boolean): Types.ErrorCode?
-	if target == ranger or Util.strAttr(target, "Role", "") ~= "Critter" then
-		return "NotEligible"
+	if target == ranger or Util.team(target) ~= "Bandit" then
+		return "WrongTeam"   -- Civilians can't be netted
 	end
 	local now = Util.now()
-	local state = Util.strAttr(target, "CritterState", "Safe")
+	local state = Util.strAttr(target, "CritterState", "Free")
 	local revealed = Util.numAttr(target, "RevealedUntil", 0) > now
-	if not (state == "Sneaking" or state == "Bubbled" or (state == "Hidden" and revealed)) then
+	if not (state == "Free" or state == "Bubbled" or (state == "Hidden" and revealed)) then
 		return "WrongState"
+	end
+	if Util.strAttr(ranger, "RideId", "") ~= "" and checkRange then
+		return "WrongState"   -- no Net from the ostrich
 	end
 	if Util.numAttr(target, "ImmuneUntil", 0) > now or Util.numAttr(target, "NewbieUntil", 0) > now then
 		return "NotEligible"
@@ -126,8 +136,11 @@ local function catchError(ranger: Player, target: Player, checkRange: boolean): 
 	if not rRoot or not tRoot then
 		return "Unavailable"
 	end
-	if Util.inHollow(rRoot.Position) or Util.inHollow(tRoot.Position) then
+	if not Util.isCity(rRoot.Position) or not Util.isCity(tRoot.Position) then
 		return "WrongState"
+	end
+	if Util.inNoCombat(rRoot.Position) or Util.inNoCombat(tRoot.Position) then
+		return "NoCombatZone"
 	end
 	if not checkRange then
 		return nil
@@ -142,7 +155,7 @@ local function catchError(ranger: Player, target: Player, checkRange: boolean): 
 		return "TooFar"
 	end
 	local exclude = Util.characters()
-	table.insert(exclude, SnackService.runtimeFolder())
+	table.insert(exclude, PickupService.runtimeFolder())
 	if not Util.losClear(rRoot.Position, tRoot.Position, exclude) then
 		return "NotEligible"
 	end
@@ -156,7 +169,7 @@ local function doCatch(ranger: Player, target: Player)
 	end
 	local r = rt(ranger)
 	local now = Util.now()
-	local _, carriedValue = PenService.catch(target, ranger)
+	local _, bounty = PenService.catch(target, ranger)
 	local lastSame = r.catchTimes[target.UserId]
 	r.catchTimes[target.UserId] = now
 	local streak = r.streak
@@ -173,8 +186,8 @@ local function doCatch(ranger: Player, target: Player)
 	DataService.markChanged(ranger, { "permanent", "rangerXp" })
 	-- Catch farming: no bounty for the same critter twice within 60 s.
 	if not (lastSame and now - lastSame < Constants.BOUNTY_REPEAT_WINDOW) then
-		local bounty = Formulas.catchBounty(carriedValue, streak, p.permanent.rangerBadge)
-		EconomyService.addCrumbs(ranger, bounty, "CatchBounty")
+		local pay = Formulas.bountyPayout(bounty, streak, p.permanent.rangerBadge, 1)
+		EconomyService.addBanked(ranger, pay, "CatchBounty")   -- Ranger pay is always Banked
 	end
 end
 
@@ -193,31 +206,39 @@ local function handleNet(ranger: Player, hint: Player?)
 		return
 	end
 	Util.effect("net_swing", root.Position, ranger.UserId)
-	if hint and catchError(ranger, hint, true) == nil then
-		doCatch(ranger, hint)
-		return
+	local function arrestable(target: Player): boolean
+		return Util.strAttr(target, "CritterState", "") == "Bubbled"
+			or CombatService.health(target) <= Constants.NET_HP_THRESHOLD
 	end
 	local best: Player? = nil
-	local bestDist = math.huge
-	for _, other in Players:GetPlayers() do
-		local oRoot = Util.getRoot(other)
-		if oRoot then
-			local d = (oRoot.Position - root.Position).Magnitude
-			if d < bestDist and catchError(ranger, other, true) == nil then
-				best = other
-				bestDist = d
+	if hint and catchError(ranger, hint, true) == nil then
+		best = hint
+	else
+		local bestDist = math.huge
+		for _, other in Players:GetPlayers() do
+			local oRoot = Util.getRoot(other)
+			if oRoot then
+				local d = (oRoot.Position - root.Position).Magnitude
+				if d < bestDist and catchError(ranger, other, true) == nil then
+					best = other
+					bestDist = d
+				end
 			end
 		end
 	end
 	if best then
-		doCatch(ranger, best)
+		if arrestable(best) then
+			doCatch(ranger, best)
+		else
+			Util.effect("net_wiggle_free", root.Position, best.UserId)   -- full cooldown already spent
+		end
 	end
 end
 
 local function simulateBubble(ranger: Player, origin: Vector3, dir: Vector3)
 	local params = RaycastParams.new()
 	params.FilterType = Enum.RaycastFilterType.Exclude
-	local exclude: { Instance } = { SnackService.runtimeFolder() }
+	local exclude: { Instance } = { PickupService.runtimeFolder() }
 	if ranger.Character then
 		table.insert(exclude, ranger.Character)
 	end
@@ -233,7 +254,7 @@ local function simulateBubble(ranger: Player, origin: Vector3, dir: Vector3)
 			local model = hit.Instance:FindFirstAncestorOfClass("Model")
 			local target = model and Players:GetPlayerFromCharacter(model)
 			if target and catchError(ranger, target, false) == nil then
-				CritterService.setBubbled(target, Util.now() + Constants.BUBBLE_TIME)
+				CritterService.setBubbled(target, Util.now() + Constants.BUBBLE_TIME)   -- also knocks a rider off (RideService)
 				Util.effect("bubble_hit", hit.Position, target.UserId)
 			else
 				Util.effect("bubble_pop", hit.Position, ranger.UserId)
@@ -303,7 +324,28 @@ end
 
 ------------------------------------------------------------------ lifecycle
 function RangerService.init()
-	RoleService.RoleChanged.connect(function(player: Player)
+	HeatService.blip = function(userId: number, pos: Vector3, radius: number, untilAt: number)
+		RangerService.addBlip(userId, pos, "Heat", untilAt, radius)
+	end
+
+	-- KO by a Ranger: 60 % of the live bounty x streak (not for farmed KOs or in The Hollow).
+	CombatService.KO.connect(function(ev: CombatService.KOEvent)
+		local ranger = ev.attacker
+		if not ranger or ev.farmed or ev.inHollow or ev.team ~= "Bandit" or not isRanger(ranger) then
+			return
+		end
+		local p = DataService.get(ranger)
+		if not p then
+			return
+		end
+		local r = rt(ranger)
+		local pay = Formulas.bountyPayout(ev.bounty, r.streak, p.permanent.rangerBadge, Constants.KO_BOUNTY_FRACTION)
+		if pay > 0 then
+			EconomyService.addBanked(ranger, pay, "KOBounty")
+		end
+	end)
+
+	CritterService.TeamChanged.connect(function(player: Player)
 		if isRanger(player) then
 			rangers[player] = nil
 			rt(player)
@@ -353,7 +395,7 @@ function RangerService.init()
 		local r = rt(player)
 		local now = Util.now()
 		local root = Util.getRoot(player)
-		if now < r.bubbleReady or not root or Util.inHollow(root.Position) then
+		if now < r.bubbleReady or not root or not Util.isCity(root.Position) then
 			return
 		end
 		r.bubbleReady = now + Constants.BUBBLE_COOLDOWN
@@ -378,8 +420,8 @@ function RangerService.init()
 			local oRoot = Util.getRoot(other)
 			if other ~= player and oRoot and Util.strAttr(other, "Role", "") == "Critter"
 				and (oRoot.Position - root.Position).Magnitude <= Constants.WHISTLE_RADIUS then
-				local state = Util.strAttr(other, "CritterState", "Safe")
-				if state == "Sneaking" or state == "Hidden" then
+				local state = Util.strAttr(other, "CritterState", "Free")
+				if Util.team(other) == "Bandit" or state == "Hidden" then
 					other:SetAttribute("RevealedUntil", now + Constants.WHISTLE_REVEAL)
 					if state == "Hidden" then
 						CritterService.unhide(other)
@@ -407,16 +449,16 @@ function RangerService.init()
 		if type(v) ~= "table" then
 			return nil
 		end
-		local snack = RemoteGuard.V.tagged(v.snack, "Model", "Snack")
-		if not snack then
+		local pickup = RemoteGuard.V.tagged(v.pickup, "Model", "Pickup")
+		if not pickup then
 			return nil
 		end
-		return { snack = snack :: Model }
+		return { pickup = pickup :: Model }
 	end, function(player: Player, payload: Types.ReturnSnackPayload)
 		if not isRanger(player) then
 			return
 		end
-		local info = SnackService.worldInfo(payload.snack)
+		local info = PickupService.worldInfo(payload.pickup)
 		local root = Util.getRoot(player)
 		if not info or not root or not info.dropped or info.item.carrierUserId ~= 0 then
 			return
@@ -425,8 +467,10 @@ function RangerService.init()
 			return
 		end
 		local bonus = math.floor(info.item.value * Constants.RETURN_FRACTION)
-		SnackService.removeSnack(info.uid, "Returned", player)
-		EconomyService.addCrumbs(player, bonus, "ReturnBonus")
+		PickupService.removePickup(info.uid, "Returned", player)
+		if bonus > 0 then
+			EconomyService.addBanked(player, bonus, "ReturnBonus")
+		end
 	end)
 
 	Players.PlayerRemoving:Connect(function(player: Player)
