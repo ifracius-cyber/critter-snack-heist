@@ -290,3 +290,17 @@ SurfaceAppearance**. Set `Material = Neon` and `Color = 255, 214, 150` on them.
   `ftruck_taco/pretzel/icecream/burger` = body (`_Paint`) + header sign (`_Sign`, SurfaceGui `Face = Back`).
   Placements (Roblox position + yaw) are in `bld_food_truck_alley_Layout.json`, which also covers crates and the 3 HideSpot bins.
 - Collision: walls + lintels, the 4 truck boxes (identical to graybox Truck1-4), crate stacks. Bins belong to the HideSpot system.
+
+## Crumbton houses + street kit (`build_houses_streets.py`, `out/fbx/crumbton_houses_streets/`)
+
+- `bld_house_a` deco townhouse (1,792 tris, 3 MeshParts), `bld_house_b` coastal cottage with painted hipped roof and
+  full-width porch (1,742, 4), `bld_house_c` corner-bay house with ribbon windows, cupola and water tank (2,390, 3).
+  36 wide, body 36 x 30 (ground 0..12, upper 12..22) + 6-deep porch. Pivot = 36 x 36 footprint centre at ground, porch on
+  Roblox local +Z at yaw 0. Not enterable. The wall MeshPart is `<name>_Walls` with world-tiled stucco UVs: give it the
+  StuccoCoral, StuccoMint or StuccoPink SurfaceAppearance for colour variants (no new maps).
+- Props (1 MeshPart each, origin bottom centre): `prop_street_lamp` (398, Trim; PointLight at (0, 11.2, 2.8)),
+  `prop_traffic_light` (230, Paint; arm along local -X, lenses face -Z), `prop_palm` (446; its own 512 RGBA atlas
+  `crumbton_palm_Color.png`, the only embedded texture; needs a SurfaceAppearance with AlphaMode Transparency),
+  `prop_hydrant` (193), `prop_street_bin` (370; d4 x 5 = the HideSpot Bin body), `prop_loop_planter` (384; 12 x 12 cover).
+- `_Collision.json` (house boxes per variant + prop proxy sizes), `_PartCentres.json`, `_Layout.json` (21 houses, 97 props
+  in town). Placement: `tools/studio/PlaceHousesStreets.luau`.

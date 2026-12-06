@@ -21,7 +21,14 @@
     "safe_shelf": 114145839177755,
     "crumb_jar": 100738963933294,
     "burrow_entrance": 98836521690808,
-    "trap_banana_peel": 77459601762457
+    "trap_banana_peel": 77459601762457,
+    "prop_street_lamp": 126897707076882,
+    "prop_traffic_light": 90486726768363,
+    "prop_palm": 102998599465790,
+    "prop_palm_atlas_image": 107702292423352,
+    "prop_hydrant": 112415874450799,
+    "prop_street_bin": 81174535244950,
+    "prop_loop_planter": 77820640164702
   },
   "vfx_meshes": {
     "vfx_charge_ring": 109591291787906,
@@ -69,6 +76,9 @@
     "bld_hollow_gate_plaza": 79669710469080,
     "prop_plaza_lamp": 140539946660659,
     "prop_plaza_bench": 90862095304223,
-    "prop_plaza_planter": 107443117374928
+    "prop_plaza_planter": 107443117374928,
+    "bld_house_a": 106751659229384,
+    "bld_house_b": 119914149162404,
+    "bld_house_c": 128084228921433
   }
 }
