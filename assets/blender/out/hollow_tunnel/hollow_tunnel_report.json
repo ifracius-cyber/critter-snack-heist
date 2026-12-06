@@ -1,0 +1,78 @@
+{
+ "name": "hollow_tunnel",
+ "tris_lod0": 14258,
+ "tris_lod1": 4218,
+ "desert_portal_lod0": 838,
+ "desert_portal_lod1": 704,
+ "meshparts": {
+  "hollow_tunnel_Fog": 95,
+  "hollow_tunnel_Foliage": 2726,
+  "hollow_tunnel_Glow": 14,
+  "hollow_tunnel_Lamps": 376,
+  "hollow_tunnel_Lens": 160,
+  "hollow_tunnel_Props": 6657,
+  "hollow_tunnel_Shell_A": 2344,
+  "hollow_tunnel_Shell_B": 1886,
+  "hollow_tunnel_Fog_LOD1": 95,
+  "hollow_tunnel_Foliage_LOD1": 528,
+  "hollow_tunnel_Glow_LOD1": 14,
+  "hollow_tunnel_Lamps_LOD1": 152,
+  "hollow_tunnel_Lens_LOD1": 72,
+  "hollow_tunnel_Props_LOD1": 1937,
+  "hollow_tunnel_Shell_A_LOD1": 776,
+  "hollow_tunnel_Shell_B_LOD1": 644,
+  "hollow_tunnel_desert_portal_Desert": 160,
+  "hollow_tunnel_desert_portal_HollowSandstone": 678,
+  "hollow_tunnel_desert_portal_Desert_LOD1": 58,
+  "hollow_tunnel_desert_portal_HollowSandstone_LOD1": 646
+ },
+ "texture_memory_estimate_mb": {
+  "per_place": 5.33,
+  "note": "4 maps x 512^2 RGBA + mips (PERF_BUDGET 6 estimate), one set per place; fog 64x8"
+ },
+ "png_mb": {
+  "tunnel_crumbton_Color.png": 0.232,
+  "tunnel_crumbton_Normal.png": 0.322,
+  "tunnel_crumbton_Roughness.png": 0.138,
+  "tunnel_crumbton_Metalness.png": 0.011,
+  "tunnel_hollow_Color.png": 0.269,
+  "tunnel_hollow_Normal.png": 0.322,
+  "tunnel_hollow_Roughness.png": 0.134,
+  "tunnel_hollow_Metalness.png": 0.014
+ },
+ "fbx_mb": {
+  "hollow_tunnel": 1.56,
+  "hollow_tunnel_LOD1": 0.28,
+  "desert_portal": 0.07,
+  "desert_portal_LOD1": 0.06
+ },
+ "walkable_length": 84.8,
+ "bend_deg": 78.0,
+ "hill_cover_min": -0.22,
+ "hill_cover_min_at_s": 7.0,
+ "ridge_hull_conflicts": [
+  "crumbton_island_A1_Hull_169",
+  "crumbton_island_A1_Hull_170",
+  "crumbton_island_A1_Hull_174",
+  "crumbton_island_A1_Hull_175",
+  "crumbton_island_A1_Hull_177",
+  "crumbton_island_A1_Hull_178",
+  "crumbton_island_A1_Hull_181",
+  "crumbton_island_A1_Hull_182"
+ ],
+ "hill_patch_boxes": 117,
+ "collision_boxes": {
+  "tunnel": 65,
+  "desert_portal": 27
+ },
+ "sightline": {
+  "farthest_wall_depth_seen_from_plaza": 84.8,
+  "end_cap_lines_of_sight": 213,
+  "viewpoints": 357
+ },
+ "errors": [
+  "hollow_tunnel_Props 6657 tris > 4000 per MeshPart",
+  "end cap visible from 213 plaza sight lines",
+  "hill surface dips 0.22 below the bore shell at s 7.0"
+ ]
+}

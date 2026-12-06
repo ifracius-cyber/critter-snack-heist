@@ -51,6 +51,18 @@ Read first: memory `/channel_private/rob-run-project.md` (all decisions + rules)
 9. Leftover: ~1,328 small .git loose objects still online-only in OneDrive; re-check, ask him to make sure OneDrive isn't paused if stuck.
 Later roadmap: animal rides, tutorial, leaderboards, VFX/SFX/music, camera feel, perf sign-off, weekly bug-bash. On Mustafa later: passes/products, maturity questionnaire, rename experience.
 
+## PC session state when it stopped (usage limit, ~12:25 UTC)
+Six background agents were cut off mid-task. Their files are on disk and committed as one WIP commit right after this handoff ("WIP: agents stopped by usage limit"). Nothing was reported or reviewed, so **verify each before trusting it**:
+| Task | Evidence on disk | Where it stopped / what to check |
+|---|---|---|
+| Island import into Crumbton (+ 3 heist shops + neon signs) | `docs/progress/32_before_*`, `32_after_*` (aerial, downtown, harbor, street, spawn, beauty), `32_neon_*` day/dusk; `Config/Zones.luau`, `Snacks.luau`, `Island.luau`, `Civilians.luau`, `BoundaryService.luau` modified; `tools/studio/ImportCrumbtonIsland*.luau` | Was writing the CONTRACTS log / NOTES / HANDOFF, so the import looks done. Check in Studio: zones donuts/creamery/cereal wired + playable, swim-out current now beats swimmers, AllInOne off, CHANGED_v2 meshes swapped, Blender-only audit = 0, perf numbers (never reported). |
+| HUD v2 (world rings, Map, Backpack, health bar) | New `BackpackController`, `MapController`, `ZoneInfo`, `NeonSignController` (from the import agent), `Config/MapView.luau`; Assets/ui sprites + `Assets/ui/map/`; `HudController.luau` modified | **Stopped while rewriting HudController**, so it may be half-written. Diff it against 58e9f91 before syncing. Not Play-tested; no 36_* screenshots yet. |
+| Lighting pass (both places) | `34_light_before/after_*` incl. shop interior, dusk Crumbton + Hollow | Was writing the NOTES row; Crumbton after-FPS not measured; the day/evening-cycle opinion for a card never came. Check `tools/studio/LightingPreset.luau` exists. |
+| QA placement scan | `35_qa_hollow_*` (before/after for sign, lantern, pot), `QA_MESH_CHECK.json` | The Hollow was scanned + partly fixed; it was on the asset place; **Crumbton not scanned yet** (it was waiting for the import). Check `tools/studio/QAScanPlacement.luau` / `QAFixPlacement.luau`, and that fixes parked rather than deleted. |
+| Hollow Gate dark tunnel | `Assets/blender/build_hollow_tunnel.py` | Was fixing its sightline test (lines slipping past the front wall). Renders and Studio placement are not done. |
+| Critters into the game | Commit 2005466 (squirrel tail split, calmer tail, higher Paws up, CritterRig/CritterAnim, players/bots/townsfolk load critters with placeholder fallback) | The Studio import/upload of the rigs + 42 clips and the Hollow test status are unknown; check `Assets/asset_ids.json` "characters"/"animations" and `CRITTER_SWAP_PLAN.md`. |
+Other loose ends: `Assets/_sync/` (sync output, can be gitignored), `Assets/blender/merge_upload_fbx.py` and `render_island_map.py` (agent helpers). The git `fsck --full` OneDrive issue (1,328 loose objects online-only) is not re-checked yet.
+
 ## Workflow that works
 - Code sync (no Rojo yet): `node tools/sync/sync_to_studio.js <outDir>` then run each `sync_N.luau` through Studio MCP `execute_luau` (Edit).
 - Studio-only test bridge: `ServerStorage.DevHook:Invoke(service, fn, ...)` and `("__profile","set",player,path,value)`. Never `require()` services from the command bar (separate module copies).

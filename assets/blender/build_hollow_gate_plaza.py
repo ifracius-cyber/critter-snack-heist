@@ -48,6 +48,9 @@ MOUTH = 12.0                                # half width
 PYL = (12.0, 19.5)                          # pylon |ay| span
 PX0, PX1 = -30.5, -22.5                     # pylon x span
 PYL_H = 21.0
+# 2026-12-06: the Hollow Gate tunnel interior (build_hollow_tunnel.py) continues behind the throat, so the old
+# rubber back plate is gone; the tunnel lines the throat and runs ~85 studs into the NW hill.
+OPEN_BACK = True
 FRIEZE = (11.0, 19.5)
 WING = (19.5, 26.0, 32.0)                   # |ay|: pylon edge, step, end
 WING_X = (-30.0, -26.0)
@@ -146,7 +149,8 @@ def build_gateway(lod):
     # frieze over the opening, throat ceiling, back of the burrow
     a.box(BX, -MOUTH, FRIEZE[0], FX, MOUTH, FRIEZE[1], PLASTER, "+x+z")
     a.rect_z(FRIEZE[0], BX, FX, -MOUTH, MOUTH, -1, BRICK)
-    a.rect_x(BX + 0.1, -MOUTH, MOUTH, 0.0, FRIEZE[0], 1, K.RUBBER)
+    if not OPEN_BACK:
+        a.rect_x(BX + 0.1, -MOUTH, MOUTH, 0.0, FRIEZE[0], 1, K.RUBBER)
     a.box(FX, -MOUTH, FRIEZE[0], FX + 0.4, MOUTH, FRIEZE[0] + 0.6, PLASTER, "+x-z+z")
     if lod == 0:
         a.rect_x(FX + 0.42, -MOUTH, MOUTH, FRIEZE[0] + 0.66, FRIEZE[0] + 0.8, 1, GOLD)
@@ -444,8 +448,9 @@ def run_blender(args):
                for i, (n, X, Z, yaw) in enumerate(PROPS)],
         lamp_light=dict(offset_from_prop_pivot=[0, 9.75, 0], light="PointLight Range 16, Brightness 1.2, Color 255,226,170, Shadows false"),
         keep_clear=[dict(what=k[0], roblox_x=[k[1], k[2]], roblox_z=[k[3], k[4]]) for k in KEEP],
-        graybox=dict(hide=["BurrowTunnel_tunnel_west Post x2 and Lintel (inside the new pylons/frieze)", "PlazaPaving pad"],
-                     keep=["MouthTrigger", "BackPlate", "MouthFloor", "TunnelLobby", "SpawnLocations", "TrolleyStop",
+        graybox=dict(hide=["BurrowTunnel_tunnel_west Post x2 and Lintel (inside the new pylons/frieze)", "PlazaPaving pad"]
+                     + (["BackPlate (the hollow_tunnel interior replaces it)"] if OPEN_BACK else []),
+                     keep=["MouthTrigger"] + ([] if OPEN_BACK else ["BackPlate"]) + ["MouthFloor", "TunnelLobby", "SpawnLocations", "TrolleyStop",
                            "RespawnPoint rp_09", "CartSpot / cart", "RangerHQ"]),
         signs=dict(main=dict(meshpart=NAME + "_Sign", text="THE HOLLOW", face="Front (Roblox +X, east, into the plaza)"),
                    sub=dict(meshpart=NAME + "_SignBlade", text="HOLLOW GATE TUNNEL", face="Front (Roblox +X)")),
@@ -493,8 +498,9 @@ def render_previews(out, tex_dir, objs):
         for o in objs[n][0].objects:
             o.hide_render = True
     cam, text, stage = H.setup_preview(tex_dir, (-34, 70, -70, 80))
-    gb = [("_hedge", -80, -30, 0, -30.6, 90, 16, (0.24, 0.42, 0.22, 1)),
-          ("_backplate", -31.0, TY - 13, 0, -30.0, TY + 13, 14, (0.08, 0.06, 0.05, 1))]
+    gb = [("_hedge", -80, -30, 0, -30.6, 90, 16, (0.24, 0.42, 0.22, 1))]
+    if not OPEN_BACK:
+        gb.append(("_backplate", -31.0, TY - 13, 0, -30.0, TY + 13, 14, (0.08, 0.06, 0.05, 1)))
     for X, Z in ((106, 26), (114, 26), (122, 26), (106, 34)):
         x, y = L(X, Z)
         gb.append(("_spawn", x - 4, y - 4, 0.12, x + 4, y + 4, 0.5, (0.42, 0.78, 0.52, 1)))

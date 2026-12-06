@@ -6,7 +6,7 @@ HollowScrub alpha atlas (leaf / grass / flower cards) and one new HollowProps at
     blender --background --factory-startup --python build_hollow_dressing.py -- --out <dir>
     python build_hollow_dressing.py --dry-run        (tri counts, budgets; no Blender)
 
-Flags (after --): --no-previews  --no-fail  --regen-textures
+Flags (after --): --no-previews  --no-fail  --regen-textures  --cliffs-v2 (v2 cliffs/mesas only, see run_cliffs_v2)
 
 Conventions: 1 unit = 1 stud, Z up, origin bottom centre, front = Blender -Y (Roblox +Z at yaw 0); exceptions:
     hd_cliff_*      map-edge walls, front (play side) = Blender -Y, back line at local y +1 (Roblox z -1).
@@ -1213,11 +1213,313 @@ def hd_arrival_arch(lod):
     return b
 
 
+# =============================================================== cliffs / mesas v2 (2026-12-06, review of 29_hollow_after_den04)
+# Review: faces read smooth and blobby with an obviously repeating stripe. v2 keeps file names, pivots and footprints
+# (Studio swaps meshes in place) and adds: strata ledges that come and go along the face, vertical cracks, overhanging
+# tops, notched/stepped silhouettes, stacked mesa tiers and fallen chunks. All rock in these assets is ONE material
+# family, HollowCliff (one MeshPart per asset): a 24-stud tiling set with uneven band thickness, wavy band tilt, a
+# macro colour layer (warm red <-> pale, varnish streaks) and a fine detail normal at a different scale.
+# Mirrored variants (<asset>_mir) let Studio mirror neighbours (MeshParts cannot take negative scale).
+CLIFF = "HollowCliff"
+CLIFF_TEX = {"Color": "hollow_cliff_Color.png", "Normal": "hollow_cliff_Normal.png", "Roughness": "hollow_cliff_Roughness.png"}
+K.TILING[CLIFF] = 24.0
+K.TEXSETS[CLIFF] = dict(CLIFF_TEX)
+
+
+def cstone(b, c, r, seg, rings, seed, bands=1.5, amp=0.1, chips=2, shear=(0.0, 0.0), lump=0.16, zclip=0.0, top=None):
+    blob(b, c, r, seg, rings, CLIFF, seed, lump=lump, zclip=zclip, top=top, ledge=(amp, bands, 0.35), chips=chips, shear=shear)
+
+
+def _ledges(seed):
+    """Resistant strata: (z, protrusion, thickness, phase, waves along the face). They come and go along u."""
+    r = random.Random(seed + 31)
+    out, z = [], r.uniform(2.5, 4.5)
+    while z < CH - 2.5:
+        out.append((z, r.uniform(0.7, 2.0), r.uniform(0.9, 2.2), r.uniform(0, 6.28), r.randint(1, 3)))
+        z += r.uniform(2.8, 5.8)
+    return out
+
+
+def _cracks(seed):
+    """Vertical joints: (u, half width, depth, reach from the top as a fraction of the height)."""
+    r = random.Random(seed + 57)
+    return [(r.uniform(0, 1), r.uniform(0.012, 0.028), r.uniform(1.0, 2.6), r.uniform(0.45, 1.0)) for _ in range(r.randint(3, 5))]
+
+
+def _notches(seed):
+    r = random.Random(seed + 77)
+    return [(r.uniform(0, 1), r.uniform(0.035, 0.09), r.uniform(2.5, 6.0)) for _ in range(2)]
+
+
+def _cliff2_depth(u, v, seed, L, C):
+    d = _cliff_depth(u, v, seed)
+    z = v * CH
+    for zl, pr, th, ph, k in L:
+        if zl - th <= z <= zl + 0.45:
+            a = pr * (0.5 + 0.5 * math.sin(2 * math.pi * k * u + ph))
+            d += a * ((z - (zl - th)) / th) ** 0.6 if z <= zl else a * (1.0 - (z - zl) / 0.45)
+    for uc, w, dep, reach in C:
+        du = (u - uc + 0.5) % 1.0 - 0.5
+        d -= dep * math.exp(-(du / w) ** 2) * min(1.0, max(0.0, (v - (1.0 - reach)) / 0.15))
+    d += 1.8 * max(0.0, (v - 0.7) / 0.3) ** 1.5 * (0.5 + 0.5 * math.sin(2 * math.pi * 2 * u + seed * 0.37))
+    return d
+
+
+def _cliff2_top(u, seed, N):
+    t = _cliff_top(u, seed) + 0.3 * math.sin(2 * math.pi * 5 * u + seed) + 0.12 * math.sin(2 * math.pi * 11 * u + 2 * seed)
+    for uc, w, dz in N:
+        du = abs((u - uc + 0.5) % 1.0 - 0.5)
+        t -= dz * (1.0 if du < w else max(0.0, 1.0 - (du - w) / 0.02))
+    return t
+
+
+def cliff2_surface(b, place, u0, u1, nu, nv, seed, taper=None, caps=(True, True)):
+    L, C, N = _ledges(seed), _cracks(seed), _notches(seed)
+    grid = []
+    for j in range(nv + 1):
+        v = j / float(nv)
+        row = []
+        for i in range(nu + 1):
+            uu = u0 + (u1 - u0) * i / nu
+            tp = taper(i / float(nu)) if taper else 1.0
+            zt0 = _cliff2_top(uu, seed, N)
+            # taper by clipping the top (rows above it collapse onto the lip) instead of squashing every stratum
+            # toward the tip, which fanned the ledges into converging spikes
+            row.append(place(uu, _cliff2_depth(uu, v, seed, L, C) * (0.35 + 0.65 * tp), min(v * zt0, zt0 * tp)))
+        grid.append(row)
+    for j in range(nv):
+        for i in range(nu):
+            q = [grid[j][i], grid[j][i + 1], grid[j + 1][i + 1], grid[j + 1][i]]
+            back = place(u0 + (u1 - u0) * (i + 0.5) / nu, -6.0, q[0][2])
+            mid = [(q[0][k] + q[2][k]) / 2 for k in range(3)]
+            b.face(q, CLIFF, None, (mid[0] - back[0], mid[1] - back[1], 0.2))
+    for i in range(nu):
+        cols = []
+        for i2 in (i, i + 1):
+            uu = u0 + (u1 - u0) * i2 / nu
+            tp = taper(i2 / float(nu)) if taper else 1.0
+            zt = _cliff2_top(uu, seed, N) * tp
+            d0 = _cliff2_depth(uu, 1.0, seed, L, C) * (0.35 + 0.65 * tp)
+            cols.append([place(uu, d0 + (-1.0 - d0) * t, zt + 0.6 * tp * math.sin(math.pi * t) - 0.5 * t) for t in (0.0, 0.35, 0.7, 1.0)])
+        for k in range(3):
+            b.face([cols[0][k], cols[1][k], cols[1][k + 1], cols[0][k + 1]], CLIFF, None, (0, 0, 1))
+    for end, iu in ((0, 0), (1, nu)):
+        if not caps[end]:
+            continue
+        front = [grid[j][iu] for j in range(nv + 1)]
+        uu = u0 + (u1 - u0) * iu / nu
+        tp = taper(iu / float(nu)) if taper else 1.0
+        a = place(uu, 0.0, 0.0)
+        bb = place(uu + 0.01 * (1 if end else -1), 0.0, 0.0)
+        out_n = (bb[0] - a[0], bb[1] - a[1], 0.0)
+        # end cap as quad strips to the back line (the v2 profile is concave: one n-gon fan-triangulates into spikes)
+        for j in range(nv):
+            z0, z1 = front[j][2], front[j + 1][2]
+            b.face([front[j], front[j + 1], place(uu, -1.0, z1), place(uu, -1.0, z0)], CLIFF, None, out_n)
+
+
+def _talus2(b, spots, seed, lod):
+    rng = random.Random(seed)
+    for x, y in spots:
+        r = (rng.uniform(1.2, 2.2), rng.uniform(1.0, 1.7), rng.uniform(0.9, 1.6))
+        cstone(b, (x, y, 0.0), r, 9 if lod == 0 else 6, 8 if lod == 0 else 4, rng.randrange(1000), bands=1.5, amp=0.12, chips=3)
+
+
+def hd_cliff_straight(lod):  # noqa: F811  (v2 replaces v1)
+    """Cliff wall 32 x ~24 x ~8 (v2): strata ledges, joints, overhanging lip, notched skyline, talus. Tiles along X."""
+    b = MB()
+    cliff2_surface(b, lambda uu, d, z: (-CL / 2 + CL * uu, -d, z), 0.0, 1.0, 34 if lod == 0 else 12, 30 if lod == 0 else 8, 301)
+    _talus2(b, [(-9.0, -6.5), (4.0, -6.8), (12.5, -6.2)], 302, lod)
+    return b
+
+
+def hd_cliff_corner(lod):  # noqa: F811
+    b = MB()
+    Rb = 20.0
+
+    def place(uu, d, z):
+        th = math.pi / 2 + (math.pi / 2) * uu
+        r = Rb - 1.0 - d
+        return (r * math.cos(th), r * math.sin(th), z)
+    cliff2_surface(b, place, 0.0, 1.0, 30 if lod == 0 else 10, 30 if lod == 0 else 8, 301)
+    _talus2(b, [(-9.0, 9.5), (-5.0, 12.5)], 303, lod)
+    return b
+
+
+def hd_cliff_end(lod):  # noqa: F811
+    b = MB()
+    cliff2_surface(b, lambda uu, d, z: (-CL * (1.0 - uu), -d, z), 1.0, 0.5, 18 if lod == 0 else 7, 26 if lod == 0 else 7, 301,
+                   taper=lambda t: max(0.08, 1.0 - t ** 1.6 * 0.95), caps=(False, True))
+    _talus2(b, [(-13.0, -3.5), (-8.0, -5.5), (-4.0, -7.0)], 304, lod)
+    return b
+
+
+def mesa2(lod, r, seed, top_frac, shear, seg_rings):
+    """v2 mesa: deeper uneven undercut strata, more chipped facets, a stacked upper tier set off-centre, fallen chunks."""
+    b = MB()
+    seg, rings = seg_rings if lod == 0 else (14, 14)
+    blob(b, (0.0, 0.0, 0.0), r, seg, rings, CLIFF, seed, lump=0.12, zclip=0.0, top=r[2] * top_frac,
+         ledge=(0.24, r[2] / 1.7, 0.5), chips=8, shear=shear)
+    rng = random.Random(seed + 1)
+    tz = r[2] * top_frac
+    t_r = (r[0] * rng.uniform(0.45, 0.6), r[1] * rng.uniform(0.45, 0.6), tz * 0.7)
+    ox, oy = r[0] * rng.uniform(-0.2, 0.2), r[1] * rng.uniform(-0.2, 0.2)
+    blob(b, (ox, oy, tz * 0.55), t_r, 18 if lod == 0 else 9, 18 if lod == 0 else 8, CLIFF, seed + 3, lump=0.1, zclip=tz * 0.6,
+         top=tz + r[2] * 0.26, ledge=(0.2, 3.0, 0.3), chips=5)
+    for k in range(5 if lod == 0 else 2):
+        a = rng.uniform(0, 2 * math.pi)
+        rr = (rng.uniform(1.0, 2.4) * r[0] / 10.0 + 0.6, rng.uniform(0.9, 1.9) * r[1] / 10.0 + 0.5, rng.uniform(0.6, 1.4) * r[2] / 10.0 + 0.4)
+        cstone(b, (r[0] * rng.uniform(0.9, 1.1) * math.cos(a), r[1] * rng.uniform(0.9, 1.1) * math.sin(a), 0.0), rr,
+               8 if lod == 0 else 5, 8 if lod == 0 else 4, seed + 10 + k, bands=1.5, amp=0.12, chips=3)
+    return b
+
+
+def hd_mesa_s(lod):  # noqa: F811
+    return mesa2(lod, (8.0, 6.0, 10.0), 311, 0.8, (1.0, 0.4), (22, 26))
+
+
+def hd_mesa_m(lod):  # noqa: F811
+    return mesa2(lod, (14.0, 11.0, 17.0), 321, 0.82, (-1.6, 0.8), (28, 34))
+
+
+def hd_mesa_l(lod):  # noqa: F811
+    return mesa2(lod, (22.0, 17.0, 27.0), 331, 0.8, (2.4, -1.0), (32, 40))
+
+
+def mb_mirror(src):
+    """Mirror across local X (Roblox X): reversed winding keeps normals outward."""
+    b = MB()
+    for pts, fam, uv in src.faces:
+        np_ = [(-p[0], p[1], p[2]) for p in reversed(pts)]
+        if uv and uv[0] == "st":
+            uv = ("st", list(reversed(uv[1])))
+        b.faces.append((np_, fam, uv))
+    return b
+
+
+def tex_cliff(n):
+    """24-stud tiling cliff sandstone: 14 strata of uneven thickness (0.35..1.9 relative), wavy tilt, per-band hardness
+    (hard bands stand proud with a bevel, soft bands recess with an undercut), macro colour layer (warm red <-> pale,
+    low frequency, independent of the bands), vertical varnish streaks, and a fine grain + joint detail normal at a
+    different scale from the bands."""
+    np = K._np()
+    X, Y = K._grid(n)
+    r = random.Random(4401)
+    nb = 14
+    w = np.array([r.uniform(0.35, 1.9) for _ in range(nb)], dtype=np.float32)
+    cum = np.concatenate([[0.0], np.cumsum(w) / w.sum()]).astype(np.float32)
+    warp = K.pnoise(n, 4402, beta=1.9, kmin=1)
+    u = Y + 0.035 * warp + 0.045 * np.sin(2 * np.pi * X + 0.7) + 0.02 * np.sin(2 * np.pi * 2 * X + 2.1) * (1 + 0.5 * K.pnoise(n, 4403, beta=2.2, kmin=1))
+    t = u - np.floor(u)
+    bid = np.clip(np.searchsorted(cum, t, side="right") - 1, 0, nb - 1)
+    lo, wd = cum[bid], (cum[bid + 1] - cum[bid])
+    fr = (t - lo) / np.maximum(wd, 1e-6)
+    pal = np.array([K.palette.hex_to_srgb(h) for h in ("#C98B5C", "#D9A36F", "#B97650", "#E2B585", "#C4835A", "#AE6C49",
+                                                        "#D49C6A", "#CF9462", "#E8C08F", "#BB7B55", "#D8A877", "#C07D56",
+                                                        "#DDAE7D", "#B5714E")], dtype=np.float32)
+    hard = np.array([r.uniform(0.0, 1.0) for _ in range(nb)], dtype=np.float32)
+    avg = pal.mean(0)
+    contrast = 0.35 + 0.45 * K._ss(-1.2, 1.2, K.pnoise(n, 4411, beta=2.0, kmin=1))   # bands fade in and out
+    col = (avg + (pal[bid] - avg) * contrast[..., None]) * (1.0 + 0.05 * K.pnoise(n, 4404, beta=1.1, kmin=6))[..., None]
+    macro = K.pnoise(n, 4405, beta=2.3, kmin=1)
+    col = K._mix(col, col * K._hex("#C46A45") / K._hex("#D49C6A"), K._ss(0.2, 1.6, macro) * 0.35)
+    col = K._mix(col, K._hex("#DDB88E"), K._ss(-0.3, -1.6, macro) * 0.2)
+    streak = K._ss(0.7, 2.3, K.pnoise(n, 4406, beta=1.0, kmin=3, ax=1.0, ay=14.0))
+    col = K._mix(col, K._hex("#7E4E33"), streak * 0.3)
+    fine = K.pnoise(n, 4407, beta=0.4, kmin=110)
+    joints = K._ss(0.05, 0.0, np.abs(K.pnoise(n, 4408, beta=1.3, kmin=4, ax=1.0, ay=5.0))) * K._ss(0.2, 1.4, K.pnoise(n, 4409, beta=1.6, kmin=2))
+    pits = K._ss(1.9, 2.8, K.pnoise(n, 4410, beta=0.2, kmin=90))
+    edge = K._ss(0.0, 0.14, fr) * K._ss(0.0, 0.14, 1.0 - fr)
+    under = K._ss(0.25, 0.0, fr) * (1.0 - hard[bid])
+    hb = hard[bid]
+    lam = np.sin(2 * np.pi * (t * nb * 6.0)) * 0.5 * (1.0 - hb)
+    col = K._mix(col, col * 0.72, under * 0.8)
+    col = col * (1.0 + 0.035 * lam + 0.04 * fine)[..., None]
+    col = K._mix(col, K._hex("#5A3826"), joints * 0.65)
+    col = K._mix(col, K._hex("#6A4230"), pits * 0.5)
+    h = 1.2 * hb * edge + 0.4 * edge - 0.9 * under + 0.08 * lam + 0.22 * fine - 0.8 * joints - 0.5 * pits
+    rough = np.clip(0.86 + 0.05 * (1 - hb) - 0.04 * streak + 0.04 * joints, 0, 1)
+    return np.clip(col, 0, 1), K.normal_map(h, 0.38), rough
+
+
+V2_ASSETS = ["hd_cliff_straight", "hd_cliff_corner", "hd_cliff_end", "hd_mesa_s", "hd_mesa_m", "hd_mesa_l"]
+V2_MIRRORED = ["hd_cliff_straight", "hd_cliff_end", "hd_mesa_m", "hd_mesa_l"]
+
+
+def cliff_textures(tex_dir, regen=False):
+    for key, f in CLIFF_TEX.items():
+        K.TEXSETS[CLIFF][key] = os.path.join(tex_dir, f)
+    if regen or any(not os.path.exists(os.path.join(tex_dir, f)) for f in CLIFF_TEX.values()):
+        c, nm, r = tex_cliff(K.TEX_SIZE)
+        for key, arr, nc in (("Color", c, False), ("Normal", nm, True), ("Roughness", r, True)):
+            K.save_png(os.path.join(tex_dir, CLIFF_TEX[key]), arr, nc)
+
+
+def run_cliffs_v2(args):
+    """Only the v2 cliff / mesa assets (+ mirrored variants): FBX LOD0/LOD1, one merged upload FBX
+    (hollow_cliffs_v2_kit.fbx), hollow_cliffs_v2_PartCentres.json, report, preview."""
+    import bpy  # noqa: F401
+    import pbr_bake
+    out = os.path.abspath(args.out)
+    crumb_tex = os.path.join(out, "fbx", K.TEX_DIR_NAME)
+    den_tex = os.path.join(out, "den", "textures")
+    folder = os.path.join(out, NAME)
+    tex = os.path.join(folder, "textures")
+    os.makedirs(tex, exist_ok=True)
+    pbr_bake.clear_scene()
+    S.register_textures(den_tex, crumb_tex)
+    cliff_textures(tex, regen=args.regen_textures)
+    builders = {n: BUILDERS[n] for n in V2_ASSETS}
+    for n in V2_MIRRORED:
+        builders[n + "_mir"] = (lambda f: (lambda lod: mb_mirror(f(lod))))(BUILDERS[n])
+    kit, entries, rows, inst = [], [], {}, {}
+    for n, f in builders.items():
+        m0, m1 = f(0), f(1)
+        coll = H.make_collection(n)
+        o0 = K.build_objects(m0, n, coll, crumb_tex)
+        o1 = K.build_objects(m1, n, coll, crumb_tex, suffix="_LOD1")
+        H.hide(list(o1.values()))
+        K.export_objects(list(o0.values()), os.path.join(folder, n + ".fbx"), embed=False)
+        K.export_objects(list(o1.values()), os.path.join(folder, n + "_LOD1.fbx"), embed=False)
+        kit.extend(o0.values())
+        inst[n] = o0
+        entries.extend(H.part_entries(m0, n))
+        bb = H.bounds(m0)
+        rows[n] = dict(meshparts=len(o0), tris_lod0=sum(K.tri_count(o) for o in o0.values()),
+                       tris_lod1=sum(K.tri_count(o) for o in o1.values()),
+                       size_roblox=[round(bb["x"][1] - bb["x"][0], 2), round(bb["z"][1] - bb["z"][0], 2), round(bb["y"][1] - bb["y"][0], 2)])
+    K.export_objects(kit, os.path.join(folder, "hollow_cliffs_v2_kit.fbx"), embed=False)
+    H.part_centres_json(os.path.join(folder, "hollow_cliffs_v2_PartCentres.json"), entries,
+                        "offsets from each asset pivot (bottom centre); Roblox axes; v2 cliffs/mesas + _mir variants")
+    with open(os.path.join(folder, "hollow_cliffs_v2_report.json"), "w") as fh:
+        json.dump(dict(assets=rows, texture=dict(CLIFF_TEX, tiling_studs=K.TILING[CLIFF], size=K.TEX_SIZE)), fh, indent=2)
+    print(json.dumps(rows))
+    if not args.no_previews:
+        cam, text, stage = H.setup_preview(crumb_tex, (-120, 120, -120, 120), sidewalk_fam=SAND)
+        for o in kit:
+            o.hide_render = True
+
+        def put(name, x, y, yaw=0.0):
+            for o in inst[name].values():
+                ob = bpy.data.objects.new(o.name + "_i", o.data)
+                ob.location = (x, y, 0.0)
+                ob.rotation_euler = (0, 0, math.radians(yaw))
+                stage.objects.link(ob)
+        for k, nm in enumerate(["hd_cliff_straight", "hd_cliff_straight_mir", "hd_cliff_straight", "hd_cliff_straight_mir"]):
+            put(nm, -48 + 32 * k, 40.0)
+        put("hd_cliff_end", -64, 40.0)
+        put("hd_mesa_l", 10, 0, 30)
+        put("hd_mesa_m_mir", -40, 5, 0)
+        put("hd_mesa_s", 40, -10, 60)
+        H.render_view(cam, (20, -95, 30), (0, 20, 10), 32, os.path.join(out, "previews", "hollow_cliffs_v2.png"))
+    return 0
+
+
 # =============================================================== registry
 ASSETS = [  # name, builder, LOD0 budget, category
-    ("hd_mesa_s", hd_mesa_s, 1500, "edge"), ("hd_mesa_m", hd_mesa_m, 2000, "edge"), ("hd_mesa_l", hd_mesa_l, 3000, "edge"),
-    ("hd_cliff_straight", hd_cliff_straight, 1500, "edge"), ("hd_cliff_corner", hd_cliff_corner, 1500, "edge"),
-    ("hd_cliff_end", hd_cliff_end, 1000, "edge"), ("hd_canyon_arch", hd_canyon_arch, 3000, "edge"),
+    ("hd_mesa_s", hd_mesa_s, 2500, "edge"), ("hd_mesa_m", hd_mesa_m, 3200, "edge"), ("hd_mesa_l", hd_mesa_l, 4000, "edge"),
+    ("hd_cliff_straight", hd_cliff_straight, 3000, "edge"), ("hd_cliff_corner", hd_cliff_corner, 3000, "edge"),
+    ("hd_cliff_end", hd_cliff_end, 1600, "edge"), ("hd_canyon_arch", hd_canyon_arch, 3000, "edge"),
     ("hd_dune_a", hd_dune_a, 600, "edge"), ("hd_dune_b", hd_dune_b, 600, "edge"), ("hd_dune_c", hd_dune_c, 600, "edge"),
     ("hd_sand_drift", hd_sand_drift, 400, "edge"),
     ("hd_dead_tree", hd_dead_tree, 1200, "plant"), ("hd_desert_willow", hd_desert_willow, 1500, "plant"),
@@ -1479,6 +1781,7 @@ def run_blender(args):
     pbr_bake.clear_scene()
     S.register_textures(den_tex, crumb_tex)
     S.generate_textures(den_tex, regen=args.regen_textures)
+    cliff_textures(tex, regen=args.regen_textures)                 # v2 HollowCliff set (cliffs / mesas)
     c, a, nm, r = S.tex_scrub(S.SCRUB_SIZE)                      # scrub atlas now carries grass / flower / willow cards
     S.save_rgba(os.path.join(den_tex, S.NEW_TEX[S.SCRUB]["Color"]), c, a)
     K.save_png(os.path.join(den_tex, S.NEW_TEX[S.SCRUB]["Normal"]), nm, True)
@@ -1627,7 +1930,11 @@ def render_scene(out, crumb_tex, objs):
 
 def main():
     argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else sys.argv[1:]
+    cliffs_only = "--cliffs-v2" in argv                 # only the v2 cliffs / mesas (+ _mir) and their upload kit
+    argv = [x for x in argv if x != "--cliffs-v2"]
     args = H.parse_args(argv, "Build The Hollow dressing kit.")
+    if cliffs_only:
+        sys.exit(run_cliffs_v2(args))
     try:
         import bpy  # noqa: F401
         in_blender = True

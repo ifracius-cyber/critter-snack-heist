@@ -312,5 +312,281 @@
     "foam_strip_normal_image": 72269182751708,
     "foam_strip_roughness_decal": 104992219238565,
     "foam_strip_roughness_image": 130542794978590
+  },
+  "ui_hud_v2_note": "HUD v2 (2026-12-06, owner: zone rings on buildings + island map + backpack + bottom health bar). Built by assets/blender/build_ui_hud_kit.py (+ build_ui_kit.py zone_* icons, render_island_map.py). Uploaded as Decals (Approved); *_image = Image id used by the client (UiAssets). Atlas rects + slices: Assets/ui/sprites/hud_v2_slices.json.",
+  "ui_hud_v2": {
+    "hud_v2_atlas_decal": 115089217646846,
+    "hud_v2_atlas_image": 71632604775778,
+    "ring_fill_sheet_decal": 87989324055567,
+    "ring_fill_sheet_image": 139492414953017,
+    "tooltip_wood_decal": 82675565438534,
+    "tooltip_wood_image": 91988269547106,
+    "hp_frame_decal": 74022373068165,
+    "hp_frame_image": 115584035336366,
+    "hp_fill_decal": 79603233725580,
+    "hp_fill_image": 136739271070034,
+    "zone_icons_sheet_decal": 84691695500323,
+    "zone_icons_sheet_image": 87587522022929,
+    "island_map_1024_decal": 113435591136860,
+    "island_map_1024_image": 136146539056270
+  },
+  "crumbton_island_note": "2026-12-06 island import (tools/studio/ImportCrumbtonIsland.luau, NOTES row 32). Kits merged headless with Assets/blender/merge_upload_fbx.py; the importer delivers kits rotated 180 deg about Y (world CF = ROT * imported CF). Image ids from Studio MCP upload_image (Image assets, usable directly in SurfaceAppearance). {C,N,R,M} = Color/Normal/Roughness/Metalness.",
+  "crumbton_island": {
+    "tiles_kit": 139611152376343,
+    "tiles_kit_note": "9 tiles x material groups (64 MeshParts) + 198 Hull collision MeshParts",
+    "tiles_LOD1_kit": 95989086388570,
+    "textures": {
+      "isle_grass": {
+        "C": 101501039581270,
+        "N": 91630322168901,
+        "R": 77335599814575
+      },
+      "isle_asphalt": {
+        "C": 70601956364387,
+        "N": 74248098104151,
+        "R": 113798522346585
+      },
+      "isle_dirt": {
+        "C": 133820532932316,
+        "N": 122661740420360,
+        "R": 72966549851362
+      },
+      "isle_paver": {
+        "C": 93920126874630,
+        "N": 89410375658877,
+        "R": 100033397073249
+      },
+      "isle_plaza": {
+        "C": 133936591301008,
+        "N": 105682995279588,
+        "R": 72362252108910
+      },
+      "isle_rock": {
+        "C": 78624440553836,
+        "N": 102622372131548,
+        "R": 87180001036348
+      },
+      "isle_sand": {
+        "C": 140709645124667,
+        "N": 106051237013491,
+        "R": 88402692693286
+      },
+      "isle_sandwet": {
+        "C": 92604518986826,
+        "N": 134328867808138,
+        "R": 100213747894401
+      },
+      "isle_trim": {
+        "C": 79009940073195,
+        "N": 117357160725334,
+        "R": 87450855852336
+      },
+      "isle_wood": {
+        "C": 95387373136297,
+        "N": 106735079153502,
+        "R": 94606883393060
+      }
+    }
+  },
+  "island_city": {
+    "kit_v2": 83505990135661,
+    "kit_v1_superseded": 127902413832777,
+    "kit_note": "16 isl_* + 16 dt_* assets used by crumbton_island_Layout (v2 = CHANGED_v2 pastel walls, roof dressing, murals)",
+    "textures": {
+      "island_wall": {
+        "C": 71879277513136,
+        "N": 81255865147694,
+        "R": 112877074126665
+      },
+      "island_base": {
+        "C": 138927033780707,
+        "N": 116124771230301,
+        "R": 127957790340265
+      },
+      "island_plaster": {
+        "C": 93805070883038,
+        "N": 88637614564745,
+        "R": 129196686886677
+      },
+      "island_trim": {
+        "C": 139842387527385,
+        "N": 79535475450582,
+        "R": 94507384449018,
+        "M": 126224243699667
+      },
+      "island_glass": {
+        "C": 125614499826396,
+        "N": 81719431591053,
+        "R": 101839651724697,
+        "M": 77044644991829
+      },
+      "island_wood": {
+        "C": 74959013984796,
+        "N": 111386659168883,
+        "R": 95249743046526
+      },
+      "island_paving": {
+        "C": 72044789331067,
+        "N": 96138801783980,
+        "R": 126855100623666
+      },
+      "island_coast": {
+        "C": 109479778746943,
+        "N": 129235704672876,
+        "R": 88830526121933,
+        "M": 133932662417108
+      },
+      "island_plaza": {
+        "C": 114115129496121,
+        "N": 77072895241731,
+        "R": 85218078177719,
+        "M": 121240020738246
+      },
+      "island_boats": {
+        "C": 134656102745626,
+        "N": 82763352173671,
+        "R": 88575940204007,
+        "M": 86880925713485
+      },
+      "island_ferry": {
+        "C": 118546590107891,
+        "N": 81235525131027,
+        "R": 92350826829454,
+        "M": 106131843296261
+      },
+      "island_lighthouse": {
+        "C": 126690463938509,
+        "N": 75072529398952,
+        "R": 119479096222944,
+        "M": 70746071715953
+      },
+      "island_wall_v2_note": "island_wall_<colour>/island_base_<colour> v2 Color maps share the island_wall / island_base Normal + Roughness"
+    },
+    "textures_v2": {
+      "wall_coral": 75799217607098,
+      "wall_mint": 135686370243562,
+      "wall_pink": 134309279944717,
+      "wall_cream": 134599270986282,
+      "wall_butter": 71755724202166,
+      "wall_lilac": 89310132442351,
+      "wall_sky": 131691032014056,
+      "base_coral": 106784316985797,
+      "base_mint": 86162209747193,
+      "base_pink": 108283593489028,
+      "base_cream": 123470741806978,
+      "base_butter": 132341343661793,
+      "base_lilac": 77136955540360,
+      "base_sky": 111120051550786
+    }
+  },
+  "gameplay_props": {
+    "kit": 105552364553579,
+    "kit_note": "54 gp_* assets (one MeshPart per group), placed by ImportCrumbtonIsland step markers",
+    "textures": {
+      "gp_bakery": {
+        "C": 94892275789758,
+        "N": 113054008015386,
+        "R": 126179139898348,
+        "M": 126444526463150
+      },
+      "gp_candy": {
+        "C": 130746173345447,
+        "N": 91969539063865,
+        "R": 88622518707750,
+        "M": 99679451476086
+      },
+      "gp_exterior": {
+        "C": 127144030488899,
+        "N": 84956142700059,
+        "R": 123157108060714,
+        "M": 123408661470723
+      },
+      "gp_interior": {
+        "C": 115403046949159,
+        "N": 101887138157779,
+        "R": 131493664200255,
+        "M": 79887386528788
+      },
+      "gp_swap": {
+        "C": 130722760689807,
+        "N": 88678099484448,
+        "R": 95408818587518,
+        "M": 129109566859435
+      },
+      "gp_trucks": {
+        "C": 116140687819269,
+        "N": 82928933215881,
+        "R": 98212262082559,
+        "M": 95194486209705
+      }
+    }
+  },
+  "downtown_heists": {
+    "kit_v2": 124498308221104,
+    "kit_v1_superseded": 114542086895819,
+    "textures": {
+      "dh_cereal": {
+        "C": 107290909034116,
+        "N": 100885605058620,
+        "R": 126868968834916,
+        "M": 107942145647576
+      },
+      "dh_creamery": {
+        "C": 81495504420105,
+        "N": 107347328288424,
+        "R": 113337465837063,
+        "M": 133177352553845
+      },
+      "dh_donuts": {
+        "C": 78137156718456,
+        "N": 119140819302050,
+        "R": 84695154266878,
+        "M": 91852571093511
+      },
+      "dh_loot": {
+        "C": 110238986772608,
+        "N": 92002821699634,
+        "R": 118886324968616,
+        "M": 88563253749793
+      },
+      "dh_cereal_v2": {
+        "C": 120042948025132,
+        "N": 140425667694340,
+        "R": 126075597449525
+      },
+      "dh_cereal_ext": {
+        "C": 93804388554672,
+        "N": 127483998685456,
+        "R": 130811993683536,
+        "M": 80596817559317
+      },
+      "dh_loot_donuts": {
+        "C": 95145086319686,
+        "N": 80951629668303,
+        "R": 98596261158275
+      },
+      "dh_loot_creamery": {
+        "C": 72011729875120,
+        "N": 115230295158653,
+        "R": 78367308552415
+      },
+      "dh_loot_cereal": {
+        "C": 71456551172324,
+        "N": 76371263452687,
+        "R": 131894761327010,
+        "M": 117604484709207
+      }
+    },
+    "note": "tools/studio/ImportCrumbtonIsland_Heists.luau; loot -> ReplicatedStorage.Assets.Snacks"
+  },
+  "neon_signs": {
+    "kit": 98344177338458,
+    "kit_note": "6 signs + 6 glyph alphabets merged (189 MeshParts); tools/studio/ImportNeonSigns.luau; client NeonSignController",
+    "ns_atlas": {
+      "C": 74772523097204,
+      "N": 132210874697762,
+      "R": 136859109023115,
+      "M": 126595393524463
+    }
   }
 }

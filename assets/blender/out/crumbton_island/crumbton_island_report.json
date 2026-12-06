@@ -261,8 +261,8 @@
     "ground_tris_lod0": 44921,
     "ground_tris_lod1": 23988,
     "meshparts": 64,
-    "downtown_instances": 573,
-    "downtown_tris_lod0_all_instances": 60665,
+    "downtown_instances": 644,
+    "downtown_tris_lod0_all_instances": 79425,
     "downtown_tris_note": "sum over every instance (towers/mid-rises have _LOD1 FBXs; SLIM + streaming keep on-screen tris under PERF_BUDGET 500k); not counted: fol_flowers_berry, fol_flowers_sunny, fol_tree_blossom, fol_tree_sapling, fol_tree_shade, prop_hydrant, prop_plaza_bench, prop_plaza_lamp, prop_street_bin, prop_street_lamp",
     "collision_boxes": 162,
     "collision_hulls": 198,
@@ -311,7 +311,7 @@
       "heist_lot_cereal"
     ],
     "pocket_parks": 5,
-    "furniture": 552,
+    "furniture": 623,
     "instance_counts": {
       "isl_tower_b": 1,
       "isl_tower_c": 2,
@@ -340,7 +340,12 @@
       "prop_hydrant": 37,
       "prop_street_bin": 58,
       "prop_street_lamp": 46,
-      "dt_trolley_shelter": 3
+      "dt_trolley_shelter": 3,
+      "dt_roof_ac": 25,
+      "dt_roof_garden": 18,
+      "dt_roof_tank": 7,
+      "dt_roof_antenna": 18,
+      "dt_wall_mural": 3
     },
     "kit": {
       "dt_trolley_shelter": {
@@ -394,61 +399,110 @@
           "dt_fountain_court_Trim"
         ]
       },
-      "dt_infill_a": {
-        "tris_lod0": 334,
-        "tris_lod1": 156,
-        "meshparts": 3,
+      "dt_roof_tank": {
+        "tris_lod0": 198,
+        "tris_lod1": 68,
+        "meshparts": 1,
         "parts": [
+          "dt_roof_tank_Trim"
+        ]
+      },
+      "dt_roof_ac": {
+        "tris_lod0": 90,
+        "tris_lod1": 36,
+        "meshparts": 2,
+        "parts": [
+          "dt_roof_ac_Paint",
+          "dt_roof_ac_Trim"
+        ]
+      },
+      "dt_roof_antenna": {
+        "tris_lod0": 110,
+        "tris_lod1": 82,
+        "meshparts": 2,
+        "parts": [
+          "dt_roof_antenna_Paint",
+          "dt_roof_antenna_Trim"
+        ]
+      },
+      "dt_roof_garden": {
+        "tris_lod0": 516,
+        "tris_lod1": 100,
+        "meshparts": 1,
+        "parts": [
+          "dt_roof_garden_Trim"
+        ]
+      },
+      "dt_wall_mural": {
+        "tris_lod0": 192,
+        "tris_lod1": 32,
+        "meshparts": 2,
+        "parts": [
+          "dt_wall_mural_Paint",
+          "dt_wall_mural_Trim"
+        ]
+      },
+      "dt_infill_a": {
+        "tris_lod0": 618,
+        "tris_lod1": 240,
+        "meshparts": 4,
+        "parts": [
+          "dt_infill_a_Paint",
           "dt_infill_a_PlasterCream",
           "dt_infill_a_StuccoCoral",
           "dt_infill_a_Trim"
         ]
       },
       "dt_infill_b": {
-        "tris_lod0": 434,
-        "tris_lod1": 164,
-        "meshparts": 3,
+        "tris_lod0": 838,
+        "tris_lod1": 276,
+        "meshparts": 4,
         "parts": [
+          "dt_infill_b_Paint",
           "dt_infill_b_PlasterCream",
           "dt_infill_b_StuccoMint",
           "dt_infill_b_Trim"
         ]
       },
       "dt_infill_c": {
-        "tris_lod0": 272,
-        "tris_lod1": 150,
-        "meshparts": 3,
+        "tris_lod0": 494,
+        "tris_lod1": 220,
+        "meshparts": 4,
         "parts": [
+          "dt_infill_c_Paint",
           "dt_infill_c_PlasterCream",
           "dt_infill_c_StuccoPink",
           "dt_infill_c_Trim"
         ]
       },
       "dt_infill_d": {
-        "tris_lod0": 288,
-        "tris_lod1": 152,
-        "meshparts": 3,
+        "tris_lod0": 552,
+        "tris_lod1": 232,
+        "meshparts": 4,
         "parts": [
+          "dt_infill_d_Paint",
           "dt_infill_d_PlasterCream",
           "dt_infill_d_StuccoCoral",
           "dt_infill_d_Trim"
         ]
       },
       "dt_infill_e": {
-        "tris_lod0": 612,
-        "tris_lod1": 180,
-        "meshparts": 3,
+        "tris_lod0": 1144,
+        "tris_lod1": 320,
+        "meshparts": 4,
         "parts": [
+          "dt_infill_e_Paint",
           "dt_infill_e_PlasterCream",
           "dt_infill_e_StuccoMint",
           "dt_infill_e_Trim"
         ]
       },
       "dt_infill_f": {
-        "tris_lod0": 434,
-        "tris_lod1": 164,
-        "meshparts": 3,
+        "tris_lod0": 790,
+        "tris_lod1": 264,
+        "meshparts": 4,
         "parts": [
+          "dt_infill_f_Paint",
           "dt_infill_f_PlasterCream",
           "dt_infill_f_StuccoPink",
           "dt_infill_f_Trim"

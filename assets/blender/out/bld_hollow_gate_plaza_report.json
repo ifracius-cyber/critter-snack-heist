@@ -9,10 +9,10 @@
         "bld_hollow_gate_plaza_PlasterCream": 858,
         "bld_hollow_gate_plaza_Sign": 40,
         "bld_hollow_gate_plaza_SignBlade": 40,
-        "bld_hollow_gate_plaza_Trim": 592
+        "bld_hollow_gate_plaza_Trim": 590
       },
-      "tris_lod0": 3392,
-      "tris_lod1": 1232
+      "tris_lod0": 3390,
+      "tris_lod1": 1230
     },
     "prop_plaza_lamp": {
       "meshparts": 1,
@@ -40,8 +40,8 @@
     }
   },
   "placed_scene": {
-    "tris_lod0": 6948,
-    "tris_lod1": 2640,
+    "tris_lod0": 6946,
+    "tris_lod1": 2638,
     "lod1_ratio": 0.38,
     "unique_meshparts": 9,
     "meshpart_instances": 20,

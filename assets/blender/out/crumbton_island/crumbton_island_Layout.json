@@ -6951,7 +6951,7 @@
     ],
     "asset": "prop_plaza_lamp",
     "fbx": "../fbx/bld_hollow_gate_plaza/prop_plaza_lamp.fbx",
-    "scale": 1.0,
+    "scale": 1.22,
     "group": "clock_plaza",
     "collision": "Box"
    },
@@ -7063,7 +7063,7 @@
     ],
     "asset": "prop_plaza_lamp",
     "fbx": "../fbx/bld_hollow_gate_plaza/prop_plaza_lamp.fbx",
-    "scale": 1.0,
+    "scale": 1.22,
     "group": "clock_plaza",
     "collision": "Box"
    },
@@ -7175,7 +7175,7 @@
     ],
     "asset": "prop_plaza_lamp",
     "fbx": "../fbx/bld_hollow_gate_plaza/prop_plaza_lamp.fbx",
-    "scale": 1.0,
+    "scale": 1.22,
     "group": "clock_plaza",
     "collision": "Box"
    },
@@ -7287,7 +7287,7 @@
     ],
     "asset": "prop_plaza_lamp",
     "fbx": "../fbx/bld_hollow_gate_plaza/prop_plaza_lamp.fbx",
-    "scale": 1.0,
+    "scale": 1.22,
     "group": "clock_plaza",
     "collision": "Box"
    },
@@ -11767,7 +11767,7 @@
     ],
     "asset": "prop_plaza_lamp",
     "fbx": "../fbx/bld_hollow_gate_plaza/prop_plaza_lamp.fbx",
-    "scale": 1.0,
+    "scale": 1.22,
     "group": "street",
     "collision": "Box"
    },
@@ -11879,7 +11879,7 @@
     ],
     "asset": "prop_street_bin",
     "fbx": "../fbx/crumbton_houses_streets/prop_street_bin.fbx",
-    "scale": 1.0,
+    "scale": 0.6,
     "group": "street",
     "collision": "Box"
    },
@@ -11907,7 +11907,7 @@
     ],
     "asset": "prop_plaza_lamp",
     "fbx": "../fbx/bld_hollow_gate_plaza/prop_plaza_lamp.fbx",
-    "scale": 1.0,
+    "scale": 1.22,
     "group": "street",
     "collision": "Box"
    },
@@ -11991,7 +11991,7 @@
     ],
     "asset": "prop_street_bin",
     "fbx": "../fbx/crumbton_houses_streets/prop_street_bin.fbx",
-    "scale": 1.0,
+    "scale": 0.6,
     "group": "street",
     "collision": "Box"
    },
@@ -12019,7 +12019,7 @@
     ],
     "asset": "prop_plaza_lamp",
     "fbx": "../fbx/bld_hollow_gate_plaza/prop_plaza_lamp.fbx",
-    "scale": 1.0,
+    "scale": 1.22,
     "group": "street",
     "collision": "Box"
    },
@@ -12131,7 +12131,7 @@
     ],
     "asset": "prop_plaza_lamp",
     "fbx": "../fbx/bld_hollow_gate_plaza/prop_plaza_lamp.fbx",
-    "scale": 1.0,
+    "scale": 1.22,
     "group": "street",
     "collision": "Box"
    },
@@ -12243,7 +12243,7 @@
     ],
     "asset": "prop_street_bin",
     "fbx": "../fbx/crumbton_houses_streets/prop_street_bin.fbx",
-    "scale": 1.0,
+    "scale": 0.6,
     "group": "street",
     "collision": "Box"
    },
@@ -12271,7 +12271,7 @@
     ],
     "asset": "prop_plaza_lamp",
     "fbx": "../fbx/bld_hollow_gate_plaza/prop_plaza_lamp.fbx",
-    "scale": 1.0,
+    "scale": 1.22,
     "group": "street",
     "collision": "Box"
    },
@@ -12467,7 +12467,7 @@
     ],
     "asset": "prop_plaza_lamp",
     "fbx": "../fbx/bld_hollow_gate_plaza/prop_plaza_lamp.fbx",
-    "scale": 1.0,
+    "scale": 1.22,
     "group": "street",
     "collision": "Box"
    },
@@ -12579,7 +12579,7 @@
     ],
     "asset": "prop_street_bin",
     "fbx": "../fbx/crumbton_houses_streets/prop_street_bin.fbx",
-    "scale": 1.0,
+    "scale": 0.6,
     "group": "street",
     "collision": "Box"
    },
@@ -12607,7 +12607,7 @@
     ],
     "asset": "prop_plaza_lamp",
     "fbx": "../fbx/bld_hollow_gate_plaza/prop_plaza_lamp.fbx",
-    "scale": 1.0,
+    "scale": 1.22,
     "group": "street",
     "collision": "Box"
    },
@@ -12719,7 +12719,7 @@
     ],
     "asset": "prop_plaza_lamp",
     "fbx": "../fbx/bld_hollow_gate_plaza/prop_plaza_lamp.fbx",
-    "scale": 1.0,
+    "scale": 1.22,
     "group": "street",
     "collision": "Box"
    },
@@ -12803,7 +12803,7 @@
     ],
     "asset": "prop_street_bin",
     "fbx": "../fbx/crumbton_houses_streets/prop_street_bin.fbx",
-    "scale": 1.0,
+    "scale": 0.6,
     "group": "street",
     "collision": "Box"
    },
@@ -12831,7 +12831,7 @@
     ],
     "asset": "prop_plaza_lamp",
     "fbx": "../fbx/bld_hollow_gate_plaza/prop_plaza_lamp.fbx",
-    "scale": 1.0,
+    "scale": 1.22,
     "group": "street",
     "collision": "Box"
    },
@@ -12943,7 +12943,7 @@
     ],
     "asset": "prop_street_bin",
     "fbx": "../fbx/crumbton_houses_streets/prop_street_bin.fbx",
-    "scale": 1.0,
+    "scale": 0.6,
     "group": "street",
     "collision": "Box"
    },
@@ -12971,7 +12971,7 @@
     ],
     "asset": "prop_plaza_lamp",
     "fbx": "../fbx/bld_hollow_gate_plaza/prop_plaza_lamp.fbx",
-    "scale": 1.0,
+    "scale": 1.22,
     "group": "street",
     "collision": "Box"
    },
@@ -13083,7 +13083,7 @@
     ],
     "asset": "prop_plaza_lamp",
     "fbx": "../fbx/bld_hollow_gate_plaza/prop_plaza_lamp.fbx",
-    "scale": 1.0,
+    "scale": 1.22,
     "group": "street",
     "collision": "Box"
    },
@@ -13167,7 +13167,7 @@
     ],
     "asset": "prop_street_bin",
     "fbx": "../fbx/crumbton_houses_streets/prop_street_bin.fbx",
-    "scale": 1.0,
+    "scale": 0.6,
     "group": "street",
     "collision": "Box"
    },
@@ -13195,7 +13195,7 @@
     ],
     "asset": "prop_plaza_lamp",
     "fbx": "../fbx/bld_hollow_gate_plaza/prop_plaza_lamp.fbx",
-    "scale": 1.0,
+    "scale": 1.22,
     "group": "street",
     "collision": "Box"
    },
@@ -13307,7 +13307,7 @@
     ],
     "asset": "prop_street_bin",
     "fbx": "../fbx/crumbton_houses_streets/prop_street_bin.fbx",
-    "scale": 1.0,
+    "scale": 0.6,
     "group": "street",
     "collision": "Box"
    },
@@ -13363,7 +13363,7 @@
     ],
     "asset": "prop_street_bin",
     "fbx": "../fbx/crumbton_houses_streets/prop_street_bin.fbx",
-    "scale": 1.0,
+    "scale": 0.6,
     "group": "street",
     "collision": "Box"
    },
@@ -13447,7 +13447,7 @@
     ],
     "asset": "prop_street_bin",
     "fbx": "../fbx/crumbton_houses_streets/prop_street_bin.fbx",
-    "scale": 1.0,
+    "scale": 0.6,
     "group": "street",
     "collision": "Box"
    },
@@ -13587,7 +13587,7 @@
     ],
     "asset": "prop_street_bin",
     "fbx": "../fbx/crumbton_houses_streets/prop_street_bin.fbx",
-    "scale": 1.0,
+    "scale": 0.6,
     "group": "street",
     "collision": "Box"
    },
@@ -13671,7 +13671,7 @@
     ],
     "asset": "prop_street_bin",
     "fbx": "../fbx/crumbton_houses_streets/prop_street_bin.fbx",
-    "scale": 1.0,
+    "scale": 0.6,
     "group": "street",
     "collision": "Box"
    },
@@ -13699,7 +13699,7 @@
     ],
     "asset": "prop_street_bin",
     "fbx": "../fbx/crumbton_houses_streets/prop_street_bin.fbx",
-    "scale": 1.0,
+    "scale": 0.6,
     "group": "street",
     "collision": "Box"
    },
@@ -13755,7 +13755,7 @@
     ],
     "asset": "prop_street_bin",
     "fbx": "../fbx/crumbton_houses_streets/prop_street_bin.fbx",
-    "scale": 1.0,
+    "scale": 0.6,
     "group": "street",
     "collision": "Box"
    },
@@ -13811,7 +13811,7 @@
     ],
     "asset": "prop_plaza_lamp",
     "fbx": "../fbx/bld_hollow_gate_plaza/prop_plaza_lamp.fbx",
-    "scale": 1.0,
+    "scale": 1.22,
     "group": "street",
     "collision": "Box"
    },
@@ -13923,7 +13923,7 @@
     ],
     "asset": "prop_plaza_lamp",
     "fbx": "../fbx/bld_hollow_gate_plaza/prop_plaza_lamp.fbx",
-    "scale": 1.0,
+    "scale": 1.22,
     "group": "street",
     "collision": "Box"
    },
@@ -14035,7 +14035,7 @@
     ],
     "asset": "prop_street_bin",
     "fbx": "../fbx/crumbton_houses_streets/prop_street_bin.fbx",
-    "scale": 1.0,
+    "scale": 0.6,
     "group": "street",
     "collision": "Box"
    },
@@ -14063,7 +14063,7 @@
     ],
     "asset": "prop_plaza_lamp",
     "fbx": "../fbx/bld_hollow_gate_plaza/prop_plaza_lamp.fbx",
-    "scale": 1.0,
+    "scale": 1.22,
     "group": "street",
     "collision": "Box"
    },
@@ -14175,7 +14175,7 @@
     ],
     "asset": "prop_plaza_lamp",
     "fbx": "../fbx/bld_hollow_gate_plaza/prop_plaza_lamp.fbx",
-    "scale": 1.0,
+    "scale": 1.22,
     "group": "street",
     "collision": "Box"
    },
@@ -14287,7 +14287,7 @@
     ],
     "asset": "prop_street_bin",
     "fbx": "../fbx/crumbton_houses_streets/prop_street_bin.fbx",
-    "scale": 1.0,
+    "scale": 0.6,
     "group": "street",
     "collision": "Box"
    },
@@ -14315,7 +14315,7 @@
     ],
     "asset": "prop_plaza_lamp",
     "fbx": "../fbx/bld_hollow_gate_plaza/prop_plaza_lamp.fbx",
-    "scale": 1.0,
+    "scale": 1.22,
     "group": "street",
     "collision": "Box"
    },
@@ -14427,7 +14427,7 @@
     ],
     "asset": "prop_plaza_lamp",
     "fbx": "../fbx/bld_hollow_gate_plaza/prop_plaza_lamp.fbx",
-    "scale": 1.0,
+    "scale": 1.22,
     "group": "street",
     "collision": "Box"
    },
@@ -14483,7 +14483,7 @@
     ],
     "asset": "prop_plaza_lamp",
     "fbx": "../fbx/bld_hollow_gate_plaza/prop_plaza_lamp.fbx",
-    "scale": 1.0,
+    "scale": 1.22,
     "group": "street",
     "collision": "Box"
    },
@@ -14595,7 +14595,7 @@
     ],
     "asset": "prop_street_bin",
     "fbx": "../fbx/crumbton_houses_streets/prop_street_bin.fbx",
-    "scale": 1.0,
+    "scale": 0.6,
     "group": "street",
     "collision": "Box"
    },
@@ -14623,7 +14623,7 @@
     ],
     "asset": "prop_plaza_lamp",
     "fbx": "../fbx/bld_hollow_gate_plaza/prop_plaza_lamp.fbx",
-    "scale": 1.0,
+    "scale": 1.22,
     "group": "street",
     "collision": "Box"
    },
@@ -14735,7 +14735,7 @@
     ],
     "asset": "prop_plaza_lamp",
     "fbx": "../fbx/bld_hollow_gate_plaza/prop_plaza_lamp.fbx",
-    "scale": 1.0,
+    "scale": 1.22,
     "group": "street",
     "collision": "Box"
    },
@@ -14791,7 +14791,7 @@
     ],
     "asset": "prop_plaza_lamp",
     "fbx": "../fbx/bld_hollow_gate_plaza/prop_plaza_lamp.fbx",
-    "scale": 1.0,
+    "scale": 1.22,
     "group": "street",
     "collision": "Box"
    },
@@ -14903,7 +14903,7 @@
     ],
     "asset": "prop_street_bin",
     "fbx": "../fbx/crumbton_houses_streets/prop_street_bin.fbx",
-    "scale": 1.0,
+    "scale": 0.6,
     "group": "street",
     "collision": "Box"
    },
@@ -14931,7 +14931,7 @@
     ],
     "asset": "prop_plaza_lamp",
     "fbx": "../fbx/bld_hollow_gate_plaza/prop_plaza_lamp.fbx",
-    "scale": 1.0,
+    "scale": 1.22,
     "group": "street",
     "collision": "Box"
    },
@@ -14987,7 +14987,7 @@
     ],
     "asset": "prop_street_bin",
     "fbx": "../fbx/crumbton_houses_streets/prop_street_bin.fbx",
-    "scale": 1.0,
+    "scale": 0.6,
     "group": "street",
     "collision": "Box"
    },
@@ -15043,7 +15043,7 @@
     ],
     "asset": "prop_street_bin",
     "fbx": "../fbx/crumbton_houses_streets/prop_street_bin.fbx",
-    "scale": 1.0,
+    "scale": 0.6,
     "group": "street",
     "collision": "Box"
    },
@@ -15127,7 +15127,7 @@
     ],
     "asset": "prop_street_bin",
     "fbx": "../fbx/crumbton_houses_streets/prop_street_bin.fbx",
-    "scale": 1.0,
+    "scale": 0.6,
     "group": "street",
     "collision": "Box"
    },
@@ -15183,7 +15183,7 @@
     ],
     "asset": "prop_street_bin",
     "fbx": "../fbx/crumbton_houses_streets/prop_street_bin.fbx",
-    "scale": 1.0,
+    "scale": 0.6,
     "group": "street",
     "collision": "Box"
    },
@@ -15267,7 +15267,7 @@
     ],
     "asset": "prop_street_bin",
     "fbx": "../fbx/crumbton_houses_streets/prop_street_bin.fbx",
-    "scale": 1.0,
+    "scale": 0.6,
     "group": "street",
     "collision": "Box"
    },
@@ -15323,7 +15323,7 @@
     ],
     "asset": "prop_street_bin",
     "fbx": "../fbx/crumbton_houses_streets/prop_street_bin.fbx",
-    "scale": 1.0,
+    "scale": 0.6,
     "group": "street",
     "collision": "Box"
    },
@@ -15379,7 +15379,7 @@
     ],
     "asset": "prop_plaza_lamp",
     "fbx": "../fbx/bld_hollow_gate_plaza/prop_plaza_lamp.fbx",
-    "scale": 1.0,
+    "scale": 1.22,
     "group": "street",
     "collision": "Box"
    },
@@ -15547,7 +15547,7 @@
     ],
     "asset": "prop_plaza_lamp",
     "fbx": "../fbx/bld_hollow_gate_plaza/prop_plaza_lamp.fbx",
-    "scale": 1.0,
+    "scale": 1.22,
     "group": "street",
     "collision": "Box"
    },
@@ -15659,7 +15659,7 @@
     ],
     "asset": "prop_street_bin",
     "fbx": "../fbx/crumbton_houses_streets/prop_street_bin.fbx",
-    "scale": 1.0,
+    "scale": 0.6,
     "group": "street",
     "collision": "Box"
    },
@@ -15687,7 +15687,7 @@
     ],
     "asset": "prop_plaza_lamp",
     "fbx": "../fbx/bld_hollow_gate_plaza/prop_plaza_lamp.fbx",
-    "scale": 1.0,
+    "scale": 1.22,
     "group": "street",
     "collision": "Box"
    },
@@ -15799,7 +15799,7 @@
     ],
     "asset": "prop_plaza_lamp",
     "fbx": "../fbx/bld_hollow_gate_plaza/prop_plaza_lamp.fbx",
-    "scale": 1.0,
+    "scale": 1.22,
     "group": "street",
     "collision": "Box"
    },
@@ -15883,7 +15883,7 @@
     ],
     "asset": "prop_street_bin",
     "fbx": "../fbx/crumbton_houses_streets/prop_street_bin.fbx",
-    "scale": 1.0,
+    "scale": 0.6,
     "group": "street",
     "collision": "Box"
    },
@@ -15911,7 +15911,7 @@
     ],
     "asset": "prop_plaza_lamp",
     "fbx": "../fbx/bld_hollow_gate_plaza/prop_plaza_lamp.fbx",
-    "scale": 1.0,
+    "scale": 1.22,
     "group": "street",
     "collision": "Box"
    },
@@ -15995,7 +15995,7 @@
     ],
     "asset": "prop_plaza_lamp",
     "fbx": "../fbx/bld_hollow_gate_plaza/prop_plaza_lamp.fbx",
-    "scale": 1.0,
+    "scale": 1.22,
     "group": "street",
     "collision": "Box"
    },
@@ -16107,7 +16107,7 @@
     ],
     "asset": "prop_plaza_lamp",
     "fbx": "../fbx/bld_hollow_gate_plaza/prop_plaza_lamp.fbx",
-    "scale": 1.0,
+    "scale": 1.22,
     "group": "street",
     "collision": "Box"
    },
@@ -16219,7 +16219,7 @@
     ],
     "asset": "prop_plaza_lamp",
     "fbx": "../fbx/bld_hollow_gate_plaza/prop_plaza_lamp.fbx",
-    "scale": 1.0,
+    "scale": 1.22,
     "group": "street",
     "collision": "Box"
    },
@@ -16303,7 +16303,7 @@
     ],
     "asset": "prop_street_bin",
     "fbx": "../fbx/crumbton_houses_streets/prop_street_bin.fbx",
-    "scale": 1.0,
+    "scale": 0.6,
     "group": "street",
     "collision": "Box"
    },
@@ -16443,7 +16443,7 @@
     ],
     "asset": "prop_street_bin",
     "fbx": "../fbx/crumbton_houses_streets/prop_street_bin.fbx",
-    "scale": 1.0,
+    "scale": 0.6,
     "group": "street",
     "collision": "Box"
    },
@@ -16527,7 +16527,7 @@
     ],
     "asset": "prop_street_bin",
     "fbx": "../fbx/crumbton_houses_streets/prop_street_bin.fbx",
-    "scale": 1.0,
+    "scale": 0.6,
     "group": "street",
     "collision": "Box"
    },
@@ -16639,7 +16639,7 @@
     ],
     "asset": "prop_plaza_lamp",
     "fbx": "../fbx/bld_hollow_gate_plaza/prop_plaza_lamp.fbx",
-    "scale": 1.0,
+    "scale": 1.22,
     "group": "street",
     "collision": "Box"
    },
@@ -16751,7 +16751,7 @@
     ],
     "asset": "prop_street_bin",
     "fbx": "../fbx/crumbton_houses_streets/prop_street_bin.fbx",
-    "scale": 1.0,
+    "scale": 0.6,
     "group": "street",
     "collision": "Box"
    },
@@ -16779,7 +16779,7 @@
     ],
     "asset": "prop_plaza_lamp",
     "fbx": "../fbx/bld_hollow_gate_plaza/prop_plaza_lamp.fbx",
-    "scale": 1.0,
+    "scale": 1.22,
     "group": "street",
     "collision": "Box"
    },
@@ -16891,7 +16891,7 @@
     ],
     "asset": "prop_plaza_lamp",
     "fbx": "../fbx/bld_hollow_gate_plaza/prop_plaza_lamp.fbx",
-    "scale": 1.0,
+    "scale": 1.22,
     "group": "street",
     "collision": "Box"
    },
@@ -16975,7 +16975,7 @@
     ],
     "asset": "prop_street_bin",
     "fbx": "../fbx/crumbton_houses_streets/prop_street_bin.fbx",
-    "scale": 1.0,
+    "scale": 0.6,
     "group": "street",
     "collision": "Box"
    },
@@ -17003,7 +17003,7 @@
     ],
     "asset": "prop_plaza_lamp",
     "fbx": "../fbx/bld_hollow_gate_plaza/prop_plaza_lamp.fbx",
-    "scale": 1.0,
+    "scale": 1.22,
     "group": "street",
     "collision": "Box"
    },
@@ -17115,7 +17115,7 @@
     ],
     "asset": "prop_plaza_lamp",
     "fbx": "../fbx/bld_hollow_gate_plaza/prop_plaza_lamp.fbx",
-    "scale": 1.0,
+    "scale": 1.22,
     "group": "street",
     "collision": "Box"
    },
@@ -17227,7 +17227,7 @@
     ],
     "asset": "prop_street_bin",
     "fbx": "../fbx/crumbton_houses_streets/prop_street_bin.fbx",
-    "scale": 1.0,
+    "scale": 0.6,
     "group": "street",
     "collision": "Box"
    },
@@ -17311,7 +17311,7 @@
     ],
     "asset": "prop_street_bin",
     "fbx": "../fbx/crumbton_houses_streets/prop_street_bin.fbx",
-    "scale": 1.0,
+    "scale": 0.6,
     "group": "street",
     "collision": "Box"
    },
@@ -17339,7 +17339,7 @@
     ],
     "asset": "prop_plaza_lamp",
     "fbx": "../fbx/bld_hollow_gate_plaza/prop_plaza_lamp.fbx",
-    "scale": 1.0,
+    "scale": 1.22,
     "group": "street",
     "collision": "Box"
    },
@@ -17451,7 +17451,7 @@
     ],
     "asset": "prop_plaza_lamp",
     "fbx": "../fbx/bld_hollow_gate_plaza/prop_plaza_lamp.fbx",
-    "scale": 1.0,
+    "scale": 1.22,
     "group": "street",
     "collision": "Box"
    },
@@ -17563,7 +17563,7 @@
     ],
     "asset": "prop_street_bin",
     "fbx": "../fbx/crumbton_houses_streets/prop_street_bin.fbx",
-    "scale": 1.0,
+    "scale": 0.6,
     "group": "street",
     "collision": "Box"
    },
@@ -17591,7 +17591,7 @@
     ],
     "asset": "prop_plaza_lamp",
     "fbx": "../fbx/bld_hollow_gate_plaza/prop_plaza_lamp.fbx",
-    "scale": 1.0,
+    "scale": 1.22,
     "group": "street",
     "collision": "Box"
    },
@@ -17703,7 +17703,7 @@
     ],
     "asset": "prop_plaza_lamp",
     "fbx": "../fbx/bld_hollow_gate_plaza/prop_plaza_lamp.fbx",
-    "scale": 1.0,
+    "scale": 1.22,
     "group": "street",
     "collision": "Box"
    },
@@ -17731,7 +17731,7 @@
     ],
     "asset": "prop_street_bin",
     "fbx": "../fbx/crumbton_houses_streets/prop_street_bin.fbx",
-    "scale": 1.0,
+    "scale": 0.6,
     "group": "street",
     "collision": "Box"
    },
@@ -17787,7 +17787,7 @@
     ],
     "asset": "prop_plaza_lamp",
     "fbx": "../fbx/bld_hollow_gate_plaza/prop_plaza_lamp.fbx",
-    "scale": 1.0,
+    "scale": 1.22,
     "group": "street",
     "collision": "Box"
    },
@@ -17843,7 +17843,7 @@
     ],
     "asset": "prop_street_bin",
     "fbx": "../fbx/crumbton_houses_streets/prop_street_bin.fbx",
-    "scale": 1.0,
+    "scale": 0.6,
     "group": "street",
     "collision": "Box"
    },
@@ -17871,7 +17871,7 @@
     ],
     "asset": "prop_plaza_lamp",
     "fbx": "../fbx/bld_hollow_gate_plaza/prop_plaza_lamp.fbx",
-    "scale": 1.0,
+    "scale": 1.22,
     "group": "street",
     "collision": "Box"
    },
@@ -17983,7 +17983,7 @@
     ],
     "asset": "prop_plaza_lamp",
     "fbx": "../fbx/bld_hollow_gate_plaza/prop_plaza_lamp.fbx",
-    "scale": 1.0,
+    "scale": 1.22,
     "group": "street",
     "collision": "Box"
    },
@@ -18067,7 +18067,7 @@
     ],
     "asset": "prop_street_bin",
     "fbx": "../fbx/crumbton_houses_streets/prop_street_bin.fbx",
-    "scale": 1.0,
+    "scale": 0.6,
     "group": "street",
     "collision": "Box"
    },
@@ -18095,7 +18095,7 @@
     ],
     "asset": "prop_plaza_lamp",
     "fbx": "../fbx/bld_hollow_gate_plaza/prop_plaza_lamp.fbx",
-    "scale": 1.0,
+    "scale": 1.22,
     "group": "street",
     "collision": "Box"
    },
@@ -18179,7 +18179,7 @@
     ],
     "asset": "prop_plaza_lamp",
     "fbx": "../fbx/bld_hollow_gate_plaza/prop_plaza_lamp.fbx",
-    "scale": 1.0,
+    "scale": 1.22,
     "group": "street",
     "collision": "Box"
    },
@@ -18291,7 +18291,7 @@
     ],
     "asset": "prop_street_bin",
     "fbx": "../fbx/crumbton_houses_streets/prop_street_bin.fbx",
-    "scale": 1.0,
+    "scale": 0.6,
     "group": "street",
     "collision": "Box"
    },
@@ -18319,7 +18319,7 @@
     ],
     "asset": "prop_plaza_lamp",
     "fbx": "../fbx/bld_hollow_gate_plaza/prop_plaza_lamp.fbx",
-    "scale": 1.0,
+    "scale": 1.22,
     "group": "street",
     "collision": "Box"
    },
@@ -18347,7 +18347,7 @@
     ],
     "asset": "prop_street_bin",
     "fbx": "../fbx/crumbton_houses_streets/prop_street_bin.fbx",
-    "scale": 1.0,
+    "scale": 0.6,
     "group": "street",
     "collision": "Box"
    },
@@ -18375,7 +18375,7 @@
     ],
     "asset": "prop_plaza_lamp",
     "fbx": "../fbx/bld_hollow_gate_plaza/prop_plaza_lamp.fbx",
-    "scale": 1.0,
+    "scale": 1.22,
     "group": "street",
     "collision": "Box"
    },
@@ -18487,7 +18487,7 @@
     ],
     "asset": "prop_plaza_lamp",
     "fbx": "../fbx/bld_hollow_gate_plaza/prop_plaza_lamp.fbx",
-    "scale": 1.0,
+    "scale": 1.22,
     "group": "street",
     "collision": "Box"
    },
@@ -18599,7 +18599,7 @@
     ],
     "asset": "prop_street_bin",
     "fbx": "../fbx/crumbton_houses_streets/prop_street_bin.fbx",
-    "scale": 1.0,
+    "scale": 0.6,
     "group": "street",
     "collision": "Box"
    },
@@ -18627,7 +18627,7 @@
     ],
     "asset": "prop_plaza_lamp",
     "fbx": "../fbx/bld_hollow_gate_plaza/prop_plaza_lamp.fbx",
-    "scale": 1.0,
+    "scale": 1.22,
     "group": "street",
     "collision": "Box"
    },
@@ -18739,7 +18739,7 @@
     ],
     "asset": "prop_plaza_lamp",
     "fbx": "../fbx/bld_hollow_gate_plaza/prop_plaza_lamp.fbx",
-    "scale": 1.0,
+    "scale": 1.22,
     "group": "street",
     "collision": "Box"
    },
@@ -18823,7 +18823,7 @@
     ],
     "asset": "prop_street_bin",
     "fbx": "../fbx/crumbton_houses_streets/prop_street_bin.fbx",
-    "scale": 1.0,
+    "scale": 0.6,
     "group": "street",
     "collision": "Box"
    },
@@ -18851,7 +18851,7 @@
     ],
     "asset": "prop_plaza_lamp",
     "fbx": "../fbx/bld_hollow_gate_plaza/prop_plaza_lamp.fbx",
-    "scale": 1.0,
+    "scale": 1.22,
     "group": "street",
     "collision": "Box"
    },
@@ -18963,7 +18963,7 @@
     ],
     "asset": "prop_street_bin",
     "fbx": "../fbx/crumbton_houses_streets/prop_street_bin.fbx",
-    "scale": 1.0,
+    "scale": 0.6,
     "group": "street",
     "collision": "Box"
    },
@@ -18991,7 +18991,7 @@
     ],
     "asset": "prop_plaza_lamp",
     "fbx": "../fbx/bld_hollow_gate_plaza/prop_plaza_lamp.fbx",
-    "scale": 1.0,
+    "scale": 1.22,
     "group": "street",
     "collision": "Box"
    },
@@ -19103,7 +19103,7 @@
     ],
     "asset": "prop_plaza_lamp",
     "fbx": "../fbx/bld_hollow_gate_plaza/prop_plaza_lamp.fbx",
-    "scale": 1.0,
+    "scale": 1.22,
     "group": "street",
     "collision": "Box"
    },
@@ -19215,7 +19215,7 @@
     ],
     "asset": "prop_street_bin",
     "fbx": "../fbx/crumbton_houses_streets/prop_street_bin.fbx",
-    "scale": 1.0,
+    "scale": 0.6,
     "group": "street",
     "collision": "Box"
    },
@@ -19243,7 +19243,7 @@
     ],
     "asset": "prop_plaza_lamp",
     "fbx": "../fbx/bld_hollow_gate_plaza/prop_plaza_lamp.fbx",
-    "scale": 1.0,
+    "scale": 1.22,
     "group": "street",
     "collision": "Box"
    },
@@ -19327,7 +19327,7 @@
     ],
     "asset": "prop_plaza_lamp",
     "fbx": "../fbx/bld_hollow_gate_plaza/prop_plaza_lamp.fbx",
-    "scale": 1.0,
+    "scale": 1.22,
     "group": "street",
     "collision": "Box"
    },
@@ -19495,7 +19495,7 @@
     ],
     "asset": "prop_street_bin",
     "fbx": "../fbx/crumbton_houses_streets/prop_street_bin.fbx",
-    "scale": 1.0,
+    "scale": 0.6,
     "group": "street",
     "collision": "Box"
    },
@@ -19523,7 +19523,7 @@
     ],
     "asset": "prop_plaza_lamp",
     "fbx": "../fbx/bld_hollow_gate_plaza/prop_plaza_lamp.fbx",
-    "scale": 1.0,
+    "scale": 1.22,
     "group": "street",
     "collision": "Box"
    },
@@ -19635,7 +19635,7 @@
     ],
     "asset": "prop_plaza_lamp",
     "fbx": "../fbx/bld_hollow_gate_plaza/prop_plaza_lamp.fbx",
-    "scale": 1.0,
+    "scale": 1.22,
     "group": "street",
     "collision": "Box"
    },
@@ -19719,7 +19719,7 @@
     ],
     "asset": "prop_street_bin",
     "fbx": "../fbx/crumbton_houses_streets/prop_street_bin.fbx",
-    "scale": 1.0,
+    "scale": 0.6,
     "group": "street",
     "collision": "Box"
    },
@@ -19747,7 +19747,7 @@
     ],
     "asset": "prop_plaza_lamp",
     "fbx": "../fbx/bld_hollow_gate_plaza/prop_plaza_lamp.fbx",
-    "scale": 1.0,
+    "scale": 1.22,
     "group": "street",
     "collision": "Box"
    },
@@ -19859,7 +19859,7 @@
     ],
     "asset": "prop_plaza_lamp",
     "fbx": "../fbx/bld_hollow_gate_plaza/prop_plaza_lamp.fbx",
-    "scale": 1.0,
+    "scale": 1.22,
     "group": "street",
     "collision": "Box"
    },
@@ -19971,7 +19971,7 @@
     ],
     "asset": "prop_street_bin",
     "fbx": "../fbx/crumbton_houses_streets/prop_street_bin.fbx",
-    "scale": 1.0,
+    "scale": 0.6,
     "group": "street",
     "collision": "Box"
    },
@@ -19999,7 +19999,7 @@
     ],
     "asset": "prop_plaza_lamp",
     "fbx": "../fbx/bld_hollow_gate_plaza/prop_plaza_lamp.fbx",
-    "scale": 1.0,
+    "scale": 1.22,
     "group": "street",
     "collision": "Box"
    },
@@ -20111,7 +20111,7 @@
     ],
     "asset": "prop_plaza_lamp",
     "fbx": "../fbx/bld_hollow_gate_plaza/prop_plaza_lamp.fbx",
-    "scale": 1.0,
+    "scale": 1.22,
     "group": "street",
     "collision": "Box"
    },
@@ -20195,7 +20195,7 @@
     ],
     "asset": "prop_street_bin",
     "fbx": "../fbx/crumbton_houses_streets/prop_street_bin.fbx",
-    "scale": 1.0,
+    "scale": 0.6,
     "group": "street",
     "collision": "Box"
    },
@@ -20223,7 +20223,7 @@
     ],
     "asset": "prop_plaza_lamp",
     "fbx": "../fbx/bld_hollow_gate_plaza/prop_plaza_lamp.fbx",
-    "scale": 1.0,
+    "scale": 1.22,
     "group": "street",
     "collision": "Box"
    },
@@ -20335,7 +20335,7 @@
     ],
     "asset": "prop_plaza_lamp",
     "fbx": "../fbx/bld_hollow_gate_plaza/prop_plaza_lamp.fbx",
-    "scale": 1.0,
+    "scale": 1.22,
     "group": "street",
     "collision": "Box"
    },
@@ -20419,7 +20419,7 @@
     ],
     "asset": "prop_street_bin",
     "fbx": "../fbx/crumbton_houses_streets/prop_street_bin.fbx",
-    "scale": 1.0,
+    "scale": 0.6,
     "group": "street",
     "collision": "Box"
    },
@@ -20447,7 +20447,7 @@
     ],
     "asset": "prop_plaza_lamp",
     "fbx": "../fbx/bld_hollow_gate_plaza/prop_plaza_lamp.fbx",
-    "scale": 1.0,
+    "scale": 1.22,
     "group": "street",
     "collision": "Box"
    },
@@ -20559,7 +20559,7 @@
     ],
     "asset": "prop_street_bin",
     "fbx": "../fbx/crumbton_houses_streets/prop_street_bin.fbx",
-    "scale": 1.0,
+    "scale": 0.6,
     "group": "street",
     "collision": "Box"
    },
@@ -20671,7 +20671,7 @@
     ],
     "asset": "prop_street_bin",
     "fbx": "../fbx/crumbton_houses_streets/prop_street_bin.fbx",
-    "scale": 1.0,
+    "scale": 0.6,
     "group": "street",
     "collision": "Box"
    },
@@ -20755,7 +20755,7 @@
     ],
     "asset": "prop_street_bin",
     "fbx": "../fbx/crumbton_houses_streets/prop_street_bin.fbx",
-    "scale": 1.0,
+    "scale": 0.6,
     "group": "street",
     "collision": "Box"
    },
@@ -21119,7 +21119,7 @@
     ],
     "asset": "prop_street_bin",
     "fbx": "../fbx/crumbton_houses_streets/prop_street_bin.fbx",
-    "scale": 1.0,
+    "scale": 0.6,
     "group": "street",
     "collision": "Box"
    },
@@ -21259,7 +21259,7 @@
     ],
     "asset": "prop_street_bin",
     "fbx": "../fbx/crumbton_houses_streets/prop_street_bin.fbx",
-    "scale": 1.0,
+    "scale": 0.6,
     "group": "street",
     "collision": "Box"
    },
@@ -21343,7 +21343,7 @@
     ],
     "asset": "prop_street_bin",
     "fbx": "../fbx/crumbton_houses_streets/prop_street_bin.fbx",
-    "scale": 1.0,
+    "scale": 0.6,
     "group": "street",
     "collision": "Box"
    },
@@ -21483,7 +21483,7 @@
     ],
     "asset": "prop_street_bin",
     "fbx": "../fbx/crumbton_houses_streets/prop_street_bin.fbx",
-    "scale": 1.0,
+    "scale": 0.6,
     "group": "street",
     "collision": "Box"
    },
@@ -21567,7 +21567,7 @@
     ],
     "asset": "prop_street_bin",
     "fbx": "../fbx/crumbton_houses_streets/prop_street_bin.fbx",
-    "scale": 1.0,
+    "scale": 0.6,
     "group": "street",
     "collision": "Box"
    },
@@ -21735,7 +21735,7 @@
     ],
     "asset": "prop_street_bin",
     "fbx": "../fbx/crumbton_houses_streets/prop_street_bin.fbx",
-    "scale": 1.0,
+    "scale": 0.6,
     "group": "street",
     "collision": "Box"
    },
@@ -21819,7 +21819,7 @@
     ],
     "asset": "prop_street_bin",
     "fbx": "../fbx/crumbton_houses_streets/prop_street_bin.fbx",
-    "scale": 1.0,
+    "scale": 0.6,
     "group": "street",
     "collision": "Box"
    },
@@ -22269,6 +22269,1994 @@
     "fbx": "../crumbton_island/kit/dt_cafe_set.fbx",
     "scale": 1.0,
     "group": "cafe",
+    "collision": "Box"
+   },
+   {
+    "id": "sf_0552",
+    "position": [
+     263.04,
+     25.5,
+     -181.52
+    ],
+    "yaw_deg": -12.8,
+    "cframe": [
+     263.04,
+     25.5,
+     -181.52,
+     0.9751,
+     0,
+     -0.2215,
+     0,
+     1,
+     0,
+     0.2215,
+     0,
+     0.9751
+    ],
+    "asset": "dt_roof_ac",
+    "fbx": "../crumbton_island/kit/dt_roof_ac.fbx",
+    "scale": 1.0,
+    "group": "roof:isl_shoprow_c",
+    "collision": "Box"
+   },
+   {
+    "id": "sf_0553",
+    "position": [
+     289.37,
+     25.5,
+     -175.54
+    ],
+    "yaw_deg": -12.8,
+    "cframe": [
+     289.37,
+     25.5,
+     -175.54,
+     0.9751,
+     0,
+     -0.2215,
+     0,
+     1,
+     0,
+     0.2215,
+     0,
+     0.9751
+    ],
+    "asset": "dt_roof_garden",
+    "fbx": "../crumbton_island/kit/dt_roof_garden.fbx",
+    "scale": 1.0,
+    "group": "roof:isl_shoprow_c",
+    "collision": "Box"
+   },
+   {
+    "id": "sf_0554",
+    "position": [
+     275.99,
+     25.5,
+     -177.55
+    ],
+    "yaw_deg": 77.2,
+    "cframe": [
+     275.99,
+     25.5,
+     -177.55,
+     0.2215,
+     0,
+     0.9751,
+     0,
+     1,
+     0,
+     -0.9751,
+     0,
+     0.2215
+    ],
+    "asset": "dt_roof_tank",
+    "fbx": "../crumbton_island/kit/dt_roof_tank.fbx",
+    "scale": 1.0,
+    "group": "roof:isl_shoprow_c",
+    "collision": "Hull"
+   },
+   {
+    "id": "sf_0555",
+    "position": [
+     267.91,
+     25.5,
+     -202.97
+    ],
+    "yaw_deg": 77.2,
+    "cframe": [
+     267.91,
+     25.5,
+     -202.97,
+     0.2215,
+     0,
+     0.9751,
+     0,
+     1,
+     0,
+     -0.9751,
+     0,
+     0.2215
+    ],
+    "asset": "dt_roof_antenna",
+    "fbx": "../crumbton_island/kit/dt_roof_antenna.fbx",
+    "scale": 1.0,
+    "group": "roof:isl_shoprow_c",
+    "collision": "none"
+   },
+   {
+    "id": "sf_0556",
+    "position": [
+     291.16,
+     25.5,
+     -187.95
+    ],
+    "yaw_deg": 167.2,
+    "cframe": [
+     291.16,
+     25.5,
+     -187.95,
+     -0.9751,
+     0,
+     0.2215,
+     0,
+     1,
+     0,
+     -0.2215,
+     0,
+     -0.9751
+    ],
+    "asset": "dt_roof_ac",
+    "fbx": "../crumbton_island/kit/dt_roof_ac.fbx",
+    "scale": 1.0,
+    "group": "roof:isl_shoprow_c",
+    "collision": "Box"
+   },
+   {
+    "id": "sf_0557",
+    "position": [
+     259.91,
+     0.5,
+     -195.04
+    ],
+    "yaw_deg": -102.8,
+    "cframe": [
+     259.91,
+     0.5,
+     -195.04,
+     -0.2215,
+     0,
+     -0.9751,
+     0,
+     1,
+     0,
+     0.9751,
+     0,
+     -0.2215
+    ],
+    "asset": "dt_wall_mural",
+    "fbx": "../crumbton_island/kit/dt_wall_mural.fbx",
+    "scale": 1.0,
+    "group": "mural:isl_shoprow_c",
+    "collision": "none (flush to wall)"
+   },
+   {
+    "id": "sf_0558",
+    "position": [
+     536.54,
+     64.5,
+     -192.07
+    ],
+    "yaw_deg": 252.8,
+    "cframe": [
+     536.54,
+     64.5,
+     -192.07,
+     -0.2957,
+     0,
+     -0.9553,
+     0,
+     1,
+     0,
+     0.9553,
+     0,
+     -0.2957
+    ],
+    "asset": "dt_roof_garden",
+    "fbx": "../crumbton_island/kit/dt_roof_garden.fbx",
+    "scale": 1.0,
+    "group": "roof:isl_midrise_a",
+    "collision": "Box"
+   },
+   {
+    "id": "sf_0559",
+    "position": [
+     510.76,
+     64.5,
+     -200.08
+    ],
+    "yaw_deg": 162.8,
+    "cframe": [
+     510.76,
+     64.5,
+     -200.08,
+     -0.9553,
+     0,
+     0.2957,
+     0,
+     1,
+     0,
+     -0.2957,
+     0,
+     -0.9553
+    ],
+    "asset": "dt_roof_ac",
+    "fbx": "../crumbton_island/kit/dt_roof_ac.fbx",
+    "scale": 1.0,
+    "group": "roof:isl_midrise_a",
+    "collision": "Box"
+   },
+   {
+    "id": "sf_0560",
+    "position": [
+     523.95,
+     64.5,
+     -197.03
+    ],
+    "yaw_deg": 252.8,
+    "cframe": [
+     523.95,
+     64.5,
+     -197.03,
+     -0.2957,
+     0,
+     -0.9553,
+     0,
+     1,
+     0,
+     0.9553,
+     0,
+     -0.2957
+    ],
+    "asset": "dt_roof_tank",
+    "fbx": "../crumbton_island/kit/dt_roof_tank.fbx",
+    "scale": 1.0,
+    "group": "roof:isl_midrise_a",
+    "collision": "Hull"
+   },
+   {
+    "id": "sf_0561",
+    "position": [
+     529.73,
+     64.5,
+     -170.11
+    ],
+    "yaw_deg": 162.8,
+    "cframe": [
+     529.73,
+     64.5,
+     -170.11,
+     -0.9553,
+     0,
+     0.2957,
+     0,
+     1,
+     0,
+     -0.2957,
+     0,
+     -0.9553
+    ],
+    "asset": "dt_roof_ac",
+    "fbx": "../crumbton_island/kit/dt_roof_ac.fbx",
+    "scale": 1.0,
+    "group": "roof:isl_midrise_a",
+    "collision": "Box"
+   },
+   {
+    "id": "sf_0562",
+    "position": [
+     507.86,
+     64.5,
+     -187.36
+    ],
+    "yaw_deg": 162.8,
+    "cframe": [
+     507.86,
+     64.5,
+     -187.36,
+     -0.9553,
+     0,
+     0.2957,
+     0,
+     1,
+     0,
+     -0.2957,
+     0,
+     -0.9553
+    ],
+    "asset": "dt_roof_antenna",
+    "fbx": "../crumbton_island/kit/dt_roof_antenna.fbx",
+    "scale": 1.0,
+    "group": "roof:isl_midrise_a",
+    "collision": "none"
+   },
+   {
+    "id": "sf_0563",
+    "position": [
+     334.19,
+     25.5,
+     18.51
+    ],
+    "yaw_deg": 101.5,
+    "cframe": [
+     334.19,
+     25.5,
+     18.51,
+     -0.1994,
+     0,
+     0.9799,
+     0,
+     1,
+     0,
+     -0.9799,
+     0,
+     -0.1994
+    ],
+    "asset": "dt_roof_ac",
+    "fbx": "../crumbton_island/kit/dt_roof_ac.fbx",
+    "scale": 1.0,
+    "group": "roof:isl_shoprow_c",
+    "collision": "Box"
+   },
+   {
+    "id": "sf_0564",
+    "position": [
+     360.65,
+     25.5,
+     13.13
+    ],
+    "yaw_deg": 11.5,
+    "cframe": [
+     360.65,
+     25.5,
+     13.13,
+     0.9799,
+     0,
+     0.1994,
+     0,
+     1,
+     0,
+     -0.1994,
+     0,
+     0.9799
+    ],
+    "asset": "dt_roof_ac",
+    "fbx": "../crumbton_island/kit/dt_roof_ac.fbx",
+    "scale": 1.0,
+    "group": "roof:isl_shoprow_c",
+    "collision": "Box"
+   },
+   {
+    "id": "sf_0565",
+    "position": [
+     347.62,
+     25.5,
+     16.8
+    ],
+    "yaw_deg": 11.5,
+    "cframe": [
+     347.62,
+     25.5,
+     16.8,
+     0.9799,
+     0,
+     0.1994,
+     0,
+     1,
+     0,
+     -0.1994,
+     0,
+     0.9799
+    ],
+    "asset": "dt_roof_tank",
+    "fbx": "../crumbton_island/kit/dt_roof_tank.fbx",
+    "scale": 1.0,
+    "group": "roof:isl_shoprow_c",
+    "collision": "Hull"
+   },
+   {
+    "id": "sf_0566",
+    "position": [
+     329.81,
+     25.5,
+     -3.05
+    ],
+    "yaw_deg": 191.5,
+    "cframe": [
+     329.81,
+     25.5,
+     -3.05,
+     -0.9799,
+     0,
+     -0.1994,
+     0,
+     1,
+     0,
+     0.1994,
+     0,
+     -0.9799
+    ],
+    "asset": "dt_roof_garden",
+    "fbx": "../crumbton_island/kit/dt_roof_garden.fbx",
+    "scale": 1.0,
+    "group": "roof:isl_shoprow_c",
+    "collision": "Box"
+   },
+   {
+    "id": "sf_0567",
+    "position": [
+     357.18,
+     25.5,
+     1.08
+    ],
+    "yaw_deg": 101.5,
+    "cframe": [
+     357.18,
+     25.5,
+     1.08,
+     -0.1994,
+     0,
+     0.9799,
+     0,
+     1,
+     0,
+     -0.9799,
+     0,
+     -0.1994
+    ],
+    "asset": "dt_roof_antenna",
+    "fbx": "../crumbton_island/kit/dt_roof_antenna.fbx",
+    "scale": 1.0,
+    "group": "roof:isl_shoprow_c",
+    "collision": "none"
+   },
+   {
+    "id": "sf_0568",
+    "position": [
+     364.09,
+     0.5,
+     -0.32
+    ],
+    "yaw_deg": 101.5,
+    "cframe": [
+     364.09,
+     0.5,
+     -0.32,
+     -0.1994,
+     0,
+     0.9799,
+     0,
+     1,
+     0,
+     -0.9799,
+     0,
+     -0.1994
+    ],
+    "asset": "dt_wall_mural",
+    "fbx": "../crumbton_island/kit/dt_wall_mural.fbx",
+    "scale": 1.0,
+    "group": "mural:isl_shoprow_c",
+    "collision": "none (flush to wall)"
+   },
+   {
+    "id": "sf_0569",
+    "position": [
+     245.86,
+     35.5,
+     42.72
+    ],
+    "yaw_deg": 16.1,
+    "cframe": [
+     245.86,
+     35.5,
+     42.72,
+     0.9608,
+     0,
+     0.2773,
+     0,
+     1,
+     0,
+     -0.2773,
+     0,
+     0.9608
+    ],
+    "asset": "dt_roof_ac",
+    "fbx": "../crumbton_island/kit/dt_roof_ac.fbx",
+    "scale": 1.0,
+    "group": "roof:isl_shoprow_b",
+    "collision": "Box"
+   },
+   {
+    "id": "sf_0570",
+    "position": [
+     316.94,
+     35.5,
+     22.14
+    ],
+    "yaw_deg": 16.1,
+    "cframe": [
+     316.94,
+     35.5,
+     22.14,
+     0.9608,
+     0,
+     0.2773,
+     0,
+     1,
+     0,
+     -0.2773,
+     0,
+     0.9608
+    ],
+    "asset": "dt_roof_ac",
+    "fbx": "../crumbton_island/kit/dt_roof_ac.fbx",
+    "scale": 1.0,
+    "group": "roof:isl_shoprow_b",
+    "collision": "Box"
+   },
+   {
+    "id": "sf_0571",
+    "position": [
+     281.68,
+     35.5,
+     33.39
+    ],
+    "yaw_deg": 16.1,
+    "cframe": [
+     281.68,
+     35.5,
+     33.39,
+     0.9608,
+     0,
+     0.2773,
+     0,
+     1,
+     0,
+     -0.2773,
+     0,
+     0.9608
+    ],
+    "asset": "dt_roof_tank",
+    "fbx": "../crumbton_island/kit/dt_roof_tank.fbx",
+    "scale": 1.0,
+    "group": "roof:isl_shoprow_b",
+    "collision": "Hull"
+   },
+   {
+    "id": "sf_0572",
+    "position": [
+     239.74,
+     35.5,
+     21.59
+    ],
+    "yaw_deg": 16.1,
+    "cframe": [
+     239.74,
+     35.5,
+     21.59,
+     0.9608,
+     0,
+     0.2773,
+     0,
+     1,
+     0,
+     -0.2773,
+     0,
+     0.9608
+    ],
+    "asset": "dt_roof_garden",
+    "fbx": "../crumbton_island/kit/dt_roof_garden.fbx",
+    "scale": 1.0,
+    "group": "roof:isl_shoprow_b",
+    "collision": "Box"
+   },
+   {
+    "id": "sf_0573",
+    "position": [
+     312.5,
+     35.5,
+     10.41
+    ],
+    "yaw_deg": 196.1,
+    "cframe": [
+     312.5,
+     35.5,
+     10.41,
+     -0.9608,
+     0,
+     -0.2773,
+     0,
+     1,
+     0,
+     0.2773,
+     0,
+     -0.9608
+    ],
+    "asset": "dt_roof_antenna",
+    "fbx": "../crumbton_island/kit/dt_roof_antenna.fbx",
+    "scale": 1.0,
+    "group": "roof:isl_shoprow_b",
+    "collision": "none"
+   },
+   {
+    "id": "sf_0574",
+    "position": [
+     193.0,
+     25.5,
+     3.11
+    ],
+    "yaw_deg": -71.7,
+    "cframe": [
+     193.0,
+     25.5,
+     3.11,
+     0.314,
+     0,
+     -0.9494,
+     0,
+     1,
+     0,
+     0.9494,
+     0,
+     0.314
+    ],
+    "asset": "dt_roof_ac",
+    "fbx": "../crumbton_island/kit/dt_roof_ac.fbx",
+    "scale": 1.0,
+    "group": "roof:isl_shoprow_c",
+    "collision": "Box"
+   },
+   {
+    "id": "sf_0575",
+    "position": [
+     201.49,
+     25.5,
+     28.74
+    ],
+    "yaw_deg": 108.3,
+    "cframe": [
+     201.49,
+     25.5,
+     28.74,
+     -0.314,
+     0,
+     0.9494,
+     0,
+     1,
+     0,
+     -0.9494,
+     0,
+     -0.314
+    ],
+    "asset": "dt_roof_tank",
+    "fbx": "../crumbton_island/kit/dt_roof_tank.fbx",
+    "scale": 1.0,
+    "group": "roof:isl_shoprow_c",
+    "collision": "Hull"
+   },
+   {
+    "id": "sf_0576",
+    "position": [
+     196.29,
+     25.5,
+     16.24
+    ],
+    "yaw_deg": 108.3,
+    "cframe": [
+     196.29,
+     25.5,
+     16.24,
+     -0.314,
+     0,
+     0.9494,
+     0,
+     1,
+     0,
+     -0.9494,
+     0,
+     -0.314
+    ],
+    "asset": "dt_roof_ac",
+    "fbx": "../crumbton_island/kit/dt_roof_ac.fbx",
+    "scale": 1.0,
+    "group": "roof:isl_shoprow_c",
+    "collision": "Box"
+   },
+   {
+    "id": "sf_0577",
+    "position": [
+     213.88,
+     25.5,
+     -3.81
+    ],
+    "yaw_deg": -71.7,
+    "cframe": [
+     213.88,
+     25.5,
+     -3.81,
+     0.314,
+     0,
+     -0.9494,
+     0,
+     1,
+     0,
+     0.9494,
+     0,
+     0.314
+    ],
+    "asset": "dt_roof_garden",
+    "fbx": "../crumbton_island/kit/dt_roof_garden.fbx",
+    "scale": 1.0,
+    "group": "roof:isl_shoprow_c",
+    "collision": "Box"
+   },
+   {
+    "id": "sf_0578",
+    "position": [
+     213.04,
+     25.5,
+     23.86
+    ],
+    "yaw_deg": 108.3,
+    "cframe": [
+     213.04,
+     25.5,
+     23.86,
+     -0.314,
+     0,
+     0.9494,
+     0,
+     1,
+     0,
+     -0.9494,
+     0,
+     -0.314
+    ],
+    "asset": "dt_roof_antenna",
+    "fbx": "../crumbton_island/kit/dt_roof_antenna.fbx",
+    "scale": 1.0,
+    "group": "roof:isl_shoprow_c",
+    "collision": "none"
+   },
+   {
+    "id": "sf_0579",
+    "position": [
+     255.87,
+     25.5,
+     -32.73
+    ],
+    "yaw_deg": -167.2,
+    "cframe": [
+     255.87,
+     25.5,
+     -32.73,
+     -0.9751,
+     0,
+     -0.2215,
+     0,
+     1,
+     0,
+     0.2215,
+     0,
+     -0.9751
+    ],
+    "asset": "dt_roof_antenna",
+    "fbx": "../crumbton_island/kit/dt_roof_antenna.fbx",
+    "scale": 1.0,
+    "group": "roof:isl_shoprow_c",
+    "collision": "none"
+   },
+   {
+    "id": "sf_0580",
+    "position": [
+     229.55,
+     25.5,
+     -26.74
+    ],
+    "yaw_deg": 12.8,
+    "cframe": [
+     229.55,
+     25.5,
+     -26.74,
+     0.9751,
+     0,
+     0.2215,
+     0,
+     1,
+     0,
+     -0.2215,
+     0,
+     0.9751
+    ],
+    "asset": "dt_roof_ac",
+    "fbx": "../crumbton_island/kit/dt_roof_ac.fbx",
+    "scale": 1.0,
+    "group": "roof:isl_shoprow_c",
+    "collision": "Box"
+   },
+   {
+    "id": "sf_0581",
+    "position": [
+     242.49,
+     25.5,
+     -30.71
+    ],
+    "yaw_deg": -167.2,
+    "cframe": [
+     242.49,
+     25.5,
+     -30.71,
+     -0.9751,
+     0,
+     -0.2215,
+     0,
+     1,
+     0,
+     0.2215,
+     0,
+     -0.9751
+    ],
+    "asset": "dt_roof_garden",
+    "fbx": "../crumbton_island/kit/dt_roof_garden.fbx",
+    "scale": 1.0,
+    "group": "roof:isl_shoprow_c",
+    "collision": "Box"
+   },
+   {
+    "id": "sf_0582",
+    "position": [
+     260.76,
+     25.5,
+     -11.28
+    ],
+    "yaw_deg": -77.2,
+    "cframe": [
+     260.76,
+     25.5,
+     -11.28,
+     0.2215,
+     0,
+     -0.9751,
+     0,
+     1,
+     0,
+     0.9751,
+     0,
+     0.2215
+    ],
+    "asset": "dt_roof_tank",
+    "fbx": "../crumbton_island/kit/dt_roof_tank.fbx",
+    "scale": 1.0,
+    "group": "roof:isl_shoprow_c",
+    "collision": "Hull"
+   },
+   {
+    "id": "sf_0583",
+    "position": [
+     233.3,
+     25.5,
+     -14.77
+    ],
+    "yaw_deg": -77.2,
+    "cframe": [
+     233.3,
+     25.5,
+     -14.77,
+     0.2215,
+     0,
+     -0.9751,
+     0,
+     1,
+     0,
+     0.9751,
+     0,
+     0.2215
+    ],
+    "asset": "dt_roof_ac",
+    "fbx": "../crumbton_island/kit/dt_roof_ac.fbx",
+    "scale": 1.0,
+    "group": "roof:isl_shoprow_c",
+    "collision": "Box"
+   },
+   {
+    "id": "sf_0584",
+    "position": [
+     264.55,
+     0.5,
+     -21.89
+    ],
+    "yaw_deg": 102.8,
+    "cframe": [
+     264.55,
+     0.5,
+     -21.89,
+     -0.2215,
+     0,
+     0.9751,
+     0,
+     1,
+     0,
+     -0.9751,
+     0,
+     -0.2215
+    ],
+    "asset": "dt_wall_mural",
+    "fbx": "../crumbton_island/kit/dt_wall_mural.fbx",
+    "scale": 1.0,
+    "group": "mural:isl_shoprow_c",
+    "collision": "none (flush to wall)"
+   },
+   {
+    "id": "sf_0585",
+    "position": [
+     440.0,
+     33.4,
+     -10.39
+    ],
+    "yaw_deg": 253.3,
+    "cframe": [
+     440.0,
+     33.4,
+     -10.39,
+     -0.2874,
+     0,
+     -0.9578,
+     0,
+     1,
+     0,
+     0.9578,
+     0,
+     -0.2874
+    ],
+    "asset": "dt_roof_garden",
+    "fbx": "../crumbton_island/kit/dt_roof_garden.fbx",
+    "scale": 1.0,
+    "group": "roof:dt_infill_d",
+    "collision": "Box"
+   },
+   {
+    "id": "sf_0586",
+    "position": [
+     432.34,
+     33.4,
+     -12.68
+    ],
+    "yaw_deg": 343.3,
+    "cframe": [
+     432.34,
+     33.4,
+     -12.68,
+     0.9578,
+     0,
+     -0.2874,
+     0,
+     1,
+     0,
+     0.2874,
+     0,
+     0.9578
+    ],
+    "asset": "dt_roof_ac",
+    "fbx": "../crumbton_island/kit/dt_roof_ac.fbx",
+    "scale": 1.0,
+    "group": "roof:dt_infill_d",
+    "collision": "Box"
+   },
+   {
+    "id": "sf_0587",
+    "position": [
+     436.45,
+     33.4,
+     -12.49
+    ],
+    "yaw_deg": 163.3,
+    "cframe": [
+     436.45,
+     33.4,
+     -12.49,
+     -0.9578,
+     0,
+     0.2874,
+     0,
+     1,
+     0,
+     -0.2874,
+     0,
+     -0.9578
+    ],
+    "asset": "dt_roof_antenna",
+    "fbx": "../crumbton_island/kit/dt_roof_antenna.fbx",
+    "scale": 1.0,
+    "group": "roof:dt_infill_d",
+    "collision": "none"
+   },
+   {
+    "id": "sf_0588",
+    "position": [
+     304.22,
+     33.4,
+     -170.44
+    ],
+    "yaw_deg": -13.9,
+    "cframe": [
+     304.22,
+     33.4,
+     -170.44,
+     0.9707,
+     0,
+     -0.2402,
+     0,
+     1,
+     0,
+     0.2402,
+     0,
+     0.9707
+    ],
+    "asset": "dt_roof_antenna",
+    "fbx": "../crumbton_island/kit/dt_roof_antenna.fbx",
+    "scale": 1.0,
+    "group": "roof:dt_infill_a",
+    "collision": "none"
+   },
+   {
+    "id": "sf_0589",
+    "position": [
+     315.87,
+     33.4,
+     -167.55
+    ],
+    "yaw_deg": 166.1,
+    "cframe": [
+     315.87,
+     33.4,
+     -167.55,
+     -0.9707,
+     0,
+     0.2402,
+     0,
+     1,
+     0,
+     -0.2402,
+     0,
+     -0.9707
+    ],
+    "asset": "dt_roof_ac",
+    "fbx": "../crumbton_island/kit/dt_roof_ac.fbx",
+    "scale": 1.0,
+    "group": "roof:dt_infill_a",
+    "collision": "Box"
+   },
+   {
+    "id": "sf_0590",
+    "position": [
+     309.8,
+     33.4,
+     -168.02
+    ],
+    "yaw_deg": 76.1,
+    "cframe": [
+     309.8,
+     33.4,
+     -168.02,
+     0.2402,
+     0,
+     0.9707,
+     0,
+     1,
+     0,
+     -0.9707,
+     0,
+     0.2402
+    ],
+    "asset": "dt_roof_garden",
+    "fbx": "../crumbton_island/kit/dt_roof_garden.fbx",
+    "scale": 1.0,
+    "group": "roof:dt_infill_a",
+    "collision": "Box"
+   },
+   {
+    "id": "sf_0591",
+    "position": [
+     462.17,
+     33.4,
+     -72.78
+    ],
+    "yaw_deg": -16.3,
+    "cframe": [
+     462.17,
+     33.4,
+     -72.78,
+     0.9598,
+     0,
+     -0.2807,
+     0,
+     1,
+     0,
+     0.2807,
+     0,
+     0.9598
+    ],
+    "asset": "dt_roof_ac",
+    "fbx": "../crumbton_island/kit/dt_roof_ac.fbx",
+    "scale": 1.0,
+    "group": "roof:dt_infill_f",
+    "collision": "Box"
+   },
+   {
+    "id": "sf_0592",
+    "position": [
+     485.2,
+     33.4,
+     -66.03
+    ],
+    "yaw_deg": -16.3,
+    "cframe": [
+     485.2,
+     33.4,
+     -66.03,
+     0.9598,
+     0,
+     -0.2807,
+     0,
+     1,
+     0,
+     0.2807,
+     0,
+     0.9598
+    ],
+    "asset": "dt_roof_tank",
+    "fbx": "../crumbton_island/kit/dt_roof_tank.fbx",
+    "scale": 1.0,
+    "group": "roof:dt_infill_f",
+    "collision": "Hull"
+   },
+   {
+    "id": "sf_0593",
+    "position": [
+     473.4,
+     33.4,
+     -68.45
+    ],
+    "yaw_deg": 73.7,
+    "cframe": [
+     473.4,
+     33.4,
+     -68.45,
+     0.2807,
+     0,
+     0.9598,
+     0,
+     1,
+     0,
+     -0.9598,
+     0,
+     0.2807
+    ],
+    "asset": "dt_roof_antenna",
+    "fbx": "../crumbton_island/kit/dt_roof_antenna.fbx",
+    "scale": 1.0,
+    "group": "roof:dt_infill_f",
+    "collision": "none"
+   },
+   {
+    "id": "sf_0594",
+    "position": [
+     464.7,
+     33.4,
+     -81.42
+    ],
+    "yaw_deg": 163.7,
+    "cframe": [
+     464.7,
+     33.4,
+     -81.42,
+     -0.9598,
+     0,
+     0.2807,
+     0,
+     1,
+     0,
+     -0.2807,
+     0,
+     -0.9598
+    ],
+    "asset": "dt_roof_ac",
+    "fbx": "../crumbton_island/kit/dt_roof_ac.fbx",
+    "scale": 1.0,
+    "group": "roof:dt_infill_f",
+    "collision": "Box"
+   },
+   {
+    "id": "sf_0595",
+    "position": [
+     485.93,
+     33.4,
+     -72.07
+    ],
+    "yaw_deg": -16.3,
+    "cframe": [
+     485.93,
+     33.4,
+     -72.07,
+     0.9598,
+     0,
+     -0.2807,
+     0,
+     1,
+     0,
+     0.2807,
+     0,
+     0.9598
+    ],
+    "asset": "dt_roof_garden",
+    "fbx": "../crumbton_island/kit/dt_roof_garden.fbx",
+    "scale": 1.0,
+    "group": "roof:dt_infill_f",
+    "collision": "Box"
+   },
+   {
+    "id": "sf_0596",
+    "position": [
+     498.85,
+     33.4,
+     -62.28
+    ],
+    "yaw_deg": 76.1,
+    "cframe": [
+     498.85,
+     33.4,
+     -62.28,
+     0.2402,
+     0,
+     0.9707,
+     0,
+     1,
+     0,
+     -0.9707,
+     0,
+     0.2402
+    ],
+    "asset": "dt_roof_ac",
+    "fbx": "../crumbton_island/kit/dt_roof_ac.fbx",
+    "scale": 1.0,
+    "group": "roof:dt_infill_d",
+    "collision": "Box"
+   },
+   {
+    "id": "sf_0597",
+    "position": [
+     506.62,
+     33.4,
+     -60.35
+    ],
+    "yaw_deg": -13.9,
+    "cframe": [
+     506.62,
+     33.4,
+     -60.35,
+     0.9707,
+     0,
+     -0.2402,
+     0,
+     1,
+     0,
+     0.2402,
+     0,
+     0.9707
+    ],
+    "asset": "dt_roof_garden",
+    "fbx": "../crumbton_island/kit/dt_roof_garden.fbx",
+    "scale": 1.0,
+    "group": "roof:dt_infill_d",
+    "collision": "Box"
+   },
+   {
+    "id": "sf_0598",
+    "position": [
+     502.5,
+     33.4,
+     -60.34
+    ],
+    "yaw_deg": 76.1,
+    "cframe": [
+     502.5,
+     33.4,
+     -60.34,
+     0.2402,
+     0,
+     0.9707,
+     0,
+     1,
+     0,
+     -0.9707,
+     0,
+     0.2402
+    ],
+    "asset": "dt_roof_antenna",
+    "fbx": "../crumbton_island/kit/dt_roof_antenna.fbx",
+    "scale": 1.0,
+    "group": "roof:dt_infill_d",
+    "collision": "none"
+   },
+   {
+    "id": "sf_0599",
+    "position": [
+     342.45,
+     33.4,
+     -71.82
+    ],
+    "yaw_deg": 71.0,
+    "cframe": [
+     342.45,
+     33.4,
+     -71.82,
+     0.3256,
+     0,
+     0.9455,
+     0,
+     1,
+     0,
+     -0.9455,
+     0,
+     0.3256
+    ],
+    "asset": "dt_roof_ac",
+    "fbx": "../crumbton_island/kit/dt_roof_ac.fbx",
+    "scale": 1.0,
+    "group": "roof:dt_infill_d",
+    "collision": "Box"
+   },
+   {
+    "id": "sf_0600",
+    "position": [
+     345.05,
+     33.4,
+     -79.39
+    ],
+    "yaw_deg": 251.0,
+    "cframe": [
+     345.05,
+     33.4,
+     -79.39,
+     -0.3256,
+     0,
+     -0.9455,
+     0,
+     1,
+     0,
+     0.9455,
+     0,
+     -0.3256
+    ],
+    "asset": "dt_roof_garden",
+    "fbx": "../crumbton_island/kit/dt_roof_garden.fbx",
+    "scale": 1.0,
+    "group": "roof:dt_infill_d",
+    "collision": "Box"
+   },
+   {
+    "id": "sf_0601",
+    "position": [
+     344.7,
+     33.4,
+     -75.28
+    ],
+    "yaw_deg": 161.0,
+    "cframe": [
+     344.7,
+     33.4,
+     -75.28,
+     -0.9455,
+     0,
+     0.3256,
+     0,
+     1,
+     0,
+     -0.3256,
+     0,
+     -0.9455
+    ],
+    "asset": "dt_roof_antenna",
+    "fbx": "../crumbton_island/kit/dt_roof_antenna.fbx",
+    "scale": 1.0,
+    "group": "roof:dt_infill_d",
+    "collision": "none"
+   },
+   {
+    "id": "sf_0602",
+    "position": [
+     558.37,
+     33.4,
+     -181.84
+    ],
+    "yaw_deg": 151.5,
+    "cframe": [
+     558.37,
+     33.4,
+     -181.84,
+     -0.8788,
+     0,
+     0.4772,
+     0,
+     1,
+     0,
+     -0.4772,
+     0,
+     -0.8788
+    ],
+    "asset": "dt_roof_garden",
+    "fbx": "../crumbton_island/kit/dt_roof_garden.fbx",
+    "scale": 1.0,
+    "group": "roof:dt_infill_d",
+    "collision": "Box"
+   },
+   {
+    "id": "sf_0603",
+    "position": [
+     551.33,
+     33.4,
+     -185.65
+    ],
+    "yaw_deg": 241.5,
+    "cframe": [
+     551.33,
+     33.4,
+     -185.65,
+     -0.4772,
+     0,
+     -0.8788,
+     0,
+     1,
+     0,
+     0.8788,
+     0,
+     -0.4772
+    ],
+    "asset": "dt_roof_ac",
+    "fbx": "../crumbton_island/kit/dt_roof_ac.fbx",
+    "scale": 1.0,
+    "group": "roof:dt_infill_d",
+    "collision": "Box"
+   },
+   {
+    "id": "sf_0604",
+    "position": [
+     555.33,
+     33.4,
+     -184.63
+    ],
+    "yaw_deg": 331.5,
+    "cframe": [
+     555.33,
+     33.4,
+     -184.63,
+     0.8788,
+     0,
+     -0.4772,
+     0,
+     1,
+     0,
+     0.4772,
+     0,
+     0.8788
+    ],
+    "asset": "dt_roof_antenna",
+    "fbx": "../crumbton_island/kit/dt_roof_antenna.fbx",
+    "scale": 1.0,
+    "group": "roof:dt_infill_d",
+    "collision": "none"
+   },
+   {
+    "id": "sf_0605",
+    "position": [
+     223.34,
+     33.4,
+     45.7
+    ],
+    "yaw_deg": 109.0,
+    "cframe": [
+     223.34,
+     33.4,
+     45.7,
+     -0.3256,
+     0,
+     0.9455,
+     0,
+     1,
+     0,
+     -0.9455,
+     0,
+     -0.3256
+    ],
+    "asset": "dt_roof_garden",
+    "fbx": "../crumbton_island/kit/dt_roof_garden.fbx",
+    "scale": 1.0,
+    "group": "roof:dt_infill_d",
+    "collision": "Box"
+   },
+   {
+    "id": "sf_0606",
+    "position": [
+     230.91,
+     33.4,
+     43.1
+    ],
+    "yaw_deg": 109.0,
+    "cframe": [
+     230.91,
+     33.4,
+     43.1,
+     -0.3256,
+     0,
+     0.9455,
+     0,
+     1,
+     0,
+     -0.9455,
+     0,
+     -0.3256
+    ],
+    "asset": "dt_roof_antenna",
+    "fbx": "../crumbton_island/kit/dt_roof_antenna.fbx",
+    "scale": 1.0,
+    "group": "roof:dt_infill_d",
+    "collision": "none"
+   },
+   {
+    "id": "sf_0607",
+    "position": [
+     227.45,
+     33.4,
+     45.35
+    ],
+    "yaw_deg": 109.0,
+    "cframe": [
+     227.45,
+     33.4,
+     45.35,
+     -0.3256,
+     0,
+     0.9455,
+     0,
+     1,
+     0,
+     -0.9455,
+     0,
+     -0.3256
+    ],
+    "asset": "dt_roof_ac",
+    "fbx": "../crumbton_island/kit/dt_roof_ac.fbx",
+    "scale": 1.0,
+    "group": "roof:dt_infill_d",
+    "collision": "Box"
+   },
+   {
+    "id": "sf_0608",
+    "position": [
+     188.9,
+     33.4,
+     -20.66
+    ],
+    "yaw_deg": -82.9,
+    "cframe": [
+     188.9,
+     33.4,
+     -20.66,
+     0.1236,
+     0,
+     -0.9923,
+     0,
+     1,
+     0,
+     0.9923,
+     0,
+     0.1236
+    ],
+    "asset": "dt_roof_garden",
+    "fbx": "../crumbton_island/kit/dt_roof_garden.fbx",
+    "scale": 1.0,
+    "group": "roof:dt_infill_d",
+    "collision": "Box"
+   },
+   {
+    "id": "sf_0609",
+    "position": [
+     189.89,
+     33.4,
+     -12.72
+    ],
+    "yaw_deg": 7.1,
+    "cframe": [
+     189.89,
+     33.4,
+     -12.72,
+     0.9923,
+     0,
+     0.1236,
+     0,
+     1,
+     0,
+     -0.1236,
+     0,
+     0.9923
+    ],
+    "asset": "dt_roof_ac",
+    "fbx": "../crumbton_island/kit/dt_roof_ac.fbx",
+    "scale": 1.0,
+    "group": "roof:dt_infill_d",
+    "collision": "Box"
+   },
+   {
+    "id": "sf_0610",
+    "position": [
+     188.4,
+     33.4,
+     -16.57
+    ],
+    "yaw_deg": -82.9,
+    "cframe": [
+     188.4,
+     33.4,
+     -16.57,
+     0.1236,
+     0,
+     -0.9923,
+     0,
+     1,
+     0,
+     0.9923,
+     0,
+     0.1236
+    ],
+    "asset": "dt_roof_antenna",
+    "fbx": "../crumbton_island/kit/dt_roof_antenna.fbx",
+    "scale": 1.0,
+    "group": "roof:dt_infill_d",
+    "collision": "none"
+   },
+   {
+    "id": "sf_0611",
+    "position": [
+     277.25,
+     33.4,
+     -40.63
+    ],
+    "yaw_deg": -169.6,
+    "cframe": [
+     277.25,
+     33.4,
+     -40.63,
+     -0.9836,
+     0,
+     -0.1805,
+     0,
+     1,
+     0,
+     0.1805,
+     0,
+     -0.9836
+    ],
+    "asset": "dt_roof_garden",
+    "fbx": "../crumbton_island/kit/dt_roof_garden.fbx",
+    "scale": 1.0,
+    "group": "roof:dt_infill_d",
+    "collision": "Box"
+   },
+   {
+    "id": "sf_0612",
+    "position": [
+     269.38,
+     33.4,
+     -39.19
+    ],
+    "yaw_deg": -169.6,
+    "cframe": [
+     269.38,
+     33.4,
+     -39.19,
+     -0.9836,
+     0,
+     -0.1805,
+     0,
+     1,
+     0,
+     0.1805,
+     0,
+     -0.9836
+    ],
+    "asset": "dt_roof_antenna",
+    "fbx": "../crumbton_island/kit/dt_roof_antenna.fbx",
+    "scale": 1.0,
+    "group": "roof:dt_infill_d",
+    "collision": "none"
+   },
+   {
+    "id": "sf_0613",
+    "position": [
+     273.13,
+     33.4,
+     -40.89
+    ],
+    "yaw_deg": 10.4,
+    "cframe": [
+     273.13,
+     33.4,
+     -40.89,
+     0.9836,
+     0,
+     0.1805,
+     0,
+     1,
+     0,
+     -0.1805,
+     0,
+     0.9836
+    ],
+    "asset": "dt_roof_ac",
+    "fbx": "../crumbton_island/kit/dt_roof_ac.fbx",
+    "scale": 1.0,
+    "group": "roof:dt_infill_d",
+    "collision": "Box"
+   },
+   {
+    "id": "sf_0614",
+    "position": [
+     302.5,
+     33.4,
+     -25.48
+    ],
+    "yaw_deg": 228.9,
+    "cframe": [
+     302.5,
+     33.4,
+     -25.48,
+     -0.6574,
+     0,
+     -0.7536,
+     0,
+     1,
+     0,
+     0.7536,
+     0,
+     -0.6574
+    ],
+    "asset": "dt_roof_antenna",
+    "fbx": "../crumbton_island/kit/dt_roof_antenna.fbx",
+    "scale": 1.0,
+    "group": "roof:dt_infill_d",
+    "collision": "none"
+   },
+   {
+    "id": "sf_0615",
+    "position": [
+     296.47,
+     33.4,
+     -30.73
+    ],
+    "yaw_deg": 228.9,
+    "cframe": [
+     296.47,
+     33.4,
+     -30.73,
+     -0.6574,
+     0,
+     -0.7536,
+     0,
+     1,
+     0,
+     0.7536,
+     0,
+     -0.6574
+    ],
+    "asset": "dt_roof_ac",
+    "fbx": "../crumbton_island/kit/dt_roof_ac.fbx",
+    "scale": 1.0,
+    "group": "roof:dt_infill_d",
+    "collision": "Box"
+   },
+   {
+    "id": "sf_0616",
+    "position": [
+     300.15,
+     33.4,
+     -28.86
+    ],
+    "yaw_deg": 138.9,
+    "cframe": [
+     300.15,
+     33.4,
+     -28.86,
+     -0.7536,
+     0,
+     0.6574,
+     0,
+     1,
+     0,
+     -0.6574,
+     0,
+     -0.7536
+    ],
+    "asset": "dt_roof_garden",
+    "fbx": "../crumbton_island/kit/dt_roof_garden.fbx",
+    "scale": 1.0,
+    "group": "roof:dt_infill_d",
+    "collision": "Box"
+   },
+   {
+    "id": "sf_0617",
+    "position": [
+     317.45,
+     33.4,
+     -45.87
+    ],
+    "yaw_deg": 49.6,
+    "cframe": [
+     317.45,
+     33.4,
+     -45.87,
+     0.6481,
+     0,
+     0.7615,
+     0,
+     1,
+     0,
+     -0.7615,
+     0,
+     0.6481
+    ],
+    "asset": "dt_roof_garden",
+    "fbx": "../crumbton_island/kit/dt_roof_garden.fbx",
+    "scale": 1.0,
+    "group": "roof:dt_infill_d",
+    "collision": "Box"
+   },
+   {
+    "id": "sf_0618",
+    "position": [
+     323.54,
+     33.4,
+     -40.68
+    ],
+    "yaw_deg": -40.4,
+    "cframe": [
+     323.54,
+     33.4,
+     -40.68,
+     0.7615,
+     0,
+     -0.6481,
+     0,
+     1,
+     0,
+     0.6481,
+     0,
+     0.7615
+    ],
+    "asset": "dt_roof_antenna",
+    "fbx": "../crumbton_island/kit/dt_roof_antenna.fbx",
+    "scale": 1.0,
+    "group": "roof:dt_infill_d",
+    "collision": "none"
+   },
+   {
+    "id": "sf_0619",
+    "position": [
+     319.85,
+     33.4,
+     -42.52
+    ],
+    "yaw_deg": -40.4,
+    "cframe": [
+     319.85,
+     33.4,
+     -42.52,
+     0.7615,
+     0,
+     -0.6481,
+     0,
+     1,
+     0,
+     0.6481,
+     0,
+     0.7615
+    ],
+    "asset": "dt_roof_ac",
+    "fbx": "../crumbton_island/kit/dt_roof_ac.fbx",
+    "scale": 1.0,
+    "group": "roof:dt_infill_d",
+    "collision": "Box"
+   },
+   {
+    "id": "sf_0620",
+    "position": [
+     553.41,
+     33.4,
+     -141.07
+    ],
+    "yaw_deg": -136.9,
+    "cframe": [
+     553.41,
+     33.4,
+     -141.07,
+     -0.7302,
+     0,
+     -0.6833,
+     0,
+     1,
+     0,
+     0.6833,
+     0,
+     -0.7302
+    ],
+    "asset": "dt_roof_garden",
+    "fbx": "../crumbton_island/kit/dt_roof_garden.fbx",
+    "scale": 1.0,
+    "group": "roof:dt_infill_d",
+    "collision": "Box"
+   },
+   {
+    "id": "sf_0621",
+    "position": [
+     547.57,
+     33.4,
+     -135.6
+    ],
+    "yaw_deg": -136.9,
+    "cframe": [
+     547.57,
+     33.4,
+     -135.6,
+     -0.7302,
+     0,
+     -0.6833,
+     0,
+     1,
+     0,
+     0.6833,
+     0,
+     -0.7302
+    ],
+    "asset": "dt_roof_antenna",
+    "fbx": "../crumbton_island/kit/dt_roof_antenna.fbx",
+    "scale": 1.0,
+    "group": "roof:dt_infill_d",
+    "collision": "none"
+   },
+   {
+    "id": "sf_0622",
+    "position": [
+     549.8,
+     33.4,
+     -139.06
+    ],
+    "yaw_deg": -136.9,
+    "cframe": [
+     549.8,
+     33.4,
+     -139.06,
+     -0.7302,
+     0,
+     -0.6833,
+     0,
+     1,
+     0,
+     0.6833,
+     0,
+     -0.7302
+    ],
+    "asset": "dt_roof_ac",
+    "fbx": "../crumbton_island/kit/dt_roof_ac.fbx",
+    "scale": 1.0,
+    "group": "roof:dt_infill_d",
     "collision": "Box"
    }
   ]

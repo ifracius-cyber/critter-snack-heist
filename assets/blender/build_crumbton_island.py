@@ -1637,24 +1637,32 @@ INFILL = {  # name: (width, depth, floors, wall, accent trim, awning)
 
 
 def k_infill(name, lod):
-    """Small art-deco block: stucco body, glass storefront + door + striped awning + sign board at street level,
-    framed window grid above, plaster belt + cornice, stepped deco parapet fin. Front = Blender -Y."""
+    """Small art-deco block (v2): weathered stucco body (shared crumbton stucco maps: grime + rain streaks), glass
+    shopfronts on the front AND both sides, back door, framed windows on all four sides, coloured deco bands
+    (teal / coral / gold), plaster belt + cornice, stepped fin crown, corner downspouts. Front = Blender -Y."""
     w, d, floors, wall, acc, awn = INFILL[name]
     b = MB()
     g0, fh = 12.0, 10.0
     top = g0 + (floors - 1) * fh
     ACC, AWN = K.T(acc), K.T(awn)
+    BAND = {"frame_mint": K.P("paint_coral"), "gold": K.P("paint_mint"), "frame_bronze": K.P("paint_mint")}[acc]
     b.box(-w / 2, -d / 2, 0.0, w / 2, d / 2, top, wall, "-x+x-y+y")
-    b.box(-w / 2 - 0.15, -d / 2 - 0.15, 0.0, w / 2 + 0.15, d / 2 + 0.15, 1.0, K.STONE, "-x+x-y+y")       # plinth
-    b.box(-w / 2 - 0.4, -d / 2 - 0.4, g0 - 0.6, w / 2 + 0.4, d / 2 + 0.4, g0, K.PLASTER, "-x+x-y+y+z-z")  # belt
-    b.box(-w / 2 - 0.7, -d / 2 - 0.7, top, w / 2 + 0.7, d / 2 + 0.7, top + 0.9, K.PLASTER)                # cornice
-    b.box(-w / 2, -d / 2, top + 0.9, w / 2, d / 2, top + 2.6, wall, "-x+x-y+y")                          # parapet
+    b.box(-w / 2 - 0.15, -d / 2 - 0.15, 0.0, w / 2 + 0.15, d / 2 + 0.15, 1.0, K.STONE, "-x+x-y+y")
+    b.box(-w / 2 - 0.4, -d / 2 - 0.4, g0 - 0.6, w / 2 + 0.4, d / 2 + 0.4, g0, K.PLASTER, "-x+x-y+y+z-z")
+    b.box(-w / 2 - 0.3, -d / 2 - 0.3, g0, w / 2 + 0.3, d / 2 + 0.3, g0 + 0.45, BAND, "-x+x-y+y+z")       # colour band
+    b.box(-w / 2 - 0.3, -d / 2 - 0.3, top - 1.0, w / 2 + 0.3, d / 2 + 0.3, top - 0.55, ACC, "-x+x-y+y-z")  # gold/teal band
+    b.box(-w / 2 - 0.7, -d / 2 - 0.7, top, w / 2 + 0.7, d / 2 + 0.7, top + 0.9, K.PLASTER)
+    b.box(-w / 2, -d / 2, top + 0.9, w / 2, d / 2, top + 2.6, wall, "-x+x-y+y")
     b.box(-w / 2 - 0.2, -d / 2 - 0.2, top + 2.6, w / 2 + 0.2, d / 2 + 0.2, top + 3.0, K.PLASTER)
-    b.rect_z(top + 0.9, -w / 2 + 0.5, w / 2 - 0.5, -d / 2 + 0.5, d / 2 - 0.5, 1, K.RUBBER)                # roof deck
-    # stepped deco fin over the front
+    b.box(-w / 2 + 0.3, -d / 2 + 0.3, top + 0.9, w / 2 - 0.3, d / 2 - 0.3, top + 2.6, K.PLASTER, "-x+x-y+y")  # parapet inner
+    b.rect_z(top + 0.9, -w / 2 + 0.3, w / 2 - 0.3, -d / 2 + 0.3, d / 2 - 0.3, 1, K.RUBBER)
     for k, (hw, z0, z1) in enumerate(((4.0, top + 0.9, top + 4.5), (2.6, top + 4.5, top + 6.5), (1.2, top + 6.5, top + 8.0))):
-        b.box(-hw, -d / 2 - 0.5 + k * 0.2, z0, hw, -d / 2 + 1.2, z1, K.PLASTER if k != 1 else ACC)
-    # street level: storefront glass, door, sign, awning
+        b.box(-hw, -d / 2 - 0.5 + k * 0.2, z0, hw, -d / 2 + 1.2, z1, (K.PLASTER, ACC, BAND)[k])
+    if lod == 0:
+        for k in range(5):     # sunburst fins on the crown
+            x = -1.6 + k * 0.8
+            b.box(x - 0.12, -d / 2 - 0.65, top + 1.2, x + 0.12, -d / 2 - 0.45, top + 3.6 - abs(k - 2) * 0.5, K.GOLD, "-y-x+x+z")
+    # --- street level: front shopfront (glass, door, sign, awning) + side shopfronts + back door
     fy = -d / 2 - 0.02
     b.rect_y(fy, -w / 2 + 1.6, -2.0, 1.2, 8.4, -1, K.GLASS_SHOP, "fit")
     b.rect_y(fy, 2.0, w / 2 - 1.6, 1.2, 8.4, -1, K.GLASS_SHOP, "fit")
@@ -1662,9 +1670,20 @@ def k_infill(name, lod):
     b.box(-w / 2 + 1.0, -d / 2 - 0.5, 9.0, w / 2 - 1.0, -d / 2 + 0.05, 11.0, K.T("sign_board"), "-y-x+x+z-z")
     H.slanted_bar(b, -w / 2 + 1.2, w / 2 - 1.2, -d / 2 - 0.1, 8.8, -d / 2 - 3.2, 7.2, 0.12, AWN)
     for x in (-w / 2 + 0.6, w / 2 - 0.6):
-        b.box(x - 0.6, -d / 2 - 0.35, 1.0, x + 0.6, -d / 2 + 0.05, g0 - 0.6, ACC, "-y-x+x")              # pilasters
-    # upper floors: framed windows on the front (and sides at LOD0)
+        b.box(x - 0.6, -d / 2 - 0.35, 1.0, x + 0.6, -d / 2 + 0.05, g0 - 0.6, ACC, "-y-x+x")
+    for sx in (-1, 1):
+        xf = sx * (w / 2 + 0.02)
+        b.rect_x(xf, -d / 2 + 2.0, d / 2 - 6.0, 1.2, 8.0, sx, K.GLASS_SHOP, "fit")
+        if sx > 0:
+            b.box(w / 2 - 0.05, d / 2 - 5.2, 1.0, w / 2 + 0.1, d / 2 - 2.0, 8.0, K.WOOD, "+x+z-y+y", uv="fit")    # side door
+        if lod == 0:
+            b.box(xf - (0.0 if sx < 0 else 0.0), -d / 2 + 1.6, 8.4, xf + sx * 1.8, d / 2 - 5.6, 8.7, AWN, "-x+x-y+y+z-z")  # side canopy
+    b.box(-1.6, d / 2 - 0.05, 1.0, 1.6, d / 2 + 0.1, 8.0, K.WOOD, "+y-x+x+z", uv="fit")                       # back door
+    b.rect_y(d / 2 + 0.02, -w / 2 + 1.6, -2.4, 3.0, 8.0, 1, K.GLASS_WIN, "fit")
+    b.rect_y(d / 2 + 0.02, 2.4, w / 2 - 1.6, 3.0, 8.0, 1, K.GLASS_WIN, "fit")
+    # --- upper floors: framed windows on all four sides
     bays = max(2, int(w // 6))
+    sb = max(1, int(d // 7))
     for f in range(1, floors):
         z0 = g0 + (f - 1) * fh + 2.2
         z1 = z0 + 5.6
@@ -1672,20 +1691,135 @@ def k_infill(name, lod):
             x0 = -w / 2 + (k + 0.5) * w / bays - 1.6
             x1 = x0 + 3.2
             b.rect_y(fy - 0.01, x0, x1, z0, z1, -1, K.GLASS_WIN, "fit")
+            b.rect_y(d / 2 + 0.03, x0, x1, z0, z1, 1, K.GLASS_WIN, "fit")
             if lod == 0:
-                b.box(x0 - 0.3, -d / 2 - 0.25, z0 - 0.45, x1 + 0.3, -d / 2 + 0.02, z0, K.STONE, "-y+z-x+x")   # sill
-                b.box(x0 - 0.25, -d / 2 - 0.18, z1, x1 + 0.25, -d / 2 + 0.02, z1 + 0.35, ACC, "-y+z-z-x+x")  # head
-        if lod == 0:
-            sb = max(1, int(d // 7))
-            for k in range(sb):
-                y0 = -d / 2 + (k + 0.5) * d / sb - 1.4
-                for sx in (-1, 1):
-                    b.rect_x(sx * (w / 2 + 0.02), y0, y0 + 2.8, z0, z1, sx, K.GLASS_WIN, "fit")
-    if lod == 0:   # deco vertical ribs between the window columns
+                b.box(x0 - 0.3, -d / 2 - 0.25, z0 - 0.45, x1 + 0.3, -d / 2 + 0.02, z0, K.STONE, "-y+z-x+x")
+                b.box(x0 - 0.25, -d / 2 - 0.18, z1, x1 + 0.25, -d / 2 + 0.02, z1 + 0.35, ACC, "-y+z-z-x+x")
+                b.box(x0 - 0.3, d / 2 - 0.02, z0 - 0.45, x1 + 0.3, d / 2 + 0.25, z0, K.STONE, "+y+z-x+x")
+        for k in range(sb):
+            y0 = -d / 2 + (k + 0.5) * d / sb - 1.4
+            for sx in (-1, 1):
+                b.rect_x(sx * (w / 2 + 0.02), y0, y0 + 2.8, z0, z1, sx, K.GLASS_WIN, "fit")
+                if lod == 0:
+                    b.box(sx * (w / 2) - 0.02 + (0.0 if sx > 0 else -0.25), y0 - 0.3, z0 - 0.45,
+                          sx * (w / 2) + (0.25 if sx > 0 else 0.02), y0 + 3.1, z0, K.STONE, "+z-y+y" + ("+x" if sx > 0 else "-x"))
+    if lod == 0:
         for k in range(1, bays):
             x = -w / 2 + k * w / bays
             b.box(x - 0.25, -d / 2 - 0.3, g0, x + 0.25, -d / 2 + 0.02, top + 0.9, K.PLASTER, "-y-x+x")
+        for sx in (-1, 1):          # downspouts on the back corners
+            H.cyl_z(b, sx * (w / 2 - 0.5), d / 2 + 0.35, 0.3, top + 0.6, 0.18, 6, K.IRON)
     return b
+
+
+# --------------------------------------------------------------- roof + wall dressing (new kit pieces, instanced)
+def k_roof_tank(lod):
+    b = MB()
+    K.p_water_tank(b, lod)
+    return b
+
+
+def k_roof_ac(lod):
+    b = MB()
+    b.box(-1.6, -1.2, 0.0, 1.6, 1.2, 0.25, K.IRON, "-x+x-y+y+z")
+    b.box(-1.5, -1.1, 0.25, 1.5, 1.1, 2.3, K.P("paint_cream"), "-x+x-y+y+z")
+    H.cyl_z(b, 0.0, 0.0, 2.3, 2.45, 0.9, 12 if lod == 0 else 6, K.IRON, top=K.T("rubber_dark"))
+    if lod == 0:
+        for k in range(5):
+            z = 0.6 + k * 0.32
+            b.box(-1.52, -1.12, z, 1.52, -1.08, z + 0.12, K.IRON, "-y+z")
+        H.cyl_z(b, 1.0, 1.1, 0.25, 0.5, 0.15, 6, K.IRON, top=K.IRON)
+    return b
+
+
+def k_roof_antenna(lod):
+    b = MB()
+    b.box(-0.8, -0.8, 0.0, 0.8, 0.8, 0.3, K.STONE, "-x+x-y+y+z")
+    H.cyl_z(b, 0, 0, 0.3, 9.0, 0.12, 6, K.IRON, r1=0.06)
+    for z, l in ((4.0, 2.2), (6.0, 1.6), (7.6, 1.0)):
+        b.box(-l / 2, -0.05, z, l / 2, 0.05, z + 0.1, K.IRON, "-y+y+z-z")
+    H.sphere(b, 0, 0, 9.1, 0.18, 0.18, 0.18, 6, 4, K.P("paint_cherry"))
+    if lod == 0:   # small satellite dish
+        H.cyl_z(b, 0.0, 0.0, 2.2, 2.25, 0.9, 10, K.P("paint_cream"), r1=1.1, top=K.P("paint_cream"))
+    return b
+
+
+def k_roof_garden(lod):
+    b = MB()
+    b.box(-4.0, -2.0, 0.0, 4.0, 2.0, 1.4, K.WOOD, "-x+x-y+y", uv=("st", [(0, 0), (1, 0), (1, 1), (0, 1)]))
+    b.box(-4.15, -2.15, 1.4, 4.15, 2.15, 1.6, K.STONE, "-x+x-y+y+z")
+    b.rect_z(1.45, -3.8, 3.8, -1.8, 1.8, 1, K.RUBBER)
+    seg, rings = (8, 5) if lod == 0 else (5, 3)
+    for k, (x, r) in enumerate(((-2.6, 1.3), (-0.6, 1.6), (1.6, 1.4), (3.0, 1.0))):
+        H.sphere(b, x, 0.1 * (k % 2), 1.4 + r * 0.7, r, r * 0.9, r * 0.85, seg, rings, K.FRAME_MINT, z_min=1.4)
+    if lod == 0:
+        for k in range(6):
+            H.octa(b, -3.2 + k * 1.3, -1.6 + (k % 2) * 3.2, 1.75, 0.25, 0.25, 0.2, K.T("awning_coral") if k % 2 else K.GOLD)
+        b.add(H.p_bench(lod, length=4.0), (0.0, -3.6, 0.0))
+    return b
+
+
+def k_wall_mural(lod):
+    """Painted art-deco mural panel for blank side walls (Paint atlas mural, 16 x 10), deco frame. Faces -Y."""
+    b = MB()
+    W, Hh = 16.0, 10.0
+    b.box(-W / 2, -0.25, 1.5, W / 2, 0.0, 1.5 + Hh, K.P("mural"), "-y", uv="fit")
+    b.box(-W / 2 - 0.4, -0.4, 1.2, W / 2 + 0.4, 0.0, 1.5, K.GOLD, "-y+z-x+x")
+    b.box(-W / 2 - 0.4, -0.4, 1.5 + Hh, W / 2 + 0.4, 0.0, 1.8 + Hh, K.GOLD, "-y+z-z-x+x")
+    for x in (-W / 2 - 0.4, W / 2):
+        b.box(x, -0.4, 1.5, x + 0.4, 0.0, 1.5 + Hh, K.T("frame_mint"), "-y-x+x")
+    if lod == 0:   # potted shrubs at the foot
+        for x in (-W / 2 + 1.5, W / 2 - 1.5):
+            H.cyl_z(b, x, -1.2, 0.0, 1.4, 0.9, 8, K.STONE, r1=1.1)
+            H.sphere(b, x, -1.2, 2.2, 1.0, 1.0, 1.0, 8, 5, K.FRAME_MINT, z_min=1.3)
+    return b
+
+
+for _n, _f in (("dt_roof_tank", k_roof_tank), ("dt_roof_ac", k_roof_ac), ("dt_roof_antenna", k_roof_antenna),
+               ("dt_roof_garden", k_roof_garden), ("dt_wall_mural", k_wall_mural)):
+    KIT_PIECES.append(_n)
+    KIT_BUILDERS[_n] = _f
+    ASSET_SRC[_n] = "crumbton_island/kit/%s.fbx" % _n
+FURN_COLLISION.update({"dt_roof_tank": "Hull", "dt_roof_ac": "Box", "dt_roof_antenna": "none", "dt_roof_garden": "Box",
+                       "dt_wall_mural": "none (flush to wall)"})
+# street furniture scale fixes (critter 5 tall, doors 7): bins ~3, lamps ~13, benches seat 1.7 (already)
+FURN_SCALE = {"prop_street_bin": 0.6, "prop_plaza_lamp": 1.22}
+
+
+def dress_buildings(roofs):
+    """Roof dressing on every downtown building + murals on side walls that face open space.
+    roofs: {asset: roof deck height above the pivot} (island_city measured by ray cast, infill known)."""
+    rng = random.Random(77)
+    blds = DT.get("buildings", [])
+    others = [(b["x"], b["z"], b["yaw"], b["w"], b["d"]) for b in blds] + \
+             [(l["x"], l["z"], l["yaw"], l["w"], l["d"]) for l in DT.get("lots", [])]
+    furn = DT["furniture"]
+    for b in blds:
+        rh = roofs.get(b["asset"])
+        if rh is None or b["asset"] in DT_TOWERS:
+            continue
+        w, d = b["w"], b["d"]
+        y = Y_TOP + rh
+        c = (b["x"], b["z"])
+        spots = [(-w / 2 + 6, d / 2 - 6), (w / 2 - 6, d / 2 - 6), (0, d / 2 - 5), (-w / 2 + 6, -d / 2 + 9), (w / 2 - 7, 0)]
+        kinds = ["dt_roof_tank", "dt_roof_ac", "dt_roof_ac", "dt_roof_garden", "dt_roof_antenna"]
+        if w < 26:
+            spots, kinds = spots[:3], ["dt_roof_ac", "dt_roof_garden", "dt_roof_antenna"]
+        rng.shuffle(kinds)
+        for (lx, lz), k in zip(spots, kinds):
+            x, z = local_to_world(c, b["yaw"], lx, lz)
+            furn.append(dict(asset=k, x=round(x, 2), z=round(z, 2), yaw=round(b["yaw"] + rng.choice((0, 90, 180)), 1),
+                             tag="roof:" + b["asset"], y=round(y, 2)))
+        if b["asset"].startswith("dt_infill"):
+            continue                                   # infill has shopfronts / windows on every side
+        for sx in (-1, 1):                             # island_city side walls facing open space get a mural
+            px, pz = local_to_world(c, b["yaw"], sx * (w / 2 + 9), 0)
+            if any(in_rect(px, pz, o, 1.0) for o in others if (o[0], o[1]) != c):
+                continue
+            mx, mz = local_to_world(c, b["yaw"], sx * (w / 2 + 0.05), 0)
+            ox, oz = local_to_world((0, 0), b["yaw"], sx, 0)
+            furn.append(dict(asset="dt_wall_mural", x=round(mx, 2), z=round(mz, 2), yaw=round(yaw_facing(ox, oz), 1),
+                             tag="mural:" + b["asset"], y=Y_TOP))
 
 
 for _n, _v in INFILL.items():
@@ -2595,6 +2729,47 @@ def scatter(rng, n, test, x0, x1, z0, z1, spacing, existing):
     return pts
 
 
+def measure_roofs(out, names):
+    """Roof deck height (studs above pivot) of island_city buildings: ray cast down on a grid over the footprint,
+    the most common hit height = the flat roof deck (parapets and crowns ignored)."""
+    import mathutils
+    from mathutils.bvhtree import BVHTree
+    res = {}
+    tmp = bpy.data.collections.new("_roofprobe")
+    bpy.context.scene.collection.children.link(tmp)
+    for a in sorted(names):
+        if a in DT_TOWERS:
+            continue
+        objs = import_fbx(os.path.join(out, ASSET_SRC[a]))
+        if not objs:
+            continue
+        bpy.context.view_layer.update()
+        size = max(abs((o.matrix_world @ mathutils.Vector(c))[k]) for o in objs for c in o.bound_box for k in range(3))
+        sc = 100.0 if size < 2.5 else 1.0
+        verts, polys = [], []
+        for o in objs:
+            M = mathutils.Matrix.Scale(sc, 4) @ o.matrix_world
+            base = len(verts)
+            verts += [M @ v.co for v in o.data.vertices]
+            polys += [[base + i for i in p.vertices] for p in o.data.polygons]
+        bvh = BVHTree.FromPolygons(verts, polys)
+        w, d, h = DT_ASSETS[a]
+        hits = []
+        for i in range(9):
+            for j in range(7):
+                x = -w / 2 + w * (i + 0.5) / 9
+                y = -d / 2 + d * (j + 0.5) / 7
+                loc, nrm, idx, dist = bvh.ray_cast(mathutils.Vector((x, y, h + 50)), mathutils.Vector((0, 0, -1)))
+                if loc is not None and nrm.z > 0.9:
+                    hits.append(round(loc.z, 1))
+        if hits:
+            res[a] = max(set(hits), key=hits.count)
+        for o in objs:
+            bpy.data.objects.remove(o, do_unlink=True)
+    bpy.context.scene.collection.children.unlink(tmp)
+    return res
+
+
 def asset_library(out, names, hidden, kit_lib, flib):
     """{asset: [objects]} for instancing: kit pieces (built here), foliage (flib), else FBX import (x100 if tiny)."""
     import mathutils
@@ -3040,6 +3215,16 @@ def run_blender(args):
         with open(os.path.join(kit_dir, "downtown_kit_PartCentres.json"), "w") as fh:
             json.dump(dict(pivot_note="Kit pieces: pivot = bottom centre at ground, front = Roblox local +Z (Blender -Y).",
                            parts=[e for kn in KIT_PIECES for e in H.part_entries(KIT_BUILDERS[kn](0), kn)]), fh, indent=1)
+    # ---- v2: roof heights (island_city by ray cast), roof dressing + murals, furniture scale fixes
+    if DT and not DT.get("_dressed"):
+        roofs = {n: 12.0 + (v[2] - 1) * 10.0 + 0.9 for n, v in INFILL.items()}
+        roofs.update(measure_roofs(out, set(b["asset"] for b in DT["buildings"] if b["asset"].startswith("isl_"))))
+        print("[island] roof heights %s" % {k: round(v, 1) for k, v in roofs.items()})
+        dress_buildings(roofs)
+        for f in DT["furniture"]:
+            if f["asset"] in FURN_SCALE:
+                f["scale"] = FURN_SCALE[f["asset"]]
+        DT["_dressed"] = True
     # ---- collision: big walk boxes per tile + convex hull MeshParts for cliffs / beaches / ridge -------------
     edge = geo["edge"]
     coll_boxes, hull_meta = {}, {}
@@ -3282,18 +3467,18 @@ def run_blender(args):
         aer = os.path.join(prev_dir, NAME + "_aerial.png")
         render(cam, aer, (1600, 900), loc=(cxm + 700, -czm - 980, 600), target=(cxm - 30, -czm - 20, -20), lens=30)
         # grey zone AFTER (same camera as the BEFORE render)
-        after = os.path.join(prev_dir, NAME + "_greyzone_after.png")
+        after = os.path.join(prev_dir, NAME + "_greyzone_after_v2.png")
         render(cam, after, (1600, 900), loc=(720, -190, 230), target=(420, 95, 0), lens=32)
         before = os.path.join(prev_dir, NAME + "_greyzone_before.png")
         if os.path.exists(before):
-            compose_row([before, after], os.path.join(prev_dir, NAME + "_greyzone_before_after.png"))
+            compose_row([before, after], os.path.join(prev_dir, NAME + "_greyzone_before_after_v2.png"))
         # downtown street level sheet (2 x 2)
         shots = []
         for k, (loc, tgt, lens) in enumerate(street_cams(geo)):
             f = os.path.join(prev_dir, "_street_%d.png" % k)
             render(cam, f, (960, 540), loc=loc, target=tgt, lens=lens)
             shots.append(f)
-        compose_grid(shots, os.path.join(prev_dir, NAME + "_streetlevel.png"), 2)
+        compose_grid(shots, os.path.join(prev_dir, NAME + "_streetlevel_v2.png"), 2)
         for f in shots:
             try:
                 os.remove(f)

@@ -60,12 +60,14 @@ end
 
 -- Dry-sand point `Island.beachDist` out from the nearest coast point, at ground height.
 function BoundaryService.beachPoint(pos: Vector3): Vector3
-	local x, z = Island.shorePoint(pos.X, pos.Z, Island.beachDist)
+	-- Blender island: the outline is the plateau edge and the beaches/cliffs below it are meshes, so washed-up loot and
+	-- resets land Island.landInset studs INSIDE the edge (on the plateau), not out on the old terrain beach.
+	local x, z = Island.shorePoint(pos.X, pos.Z, -Island.landInset)
 	local params = RaycastParams.new()
 	params.FilterType = Enum.RaycastFilterType.Exclude
 	params.FilterDescendantsInstances = Util.characters()
 	params.IgnoreWater = true
-	local hit = workspace:Raycast(Vector3.new(x, 60, z), Vector3.new(0, -120, 0), params)
+	local hit = workspace:Raycast(Vector3.new(x, 120, z), Vector3.new(0, -240, 0), params)
 	local y = if hit then hit.Position.Y else 0
 	return Vector3.new(x, y, z)
 end
@@ -104,16 +106,23 @@ local function push(p: Player, root: BasePart, r: Rt)
 		lv.Name = "ShoreCurrent"
 		lv.Attachment0 = att
 		lv.RelativeTo = Enum.ActuatorRelativeTo.World
-		lv.VelocityConstraintMode = Enum.VelocityConstraintMode.Plane
-		lv.PrimaryTangentAxis = Vector3.xAxis
-		lv.SecondaryTangentAxis = Vector3.zAxis
+		-- Line mode: only the shoreward component is driven (sideways swimming stays free). The force limit is far above
+		-- what a swimming Humanoid can push (2026-12-06: Plane mode at mass * 400 let a swimmer still gain ~4 studs/s
+		-- straight out), so the current always wins, ramping with distance (Island.currentSpeed .. currentSpeedMax).
+		lv.VelocityConstraintMode = Enum.VelocityConstraintMode.Line
 		lv.ForceLimitMode = Enum.ForceLimitMode.Magnitude
-		lv.MaxForce = root.AssemblyMass * 400
+		lv.MaxForce = root.AssemblyMass * Island.currentForce
 		lv.Parent = root
 		r.att, r.lv = att, lv
 	end
 	local lv = r.lv :: LinearVelocity
-	lv.PlaneVelocity = Vector2.new(dir.X, dir.Z) * Island.currentSpeed
+	local d = BoundaryService.outside(root.Position)
+	local t = math.clamp((d - Island.swimRelease) / math.max(Island.hardLimit - Island.swimRelease, 1), 0, 1)
+	if dir.Magnitude > 0 then
+		lv.LineDirection = dir
+	end
+	lv.LineVelocity = Island.currentSpeed + (Island.currentSpeedMax - Island.currentSpeed) * t
+	lv.MaxForce = root.AssemblyMass * Island.currentForce
 	r.pushing = true
 	if not Actor.isBot(p) then
 		MovementService.exempt(p, 1)   -- the current legitimately beats walk speed
@@ -204,6 +213,10 @@ local function tick()
 			continue
 		end
 		local d = BoundaryService.outside(root.Position)
+		-- only swimmers: someone standing on the pier / a boardwalk out over the sea is well above the water
+		if root.Position.Y > Island.waterLevel + Island.dryHeight then
+			d = math.min(d, Island.swimRelease - 1)
+		end
 		if d > Island.swimLimit then
 			r = rt(p)
 			if not r.pushing then

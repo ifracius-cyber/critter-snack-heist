@@ -1,0 +1,292 @@
+{
+ "pivot_note": "pivot = BurrowTunnel mouth anchor (trigger centre at ground top); Roblox local axes (X right, Y up, Z = -walk-in). part.CFrame = pivot * local_cframe; world_cframe precomputed per place.",
+ "axes": "Roblox (X right, Y up, Z = -walk-in), studs from the pivot",
+ "tunnel": [
+  {
+   "meshpart": "hollow_tunnel_Fog",
+   "centre": [
+    9.378,
+    5.515,
+    -47.199
+   ],
+   "size": [
+    41.526,
+    10.67,
+    55.151
+   ],
+   "tris": 95
+  },
+  {
+   "meshpart": "hollow_tunnel_Foliage",
+   "centre": [
+    0.145,
+    5.56,
+    -1.171
+   ],
+   "size": [
+    25.152,
+    10.78,
+    10.582
+   ],
+   "tris": 2726
+  },
+  {
+   "meshpart": "hollow_tunnel_Glow",
+   "centre": [
+    23.794,
+    3.935,
+    -70.595
+   ],
+   "size": [
+    21.023,
+    7.13,
+    16.842
+   ],
+   "tris": 14
+  },
+  {
+   "meshpart": "hollow_tunnel_Lamps",
+   "centre": [
+    6.193,
+    10.06,
+    -32.837
+   ],
+   "size": [
+    13.487,
+    1.78,
+    40.874
+   ],
+   "tris": 376
+  },
+  {
+   "meshpart": "hollow_tunnel_Lens",
+   "centre": [
+    6.113,
+    9.535,
+    -32.762
+   ],
+   "size": [
+    13.147,
+    0.41,
+    40.445
+   ],
+   "tris": 160
+  },
+  {
+   "meshpart": "hollow_tunnel_Props",
+   "centre": [
+    11.7,
+    2.75,
+    -38.5
+   ],
+   "size": [
+    47.74,
+    5.2,
+    82.401
+   ],
+   "tris": 6657
+  },
+  {
+   "meshpart": "hollow_tunnel_Shell_A",
+   "centre": [
+    0.578,
+    5.57,
+    -13.142
+   ],
+   "size": [
+    25.097,
+    10.8,
+    32.285
+   ],
+   "tris": 2344
+  },
+  {
+   "meshpart": "hollow_tunnel_Shell_B",
+   "centre": [
+    12.637,
+    5.535,
+    -52.147
+   ],
+   "size": [
+    45.946,
+    10.73,
+    55.236
+   ],
+   "tris": 1886
+  }
+ ],
+ "tunnel_lod1": [
+  {
+   "meshpart": "hollow_tunnel_Fog_LOD1",
+   "centre": [
+    9.378,
+    5.515,
+    -47.199
+   ],
+   "size": [
+    41.526,
+    10.67,
+    55.151
+   ],
+   "tris": 95
+  },
+  {
+   "meshpart": "hollow_tunnel_Foliage_LOD1",
+   "centre": [
+    -0.002,
+    5.56,
+    -0.457
+   ],
+   "size": [
+    25.398,
+    10.78,
+    9.465
+   ],
+   "tris": 528
+  },
+  {
+   "meshpart": "hollow_tunnel_Glow_LOD1",
+   "centre": [
+    23.794,
+    3.935,
+    -70.595
+   ],
+   "size": [
+    21.023,
+    7.13,
+    16.842
+   ],
+   "tris": 14
+  },
+  {
+   "meshpart": "hollow_tunnel_Lamps_LOD1",
+   "centre": [
+    6.23,
+    10.35,
+    -32.837
+   ],
+   "size": [
+    13.413,
+    1.2,
+    40.874
+   ],
+   "tris": 152
+  },
+  {
+   "meshpart": "hollow_tunnel_Lens_LOD1",
+   "centre": [
+    6.113,
+    9.535,
+    -32.762
+   ],
+   "size": [
+    13.147,
+    0.41,
+    40.322
+   ],
+   "tris": 72
+  },
+  {
+   "meshpart": "hollow_tunnel_Props_LOD1",
+   "centre": [
+    11.7,
+    2.75,
+    -38.5
+   ],
+   "size": [
+    47.74,
+    5.2,
+    82.401
+   ],
+   "tris": 1937
+  },
+  {
+   "meshpart": "hollow_tunnel_Shell_A_LOD1",
+   "centre": [
+    0.578,
+    5.57,
+    -13.142
+   ],
+   "size": [
+    25.097,
+    10.8,
+    32.285
+   ],
+   "tris": 776
+  },
+  {
+   "meshpart": "hollow_tunnel_Shell_B_LOD1",
+   "centre": [
+    12.637,
+    5.535,
+    -52.147
+   ],
+   "size": [
+    45.946,
+    10.73,
+    55.236
+   ],
+   "tris": 644
+  }
+ ],
+ "desert_portal": [
+  {
+   "meshpart": "hollow_tunnel_desert_portal_Desert",
+   "centre": [
+    0.0,
+    9.235,
+    3.95
+   ],
+   "size": [
+    34.4,
+    12.47,
+    1.7
+   ],
+   "tris": 160
+  },
+  {
+   "meshpart": "hollow_tunnel_desert_portal_HollowSandstone",
+   "centre": [
+    6.729,
+    10.976,
+    -42.088
+   ],
+   "size": [
+    64.361,
+    21.952,
+    92.176
+   ],
+   "tris": 678
+  }
+ ],
+ "desert_portal_lod1": [
+  {
+   "meshpart": "hollow_tunnel_desert_portal_Desert_LOD1",
+   "centre": [
+    0.0,
+    9.227,
+    3.95
+   ],
+   "size": [
+    34.4,
+    12.454,
+    1.7
+   ],
+   "tris": 58
+  },
+  {
+   "meshpart": "hollow_tunnel_desert_portal_HollowSandstone_LOD1",
+   "centre": [
+    6.729,
+    10.976,
+    -42.088
+   ],
+   "size": [
+    64.361,
+    21.952,
+    92.176
+   ],
+   "tris": 646
+  }
+ ]
+}

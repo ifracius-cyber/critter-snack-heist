@@ -1066,7 +1066,162 @@ def icon_tab_codes():
     return out
 
 
+# ------------------------------------------------------------ heist-location icons (HUD zone rings)
+# One per heist zone, drawn small (≈60% of a 56-64 px ring), so silhouettes are chunky and simple.
+
+def icon_zone_bakery():
+    """Croissant: seven baked segments along a crescent, alternating crust tones, glossy egg-wash."""
+    crust = material("croissant", "#E9A04C", rough=0.42, coat=0.45, coat_rough=0.3, color2="#B8682A",
+                     var=0.3, var_scale=4.0, bump=0.35, bump_scale=55.0)
+    crust2 = material("croissant_dk", "#C97B33", rough=0.45, coat=0.4, coat_rough=0.3, color2="#94511F",
+                      var=0.3, var_scale=4.0, bump=0.35, bump_scale=55.0)
+    out = []
+    R = 0.6
+    n = 11
+    for i in range(n):
+        t = -1.0 + 2.0 * i / (n - 1)
+        a = -math.pi / 2 + t * 1.55
+        s = 0.31 * (1.0 - 0.78 * t * t) + 0.09
+        p = (R * math.cos(a), R * math.sin(a) + R * 0.55, s * 0.55)
+        yaw = a + math.pi / 2
+        out.append(sphere("croissant_seg", s, crust if i % 2 == 0 else crust2, p, (0.62, 1.0, 0.78),
+                          (0.0, 0.0, yaw), seg=28, rings=14, subsurf=1))
+    group(out, face_cam(58.0, 0.0, 0.0))
+    return out
+
+
+def icon_zone_candy():
+    """Giant swirl lollipop, facing the camera, on a white stick."""
+    disc = lathe("lolly_disc", [(0, -0.09), (0.5, -0.09), (0.56, -0.05), (0.58, 0.0), (0.56, 0.05),
+                                (0.5, 0.09), (0, 0.1)], candy("#FF4FA3"), seg=64)
+    swirl_m = material("lolly_swirl", "#FFF4FA", rough=0.3, coat=0.8, var=0.05)
+    pts = []
+    turns = 2.4
+    for k in range(90):
+        u = k / 89
+        a = u * turns * 2 * math.pi
+        r = 0.05 + 0.45 * u
+        pts.append((r * math.cos(a), r * math.sin(a), 0.095))
+    sw = tube("lolly_swirl", pts, 0.055, swirl_m, seg=10, flat=0.45, taper=lambda u: 0.55 + 0.45 * u)
+    stick_m = material("lolly_stick", "#FFF1D6", rough=0.5, var=0.06)
+    stick = tube("lolly_stick", [(0, -0.5, -0.0), (0, -0.85, 0.0), (0, -1.15, 0.0)], 0.06, stick_m, seg=14)
+    out = [disc, sw, stick]
+    group(out, Matrix.Translation((0, 0, 0.7)) @ face_cam(78.0, 0.0, 0.0) @ Matrix.Rotation(math.radians(-18), 4, "Z"))
+    return out
+
+
+def icon_zone_trucks():
+    """Orange food truck with a striped awning over the serving hatch, side facing the camera."""
+    body_m = material("truck_body", "#FF9A1F", rough=0.35, coat=0.6, var=0.12)
+    cream = material("truck_cream", "#FFF1D6", rough=0.45, var=0.08)
+    glass = material("truck_glass", "#3D5A80", rough=0.12, coat=1.0, var=0.1)
+    dark = material("truck_hatch", "#4A2A16", rough=0.6, var=0.15)
+    awn = material("truck_awning", "#FF5A5F", rough=0.45, color2="#FFF1D6", pattern="stripes")
+    out = [rbox("truck_body", (1.35, 0.72, 0.72), body_m, (-0.12, 0, 0.62), bevel=0.09),
+           rbox("truck_stripe", (1.37, 0.74, 0.12), cream, (-0.12, 0, 0.42), bevel=0.04),
+           rbox("truck_cab", (0.42, 0.7, 0.52), body_m, (0.74, 0, 0.52), bevel=0.09),
+           rbox("truck_windshield", (0.06, 0.56, 0.24), glass, (0.95, 0, 0.66), bevel=0.03),
+           rbox("truck_sidewin", (0.26, 0.04, 0.2), glass, (0.74, -0.355, 0.66), bevel=0.02),
+           rbox("truck_hatch", (0.72, 0.04, 0.32), dark, (-0.12, -0.37, 0.72), bevel=0.03),
+           rbox("truck_counter", (0.8, 0.14, 0.05), cream, (-0.12, -0.42, 0.55), bevel=0.02)]
+    aw = prism("truck_awning", [(-0.46, 0.0), (0.46, 0.0), (0.46, 0.05), (-0.46, 0.05)], 0.3, awn, bevel=0.02)
+    aw.data.transform(Matrix.Translation((-0.12, -0.37, 0.94)) @ Matrix.Rotation(math.radians(-115), 4, "X"))
+    out.append(aw)
+    sign = rbox("truck_sign", (0.5, 0.08, 0.22), cream, (-0.12, 0, 1.1), bevel=0.05)
+    out.append(sign)
+    out.append(sphere("truck_sign_dot", 0.08, candy("#FF4FA3"), (-0.12, -0.05, 1.12), (1, 0.6, 1)))
+    hub = material("hub_cream", "#FFF1D6", rough=0.35, coat=0.5, var=0.1)
+    out += wheel(Vector((0.62, -0.3, 0.2)), 0.2, hub=hub)
+    out += wheel(Vector((-0.5, -0.3, 0.2)), 0.2, hub=hub)
+    group(out, Matrix.Rotation(math.radians(-8), 4, "Z"))
+    return out
+
+
+def icon_zone_donuts():
+    """Sprinkle donut: baked ring, magenta frosting with wavy edge, rainbow sprinkles."""
+    dough = material("donut_dough", "#E0A45C", rough=0.6, color2="#B06A2C", var=0.3, bump=0.3, bump_scale=40)
+    frost = material("donut_frost", "#D946EF", rough=0.28, coat=0.7, var=0.12, sss=0.15)
+    ring = tube("donut_ring", circle_pts(0.4, 56), 0.22, dough, seg=24, flat=0.85, closed=True)
+    fpts = []
+    for k in range(64):
+        a = 2 * math.pi * k / 64
+        r = 0.4 + 0.012 * math.sin(a * 7)
+        fpts.append((r * math.cos(a), r * math.sin(a), 0.07))
+    fr = tube("donut_frost", fpts, 0.2, frost, seg=24, flat=0.62, closed=True)
+    out = [ring, fr]
+    rnd = random.Random(7)
+    cols = ["#FFFFFF", "#FFD54A", "#2EC4A6", "#7EC8F2", "#FF8A3D", "#3BD16F"]
+    for k in range(26):
+        a = rnd.uniform(0, 2 * math.pi)
+        r = rnd.uniform(0.3, 0.52)
+        z = 0.07 + 0.2 * 0.62 * math.sqrt(max(0.0, 1 - ((r - 0.4) / 0.2) ** 2)) + 0.01
+        c = (r * math.cos(a), r * math.sin(a), z)
+        d = rnd.uniform(0, math.pi)
+        L = 0.045
+        sm = material("sprinkle_" + cols[k % len(cols)], cols[k % len(cols)], rough=0.35, coat=0.6, var=0.0)
+        sp = tube("sprinkle", [(c[0] - L * math.cos(d), c[1] - L * math.sin(d), c[2]),
+                               (c[0] + L * math.cos(d), c[1] + L * math.sin(d), c[2])], 0.022, sm, seg=8)
+        sp["no_outline"] = True
+        out.append(sp)
+    group(out, Matrix.Translation((0, 0, 0.5)) @ face_cam(52.0))
+    return out
+
+
+def icon_zone_creamery():
+    """Waffle cone with two scoops (mint + strawberry), a drip and a cherry."""
+    waffle = material("waffle", "#D9A05B", rough=0.65, color2="#A8682C", var=0.3, bump=0.6, bump_scale=14.0,
+                      bump_kind="voronoi")
+    c = cone("cone", 0.03, 0.36, 0.95, waffle, seg=40)
+    c.data.transform(Matrix.Translation((0, 0, 0.5)))
+    rim = tube("cone_rim", circle_pts(0.36, 48, center=(0, 0, 0.97)), 0.05, waffle, seg=12, closed=True)
+    mint = material("scoop_mint", "#6FE3BF", rough=0.55, var=0.15, bump=0.35, bump_scale=18, sss=0.1)
+    berry = material("scoop_berry", "#FF8FB8", rough=0.55, var=0.15, bump=0.35, bump_scale=18, sss=0.1)
+    out = [c, rim,
+           sphere("scoop1", 0.4, mint, (0, 0, 1.18), (1, 1, 0.86), subsurf=1),
+           sphere("scoop2", 0.33, berry, (0.02, -0.03, 1.6), (1, 1, 0.9), subsurf=1)]
+    drip = tube("drip", [(0.2, -0.3, 1.05), (0.23, -0.32, 0.95), (0.24, -0.32, 0.9)], 0.05, mint, seg=12,
+                taper=lambda u: 1.0 - 0.25 * u)
+    out.append(drip)
+    out.append(sphere("cherry", 0.11, candy("#E5484D"), (0.06, -0.05, 1.96)))
+    out.append(tube("cherry_stem", [(0.06, -0.05, 2.04), (0.1, -0.03, 2.14), (0.16, 0.0, 2.2)], 0.015,
+                    material("stem", "#3BA55C", rough=0.5, var=0.1), seg=8))
+    group(out, Matrix.Rotation(math.radians(-6), 4, "X"))
+    return out
+
+
+def icon_zone_cereal():
+    """Sky-blue cereal bowl, milk surface, coloured cereal rings piled on top, spoon handle."""
+    bowl_m = material("bowl", "#4FB6F0", rough=0.22, coat=0.8, var=0.1)
+    bowl = lathe("bowl", [(0.0, 0.0), (0.3, 0.0), (0.34, 0.04), (0.52, 0.22), (0.66, 0.5), (0.68, 0.56),
+                          (0.62, 0.56), (0.6, 0.5), (0.0, 0.5)], bowl_m, seg=56)
+    rim = tube("bowl_rim", circle_pts(0.66, 56, center=(0, 0, 0.56)), 0.035,
+               material("bowl_rim", "#FFF1D6", rough=0.3, coat=0.6, var=0.05), seg=10, closed=True)
+    milk = lathe("milk", [(0, 0.5), (0.6, 0.5), (0.6, 0.52), (0, 0.53)],
+                 material("milk", "#FFFDF6", rough=0.25, coat=0.4, var=0.03), seg=56, subsurf=0)
+    out = [bowl, rim, milk]
+    rnd = random.Random(3)
+    cols = ["#FFD83A", "#FF6B5B", "#3BD16F", "#A04BFF", "#FF9A1F", "#FFD83A", "#FF6B5B"]
+    spots = [(-0.25, 0.1, 0.58), (0.05, 0.2, 0.6), (0.3, -0.05, 0.58), (-0.05, -0.18, 0.6), (0.18, 0.26, 0.6),
+             (-0.3, -0.2, 0.57), (0.02, 0.0, 0.7), (0.24, -0.3, 0.57), (-0.18, 0.32, 0.57)]
+    for i, (x, y, z) in enumerate(spots):
+        col = cols[i % len(cols)]
+        m = material("cereal_" + col, col, rough=0.6, var=0.25, bump=0.5, bump_scale=60)
+        o = tube("cereal_o", circle_pts(0.075, 20), 0.04, m, seg=10, closed=True)
+        o.data.transform(rot_m(rnd.uniform(-0.6, 0.6), rnd.uniform(-0.6, 0.6), rnd.uniform(0, 6.3), (x, y, z)))
+        out.append(o)
+    spoon_m = material("spoon", "#D8DEE6", rough=0.25, metal=1.0, var=0.1)
+    out.append(tube("spoon", [(0.12, 0.25, 0.62), (0.45, 0.45, 0.85), (0.7, 0.6, 1.02)], 0.035, spoon_m, seg=10))
+    group(out, Matrix.Rotation(math.radians(10), 4, "Z"))
+    return out
+
+
 CUSTOM = [
+    ("zone_bakery", icon_zone_bakery, None),
+    ("zone_candy", icon_zone_candy, None),
+    ("zone_trucks", icon_zone_trucks, None),
+    ("zone_donuts", icon_zone_donuts, None),
+    ("zone_creamery", icon_zone_creamery, None),
+    ("zone_cereal", icon_zone_cereal, None),
     ("currency_crumbs", icon_currency_crumbs, None),
     ("currency_gumdrops", icon_currency_gumdrops, None),
     ("currency_shinycaps", icon_currency_shinycaps, None),

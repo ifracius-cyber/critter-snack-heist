@@ -1,40 +1,47 @@
 --!strict
--- HudController (Bakery Wood): currency pills, bag bar, health + Heat bars, zone board, left button stack.
+-- HudController (Bakery Wood, HUD v2 2026-12-06): currency pills, Heat meter, in-combat tag, left button stack
+-- (Backpack + Map + Shop + Den + Settings) and the bottom-centre health bar. Zone status moved off the HUD
+-- (owner: rings on the buildings, ZoneRingController, and on the island map, MapController); the "Bag 0/6" pill
+-- became the Backpack button + panel (BackpackController).
 -- Reads server state only (snapshot mirror + player attributes); never writes game state.
--- All sizes are Scale with SizeConstraint RelativeYY (sized from screen height, so physical size holds from
--- phone to tablet); labels use fixed TextSize per breakpoint (UiTheme registry), no TextScaled.
+-- Sizes are Scale with SizeConstraint RelativeYY (from screen height, so physical size holds phone -> tablet);
+-- labels use fixed TextSize per breakpoint (UiTheme registry), no TextScaled, no UIGradient.
 --
 -- ScreenGui "Hud" (DisplayOrder 5, ResetOnSpawn false, ScreenInsets CoreUISafeInsets, ZIndexBehavior Sibling)
 --   TopBar (Frame, AnchorPoint (0.5,0), Position {0.5,0},{0.015,0}, Size {0.62,0},{0.075,0} RelativeYY)
 --     UIListLayout (Horizontal, centered, Padding 0.08)
 --     CrumbsPill / GumdropsPill (Frame {0.44,0},{1,0})                      -- UiTheme.CurrencyPill
---       Punch (UIScale)  Bg (ImageLabel currency_pill_bg, Slice)  Icon (currency_crumbs / currency_gumdrops)
---       Amount (TextLabel, Fredoka 18, cream, stroke)  Pop (TextLabel "+N", gold, under the pill)
---       Hit (TextButton, transparent; Gumdrops only -> opens the Gumdrops tab, never a prompt)
---   BagBar (Frame, AnchorPoint (0.5,0), Position {0.5,0},{0.1,0}, Size {0.46,0},{0.05,0} RelativeYY)
---     Bar (progress_bar_bg) -> Clip -> Fill (progress_bar_fill_gold)   Icon (pass_backpack 3D)   Label "Bag 4 / 6 · 120"
---   Vitals (Frame, AnchorPoint (0.5,0), Position {0.5,0},{0.162,0}, Size {0.62,0},{0.045,0} RelativeYY)
---     UIListLayout (Horizontal, centered, Padding 0.03)
---     HealthBar (Frame {0.62,0},{1,0}) -> Bar (bg) -> LagClip (gold fill), Clip (green fill), Label "85 / 100"
---     HeatMeter (Frame {0.34,0},{1,0}, Bandits only) -> Punch (UIScale), Bar (gold fill = Heat/5), Label "Heat 3"
---   CombatTag (Frame, AnchorPoint (0.5,0), Position {0.5,0},{0.215,0}, Size {0.3,0},{0.046,0} RelativeYY, hidden)
---     Bg (currency_pill_bg, Slice)  Glyph (flat "combat" crossed swords, left end)  Label "In combat 7" (fixed size)
---     shown while server time < player attribute InCombatUntil (BoundaryService swim-out rule, SPEC §2.10)
---   Zones (ImageLabel panel_wood, Slice, Position {0.012,0},{0.02,0}, width 0.33-0.62 H (fits left of TopBar), height per row)
---     UIPadding (40 px x SliceScale)  UIListLayout (Vertical)
---     Zone_<zoneId> (TextLabel, RichText: dark-brown name + green/red/brown state + clock)
---   LeftStack (Frame, Position {0.012,0},{0.27,0}, Size {0.12,0},{0.4,0} RelativeYY; clear of the thumbstick zone)
---     UIListLayout (Vertical, Padding 0.03)
---     Shop / Den / Settings (ImageButton round_button_wood, AR 1, >= 44 pt) -> Glyph (flat), Caption (TextLabel)
--- Bottom-left (thumbstick) and bottom-right (jump + action cluster) stay empty.
+--       Punch (UIScale)  Bg (currency_pill_bg, Slice)  Icon (3D)  Amount (Fredoka 18)  Pop ("+N")  Hit (Gumdrops)
+--   HeatMeter (Frame, AnchorPoint (0.5,0), Position {0.5,0},{0.1,0}, Size {0.21,0},{0.042,0} RelativeYY, Bandits only)
+--     Punch (UIScale), Bar (progress_bar gold = Heat/5), Label "Heat 3"
+--   CombatTag (Frame, AnchorPoint (0.5,0), Position {0.5,0},{0.155,0}, Size {0.3,0},{0.046,0} RelativeYY, hidden)
+--     Bg (currency_pill_bg)  Glyph (combat)  Label "In combat 7"   (server attribute InCombatUntil)
+--   LeftStack (Frame, Position {0.012,0},{0.14,0}, Size {0.12,0},{0.72,0} RelativeYY; touch: 0.11 H buttons)
+--     UIListLayout (Vertical, Padding 0.012 H)
+--     Backpack (ImageButton round_button_wood) -> Icon (3D pass_backpack), Badge (atlas badge_cream/orange/red,
+--       "4/6"; orange >= 80 %, red when full), Key ("B", keyboard only), Caption "Backpack"
+--     Map (round_button_wood) -> Glyph (atlas glyph_map), Key ("M"), Caption "Map"
+--     Shop / Den / Settings (round_button_wood + flat glyph + caption)
+--   HealthBar (Frame, AnchorPoint (0.5,1), Position {0.5,0},{0.975,0}, Size {0.56,0},{0.085,0} RelativeYY,
+--       UISizeConstraint max 460 x 70; bottom centre, clear of the thumbstick (bottom-left) and jump cluster)
+--     Pulse (UIScale) 1 -> 1.035 sine while red (not in reduced motion)
+--     Shake (Frame, offset-only shake on hit) -> Frame (hp_frame ImageLabel, Slice, SliceScale = height / 80)
+--       Track (Frame, inset 23/21/23/33 x scale)
+--         TrailClip (Frame, ClipsDescendants) -> Trail (hp_fill, cream tint)   recent damage, catches up after 0.35 s
+--         FillClip  (Frame, ClipsDescendants) -> Fill (hp_fill, tint by range) green > 60 %, yellow 30-60,
+--                                                orange 15-30, red < 15 (ImageColor3 tween 0.3 s between ranges)
+--         Flash (Frame, ClipsDescendants) -> FlashFill (hp_fill, white, 0.18 s fade on a hit)
+--       Heart (atlas glyph_heart, overlaps the left end)  Label "85 / 100" (Fredoka, cream + stroke)
+-- Health hidden while MaxHealth = 0 (no combat state); every team can be KO'd (SPEC §2.6) so it shows for all.
 
 local Players = game:GetService("Players")
 local RunService = game:GetService("RunService")
 local TweenService = game:GetService("TweenService")
-local CollectionService = game:GetService("CollectionService")
+local UserInputService = game:GetService("UserInputService")
 
 local Controllers = script.Parent
 local UiTheme = require(Controllers.UiTheme)
+local UiAssets = require(Controllers.UiAssets)
 local DataController = require(Controllers.DataController)
 local Net = require(Controllers.Net)
 
@@ -63,17 +70,9 @@ type Pill = {
 	initialized: boolean,
 }
 
-type ZoneRow = { label: TextLabel, name: string, state: string, nextStateAt: number }
-
 local gui: ScreenGui
 local crumbsPill: Pill
 local gumdropsPill: Pill
-local bagFrame: Frame
-local bagBar: UiTheme.BarObj
-local bagLabel: TextLabel
-local zonesPanel: ImageLabel
-local zones: { [string]: ZoneRow } = {}
-local zoneCount = 0
 local buttons: { [string]: GuiButton } = {}
 local buttonCallbacks: { [string]: () -> () } = {}
 
@@ -90,19 +89,6 @@ local function formatNumber(n: number): string
 		out = string.sub(out, 2)
 	end
 	return out
-end
-
-local function formatClock(seconds: number): string
-	seconds = math.max(0, math.ceil(seconds))
-	return string.format("%d:%02d", seconds // 60, seconds % 60)
-end
-
-local function humanizeZone(zoneId: string): string
-	local s = string.gsub(zoneId, "^zone_", "")
-	s = string.gsub(s, "_", " ")
-	return (string.gsub(s, "(%a)([%w]*)", function(a: string, b: string): string
-		return string.upper(a) .. b
-	end))
 end
 
 local function fire(name: string)
@@ -226,48 +212,12 @@ local function refreshGumdrops()
 	end
 end
 
------------------------------------------------------------------- health + heat
-local healthFrame: Frame
-local healthBar: UiTheme.BarObj
-local healthLag: Frame
-local healthLabel: TextLabel
-local healthShown = -1
-local healthLow = false
+------------------------------------------------------------------ heat
 local heatFrame: Frame
 local heatPunch: UIScale
 local heatBar: UiTheme.BarObj
 local heatLabel: TextLabel
 local heatShown = -1
-
-local function refreshHealth()
-	local maxHp = tonumber(player:GetAttribute("MaxHealth")) or 0
-	local hp = tonumber(player:GetAttribute("Health")) or maxHp
-	healthFrame.Visible = maxHp > 0
-	if maxHp <= 0 then
-		return
-	end
-	local ratio = math.clamp(hp / maxHp, 0, 1)
-	local dropped = healthShown >= 0 and ratio < healthShown
-	healthShown = ratio
-	local low = ratio <= 0.3
-	if low ~= healthLow then
-		healthLow = low
-		-- Painted fills only (no tint): green while healthy, gold when low.
-		healthBar.setFill(if low then "gold" else "green")
-	end
-	healthBar.set(ratio)
-	local goal = UDim2.fromScale(ratio, 1)
-	if UiTheme.isReducedMotion() then
-		healthLag.Size = goal
-	else
-		-- The gold lag fill holds briefly after damage, then drains; on heal it snaps with the fill.
-		local lagInfo = if dropped
-			then TweenInfo.new(0.35, Enum.EasingStyle.Quad, Enum.EasingDirection.In, 0, false, 0.3)
-			else TweenInfo.new(0.12)
-		TweenService:Create(healthLag, lagInfo, { Size = goal }):Play()
-	end
-	healthLabel.Text = string.format("%d / %d", math.max(0, math.ceil(hp)), math.ceil(maxHp))
-end
 
 local function refreshHeat()
 	local isBandit = player:GetAttribute("Team") == "Bandit"
@@ -281,74 +231,245 @@ local function refreshHeat()
 	heatShown = heat
 end
 
-local function barLabel(parent: Instance, text: string, size: number?): TextLabel
-	return UiTheme.text({
-		Name = "Label",
-		Size = UDim2.fromScale(1, 1),
-		Text = text,
-		TextWrapped = false,
-		ZIndex = 5,
-		Parent = parent,
-	}, { size = size or 12, font = UiTheme.HeaderFont, color = C.Cream, stroke = 1 })
-end
-
-local function buildVitals(parent: Instance)
-	local vitals: Frame = create("Frame", {
-		Name = "Vitals",
-		AnchorPoint = Vector2.new(0.5, 0),
-		Position = UDim2.fromScale(0.5, 0.162),
-		Size = UDim2.fromScale(0.62, 0.045),
-		SizeConstraint = Enum.SizeConstraint.RelativeYY,
-		BackgroundTransparency = 1,
-		Parent = parent,
-	})
-	create("UIListLayout", {
-		FillDirection = Enum.FillDirection.Horizontal,
-		HorizontalAlignment = Enum.HorizontalAlignment.Center,
-		VerticalAlignment = Enum.VerticalAlignment.Center,
-		SortOrder = Enum.SortOrder.LayoutOrder,
-		Padding = UDim.new(0.03, 0),
-		Parent = vitals,
-	})
-
-	healthFrame = create("Frame", {
-		Name = "HealthBar",
-		LayoutOrder = 1,
-		Size = UDim2.fromScale(0.62, 1),
-		BackgroundTransparency = 1,
-		Visible = false,
-		Parent = vitals,
-	})
-	healthBar = UiTheme.ProgressBar("green", { Size = UDim2.fromScale(1, 1), Parent = healthFrame })
-	healthBar.clip.ZIndex = 3
-	healthBar.fill.ZIndex = 3
-	healthLag = create("Frame", {
-		Name = "LagClip",
-		BackgroundTransparency = 1,
-		ClipsDescendants = true,
-		Size = UDim2.fromScale(1, 1),
-		ZIndex = 2,
-		Parent = healthBar.frame,
-	})
-	local lagFill: ImageLabel = UiTheme.image("progress_bar_fill_gold", { Name = "Fill", ZIndex = 2, Parent = healthLag })
-	local function syncLag()
-		lagFill.Size = UDim2.fromOffset(healthBar.frame.AbsoluteSize.X, healthBar.frame.AbsoluteSize.Y)
-	end
-	healthBar.frame:GetPropertyChangedSignal("AbsoluteSize"):Connect(syncLag)
-	syncLag()
-	healthLabel = barLabel(healthBar.frame, "")
-
+local function buildHeat(parent: Instance)
 	heatFrame = create("Frame", {
 		Name = "HeatMeter",
-		LayoutOrder = 2,
-		Size = UDim2.fromScale(0.34, 1),
+		AnchorPoint = Vector2.new(0.5, 0),
+		Position = UDim2.fromScale(0.5, 0.1),
+		Size = UDim2.fromScale(0.21, 0.042),
+		SizeConstraint = Enum.SizeConstraint.RelativeYY,
 		BackgroundTransparency = 1,
 		Visible = false,
-		Parent = vitals,
+		Parent = parent,
 	})
 	heatPunch = create("UIScale", { Name = "Punch", Scale = 1, Parent = heatFrame })
 	heatBar = UiTheme.ProgressBar("gold", { Size = UDim2.fromScale(1, 1), Parent = heatFrame })
-	heatLabel = barLabel(heatBar.frame, "Heat 0")
+	heatLabel = UiTheme.text({
+		Name = "Label",
+		Size = UDim2.fromScale(1, 1),
+		Text = "Heat 0",
+		TextWrapped = false,
+		ZIndex = 5,
+		Parent = heatBar.frame,
+	}, { size = 12, font = UiTheme.HeaderFont, color = C.Cream, stroke = 1 })
+end
+
+------------------------------------------------------------------ health bar (bottom centre)
+local HP_COLORS = {
+	{ above = 0.6, color = Color3.fromHex("45C15A") },
+	{ above = 0.3, color = Color3.fromHex("FFD23F") },
+	{ above = 0.15, color = Color3.fromHex("FF9A1F") },
+	{ above = -1, color = Color3.fromHex("E5484D") },
+}
+local TRAIL_TINT = Color3.fromHex("FFE6CC")
+
+local hpRoot: Frame
+local hpShake: Frame
+local hpPulse: UIScale
+local hpFrame: ImageLabel
+local hpTrack: Frame
+local hpFillClip: Frame
+local hpTrailClip: Frame
+local hpFlash: Frame
+local hpFill: ImageLabel
+local hpLabel: TextLabel
+local hpRatio = -1
+local hpColorKey = 0
+local hpLow = false
+
+local function colorFor(ratio: number): (Color3, number)
+	for i, c in HP_COLORS do
+		if ratio > c.above then
+			return c.color, i
+		end
+	end
+	return HP_COLORS[#HP_COLORS].color, #HP_COLORS
+end
+
+local function layoutHp()
+	local h = hpFrame.AbsoluteSize.Y
+	if h < 2 then
+		return
+	end
+	local k = h / 80
+	hpFrame.SliceScale = k
+	hpTrack.Position = UDim2.fromOffset(math.floor(23 * k + 0.5), math.floor(21 * k + 0.5))
+	hpTrack.Size = UDim2.new(1, -math.floor(46 * k + 0.5), 1, -math.floor(54 * k + 0.5))
+	local th = math.max(2, hpTrack.AbsoluteSize.Y)
+	local tw = hpTrack.AbsoluteSize.X
+	for _, clip in { hpFillClip, hpTrailClip, hpFlash } do
+		local img = clip:FindFirstChildOfClass("ImageLabel")
+		if img then
+			img.Size = UDim2.fromOffset(tw, th)
+			img.SliceScale = th / 40
+		end
+	end
+end
+
+local function fillImage(name: string, parent: Frame, tint: Color3): ImageLabel
+	return create("ImageLabel", {
+		Name = name,
+		BackgroundTransparency = 1,
+		Image = UiAssets.sprite("hp_fill"),
+		ScaleType = Enum.ScaleType.Slice,
+		SliceCenter = Rect.new(20, 0, 108, 40),
+		ImageColor3 = tint,
+		Size = UDim2.fromScale(1, 1),
+		ZIndex = parent.ZIndex,
+		Parent = parent,
+	})
+end
+
+local function clipFrame(name: string, z: number): Frame
+	return create("Frame", {
+		Name = name,
+		BackgroundTransparency = 1,
+		ClipsDescendants = true,
+		Size = UDim2.fromScale(0, 1),
+		ZIndex = z,
+		Parent = hpTrack,
+	})
+end
+
+local function hitFeedback()
+	-- one white flash on the fill (never strobing)
+	hpFlash.Size = hpFillClip.Size
+	local flashImg = hpFlash:FindFirstChildOfClass("ImageLabel")
+	if flashImg then
+		flashImg.ImageTransparency = 0.1
+		TweenService:Create(flashImg, TweenInfo.new(0.18, Enum.EasingStyle.Quad), { ImageTransparency = 1 }):Play()
+	end
+	if UiTheme.isReducedMotion() then
+		return
+	end
+	-- brief shake: offsets on the Shake frame only (no layout recompute), ~0.24 s
+	task.spawn(function()
+		local amp = math.max(2, math.floor(hpRoot.AbsoluteSize.Y * 0.07))
+		for _, dx in { 1, -1, 0.6, -0.6, 0.3, 0 } do
+			hpShake.Position = UDim2.fromOffset(math.floor(dx * amp + 0.5), 0)
+			task.wait(0.04)
+		end
+		hpShake.Position = UDim2.fromOffset(0, 0)
+	end)
+end
+
+local function refreshHealth()
+	local maxHp = tonumber(player:GetAttribute("MaxHealth")) or 0
+	local hp = tonumber(player:GetAttribute("Health")) or maxHp
+	hpRoot.Visible = maxHp > 0
+	if maxHp <= 0 then
+		return
+	end
+	local ratio = math.clamp(hp / maxHp, 0, 1)
+	local dropped = hpRatio >= 0 and ratio < hpRatio - 0.001
+	local first = hpRatio < 0
+	hpRatio = ratio
+	local goal = UDim2.fromScale(ratio, 1)
+	local color, key = colorFor(ratio)
+	if key ~= hpColorKey then
+		hpColorKey = key
+		if first or UiTheme.isReducedMotion() then
+			hpFill.ImageColor3 = color
+		else
+			TweenService:Create(hpFill, TweenInfo.new(0.3, Enum.EasingStyle.Quad), { ImageColor3 = color }):Play()
+		end
+	end
+	hpLow = key == #HP_COLORS
+	if first or UiTheme.isReducedMotion() then
+		hpFillClip.Size = goal
+		hpTrailClip.Size = goal
+		if dropped then
+			hitFeedback()
+		end
+	elseif dropped then
+		hpFillClip.Size = goal
+		-- the cream "recent damage" segment holds, then catches up
+		TweenService:Create(hpTrailClip, TweenInfo.new(0.4, Enum.EasingStyle.Quad, Enum.EasingDirection.In, 0, false, 0.35), { Size = goal }):Play()
+		hitFeedback()
+	else
+		-- heal: quick fill
+		TweenService:Create(hpFillClip, TweenInfo.new(0.15, Enum.EasingStyle.Quad), { Size = goal }):Play()
+		TweenService:Create(hpTrailClip, TweenInfo.new(0.15, Enum.EasingStyle.Quad), { Size = goal }):Play()
+	end
+	hpLabel.Text = string.format("%d / %d", math.max(0, math.ceil(hp)), math.ceil(maxHp))
+end
+
+local function buildHealth(parent: Instance)
+	hpRoot = create("Frame", {
+		Name = "HealthBar",
+		AnchorPoint = Vector2.new(0.5, 1),
+		Position = UDim2.fromScale(0.5, 0.975),
+		Size = UDim2.fromScale(0.56, 0.085),
+		SizeConstraint = Enum.SizeConstraint.RelativeYY,
+		BackgroundTransparency = 1,
+		Visible = false,
+		Parent = parent,
+	})
+	create("UISizeConstraint", { MaxSize = Vector2.new(460, 70), Parent = hpRoot })
+	hpPulse = create("UIScale", { Name = "Pulse", Scale = 1, Parent = hpRoot })
+	hpShake = create("Frame", {
+		Name = "Shake",
+		BackgroundTransparency = 1,
+		Size = UDim2.fromScale(1, 1),
+		Parent = hpRoot,
+	})
+	hpFrame = create("ImageLabel", {
+		Name = "Frame",
+		BackgroundTransparency = 1,
+		Image = UiAssets.sprite("hp_frame"),
+		ScaleType = Enum.ScaleType.Slice,
+		SliceCenter = Rect.new(40, 24, 216, 46),
+		Size = UDim2.fromScale(1, 1),
+		ZIndex = 2,
+		Parent = hpShake,
+	})
+	hpTrack = create("Frame", {
+		Name = "Track",
+		BackgroundTransparency = 1,
+		ZIndex = 3,
+		Parent = hpFrame,
+	})
+	hpTrailClip = clipFrame("TrailClip", 3)
+	fillImage("Trail", hpTrailClip, TRAIL_TINT)
+	hpFillClip = clipFrame("FillClip", 4)
+	hpFill = fillImage("Fill", hpFillClip, HP_COLORS[1].color)
+	hpFlash = clipFrame("Flash", 5)
+	local flashImg = fillImage("FlashFill", hpFlash, Color3.new(1, 1, 1))
+	flashImg.ImageTransparency = 1
+	local heart: ImageLabel = create("ImageLabel", {
+		Name = "Heart",
+		BackgroundTransparency = 1,
+		AnchorPoint = Vector2.new(0.5, 0.5),
+		Position = UDim2.fromScale(0.035, 0.44),
+		Size = UDim2.fromScale(1.3, 1.3),
+		SizeConstraint = Enum.SizeConstraint.RelativeYY,
+		ZIndex = 7,
+		Parent = hpShake,
+	})
+	UiAssets.applyHud(heart, "glyph_heart")
+	hpLabel = UiTheme.text({
+		Name = "Label",
+		Position = UDim2.fromScale(0.08, 0),
+		Size = UDim2.fromScale(0.86, 0.78),
+		Text = "",
+		TextWrapped = false,
+		ZIndex = 8,
+		Parent = hpShake,
+	}, { size = 13, font = UiTheme.HeaderFont, color = C.Cream, stroke = 1 })
+	hpFrame:GetPropertyChangedSignal("AbsoluteSize"):Connect(layoutHp)
+	hpTrack:GetPropertyChangedSignal("AbsoluteSize"):Connect(layoutHp)
+	task.defer(layoutHp)
+	-- red (< 15 %): gentle breathing on the whole bar
+	local t = 0
+	RunService.Heartbeat:Connect(function(dt: number)
+		if hpLow and hpRoot.Visible and not UiTheme.isReducedMotion() then
+			t += dt
+			hpPulse.Scale = 1 + 0.035 * (0.5 + 0.5 * math.sin(t * math.pi * 2 / 1.2))
+		elseif hpPulse.Scale ~= 1 then
+			hpPulse.Scale = 1
+			t = 0
+		end
+	end)
 end
 
 ------------------------------------------------------------------ in-combat tag
@@ -359,7 +480,7 @@ local function buildCombatTag(parent: Instance)
 	combatTag = create("Frame", {
 		Name = "CombatTag",
 		AnchorPoint = Vector2.new(0.5, 0),
-		Position = UDim2.fromScale(0.5, 0.215),
+		Position = UDim2.fromScale(0.5, 0.155),
 		Size = UDim2.fromScale(0.3, 0.046),
 		SizeConstraint = Enum.SizeConstraint.RelativeYY,
 		BackgroundTransparency = 1,
@@ -399,129 +520,179 @@ local function refreshCombat()
 	end
 end
 
------------------------------------------------------------------- bag bar
-local function refreshCarry()
-	local role = player:GetAttribute("Role")
-	local weight = tonumber(player:GetAttribute("CarryWeight")) or 0
-	local cap = tonumber(player:GetAttribute("CarryCapacity")) or 0
-	local value = tonumber(player:GetAttribute("CarryValue")) or 0
-	bagFrame.Visible = role ~= "Ranger" and cap > 0
-	bagBar.set(if cap > 0 then weight / cap else 0)
-	local function w(n: number): string
-		return if n == math.floor(n) then tostring(n) else string.format("%.1f", n)
-	end
-	bagLabel.Text = string.format("Bag %s / %s  ·  %s", w(weight), w(cap), formatNumber(value))
-end
-
------------------------------------------------------------------- zones
-local STATE_HEX: { [string]: string } = { Open = "#2A8A3B", Closing = "#A52C33", Restocking = "#5E351C" }
-local ROW_H = 0.05 -- of screen height
-local PANEL_PAD_H = 0.045
-
-local function zoneDisplayName(zoneId: string): string
-	for _, model in CollectionService:GetTagged("HeistZone") do
-		if model:GetAttribute("ZoneId") == zoneId then
-			local dn = model:GetAttribute("DisplayName")
-			if type(dn) == "string" and dn ~= "" then
-				return dn
-			end
-		end
-	end
-	return humanizeZone(zoneId)
-end
-
-local function layoutZones()
-	local h = PANEL_PAD_H + ROW_H * math.max(1, zoneCount)
-	-- Fit between the left edge and the centered TopBar (0.62 H wide) on narrow screens (tablet 4:3).
-	local abs = gui.AbsoluteSize
-	local aspect = if abs.Y > 0 then abs.X / abs.Y else 2
-	local width = math.clamp(aspect / 2 - 0.31 - 0.035, 0.33, 0.62)
-	zonesPanel.Size = UDim2.fromScale(width, h)
-	for _, row in zones do
-		UiTheme.registerText(row.label, 12 * math.max(0.75, width / 0.62))
-	end
-	zonesPanel.Visible = zoneCount > 0
-	for _, row in zones do
-		row.label.Size = UDim2.fromScale(1, ROW_H / h * 0.98)
-	end
-end
-
-local function upsertZone(zoneId: string, state: string, nextStateAt: number)
-	local row = zones[zoneId]
-	if not row then
-		zoneCount += 1
-		local label = UiTheme.text({
-			Name = "Zone_" .. zoneId,
-			LayoutOrder = zoneCount,
-			Text = "",
-			RichText = true,
-			TextWrapped = false,
-			TextTruncate = Enum.TextTruncate.AtEnd,
-			TextXAlignment = Enum.TextXAlignment.Left,
-			Parent = zonesPanel,
-		}, { size = 12, font = UiTheme.BodyFont, color = C.Outline })
-		row = { label = label, name = zoneDisplayName(zoneId), state = state, nextStateAt = nextStateAt }
-		zones[zoneId] = row
-		layoutZones()
-	end
-	row.state = state
-	row.nextStateAt = nextStateAt
-end
-
-local function renderZones()
-	local now = workspace:GetServerTimeNow()
-	for _, row in zones do
-		local left = formatClock(row.nextStateAt - now)
-		local word = if row.state == "Open" then "Open" elseif row.state == "Closing" then "Closing" else "Restock"
-		local text = ('%s  <font color="%s">%s %s</font>'):format(row.name, STATE_HEX[row.state] or "#5E351C", word, left)
-		if row.label.Text ~= text then
-			row.label.Text = text
-		end
-	end
-end
-
-local function seedZonesFromTags()
-	local function fromModel(model: Instance)
-		local id = model:GetAttribute("ZoneId")
-		local st = model:GetAttribute("State")
-		local at = model:GetAttribute("NextStateAt")
-		if type(id) == "string" and type(st) == "string" and type(at) == "number" then
-			upsertZone(id, st, at)
-		end
-	end
-	for _, m in CollectionService:GetTagged("HeistZone") do
-		fromModel(m)
-	end
-	CollectionService:GetInstanceAddedSignal("HeistZone"):Connect(fromModel)
-end
-
 ------------------------------------------------------------------ left stack
-local function makeStackButton(name: string, glyph: string, caption: string, order: number, parent: Instance): GuiButton
-	local btn = UiTheme.RoundIconButton(glyph, {
-		Name = name,
-		LayoutOrder = order,
-		Size = UDim2.fromScale(1, 0.3),
-		Parent = parent,
-	}, function()
-		fire(name)
-	end)
-	create("UIAspectRatioConstraint", { AspectRatio = 1, Parent = btn })
-	UiTheme.minTouch(btn)
+local leftStack: Frame
+local stackLayout: UIListLayout
+local backpackBadge: ImageLabel
+local backpackCount: TextLabel
+local keyHints: { GuiObject } = {}
+
+local function caption(btn: GuiButton, text: string)
 	UiTheme.text({
 		Name = "Caption",
 		AnchorPoint = Vector2.new(0.5, 0.5),
 		Position = UDim2.fromScale(0.5, 0.9),
-		Size = UDim2.fromScale(1.2, 0.3),
-		Text = caption,
+		Size = UDim2.fromScale(1.3, 0.3),
+		Text = text,
 		TextWrapped = false,
-		ZIndex = btn.ZIndex + 2,
+		ZIndex = btn.ZIndex + 3,
 		Parent = btn,
 	}, { size = 11, font = UiTheme.HeaderFont, color = C.Cream, stroke = 1 })
+end
+
+local function keyHint(btn: GuiButton, key: string)
+	local plate: ImageLabel = create("ImageLabel", {
+		Name = "Key",
+		BackgroundTransparency = 1,
+		AnchorPoint = Vector2.new(0.5, 0.5),
+		Position = UDim2.fromScale(0.1, 0.72),
+		Size = UDim2.fromScale(0.42, 0.28),
+		ZIndex = btn.ZIndex + 4,
+		Parent = btn,
+	})
+	UiAssets.applyHud(plate, "badge_cream")
+	UiTheme.text({
+		Name = "Text",
+		Size = UDim2.fromScale(1, 0.86),
+		Text = key,
+		TextWrapped = false,
+		ZIndex = btn.ZIndex + 5,
+		Parent = plate,
+	}, { size = 9, font = UiTheme.HeaderFont, color = C.Outline })
+	table.insert(keyHints, plate)
+end
+
+local function stackButton(name: string, order: number, glyph: string?): ImageButton
+	local btn: ImageButton
+	if glyph then
+		btn = UiTheme.RoundIconButton(glyph, {
+			Name = name,
+			LayoutOrder = order,
+			Size = UDim2.fromScale(1, 0.15),
+			Parent = leftStack,
+		}, function()
+			fire(name)
+		end)
+	else
+		btn = UiTheme.image("round_button_wood_normal", {
+			Name = name,
+			LayoutOrder = order,
+			Size = UDim2.fromScale(1, 0.15),
+			Selectable = true,
+			Parent = leftStack,
+		}, "ImageButton")
+		btn.Activated:Connect(function()
+			fire(name)
+		end)
+	end
+	create("UIAspectRatioConstraint", { AspectRatio = 1, Parent = btn })
+	UiTheme.minTouch(btn)
 	buttons[name] = btn
 	return btn
 end
 
--- Wire a HUD button ("Shop", "Den", "Settings", "Gumdrops") to a callback.
+local function buildLeftStack(parent: Instance)
+	leftStack = create("Frame", {
+		Name = "LeftStack",
+		Position = UDim2.fromScale(0.012, 0.14),
+		Size = UDim2.fromScale(0.12, 0.72),
+		SizeConstraint = Enum.SizeConstraint.RelativeYY,
+		BackgroundTransparency = 1,
+		Parent = parent,
+	})
+	stackLayout = create("UIListLayout", {
+		FillDirection = Enum.FillDirection.Vertical,
+		SortOrder = Enum.SortOrder.LayoutOrder,
+		Parent = leftStack,
+	})
+
+	-- Backpack: 3D backpack icon on the round wood button + count badge
+	local bp: ImageButton = stackButton("Backpack", 1, nil)
+	local icon = UiTheme.iconImage("pass_backpack", {
+		AnchorPoint = Vector2.new(0.5, 0.5),
+		Position = UDim2.fromScale(0.5, 0.44),
+		Size = UDim2.fromScale(0.72, 0.72),
+		ZIndex = bp.ZIndex + 1,
+		Parent = bp,
+	})
+	UiTheme.attachPress(bp, "round_button_wood_normal", "round_button_wood_pressed", { icon })
+	backpackBadge = create("ImageLabel", {
+		Name = "Badge",
+		BackgroundTransparency = 1,
+		AnchorPoint = Vector2.new(0.5, 0.5),
+		Position = UDim2.fromScale(0.84, 0.08),
+		Size = UDim2.fromScale(0.6, 0.4),
+		ZIndex = bp.ZIndex + 4,
+		Visible = false,
+		Parent = bp,
+	})
+	UiAssets.applyHud(backpackBadge, "badge_cream")
+	backpackCount = UiTheme.text({
+		Name = "Count",
+		Size = UDim2.fromScale(1, 0.86),
+		Text = "0/6",
+		TextWrapped = false,
+		ZIndex = bp.ZIndex + 5,
+		Parent = backpackBadge,
+	}, { size = 10, font = UiTheme.HeaderFont, color = C.Outline })
+	caption(bp, "Backpack")
+	keyHint(bp, "B")
+
+	local map = stackButton("Map", 2, nil)
+	local mg: ImageLabel = create("ImageLabel", {
+		Name = "Glyph",
+		BackgroundTransparency = 1,
+		AnchorPoint = Vector2.new(0.5, 0.5),
+		Position = UDim2.fromScale(0.5, 0.45),
+		Size = UDim2.fromScale(0.62, 0.62),
+		ZIndex = map.ZIndex + 1,
+		Parent = map,
+	})
+	UiAssets.applyHud(mg, "glyph_map")
+	UiTheme.attachPress(map, "round_button_wood_normal", "round_button_wood_pressed", { mg })
+	caption(map, "Map")
+	keyHint(map, "M")
+
+	caption(stackButton("Shop", 3, "shop"), "Shop")
+	caption(stackButton("Den", 4, "den"), "Den")
+	caption(stackButton("Settings", 5, "settings"), "Settings")
+
+	-- Touch: slightly smaller buttons so 5 fit above the thumbstick; keyboard: key hints.
+	local function relayout()
+		local touch = UserInputService.TouchEnabled and not UserInputService.KeyboardEnabled
+		local b = if touch then 0.11 else 0.12
+		leftStack.Size = UDim2.fromScale(b, 0.72)
+		stackLayout.Padding = UDim.new(0.012 / 0.72, 0)
+		for _, n in { "Backpack", "Map", "Shop", "Den", "Settings" } do
+			local btn = buttons[n]
+			if btn then
+				btn.Size = UDim2.fromScale(1, b / 0.72)
+			end
+		end
+		for _, k in keyHints do
+			k.Visible = UserInputService.KeyboardEnabled and not touch
+		end
+	end
+	relayout()
+	UserInputService.LastInputTypeChanged:Connect(relayout)
+end
+
+local function refreshCarry()
+	local role = player:GetAttribute("Role")
+	local weight = tonumber(player:GetAttribute("CarryWeight")) or 0
+	local cap = tonumber(player:GetAttribute("CarryCapacity")) or 0
+	backpackBadge.Visible = role ~= "Ranger" and cap > 0
+	local function w(n: number): string
+		return if n == math.floor(n) then tostring(n) else string.format("%.1f", n)
+	end
+	backpackCount.Text = w(weight) .. "/" .. w(cap)
+	local f = if cap > 0 then weight / cap else 0
+	local badge = if f >= 1 then "badge_red" elseif f >= 0.8 then "badge_orange" else "badge_cream"
+	UiAssets.applyHud(backpackBadge, badge)
+	backpackCount.TextColor3 = if badge == "badge_cream" then C.Outline else C.Cream
+end
+
+-- Wire a HUD button ("Backpack", "Map", "Shop", "Den", "Settings", "Gumdrops") to a callback.
 function HudController.bindButton(name: string, callback: () -> ())
 	buttonCallbacks[name] = callback
 end
@@ -564,79 +735,13 @@ function HudController.init()
 		ZIndex = 6,
 		Parent = gumdropsPill.frame,
 	})
-	UiTheme.minTouch(hit) -- invisible hit box grows to 44 pt around the thin pill on phones
+	UiTheme.minTouch(hit)
 	UiTheme.attachPress(hit, nil, nil, {})
 	hit.Activated:Connect(function()
 		fire("Gumdrops")
 	end)
 
-	bagFrame = create("Frame", {
-		Name = "BagBar",
-		AnchorPoint = Vector2.new(0.5, 0),
-		Position = UDim2.fromScale(0.5, 0.1),
-		Size = UDim2.fromScale(0.46, 0.05),
-		SizeConstraint = Enum.SizeConstraint.RelativeYY,
-		BackgroundTransparency = 1,
-		Visible = false,
-		Parent = gui,
-	})
-	bagBar = UiTheme.ProgressBar("gold", {
-		AnchorPoint = Vector2.new(1, 0),
-		Position = UDim2.fromScale(1, 0),
-		Size = UDim2.fromScale(0.9, 1),
-		Parent = bagFrame,
-	})
-	UiTheme.iconImage("pass_backpack", {
-		AnchorPoint = Vector2.new(0, 0.5),
-		Position = UDim2.fromScale(0, 0.45),
-		Size = UDim2.fromScale(1.5, 1.5),
-		SizeConstraint = Enum.SizeConstraint.RelativeYY,
-		ZIndex = 6,
-		Parent = bagFrame,
-	})
-	bagLabel = barLabel(bagBar.frame, "", 12)
-
-	zonesPanel = UiTheme.Panel({
-		Name = "Zones",
-		Position = UDim2.fromScale(0.012, 0.02),
-		Size = UDim2.fromScale(0.62, 0.1),
-		SizeConstraint = Enum.SizeConstraint.RelativeYY,
-		Visible = false,
-		Parent = gui,
-	})
-	local zPad: UIPadding = create("UIPadding", { Parent = zonesPanel })
-	gui:GetPropertyChangedSignal("AbsoluteSize"):Connect(layoutZones)
-	UiTheme.onScale(zonesPanel, function(_kk: number)
-		local p = math.floor(40 * UiTheme.sliceScale() + 0.5)
-		zPad.PaddingLeft = UDim.new(0, p)
-		zPad.PaddingRight = UDim.new(0, p)
-		zPad.PaddingTop = UDim.new(0, math.floor(p * 0.6))
-		zPad.PaddingBottom = UDim.new(0, math.floor(p * 0.8))
-	end)
-	create("UIListLayout", {
-		FillDirection = Enum.FillDirection.Vertical,
-		VerticalAlignment = Enum.VerticalAlignment.Center,
-		SortOrder = Enum.SortOrder.LayoutOrder,
-		Parent = zonesPanel,
-	})
-
-	local leftStack: Frame = create("Frame", {
-		Name = "LeftStack",
-		Position = UDim2.fromScale(0.012, 0.27),
-		Size = UDim2.fromScale(0.12, 0.4),
-		SizeConstraint = Enum.SizeConstraint.RelativeYY,
-		BackgroundTransparency = 1,
-		Parent = gui,
-	})
-	create("UIListLayout", {
-		FillDirection = Enum.FillDirection.Vertical,
-		SortOrder = Enum.SortOrder.LayoutOrder,
-		Padding = UDim.new(0.03, 0),
-		Parent = leftStack,
-	})
-	makeStackButton("Shop", "shop", "Shop", 1, leftStack)
-	makeStackButton("Den", "den", "Den", 2, leftStack)
-	makeStackButton("Settings", "settings", "Settings", 3, leftStack)
+	buildLeftStack(gui)
 
 	-- Currency
 	DataController.onChanged(function(path, _value)
@@ -656,14 +761,15 @@ function HudController.init()
 	refreshCrumbs()
 	refreshGumdrops()
 
-	-- Carry
+	-- Carry -> Backpack badge (same attributes the old Bag pill used)
 	for _, attr in { "CarryWeight", "CarryCapacity", "CarryValue", "Role" } do
 		player:GetAttributeChangedSignal(attr):Connect(refreshCarry)
 	end
 	refreshCarry()
 
-	-- Health (CombatService) + Heat (HeatService); read-only mirrors of server attributes.
-	buildVitals(gui)
+	-- Health (CombatService) bottom centre + Heat (HeatService) top; read-only mirrors of server attributes.
+	buildHealth(gui)
+	buildHeat(gui)
 	for _, attr in { "Health", "MaxHealth" } do
 		player:GetAttributeChangedSignal(attr):Connect(refreshHealth)
 	end
@@ -683,21 +789,6 @@ function HudController.init()
 				refreshCombat()
 			end
 			task.wait(0.1)
-		end
-	end)
-
-	-- Zones (clock text refresh 4x/s; text only, fixed-size labels)
-	seedZonesFromTags()
-	Net.on("ZoneStateChanged", function(payload: any)
-		if type(payload) == "table" and type(payload.zoneId) == "string" and type(payload.state) == "string" then
-			upsertZone(payload.zoneId, payload.state, tonumber(payload.nextStateAt) or 0)
-			renderZones()
-		end
-	end)
-	task.spawn(function()
-		while gui.Parent do
-			renderZones()
-			task.wait(0.25)
 		end
 	end)
 end

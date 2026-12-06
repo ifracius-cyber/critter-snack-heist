@@ -28,7 +28,7 @@ local Civilians = {
 	-- Markers (CollectionService tags, invisible parts; the rebuilt city keeps the same tags):
 	--   HomeDoor  Part  attrs HomeId (string)               a tenant's front door (apartments / mid-rises)
 	--   HomeLight Part  attrs HomeId (string)               window light near the door (child PointLight/SurfaceLight)
-	--   WorkSpot  Part  attrs ZoneId (string), Role (string) station inside zone_bakery / zone_candy / zone_trucks
+	--   WorkSpot  Part  attrs ZoneId (string), Role (string) station inside a heist zone (bakery / candy / trucks / donuts / creamery / cereal)
 	--   Hangout   Part  attrs Kind ("Park" | "Shop" | "Cart") routine stop; CartSpot parts are also used
 	Tags = { HomeDoor = "HomeDoor", HomeLight = "HomeLight", WorkSpot = "WorkSpot", Hangout = "Hangout",
 		CartSpot = "CartSpot" },
@@ -61,6 +61,9 @@ local Civilians = {
 		zone_bakery = { "Baker", "Cashier" },
 		zone_candy = { "Shopkeeper", "Cashier" },
 		zone_trucks = { "TruckCook", "Cashier" },
+		zone_donuts = { "Baker", "Cashier" },
+		zone_creamery = { "Shopkeeper", "Cashier" },
+		zone_cereal = { "Cashier", "Shopkeeper" },
 	} :: { [string]: { string } },
 
 	-- Appearance ids -> placeholder look. NpcBody.build(appearanceId) prefers a Blender body

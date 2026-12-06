@@ -49,6 +49,9 @@ UiAssets.Sprites = {
 	rarity_frame_rare = 106680745245966,
 	rarity_frame_epic = 107025633651255,
 	rarity_frame_legendary = 108799630399308,
+	tooltip_wood = 91988269547106, -- HUD v2
+	hp_frame = 115584035336366, -- HUD v2
+	hp_fill = 136739271070034, -- HUD v2 (white, tinted per health range)
 }
 
 -- { size = {w,h} (2x px), slice = Rect or nil (Fit), shadow = bottom shadow margin (2x px) }
@@ -89,6 +92,9 @@ UiAssets.Slices = {
 	rarity_frame_rare = { size = Vector2.new(192, 240), slice = Rect.new(48, 48, 144, 184), shadow = 8 },
 	rarity_frame_epic = { size = Vector2.new(192, 240), slice = Rect.new(48, 48, 144, 184), shadow = 8 },
 	rarity_frame_legendary = { size = Vector2.new(192, 240), slice = Rect.new(48, 48, 144, 184), shadow = 8 },
+	tooltip_wood = { size = Vector2.new(192, 80), slice = Rect.new(32, 30, 160, 48), shadow = 8 },
+	hp_frame = { size = Vector2.new(256, 80), slice = Rect.new(40, 24, 216, 46), shadow = 8 },
+	hp_fill = { size = Vector2.new(128, 40), slice = Rect.new(20, 0, 108, 40), shadow = 0 },
 }
 
 UiAssets.Glyphs = {
@@ -160,6 +166,67 @@ UiAssets.Icons = {
 	tab_passes = 90240573605888,
 }
 
+-- HUD v2 (2026-12-06): zone rings, map, health bar, backpack badge. Image ids (Assets/asset_ids.json "ui_hud_v2").
+-- The small Fit sprites share one 512x512 atlas (rects in 2x source px, Assets/ui/sprites/hud_v2_slices.json);
+-- the three 9-slices are separate images (SliceCenter is per image). ring_fill_sheet and hp_fill are painted
+-- WHITE with baked hard shading so they may be tinted with ImageColor3 (UI_STYLE §1.2 tint exception).
+
+UiAssets.Hud = {
+	atlas = 71632604775778,
+	ringSheet = 139492414953017, -- 8x8 cells of 128, frame k (0..60) = k/60 of the ring, clockwise from 12
+	zoneIcons = 87587522022929, -- 3 x 2 cells of 256 (MapView.zones[*].icon = cell index)
+	map = 136146539056270,
+}
+UiAssets.HudRects = { -- x, y, w, h in hud_v2_atlas (2x source px)
+	ring_bezel = { 4, 4, 128, 136 },
+	ring_pulse = { 136, 4, 128, 128 },
+	glyph_heart = { 268, 4, 96, 96 },
+	glyph_map = { 368, 4, 96, 96 },
+	pin_player = { 4, 144, 96, 96 },
+	pin_pen = { 104, 144, 96, 96 },
+	pin_ranger = { 204, 144, 96, 96 },
+	pin_tunnel = { 304, 144, 96, 96 },
+	pin_cart = { 404, 144, 96, 96 },
+	lock_badge = { 4, 244, 56, 60 },
+	badge_cream = { 64, 244, 72, 48 },
+	badge_orange = { 140, 244, 72, 48 },
+	badge_red = { 216, 244, 72, 48 },
+	tooltip_pointer = { 292, 244, 36, 22 },
+} :: { [string]: { number } }
+UiAssets.RingArcCentre = Vector2.new(64, 62) -- arc + bezel groove centre inside a 128-wide cell
+UiAssets.RingFrames = 60
+
+-- Applies an atlas sprite to an ImageLabel/ImageButton (Fit).
+function UiAssets.applyHud(img: ImageLabel | ImageButton, name: string)
+	local r = UiAssets.HudRects[name]
+	if not r then
+		warn("[UiAssets] unknown hud sprite " .. name)
+		return
+	end
+	img.Image = "rbxassetid://" .. tostring(UiAssets.Hud.atlas)
+	img.ImageRectOffset = Vector2.new(r[1], r[2])
+	img.ImageRectSize = Vector2.new(r[3], r[4])
+	img.ScaleType = Enum.ScaleType.Stretch
+end
+
+-- Ring arc frame for a 0..1 fill.
+function UiAssets.applyRingFrame(img: ImageLabel, frac: number)
+	local f = math.clamp(math.floor(frac * UiAssets.RingFrames + 0.5), 0, UiAssets.RingFrames)
+	img.Image = "rbxassetid://" .. tostring(UiAssets.Hud.ringSheet)
+	img.ImageRectOffset = Vector2.new((f % 8) * 128, (f // 8) * 128)
+	img.ImageRectSize = Vector2.new(128, 128)
+end
+
+function UiAssets.applyZoneIcon(img: ImageLabel, cell: number?)
+	if cell == nil then
+		img.Image = ""
+		return
+	end
+	img.Image = "rbxassetid://" .. tostring(UiAssets.Hud.zoneIcons)
+	img.ImageRectOffset = Vector2.new((cell % 3) * 256, (cell // 3) * 256)
+	img.ImageRectSize = Vector2.new(256, 256)
+end
+
 -- UI sound ids live in UiSounds (Assets/asset_ids.json "ui_sounds"); kept here for callers that read a SoundId.
 UiAssets.Sounds = {
 	click = "rbxassetid://106623224876186",
@@ -200,7 +267,7 @@ end
 -- Every image id, for ContentProvider:PreloadAsync on first open.
 function UiAssets.all(): { string }
 	local out = {}
-	for _, group in { UiAssets.Sprites, UiAssets.Glyphs, UiAssets.Icons } do
+	for _, group in { UiAssets.Sprites, UiAssets.Glyphs, UiAssets.Icons, UiAssets.Hud } do
 		for _, id in group :: any do
 			table.insert(out, asId(id))
 		end

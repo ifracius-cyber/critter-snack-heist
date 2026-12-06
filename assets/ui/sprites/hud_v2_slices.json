@@ -1,0 +1,286 @@
+{
+  "ring_bezel": {
+    "size": [
+      128,
+      136
+    ],
+    "sliceCenter": null,
+    "use": "Zone ring bezel (Fit)."
+  },
+  "ring_fill_sheet": {
+    "size": [
+      1024,
+      1024
+    ],
+    "sliceCenter": null,
+    "use": "61 arc frames, 8x8 grid of 128x128, frame k = k/60 filled."
+  },
+  "ring_pulse": {
+    "size": [
+      128,
+      128
+    ],
+    "sliceCenter": null,
+    "use": "OPEN pulse halo (white, tint)."
+  },
+  "lock_badge": {
+    "size": [
+      56,
+      60
+    ],
+    "sliceCenter": null,
+    "use": "Locked zone padlock (Fit)."
+  },
+  "tooltip_wood": {
+    "size": [
+      192,
+      80
+    ],
+    "sliceCenter": [
+      32,
+      30,
+      160,
+      48
+    ],
+    "use": "Tooltip plank (9-slice)."
+  },
+  "tooltip_pointer": {
+    "size": [
+      36,
+      22
+    ],
+    "sliceCenter": null,
+    "use": "Tooltip pointer nub (Fit)."
+  },
+  "hp_frame": {
+    "size": [
+      256,
+      80
+    ],
+    "sliceCenter": [
+      40,
+      24,
+      216,
+      46
+    ],
+    "use": "Health bar frame, gold trim + wood inlay + track (9-slice)."
+  },
+  "hp_fill": {
+    "size": [
+      128,
+      40
+    ],
+    "sliceCenter": [
+      20,
+      0,
+      108,
+      40
+    ],
+    "use": "Health fill, white textured hard-shaded, tint per range (9-slice)."
+  },
+  "glyph_heart": {
+    "size": [
+      96,
+      96
+    ],
+    "sliceCenter": null,
+    "use": "Heart glyph (Fit)."
+  },
+  "badge_cream": {
+    "size": [
+      72,
+      48
+    ],
+    "sliceCenter": null,
+    "use": "Count badge, normal."
+  },
+  "badge_orange": {
+    "size": [
+      72,
+      48
+    ],
+    "sliceCenter": null,
+    "use": "Count badge, nearly full."
+  },
+  "badge_red": {
+    "size": [
+      72,
+      48
+    ],
+    "sliceCenter": null,
+    "use": "Count badge, full."
+  },
+  "glyph_map": {
+    "size": [
+      96,
+      96
+    ],
+    "sliceCenter": null,
+    "use": "Map glyph / pin (Fit)."
+  },
+  "pin_player": {
+    "size": [
+      96,
+      96
+    ],
+    "sliceCenter": null,
+    "use": "Map glyph / pin (Fit)."
+  },
+  "pin_pen": {
+    "size": [
+      96,
+      96
+    ],
+    "sliceCenter": null,
+    "use": "Map glyph / pin (Fit)."
+  },
+  "pin_ranger": {
+    "size": [
+      96,
+      96
+    ],
+    "sliceCenter": null,
+    "use": "Map glyph / pin (Fit)."
+  },
+  "pin_tunnel": {
+    "size": [
+      96,
+      96
+    ],
+    "sliceCenter": null,
+    "use": "Map glyph / pin (Fit)."
+  },
+  "pin_cart": {
+    "size": [
+      96,
+      96
+    ],
+    "sliceCenter": null,
+    "use": "Map glyph / pin (Fit)."
+  },
+  "_atlas": {
+    "file": "hud_v2_atlas.png",
+    "size": [
+      512,
+      512
+    ],
+    "rects_xywh": {
+      "ring_bezel": [
+        4,
+        4,
+        128,
+        136
+      ],
+      "ring_pulse": [
+        136,
+        4,
+        128,
+        128
+      ],
+      "glyph_heart": [
+        268,
+        4,
+        96,
+        96
+      ],
+      "glyph_map": [
+        368,
+        4,
+        96,
+        96
+      ],
+      "pin_player": [
+        4,
+        144,
+        96,
+        96
+      ],
+      "pin_pen": [
+        104,
+        144,
+        96,
+        96
+      ],
+      "pin_ranger": [
+        204,
+        144,
+        96,
+        96
+      ],
+      "pin_tunnel": [
+        304,
+        144,
+        96,
+        96
+      ],
+      "pin_cart": [
+        404,
+        144,
+        96,
+        96
+      ],
+      "lock_badge": [
+        4,
+        244,
+        56,
+        60
+      ],
+      "badge_cream": [
+        64,
+        244,
+        72,
+        48
+      ],
+      "badge_orange": [
+        140,
+        244,
+        72,
+        48
+      ],
+      "badge_red": [
+        216,
+        244,
+        72,
+        48
+      ],
+      "tooltip_pointer": [
+        292,
+        244,
+        36,
+        22
+      ]
+    }
+  },
+  "_zoneIcons": {
+    "file": "zone_icons_sheet.png",
+    "cell": 256,
+    "cols": 3,
+    "order": [
+      "zone_bakery",
+      "zone_candy",
+      "zone_trucks",
+      "zone_donuts",
+      "zone_creamery",
+      "zone_cereal"
+    ]
+  },
+  "_ring": {
+    "cell": 128,
+    "cols": 8,
+    "frames": 61,
+    "arcCentre": [
+      64.0,
+      62.0
+    ],
+    "bezelSize": [
+      128,
+      136
+    ],
+    "hpTrackInset_ltrb": [
+      23,
+      21,
+      23,
+      33
+    ]
+  }
+}

@@ -182,13 +182,17 @@ SPECIES = {
         k_leg=0.74, k_body=1.05, k_head=1.02, chub=1.35, uw=1.1, head_shape=(1.12, 1.0, 0.97),
         snout=dict(len=0.24, w=0.40, h=0.28, drop=0.30), cheek=0.56, nose_r=0.10,
         ear=dict(type="round", size=0.34, el=56, az=48, tilt=-8, thin=0.35), teeth=True, spines=False,
-        colors=dict(fur="#E8A05A", belly="#FFF4E3", mask="#C97C3C", dark="#C98245", nose="#EE8C9B",
-                    inner="#F3ABAB", skin="#F4B5B2", iris="#2A1911", wall="#FFF1CB"),
+        # v2 (owner 2026-12-06): honey-cream + white patch dwarf-hamster look, pink accents, away from the
+        # squirrel's russet. v1 was fur #E8A05A / mask #C97C3C (see HAMSTER_V1_COLORS).
+        colors=dict(fur="#E9C682", belly="#FFF8EE", mask="#D7A866", dark="#D9AE70", nose="#F48FA6",
+                    inner="#F7A9BC", skin="#F7B8C6", iris="#2A1911", wall="#EFF1E2"),
         swatches=["fur", "belly", "mask", "skin", "nose", "iris"],
         marks=[
             dict(a="head", c=(0, -0.66, -0.42), r=(1.18, 0.7, 0.55), col="belly", soft=0.3, noise=0.08),
             dict(a="snout", c=(0, 0, 0), r=(1.4, 1.4, 1.4), col="belly"),
-            dict(a="head", c=(0, -0.9, 0.55), r=(0.12, 0.3, 0.42), col="belly", soft=0.6),
+            dict(a="head", c=(0, -0.9, 0.55), r=(0.16, 0.3, 0.46), col="belly", soft=0.5),
+            dict(a="head", c=(0, 0.0, 0.62), r=(0.34, 1.2, 0.3), col="mask", soft=0.6),
+            dict(a="ut", c=(0, -0.3, 0.45), r=(0.62, 0.45, 0.3), col="belly", soft=0.4),
             dict(a="lt", c=(0, -0.45, -0.02), r=(0.64, 0.45, 0.55), col="belly", soft=0.3),
             dict(a="ut", c=(0, -0.38, 0.0), r=(0.55, 0.42, 0.6), col="belly", soft=0.3),
             dict(parts="hands", col="skin", skin=True), dict(parts="feet", col="skin", skin=True),
@@ -220,6 +224,9 @@ SPECIES = {
                   voxel=0.022, tris=1200, clump=0.045),
     ),
 }
+HAMSTER_V1_COLORS = dict(fur="#E8A05A", belly="#FFF4E3", mask="#C97C3C", dark="#C98245", nose="#EE8C9B",
+                         inner="#F3ABAB", skin="#F4B5B2", iris="#2A1911", wall="#FFF1CB")
+FUR_STRAND_SCALE = 70.0   # build_character_final sets ~32 so strands survive a 1024 bake
 ORDER = ["raccoon", "possum", "squirrel", "hedgehog", "hamster", "redpanda"]
 OUTFIT_SPECIES = "raccoon"
 
@@ -562,7 +569,7 @@ def mat_fur():
     mat = bpy.data.materials.new("CSH_Fur")
     nt, b = _principled(mat)
     base, ao = _ao_base(nt)
-    strands = _noise(nt, (1.0, 1.0, 0.16), 70.0, detail=4, rough=0.6)            # long fur strands
+    strands = _noise(nt, (1.0, 1.0, 0.16), FUR_STRAND_SCALE, detail=4, rough=0.6)            # long fur strands
     clumps = _noise(nt, (1.0, 1.0, 0.5), 9.0, detail=2, rough=0.5)               # clump variation
     sv = _math(nt, "MULTIPLY_ADD", strands, 0.32, 0.76)
     cv = _math(nt, "MULTIPLY_ADD", clumps, 0.22, 0.89)

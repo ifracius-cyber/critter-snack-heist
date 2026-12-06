@@ -7,11 +7,14 @@
 
 	UI is Bakery Wood sprites (UiAssets ids + UiTheme components; no UIGradient, no tinting, no TextScaled).
 
-	Hud (ScreenGui, DisplayOrder 5, ScreenInsets CoreUISafeInsets)          -- HudController
+	Hud (ScreenGui, DisplayOrder 5, ScreenInsets CoreUISafeInsets)          -- HudController (HUD v2)
 	  TopBar (Frame, top-center) -> CrumbsPill, GumdropsPill (currency_pill_bg + 3D currency icon, count-up + punch)
-	  BagBar (progress_bar_bg + gold fill, pass_backpack icon)   Vitals -> HealthBar (green/gold), HeatMeter (gold)
-	  Zones (panel_wood, top-left) -> Zone_<zoneId> (RichText label)
-	  LeftStack (Frame, left middle) -> Shop, Den, Settings (round_button_wood + flat glyph + caption)
+	  HeatMeter (gold bar, Bandits)   CombatTag
+	  LeftStack (Frame, left) -> Backpack (3D icon + count badge), Map (map glyph), Shop, Den, Settings
+	  HealthBar (bottom centre: hp_frame + tinted hp_fill, trail, flash, heart, label)
+	ZoneRings (Folder in PlayerGui) -> Billboard_<zoneId> (BillboardGui) -> Ring_<zoneId>   -- ZoneRingController
+	Map (ScreenGui, DisplayOrder 32, Enabled false) -> Dim, Window (panel_wood, ISLAND MAP, MapClip -> MapImage, Pins) -- MapController
+	Backpack (ScreenGui, DisplayOrder 33, Enabled false) -> Dim, Window (panel_wood, BACKPACK, WeightRow, Well, Footer) -- BackpackController
 	Toasts (ScreenGui, DisplayOrder 20)                                         -- ToastController
 	  ThemeLink
 	  Stack (Frame, top-right) -> Toast_<n> (Frame) -> Plank (header_plank), Icon, Text   (max 3, ~2.5 s)
@@ -30,7 +33,6 @@
 	  Dim (TextButton)
 	  Window (Frame) -> Panel, Header "SETTINGS", Close, ReducedMotionRow -> Well, Label, Toggle (toggle_on/off)
 
-	  (Hud also has Vitals -> HealthBar (Health/MaxHealth) + HeatMeter (Heat 1-5), under BagBar)
 	KoOverlay (ScreenGui, DisplayOrder 25, Enabled false)                       -- FeedbackController
 	  Dim (Frame), Card (Frame) -> Panel (panel_wood), Header "Knocked out!", Stars (glyph_star x3), Detail, Countdown
 	TravelFade (ScreenGui, DisplayOrder 40, Enabled false)                      -- FeedbackController
@@ -44,7 +46,8 @@
 	  Character parts: Vfx_<Slot> Attachments + pooled ParticleEmitters/Trails, VfxHighlight -- VfxController
 	  workspace.Terrain.VfxWorld_<n> (Attachment pool, max 24)                  -- VfxController
 	  PlayerScripts.CritterTheme (StyleSheet)                                   -- UiTheme
-	  PlayerScripts.InputContexts (Folder) -> Critter / Ranger / Menu (InputContext) -- InputController
+	  PlayerScripts.InputContexts (Folder) -> Critter / Ranger / Menu / Hud (InputContext) -- InputController
+	  workspace.CurrentCamera.ZoneRingAnchors (Folder) -> Anchor_<zoneId> (invisible local Part)  -- ZoneRingController
 	  Snack models: GrabPrompt (ProximityPrompt), only if the server didn't provide one
 	  Player attribute LocalReducedMotion (client-local)
 	  Foliage MeshParts tagged WindSway: client-local sway CFrames; AmbientFoliageFx emitters toggled -- WindController
@@ -66,10 +69,14 @@ local FeedbackController = require(Controllers.FeedbackController)
 local BotController = require(Controllers.BotController)
 local WindController = require(Controllers.WindController)
 local WaterController = require(Controllers.WaterController)
+local NeonSignController = require(Controllers.NeonSignController)
 local NpcAwarenessController = require(Controllers.NpcAwarenessController)
 local HoldUpController = require(Controllers.HoldUpController)
 local DenCompassController = require(Controllers.DenCompassController)
 local CritterController = require(Controllers.CritterController)
+local ZoneRingController = require(Controllers.ZoneRingController)
+local MapController = require(Controllers.MapController)
+local BackpackController = require(Controllers.BackpackController)
 
 local function start(name: string, fn: () -> ())
 	local ok, err = pcall(fn)
@@ -89,23 +96,59 @@ start("SettingsController", SettingsController.init)
 start("BotController", BotController.init) -- AI bot overhead tags ("BOT" label) + "!" bubbles
 start("WindController", WindController.init) -- foliage sway (tag WindSway) + park leaf drift; off with reduced motion
 start("WaterController", WaterController.init) -- ocean ripple/sparkle drift (tag WaterSurface) + shore foam pulse (tag ShoreFoam)
+start("NeonSignController", NeonSignController.init) -- shop neon signs: day/night look + HeistZone State (tag NeonSign)
 start("NpcAwarenessController", NpcAwarenessController.init) -- "?" -> "!" sight meters, call meter, "Paws up!" (CONTRACTS §8g)
 start("HoldUpController", HoldUpController.init) -- context action "Hold Up" on townsfolk
 start("DenCompassController", DenCompassController.init) -- The Hollow: own den + discovered dens edge pips
 start("CritterController", CritterController.init) -- Blender critter: animations + tail fade vs camera
+start("ZoneRingController", ZoneRingController.init) -- heist-site rings above the shops, distance fade
+start("MapController", MapController.init) -- island map (M / Map button)
+start("BackpackController", BackpackController.init) -- backpack panel (B / Backpack button)
+
+local function closeModals(except: string?)
+	if except ~= "Shop" then
+		ShopController.close()
+	end
+	if except ~= "Settings" then
+		SettingsController.close()
+	end
+	if except ~= "Map" then
+		MapController.close()
+	end
+	if except ~= "Backpack" then
+		BackpackController.close()
+	end
+end
 
 -- Left stack buttons. Shop/Settings open only from these taps (never auto-opened).
 HudController.bindButton("Shop", function()
-	SettingsController.close()
+	closeModals("Shop")
 	ShopController.open()
 end)
 HudController.bindButton("Settings", function()
-	ShopController.close()
+	closeModals("Settings")
 	SettingsController.open()
 end)
 HudController.bindButton("Gumdrops", function()
-	SettingsController.close()
+	closeModals("Shop")
 	ShopController.open("Gumdrops")
+end)
+HudController.bindButton("Map", function()
+	closeModals("Map")
+	MapController.toggle()
+end)
+HudController.bindButton("Backpack", function()
+	closeModals("Backpack")
+	BackpackController.toggle()
+end)
+InputController.onHudAction("Backpack", function()
+	closeModals("Backpack")
+	BackpackController.toggle()
+end)
+-- Keyboard / gamepad shortcuts (Hud input context: B, M) share the button paths.
+InputController.onHudAction("Map", function()
+	closeModals("Map")
+	MapController.toggle()
 end)
 HudController.bindButton("Den", function()
 	-- TODO(DenController): den panel (shelves, traps, upgrades).

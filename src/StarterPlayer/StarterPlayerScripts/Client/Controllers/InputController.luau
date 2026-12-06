@@ -6,6 +6,8 @@
 --     Critter (InputContext, Priority 1000)  Grab Drop Scurry Hide Ping Emote
 --     Ranger  (InputContext, Priority 1000)  Net Bubble Whistle Sprint Ping
 --     Menu    (InputContext, Priority 2000, Sink true)  Back Confirm TabLeft TabRight
+--     Hud     (InputContext, Priority 2500, always on)  Backpack (B / DPadRight)  Map (M / ButtonSelect)
+--       Hud actions toggle their panels even while a menu is open (B closes the Backpack, M the Map).
 --       <Action> (InputAction, Type Bool)
 --         Key (InputBinding KeyCode=<keyboard>)  Pad (InputBinding KeyCode=<gamepad>)
 --         Touch (InputBinding UIButton=<TouchButtons button>)   -- gameplay contexts
@@ -48,7 +50,7 @@ local SPECS: { [string]: { ActionSpec } } = {
 		{ name = "Hide", label = "Hide", key = Enum.KeyCode.C, pad = Enum.KeyCode.ButtonY, slot = 3 },
 		{ name = "Drop", label = "Drop", key = Enum.KeyCode.G, pad = Enum.KeyCode.DPadDown, slot = 4 },
 		{ name = "Ping", label = "Ping", key = Enum.KeyCode.T, pad = Enum.KeyCode.DPadUp, slot = 5 },
-		{ name = "Emote", label = "Emote", key = Enum.KeyCode.B, pad = Enum.KeyCode.DPadLeft, slot = 6 },
+		{ name = "Emote", label = "Emote", key = Enum.KeyCode.V, pad = Enum.KeyCode.DPadLeft, slot = 6 }, -- B moved to Backpack (owner 2026-12-06)
 	},
 	Ranger = {
 		{ name = "Net", label = "Net", key = Enum.KeyCode.F, pad = Enum.KeyCode.ButtonR2, slot = 1 },
@@ -57,6 +59,10 @@ local SPECS: { [string]: { ActionSpec } } = {
 		{ name = "Whistle", label = "Whistle", key = Enum.KeyCode.R, pad = Enum.KeyCode.ButtonY, slot = 4 },
 		{ name = "Ping", label = "Ping", key = Enum.KeyCode.T, pad = Enum.KeyCode.DPadUp, slot = 5 },
 	},
+	Hud = {
+		{ name = "Backpack", label = "Backpack", key = Enum.KeyCode.B, pad = Enum.KeyCode.DPadRight },
+		{ name = "Map", label = "Map", key = Enum.KeyCode.M, pad = Enum.KeyCode.ButtonSelect },
+	},
 	Menu = {
 		{ name = "Back", label = "Back", key = Enum.KeyCode.Backspace, pad = Enum.KeyCode.ButtonB },
 		{ name = "Confirm", label = "OK", key = Enum.KeyCode.Return, pad = Enum.KeyCode.ButtonA },
@@ -64,7 +70,7 @@ local SPECS: { [string]: { ActionSpec } } = {
 		{ name = "TabRight", label = ">", key = Enum.KeyCode.E, pad = Enum.KeyCode.ButtonR1 },
 	},
 }
-local CONTEXT_PRIORITY: { [string]: number } = { Critter = 1000, Ranger = 1000, Menu = 2000 }
+local CONTEXT_PRIORITY: { [string]: number } = { Critter = 1000, Ranger = 1000, Menu = 2000, Hud = 2500 }
 
 export type MenuHandlers = {
 	back: (() -> ())?,
@@ -81,13 +87,13 @@ local menuActions: { [string]: any } = {} -- Menu InputActions (IAS path)
 local menuTouchCount = 0
 local casBound: { [string]: boolean } = {}
 local enabled: { [string]: boolean } = {}
-local handlers: { [string]: { [string]: ActionHandler } } = { Critter = {}, Ranger = {}, Menu = {} }
+local handlers: { [string]: { [string]: ActionHandler } } = { Critter = {}, Ranger = {}, Menu = {}, Hud = {} }
 local menuStack: { MenuHandlers } = {}
 local cooldownUntil: { [string]: number } = {}
 
 ------------------------------------------------------------------ dispatch
 local function dispatch(ctxName: string, actionName: string, down: boolean)
-	if ctxName ~= "Menu" and #menuStack > 0 then
+	if ctxName ~= "Menu" and ctxName ~= "Hud" and #menuStack > 0 then
 		return
 	end
 	if not enabled[ctxName] then
@@ -256,6 +262,11 @@ function InputController.pushMenu(h: MenuHandlers): () -> ()
 			TouchButtons.setMenuHidden(false)
 		end
 	end
+end
+
+-- Always-on HUD shortcuts ("Backpack", "Map"): fn runs on press, also while a menu is open.
+function InputController.onHudAction(actionName: string, fn: () -> ())
+	handlers.Hud[actionName] = { began = fn }
 end
 
 function InputController.isMenuOpen(): boolean
@@ -713,6 +724,7 @@ function InputController.init()
 	end
 
 	applyRole()
+	setContextEnabled("Hud", true)
 	player:GetAttributeChangedSignal("Role"):Connect(applyRole)
 	setupGrabFlow()
 end

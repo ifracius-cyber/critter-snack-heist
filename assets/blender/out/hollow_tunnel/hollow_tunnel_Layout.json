@@ -1,0 +1,970 @@
+{
+ "model": "hollow_tunnel",
+ "frame": "Blender +Y = walk-in (Roblox LookVector), pivot = BurrowTunnel mouth anchor; portal front plane local Z +3, throat back plane local Z -3",
+ "crumbton": {
+  "pivot_cframe": [
+   136.1213,
+   0.5,
+   -339.3051,
+   0.7071,
+   0,
+   0.7071,
+   0,
+   1,
+   0,
+   -0.7071,
+   0,
+   0.7071
+  ],
+  "surface_appearance": "textures/tunnel_crumbton_*.png",
+  "meshparts": {
+   "Shell_A / Shell_B / Props / Lamps": "SurfaceAppearance tunnel_<place>_{Color,Normal,Roughness,Metalness}; RenderFidelity Automatic; CollisionFidelity Box, CanCollide false (use the boxes); CastShadow true on Shell_*, false on Props/Lamps",
+   "Foliage": "same SurfaceAppearance, DoubleSided true, CanCollide false, CastShadow false",
+   "Lens": "no SurfaceAppearance; Material Neon, Color 255,196,128 (Crumbton) / 255,180,96 (Hollow), CanCollide false, CastShadow false",
+   "Glow": "no SurfaceAppearance; Material Neon, Color 255,150,70, Transparency 0.82, CanCollide false, CastShadow false",
+   "Fog": "SurfaceAppearance ColorMap tunnel_fog_Color.png only, AlphaMode Transparency; Color 0,0,0; CanCollide false, CanQuery false, CastShadow false (5 stacked cards, alpha .25-.62)"
+  },
+  "lights": [
+   {
+    "at": {
+     "local": [
+      0.0,
+      9.4,
+      -13.0
+     ],
+     "world": [
+      126.93,
+      9.9,
+      -348.5
+     ]
+    },
+    "light": "PointLight Range 14, Brightness 0.7, Color 255,196,140, Shadows false (parent to an invisible 0.2 part)"
+   },
+   {
+    "at": {
+     "local": [
+      1.4,
+      9.4,
+      -26.91
+     ],
+     "world": [
+      118.08,
+      9.9,
+      -359.32
+     ]
+    },
+    "light": "PointLight Range 14, Brightness 0.7, Color 255,196,140, Shadows false (parent to an invisible 0.2 part)"
+   }
+  ],
+  "particle_hooks": {
+   "drips": [
+    {
+     "local": [
+      11.37,
+      10.87,
+      1.5
+     ],
+     "world": [
+      145.22,
+      11.37,
+      -346.28
+     ]
+    },
+    {
+     "local": [
+      -11.37,
+      10.87,
+      -0.8
+     ],
+     "world": [
+      127.52,
+      11.37,
+      -331.83
+     ]
+    },
+    {
+     "local": [
+      11.37,
+      10.87,
+      -2.4
+     ],
+     "world": [
+      142.46,
+      11.37,
+      -349.04
+     ]
+    }
+   ],
+   "dust_motes": {
+    "volume_centre": {
+     "local": [
+      0.0,
+      5.5,
+      -1.5
+     ],
+     "world": [
+      135.06,
+      6.0,
+      -340.37
+     ]
+    },
+    "size_xyz": [
+     22,
+     10,
+     9
+    ]
+   },
+   "sand_trickle": []
+  },
+  "interior_zone": {
+   "note": "client controller: inside = ColorCorrection + echo (TUNNEL_NOTES.md)",
+   "boxes": [
+    {
+     "name": "TunnelInterior_1",
+     "kind": "zone",
+     "size": [
+      23.94,
+      11.0,
+      17.0
+     ],
+     "local_cframe": [
+      0.0,
+      5.5,
+      -5.0,
+      1.0,
+      0.0,
+      -0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ],
+     "world_cframe": [
+      132.5858,
+      6.0,
+      -342.8406,
+      0.7071,
+      0.0,
+      0.7071,
+      0.0,
+      1.0,
+      0.0,
+      -0.7071,
+      0.0,
+      0.7071
+     ]
+    },
+    {
+     "name": "TunnelInterior_2",
+     "kind": "zone",
+     "size": [
+      23.94,
+      11.0,
+      13.217
+     ],
+     "local_cframe": [
+      0.2664,
+      5.5,
+      -19.1009,
+      0.9962,
+      0.0,
+      -0.0872,
+      0.0,
+      1.0,
+      0.0,
+      0.0872,
+      0.0,
+      0.9962
+     ],
+     "world_cframe": [
+      122.8033,
+      6.0,
+      -352.9998,
+      0.766,
+      0.0,
+      0.6428,
+      0.0,
+      1.0,
+      0.0,
+      -0.6428,
+      0.0,
+      0.766
+     ]
+    },
+    {
+     "name": "TunnelInterior_3",
+     "kind": "zone",
+     "size": [
+      23.94,
+      11.0,
+      13.217
+     ],
+     "local_cframe": [
+      2.3852,
+      5.5,
+      -31.1173,
+      0.9659,
+      0.0,
+      -0.2588,
+      0.0,
+      1.0,
+      0.0,
+      0.2588,
+      0.0,
+      0.9659
+     ],
+     "world_cframe": [
+      115.8046,
+      6.0,
+      -362.995,
+      0.866,
+      0.0,
+      0.5,
+      0.0,
+      1.0,
+      0.0,
+      -0.5,
+      0.0,
+      0.866
+     ]
+    },
+    {
+     "name": "TunnelInterior_4",
+     "kind": "zone",
+     "size": [
+      23.94,
+      11.0,
+      13.217
+     ],
+     "local_cframe": [
+      6.5585,
+      5.5,
+      -42.5833,
+      0.9063,
+      0.0,
+      -0.4226,
+      0.0,
+      1.0,
+      0.0,
+      0.4226,
+      0.0,
+      0.9063
+     ],
+     "world_cframe": [
+      110.6479,
+      6.0,
+      -374.0536,
+      0.9397,
+      0.0,
+      0.342,
+      0.0,
+      1.0,
+      0.0,
+      -0.342,
+      0.0,
+      0.9397
+     ]
+    },
+    {
+     "name": "TunnelInterior_5",
+     "kind": "zone",
+     "size": [
+      23.94,
+      11.0,
+      13.217
+     ],
+     "local_cframe": [
+      12.6594,
+      5.5,
+      -53.1504,
+      0.8192,
+      0.0,
+      -0.5736,
+      0.0,
+      1.0,
+      0.0,
+      0.5736,
+      0.0,
+      0.8192
+     ],
+     "world_cframe": [
+      107.4898,
+      6.0,
+      -385.8396,
+      0.9848,
+      0.0,
+      0.1736,
+      0.0,
+      1.0,
+      0.0,
+      -0.1736,
+      0.0,
+      0.9848
+     ]
+    },
+    {
+     "name": "TunnelInterior_6",
+     "kind": "zone",
+     "size": [
+      23.94,
+      11.0,
+      7.632
+     ],
+     "local_cframe": [
+      18.6444,
+      5.5,
+      -60.4126,
+      0.6905,
+      0.0,
+      -0.7234,
+      0.0,
+      1.0,
+      0.0,
+      0.7234,
+      0.0,
+      0.6905
+     ],
+     "world_cframe": [
+      106.5867,
+      6.0,
+      -395.2068,
+      0.9997,
+      0.0,
+      -0.0233,
+      0.0,
+      1.0,
+      0.0,
+      0.0233,
+      0.0,
+      0.9997
+     ]
+    },
+    {
+     "name": "TunnelInterior_7",
+     "kind": "zone",
+     "size": [
+      23.94,
+      11.0,
+      7.632
+     ],
+     "local_cframe": [
+      23.9071,
+      5.5,
+      -64.4265,
+      0.515,
+      0.0,
+      -0.8572,
+      0.0,
+      1.0,
+      0.0,
+      0.8572,
+      0.0,
+      0.515
+     ],
+     "world_cframe": [
+      107.4697,
+      6.0,
+      -401.7664,
+      0.9703,
+      0.0,
+      -0.2419,
+      0.0,
+      1.0,
+      0.0,
+      0.2419,
+      0.0,
+      0.9703
+     ]
+    },
+    {
+     "name": "TunnelInterior_8",
+     "kind": "zone",
+     "size": [
+      23.94,
+      11.0,
+      7.632
+     ],
+     "local_cframe": [
+      29.9219,
+      5.5,
+      -67.1888,
+      0.3145,
+      0.0,
+      -0.9492,
+      0.0,
+      1.0,
+      0.0,
+      0.9492,
+      0.0,
+      0.3145
+     ],
+     "world_cframe": [
+      109.7696,
+      6.0,
+      -407.9727,
+      0.8936,
+      0.0,
+      -0.4488,
+      0.0,
+      1.0,
+      0.0,
+      0.4488,
+      0.0,
+      0.8936
+     ]
+    }
+   ]
+  },
+  "sounds": {
+   "drip_loop": {
+    "local": [
+     0.11,
+     6.0,
+     -17.0
+    ],
+    "world": [
+     124.18,
+     6.5,
+     -351.41
+    ]
+   },
+   "wind_low": {
+    "local": [
+     5.92,
+     5.0,
+     -41.18
+    ],
+    "world": [
+     111.19,
+     5.5,
+     -372.61
+    ]
+   }
+  },
+  "meshes": [
+   "fbx/hollow_tunnel.fbx (+_LOD1)"
+  ],
+  "pairs_with": "out/fbx/bld_hollow_gate_plaza (OPEN_BACK: back plate removed)",
+  "burrow_tunnel_trigger": {
+   "size": [
+    24,
+    10,
+    6
+   ],
+   "cframe": [
+    136.1213,
+    0.5,
+    -339.3051,
+    0.7071,
+    0,
+    0.7071,
+    0,
+    1,
+    0,
+    -0.7071,
+    0,
+    0.7071
+   ],
+   "note": "unchanged; it sits in the throat (local Z -3..3), inside the walkway"
+  },
+  "graybox": {
+   "remove": [
+    "BackPlate (blocks the bore)"
+   ]
+  }
+ },
+ "hollow": {
+  "pivot_cframe": [
+   68.0,
+   -0.12,
+   0.0,
+   0.0,
+   0.0,
+   -1.0,
+   0.0,
+   1.0,
+   0.0,
+   1.0,
+   0.0,
+   0.0
+  ],
+  "surface_appearance": "textures/tunnel_hollow_*.png",
+  "meshparts": {
+   "Shell_A / Shell_B / Props / Lamps": "SurfaceAppearance tunnel_<place>_{Color,Normal,Roughness,Metalness}; RenderFidelity Automatic; CollisionFidelity Box, CanCollide false (use the boxes); CastShadow true on Shell_*, false on Props/Lamps",
+   "Foliage": "same SurfaceAppearance, DoubleSided true, CanCollide false, CastShadow false",
+   "Lens": "no SurfaceAppearance; Material Neon, Color 255,196,128 (Crumbton) / 255,180,96 (Hollow), CanCollide false, CastShadow false",
+   "Glow": "no SurfaceAppearance; Material Neon, Color 255,150,70, Transparency 0.82, CanCollide false, CastShadow false",
+   "Fog": "SurfaceAppearance ColorMap tunnel_fog_Color.png only, AlphaMode Transparency; Color 0,0,0; CanCollide false, CanQuery false, CastShadow false (5 stacked cards, alpha .25-.62)"
+  },
+  "lights": [
+   {
+    "at": {
+     "local": [
+      0.0,
+      9.4,
+      -13.0
+     ],
+     "world": [
+      81.0,
+      9.28,
+      -0.0
+     ]
+    },
+    "light": "PointLight Range 14, Brightness 0.7, Color 255,196,140, Shadows false (parent to an invisible 0.2 part)"
+   },
+   {
+    "at": {
+     "local": [
+      1.4,
+      9.4,
+      -26.91
+     ],
+     "world": [
+      94.91,
+      9.28,
+      1.4
+     ]
+    },
+    "light": "PointLight Range 14, Brightness 0.7, Color 255,196,140, Shadows false (parent to an invisible 0.2 part)"
+   }
+  ],
+  "particle_hooks": {
+   "drips": [],
+   "dust_motes": {
+    "volume_centre": {
+     "local": [
+      0.0,
+      5.5,
+      -1.5
+     ],
+     "world": [
+      69.5,
+      5.38,
+      -0.0
+     ]
+    },
+    "size_xyz": [
+     22,
+     10,
+     9
+    ]
+   },
+   "sand_trickle": [
+    {
+     "local": [
+      11.47,
+      10.87,
+      1.0
+     ],
+     "world": [
+      67.0,
+      10.75,
+      11.47
+     ]
+    },
+    {
+     "local": [
+      -11.47,
+      10.87,
+      -1.6
+     ],
+     "world": [
+      69.6,
+      10.75,
+      -11.47
+     ]
+    }
+   ]
+  },
+  "interior_zone": {
+   "note": "client controller: inside = ColorCorrection + echo (TUNNEL_NOTES.md)",
+   "boxes": [
+    {
+     "name": "TunnelInterior_1",
+     "kind": "zone",
+     "size": [
+      23.94,
+      11.0,
+      17.0
+     ],
+     "local_cframe": [
+      0.0,
+      5.5,
+      -5.0,
+      1.0,
+      0.0,
+      -0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ],
+     "world_cframe": [
+      73.0,
+      5.38,
+      -0.0,
+      0.0,
+      0.0,
+      -1.0,
+      0.0,
+      1.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "TunnelInterior_2",
+     "kind": "zone",
+     "size": [
+      23.94,
+      11.0,
+      13.217
+     ],
+     "local_cframe": [
+      0.2664,
+      5.5,
+      -19.1009,
+      0.9962,
+      0.0,
+      -0.0872,
+      0.0,
+      1.0,
+      0.0,
+      0.0872,
+      0.0,
+      0.9962
+     ],
+     "world_cframe": [
+      87.1009,
+      5.38,
+      0.2664,
+      -0.0872,
+      0.0,
+      -0.9962,
+      0.0,
+      1.0,
+      0.0,
+      0.9962,
+      0.0,
+      -0.0872
+     ]
+    },
+    {
+     "name": "TunnelInterior_3",
+     "kind": "zone",
+     "size": [
+      23.94,
+      11.0,
+      13.217
+     ],
+     "local_cframe": [
+      2.3852,
+      5.5,
+      -31.1173,
+      0.9659,
+      0.0,
+      -0.2588,
+      0.0,
+      1.0,
+      0.0,
+      0.2588,
+      0.0,
+      0.9659
+     ],
+     "world_cframe": [
+      99.1173,
+      5.38,
+      2.3852,
+      -0.2588,
+      0.0,
+      -0.9659,
+      0.0,
+      1.0,
+      0.0,
+      0.9659,
+      0.0,
+      -0.2588
+     ]
+    },
+    {
+     "name": "TunnelInterior_4",
+     "kind": "zone",
+     "size": [
+      23.94,
+      11.0,
+      13.217
+     ],
+     "local_cframe": [
+      6.5585,
+      5.5,
+      -42.5833,
+      0.9063,
+      0.0,
+      -0.4226,
+      0.0,
+      1.0,
+      0.0,
+      0.4226,
+      0.0,
+      0.9063
+     ],
+     "world_cframe": [
+      110.5833,
+      5.38,
+      6.5585,
+      -0.4226,
+      0.0,
+      -0.9063,
+      0.0,
+      1.0,
+      0.0,
+      0.9063,
+      0.0,
+      -0.4226
+     ]
+    },
+    {
+     "name": "TunnelInterior_5",
+     "kind": "zone",
+     "size": [
+      23.94,
+      11.0,
+      13.217
+     ],
+     "local_cframe": [
+      12.6594,
+      5.5,
+      -53.1504,
+      0.8192,
+      0.0,
+      -0.5736,
+      0.0,
+      1.0,
+      0.0,
+      0.5736,
+      0.0,
+      0.8192
+     ],
+     "world_cframe": [
+      121.1504,
+      5.38,
+      12.6594,
+      -0.5736,
+      0.0,
+      -0.8192,
+      0.0,
+      1.0,
+      0.0,
+      0.8192,
+      0.0,
+      -0.5736
+     ]
+    },
+    {
+     "name": "TunnelInterior_6",
+     "kind": "zone",
+     "size": [
+      23.94,
+      11.0,
+      7.632
+     ],
+     "local_cframe": [
+      18.6444,
+      5.5,
+      -60.4126,
+      0.6905,
+      0.0,
+      -0.7234,
+      0.0,
+      1.0,
+      0.0,
+      0.7234,
+      0.0,
+      0.6905
+     ],
+     "world_cframe": [
+      128.4126,
+      5.38,
+      18.6444,
+      -0.7234,
+      0.0,
+      -0.6905,
+      0.0,
+      1.0,
+      0.0,
+      0.6905,
+      0.0,
+      -0.7234
+     ]
+    },
+    {
+     "name": "TunnelInterior_7",
+     "kind": "zone",
+     "size": [
+      23.94,
+      11.0,
+      7.632
+     ],
+     "local_cframe": [
+      23.9071,
+      5.5,
+      -64.4265,
+      0.515,
+      0.0,
+      -0.8572,
+      0.0,
+      1.0,
+      0.0,
+      0.8572,
+      0.0,
+      0.515
+     ],
+     "world_cframe": [
+      132.4265,
+      5.38,
+      23.9071,
+      -0.8572,
+      0.0,
+      -0.515,
+      0.0,
+      1.0,
+      0.0,
+      0.515,
+      0.0,
+      -0.8572
+     ]
+    },
+    {
+     "name": "TunnelInterior_8",
+     "kind": "zone",
+     "size": [
+      23.94,
+      11.0,
+      7.632
+     ],
+     "local_cframe": [
+      29.9219,
+      5.5,
+      -67.1888,
+      0.3145,
+      0.0,
+      -0.9492,
+      0.0,
+      1.0,
+      0.0,
+      0.9492,
+      0.0,
+      0.3145
+     ],
+     "world_cframe": [
+      135.1888,
+      5.38,
+      29.9219,
+      -0.9492,
+      0.0,
+      -0.3145,
+      0.0,
+      1.0,
+      0.0,
+      0.3145,
+      0.0,
+      -0.9492
+     ]
+    }
+   ]
+  },
+  "sounds": {
+   "drip_loop": {
+    "local": [
+     0.11,
+     6.0,
+     -17.0
+    ],
+    "world": [
+     85.0,
+     5.88,
+     0.11
+    ]
+   },
+   "wind_low": {
+    "local": [
+     5.92,
+     5.0,
+     -41.18
+    ],
+    "world": [
+     109.18,
+     4.88,
+     5.92
+    ]
+   }
+  },
+  "meshes": [
+   "fbx/hollow_tunnel.fbx (+_LOD1), same MeshIds as Crumbton, SurfaceAppearance tunnel_hollow_*",
+   "fbx/hollow_tunnel_desert_portal.fbx (+_LOD1), den/textures materials (already in the place)"
+  ],
+  "arrival": {
+   "TunnelArrival": [
+    48,
+    0,
+    0
+   ],
+   "portal_front_world_x": 65.0,
+   "note": "arrivals appear 13 studs in front of the portal, facing the hub"
+  },
+  "terrain": "carve Air over the corridor + mesa boxes before placing (TUNNEL_NOTES.md)",
+  "graybox": {
+   "cut": [
+    "HubWall_E z -14..14 (crosses the bore 10-14 studs in)"
+   ]
+  }
+ },
+ "sightline": {
+  "farthest_wall_depth_seen_from_plaza": 84.8,
+  "end_cap_lines_of_sight": 213,
+  "viewpoints": 357
+ },
+ "fog_cards": [
+  {
+   "depth": 24.0,
+   "alpha": 0.25
+  },
+  {
+   "depth": 37.0,
+   "alpha": 0.35
+  },
+  {
+   "depth": 50.0,
+   "alpha": 0.45
+  },
+  {
+   "depth": 63.0,
+   "alpha": 0.55
+  },
+  {
+   "depth": 75.0,
+   "alpha": 0.62
+  }
+ ],
+ "lamps_depth": [
+  16.0,
+  30.0,
+  44.0,
+  58.0
+ ],
+ "grates_depth": [
+  9.0,
+  23.0,
+  37.0,
+  51.0,
+  65.0,
+  79.0
+ ],
+ "walkable_length": 84.8
+}

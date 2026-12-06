@@ -29,3 +29,7 @@ assets/blender/out/sky/debug/
 
 # Blender working files: backed up outside git (scripts + exported FBX/PNG stay in git)
 *.blend
+
+# sync_to_studio output
+Assets/_sync/
+assets/_sync/

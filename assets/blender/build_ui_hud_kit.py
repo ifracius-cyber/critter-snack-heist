@@ -227,6 +227,87 @@ def badge(face, hi, lip):
     return cv.px
 
 
+# ------------------------------------------------------------------ map glyphs (glyph style, 96 design units)
+OW96, SH96 = 6.0, 4.0
+
+
+def glyph96(size, layers_fn):
+    """layers_fn(X, Y) -> [(sdf, rgba)] in 96-unit space. Union gets the outline + hard drop shadow."""
+    cv = Canvas(size, size)
+    k = size / 96.0
+    X, Y = cv.X / k, cv.Y / k
+    sh = layers_fn(X, Y - SH96)
+    cv.over(np.array([*C["outline"][:3], SHADOW_A], np.float32), cov((np.minimum.reduce([l[0] for l in sh]) - OW96) * k))
+    layers = layers_fn(X, Y)
+    cv.over(C["outline"], cov((np.minimum.reduce([l[0] for l in layers]) - OW96) * k))
+    for sd, col in layers:
+        cv.over(col, cov(sd * k))
+    return cv.px
+
+
+def _g_map(X, Y):
+    p1 = sd_poly(X, Y, [(14, 24), (36, 16), (36, 76), (14, 84)])
+    p2 = sd_poly(X, Y, [(36, 16), (60, 24), (60, 84), (36, 76)])
+    p3 = sd_poly(X, Y, [(60, 24), (82, 16), (82, 76), (60, 84)])
+    route = U(sd_capsule(X, Y, 22, 66, 34, 52, 2.5), sd_capsule(X, Y, 40, 50, 52, 40, 2.5))
+    pin = U(sd_circle(X, Y, 68, 36, 9), sd_poly(X, Y, [(60, 40), (76, 40), (68, 54)]))
+    return [(p1, C["cream"]), (p2, C["cream_lip"]), (p3, C["cream"]), (route, C["wood_mid"]),
+            (pin, C["red"]), (sd_circle(X, Y, 68, 36, 3.5), C["cream"])]
+
+
+def _g_player(X, Y):
+    arrow = sd_poly(X, Y, [(48, 10), (80, 82), (48, 64), (16, 82)])
+    hi = sd_poly(X, Y, [(48, 22), (56, 46), (48, 42), (40, 46)])
+    return [(arrow, C["gold"]), (hi, C["gold_hi"])]
+
+
+def _g_pen(X, Y):
+    base = sd_rrect(X, Y, 14, 30, 82, 80, 8)
+    bars = U(*[sd_capsule(X, Y, x, 34, x, 76, 3.2) for x in (30, 42, 54, 66)])
+    roof = sd_poly(X, Y, [(10, 34), (48, 12), (86, 34)])
+    return [(roof, C["red"]), (base, C["cream"]), (bars, C["wood_mid"])]
+
+
+def _g_ranger(X, Y):
+    shield = U(sd_rrect(X, Y, 18, 14, 78, 50, 10), sd_poly(X, Y, [(18, 44), (78, 44), (48, 86)]))
+    return [(shield, hx("#38BDF8")), (_star_sdf(X, Y, 48, 46, 20, 9), C["cream"])]
+
+
+def _g_tunnel(X, Y):
+    arch = U(sd_circle(X, Y, 48, 46, 34), sd_rrect(X, Y, 14, 46, 82, 82, 4))
+    hole = U(sd_circle(X, Y, 48, 52, 20), sd_rrect(X, Y, 28, 52, 68, 84, 2))
+    return [(arch, C["wood_light"]), (hole, C["wood_deep"]),
+            (sd_capsule(X, Y, 24, 30, 30, 22, 3), C["wood_light"])]
+
+
+def _g_cart(X, Y):
+    body = sd_rrect(X, Y, 16, 42, 80, 70, 6)
+    awn = sd_poly(X, Y, [(12, 40), (20, 18), (76, 18), (84, 40)])
+    stripes = U(*[sd_poly(X, Y, [(x, 40), (x + 4, 18), (x + 12, 18), (x + 8, 40)]) for x in (22, 42, 62)])
+    wheels = U(sd_circle(X, Y, 30, 76, 8), sd_circle(X, Y, 66, 76, 8))
+    return [(awn, hx("#FF4FA3")), (stripes, C["cream"]), (body, C["wood_light"]), (wheels, C["wood_deep"])]
+
+
+PIN_GLYPHS = [("glyph_map", _g_map), ("pin_player", _g_player), ("pin_pen", _g_pen), ("pin_ranger", _g_ranger),
+              ("pin_tunnel", _g_tunnel), ("pin_cart", _g_cart)]
+
+
+def pack_atlas(items, W, H, pad=4):
+    """Shelf-pack [(name, px)] into one W x H RGBA atlas; returns (atlas, {name: [x, y, w, h]})."""
+    atlas = np.zeros((H, W, 4), np.float32)
+    rects, x, y, row_h = {}, pad, pad, 0
+    for name, px in sorted(items, key=lambda t: -t[1].shape[0]):
+        h, w = px.shape[:2]
+        if x + w + pad > W:
+            x, y, row_h = pad, y + row_h + pad, 0
+        assert y + h + pad <= H, ("atlas overflow", name)
+        atlas[y:y + h, x:x + w] = px
+        rects[name] = [x, y, w, h]
+        x += w + pad
+        row_h = max(row_h, h)
+    return atlas, rects
+
+
 def build_sprites():
     wood = render_plate("wood", 1024, 1024)
     paint = render_plate("paint", 512, 512)
@@ -250,10 +331,32 @@ def build_sprites():
     out["badge_cream"] = (badge(C["cream"], hx("#FFFBF2"), C["cream_lip"]), None, "Count badge, normal.")
     out["badge_orange"] = (badge(hx("#FF9A1F"), hx("#FFC47A"), hx("#B8650E")), None, "Count badge, nearly full.")
     out["badge_red"] = (badge(C["red"], C["red_hi"], C["red_lip"]), None, "Count badge, full.")
+    for gname, fn in PIN_GLYPHS:
+        out[gname] = (glyph96(96, fn), None, "Map glyph / pin (Fit).")
     for name, (px, sc, use) in out.items():
         write_png(os.path.join(SPR, name + ".png"), px)
     meta = {name: {"size": [px.shape[1], px.shape[0]], "sliceCenter": sc, "use": use}
             for name, (px, sc, use) in out.items()}
+    # one upload for every small Fit sprite (ImageRectOffset/ImageRectSize); 9-slices + the arc sheet stay separate
+    atlas_names = ["ring_bezel", "ring_pulse", "lock_badge", "tooltip_pointer", "glyph_heart", "badge_cream",
+                   "badge_orange", "badge_red"] + [g for g, _ in PIN_GLYPHS]
+    atlas, rects = pack_atlas([(n, out[n][0]) for n in atlas_names], 512, 512)
+    write_png(os.path.join(SPR, "hud_v2_atlas.png"), atlas)
+    meta["_atlas"] = {"file": "hud_v2_atlas.png", "size": [512, 512], "rects_xywh": rects}
+    # zone icon sheet: 3 x 2 cells of 256 (Assets/ui/icons/256/zone_*.png), order below
+    zorder = ["zone_bakery", "zone_candy", "zone_trucks", "zone_donuts", "zone_creamery", "zone_cereal"]
+    zs = np.zeros((512, 768, 4), np.float32)
+    for i, zn in enumerate(zorder):
+        p = os.path.join(out_root, "icons", "256", zn + ".png")
+        if os.path.exists(p):
+            im = bpy.data.images.load(p, check_existing=False)
+            a = np.empty(256 * 256 * 4, np.float32)
+            im.pixels.foreach_get(a)
+            bpy.data.images.remove(im)
+            r, c = divmod(i, 3)
+            zs[r * 256:(r + 1) * 256, c * 256:(c + 1) * 256] = a.reshape(256, 256, 4)[::-1]
+    write_png(os.path.join(SPR, "zone_icons_sheet.png"), zs)
+    meta["_zoneIcons"] = {"file": "zone_icons_sheet.png", "cell": 256, "cols": 3, "order": zorder}
     meta["_ring"] = {"cell": 128, "cols": 8, "frames": FRAMES + 1, "arcCentre": list(RC),
                      "bezelSize": [128, 136], "hpTrackInset_ltrb": list(HP_TRACK_INSET)}
     with open(os.path.join(SPR, "hud_v2_slices.json"), "w") as f:
