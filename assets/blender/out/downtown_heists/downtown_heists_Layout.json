@@ -1,0 +1,2190 @@
+{
+  "conventions": "1 unit = 1 stud, Z up, pivot = lot centre at ground level (Roblox Y 0 = lot ground), front (street) =\nBlender -Y = Roblox +Z at yaw 0; yaw = CFrame.Angles(0, rad(yaw), 0). Roblox offset = (x, z, -y) of the Blender point.\nEvery anchor in _Layout.json is in shop-local Roblox space (studs from the lot pivot).",
+  "shops": {
+    "donuts": {
+      "display_name": "Sprinkle Ring Donuts",
+      "lot": "heist_lot_donuts",
+      "zone_id": "zone_donuts",
+      "tier": "1.5",
+      "lot_size_studs": [
+        60,
+        50
+      ],
+      "meshes": {
+        "shell": "dh_donuts_shell",
+        "fitout": "dh_donuts_fitout",
+        "lod1": [
+          "dh_donuts_shell_LOD1",
+          "dh_donuts_fitout_LOD1"
+        ],
+        "atlas": "textures/dh_donuts_*"
+      },
+      "suggested_config": {
+        "squeak_pads_active": 3,
+        "night_lights": 2,
+        "pantry_key": "Green",
+        "note": "tier between the existing zones; final odds/pads are the director's call"
+      },
+      "SnackSpawn": [
+        {
+          "name": "SnackSpawn_1",
+          "position": [
+            -1.0,
+            4.62,
+            4.5
+          ],
+          "room": "Sales",
+          "in_closet": false,
+          "attributes": {
+            "ZoneId": "zone_donuts",
+            "AllowGolden": false
+          }
+        },
+        {
+          "name": "SnackSpawn_2",
+          "position": [
+            9.0,
+            4.62,
+            4.5
+          ],
+          "room": "Sales",
+          "in_closet": false,
+          "attributes": {
+            "ZoneId": "zone_donuts",
+            "AllowGolden": false
+          }
+        },
+        {
+          "name": "SnackSpawn_3",
+          "position": [
+            -6.0,
+            3.25,
+            -1.65
+          ],
+          "room": "Sales",
+          "in_closet": false,
+          "attributes": {
+            "ZoneId": "zone_donuts",
+            "AllowGolden": false
+          }
+        },
+        {
+          "name": "SnackSpawn_4",
+          "position": [
+            -2.0,
+            5.25,
+            -1.65
+          ],
+          "room": "Sales",
+          "in_closet": false,
+          "attributes": {
+            "ZoneId": "zone_donuts",
+            "AllowGolden": false
+          }
+        },
+        {
+          "name": "SnackSpawn_5",
+          "position": [
+            16.0,
+            3.25,
+            -1.65
+          ],
+          "room": "Sales",
+          "in_closet": false,
+          "attributes": {
+            "ZoneId": "zone_donuts",
+            "AllowGolden": false
+          }
+        },
+        {
+          "name": "SnackSpawn_6",
+          "position": [
+            22.0,
+            5.25,
+            -1.65
+          ],
+          "room": "Sales",
+          "in_closet": false,
+          "attributes": {
+            "ZoneId": "zone_donuts",
+            "AllowGolden": false
+          }
+        },
+        {
+          "name": "SnackSpawn_7",
+          "position": [
+            -6.0,
+            4.4,
+            15.0
+          ],
+          "room": "Sales",
+          "in_closet": false,
+          "attributes": {
+            "ZoneId": "zone_donuts",
+            "AllowGolden": false
+          }
+        },
+        {
+          "name": "SnackSpawn_8",
+          "position": [
+            -8.0,
+            3.0,
+            -17.5
+          ],
+          "room": "Kitchen",
+          "in_closet": false,
+          "attributes": {
+            "ZoneId": "zone_donuts",
+            "AllowGolden": false
+          }
+        },
+        {
+          "name": "SnackSpawn_9",
+          "position": [
+            4.0,
+            3.47,
+            -14.0
+          ],
+          "room": "Kitchen",
+          "in_closet": false,
+          "attributes": {
+            "ZoneId": "zone_donuts",
+            "AllowGolden": false
+          }
+        },
+        {
+          "name": "SnackSpawn_10",
+          "position": [
+            10.0,
+            3.47,
+            -14.0
+          ],
+          "room": "Kitchen",
+          "in_closet": false,
+          "attributes": {
+            "ZoneId": "zone_donuts",
+            "AllowGolden": false
+          }
+        },
+        {
+          "name": "SnackSpawn_11",
+          "position": [
+            -24.0,
+            2.62,
+            -21.3
+          ],
+          "room": "Closet",
+          "in_closet": true,
+          "attributes": {
+            "ZoneId": "zone_donuts",
+            "AllowGolden": true
+          }
+        },
+        {
+          "name": "SnackSpawn_12",
+          "position": [
+            -18.0,
+            4.62,
+            -21.3
+          ],
+          "room": "Closet",
+          "in_closet": true,
+          "attributes": {
+            "ZoneId": "zone_donuts",
+            "AllowGolden": true
+          }
+        },
+        {
+          "name": "SnackSpawn_13",
+          "position": [
+            -14.5,
+            2.62,
+            -21.3
+          ],
+          "room": "Closet",
+          "in_closet": true,
+          "attributes": {
+            "ZoneId": "zone_donuts",
+            "AllowGolden": true
+          }
+        },
+        {
+          "name": "SnackSpawn_14",
+          "position": [
+            -26.3,
+            4.62,
+            -15.0
+          ],
+          "room": "Closet",
+          "in_closet": true,
+          "attributes": {
+            "ZoneId": "zone_donuts",
+            "AllowGolden": true
+          }
+        }
+      ],
+      "AlarmSlot": [
+        {
+          "name": "AlarmSlot_1",
+          "position": [
+            -17.0,
+            0.0,
+            12.0
+          ],
+          "mesh": "gp_alarm_squeak_pad"
+        },
+        {
+          "name": "AlarmSlot_2",
+          "position": [
+            6.0,
+            0.0,
+            -5.2
+          ],
+          "mesh": "gp_alarm_squeak_pad"
+        },
+        {
+          "name": "AlarmSlot_3",
+          "position": [
+            -20.0,
+            0.0,
+            -5.2
+          ],
+          "mesh": "gp_alarm_squeak_pad"
+        },
+        {
+          "name": "AlarmSlot_4",
+          "position": [
+            18.0,
+            0.0,
+            -19.5
+          ],
+          "mesh": "gp_alarm_squeak_pad"
+        }
+      ],
+      "NightLight": [
+        {
+          "name": "NightLight_1",
+          "position": [
+            -10.8,
+            11.0,
+            -21.8
+          ],
+          "look_at": [
+            5.0,
+            0.0,
+            -9.0
+          ],
+          "mesh": "gp_night_light_head",
+          "note": "CFrame.lookAt(position, look_at); lamp head pivot = lamp centre"
+        },
+        {
+          "name": "NightLight_2",
+          "position": [
+            26.6,
+            11.0,
+            21.6
+          ],
+          "look_at": [
+            4.0,
+            0.0,
+            8.0
+          ],
+          "mesh": "gp_night_light_head",
+          "note": "CFrame.lookAt(position, look_at); lamp head pivot = lamp centre"
+        }
+      ],
+      "AlarmBell": [
+        {
+          "position": [
+            -27.5,
+            8.5,
+            6.0
+          ],
+          "note": "W wall inside, near the front door",
+          "mesh": "gp_alarm_bell_box",
+          "face": "away from the wall"
+        },
+        {
+          "position": [
+            14.0,
+            8.5,
+            -22.5
+          ],
+          "note": "N wall, by the back exit",
+          "mesh": "gp_alarm_bell_box",
+          "face": "away from the wall"
+        }
+      ],
+      "HideSpot": [
+        {
+          "name": "HideSpot_1",
+          "HideType": "Counter",
+          "position": [
+            21.5,
+            0.0,
+            3.5
+          ],
+          "size": [
+            3.0,
+            4.0,
+            4.0
+          ],
+          "note": "behind the register counter (counter end, worker side)"
+        },
+        {
+          "name": "HideSpot_2",
+          "HideType": "Sacks",
+          "position": [
+            -19.0,
+            0.0,
+            -9.5
+          ],
+          "size": [
+            3.0,
+            4.0,
+            3.0
+          ],
+          "note": "between the flour sacks and the box stack, dry storage"
+        }
+      ],
+      "Closet": {
+        "centre": [
+          -20.0,
+          0.0,
+          -17.5
+        ],
+        "size": [
+          15.0,
+          13.0,
+          10.0
+        ],
+        "key_colour": "Green",
+        "note": "locked pantry room; its SnackSpawns have in_closet = true"
+      },
+      "KeyDoor": {
+        "name": "PantryDoor",
+        "position": [
+          -19.0,
+          0.0,
+          -11.5
+        ],
+        "yaw_deg": 0.0,
+        "mesh": "gp_pantry_door_green",
+        "opening_w_h": [
+          6.4,
+          8.4
+        ],
+        "attributes": {
+          "ZoneId": "zone_donuts",
+          "PantryId": "donuts_closet",
+          "KeyColor": "Green",
+          "TapsNeeded": 3
+        },
+        "note": "pivot = PantryDoor frame on the outer face of the closet wall, LookVector into the closet (gp_pantry_door: hinge local -X, swings 100 deg into the room)"
+      },
+      "WorkerSpot": {
+        "position": [
+          8.0,
+          0.0,
+          0.6
+        ],
+        "faces": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "note": "shop-worker critter stands here behind the counter (VisionService 'Worker')"
+      },
+      "EntranceFront": {
+        "position": [
+          -21.5,
+          0.0,
+          16.5
+        ],
+        "note": "chamfered corner door, 8 wide"
+      },
+      "ExitBack": {
+        "position": [
+          18.0,
+          0.0,
+          -24.2
+        ],
+        "note": "N wall, 8 wide, to the back lane"
+      },
+      "ExitRoute": [
+        [
+          -21.5,
+          0.0,
+          16.5
+        ],
+        [
+          -12.0,
+          0.0,
+          10.0
+        ],
+        [
+          -14.0,
+          0.0,
+          1.0
+        ],
+        [
+          -20.0,
+          0.0,
+          -3.0
+        ],
+        [
+          -15.0,
+          0.0,
+          -8.0
+        ],
+        [
+          -12.0,
+          0.0,
+          -7.5
+        ],
+        [
+          6.0,
+          0.0,
+          -8.0
+        ],
+        [
+          16.0,
+          0.0,
+          -12.0
+        ],
+        [
+          18.0,
+          0.0,
+          -22.0
+        ],
+        [
+          18.0,
+          0.0,
+          -27.0
+        ]
+      ],
+      "KeySpawn": [
+        [
+          -3.5,
+          3.42,
+          -21.2
+        ]
+      ],
+      "CrateSpawn": [
+        [
+          24.0,
+          0.0,
+          18.0
+        ]
+      ],
+      "IngredientSpawn": [
+        [
+          -15.0,
+          3.0,
+          -6.2
+        ],
+        [
+          13.0,
+          0.0,
+          -19.0
+        ],
+        [
+          11.5,
+          3.47,
+          -13.0
+        ],
+        [
+          -13.8,
+          0.0,
+          -17.0
+        ]
+      ],
+      "SignPlates": [
+        {
+          "centre": [
+            5.0,
+            12.7,
+            24.46
+          ],
+          "size": [
+            46.0,
+            2.2
+          ],
+          "normal": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "text": "SPRINKLE RING DONUTS"
+        },
+        {
+          "centre": [
+            18.0,
+            11.45,
+            -24.26
+          ],
+          "size": [
+            6.0,
+            1.1
+          ],
+          "normal": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "text": "DELIVERIES"
+        },
+        {
+          "centre": [
+            -29.46,
+            12.7,
+            4.5
+          ],
+          "size": [
+            17.0,
+            2.2
+          ],
+          "normal": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "text": "FRESH HOT DONUTS"
+        },
+        {
+          "centre": [
+            -26.058,
+            12.9,
+            21.057
+          ],
+          "size": [
+            10.0,
+            1.4
+          ],
+          "normal": [
+            -0.707,
+            0.0,
+            0.707
+          ],
+          "text": "SPRINKLE RING DONUTS"
+        },
+        {
+          "centre": [
+            -5.0,
+            10.5,
+            -2.13
+          ],
+          "size": [
+            9.4,
+            2.4
+          ],
+          "normal": [
+            0,
+            0.0,
+            1
+          ],
+          "text": "MENU: GLAZED / SPRINKLE / FILLED"
+        },
+        {
+          "centre": [
+            18.5,
+            10.5,
+            -2.13
+          ],
+          "size": [
+            12.4,
+            2.4
+          ],
+          "normal": [
+            0,
+            0.0,
+            1
+          ],
+          "text": "TODAY'S DOZEN"
+        },
+        {
+          "centre": [
+            -15.08,
+            28.2,
+            12.08
+          ],
+          "size": [
+            14.0,
+            3.0
+          ],
+          "normal": [
+            -0.707,
+            0.0,
+            0.707
+          ],
+          "text": "SPRINKLE RING"
+        }
+      ],
+      "Instances": [
+        {
+          "mesh": "gp_bakery_flour_sacks",
+          "position": [
+            -24.0,
+            0.0,
+            -7.5
+          ],
+          "yaw_deg": 0.0,
+          "note": "dry storage (6 x 3 x 8)"
+        },
+        {
+          "mesh": "gp_alarm_squeak_pad",
+          "note": "one per AlarmSlot (active ones visible)"
+        }
+      ]
+    },
+    "creamery": {
+      "display_name": "Frosty Paws Creamery",
+      "lot": "heist_lot_creamery",
+      "zone_id": "zone_creamery",
+      "tier": "2.5",
+      "lot_size_studs": [
+        60,
+        50
+      ],
+      "meshes": {
+        "shell": "dh_creamery_shell",
+        "fitout": "dh_creamery_fitout",
+        "lod1": [
+          "dh_creamery_shell_LOD1",
+          "dh_creamery_fitout_LOD1"
+        ],
+        "atlas": "textures/dh_creamery_*"
+      },
+      "suggested_config": {
+        "squeak_pads_active": 5,
+        "night_lights": 2,
+        "pantry_key": "Purple",
+        "note": "tier between the existing zones; final odds/pads are the director's call"
+      },
+      "SnackSpawn": [
+        {
+          "name": "SnackSpawn_1",
+          "position": [
+            -8.0,
+            3.36,
+            5.5
+          ],
+          "room": "Parlor",
+          "in_closet": false,
+          "attributes": {
+            "ZoneId": "zone_creamery",
+            "AllowGolden": false
+          }
+        },
+        {
+          "name": "SnackSpawn_2",
+          "position": [
+            5.0,
+            3.36,
+            5.5
+          ],
+          "room": "Parlor",
+          "in_closet": false,
+          "attributes": {
+            "ZoneId": "zone_creamery",
+            "AllowGolden": false
+          }
+        },
+        {
+          "name": "SnackSpawn_3",
+          "position": [
+            23.0,
+            3.62,
+            15.0
+          ],
+          "room": "Parlor",
+          "in_closet": false,
+          "attributes": {
+            "ZoneId": "zone_creamery",
+            "AllowGolden": false
+          }
+        },
+        {
+          "name": "SnackSpawn_4",
+          "position": [
+            23.0,
+            3.62,
+            9.0
+          ],
+          "room": "Parlor",
+          "in_closet": false,
+          "attributes": {
+            "ZoneId": "zone_creamery",
+            "AllowGolden": false
+          }
+        },
+        {
+          "name": "SnackSpawn_5",
+          "position": [
+            -18.0,
+            3.62,
+            -0.4
+          ],
+          "room": "Parlor",
+          "in_closet": false,
+          "attributes": {
+            "ZoneId": "zone_creamery",
+            "AllowGolden": false
+          }
+        },
+        {
+          "name": "SnackSpawn_6",
+          "position": [
+            6.0,
+            3.62,
+            -0.4
+          ],
+          "room": "Parlor",
+          "in_closet": false,
+          "attributes": {
+            "ZoneId": "zone_creamery",
+            "AllowGolden": false
+          }
+        },
+        {
+          "name": "SnackSpawn_7",
+          "position": [
+            -25.0,
+            3.16,
+            16.0
+          ],
+          "room": "Parlor",
+          "in_closet": false,
+          "attributes": {
+            "ZoneId": "zone_creamery",
+            "AllowGolden": false
+          }
+        },
+        {
+          "name": "SnackSpawn_8",
+          "position": [
+            5.0,
+            3.62,
+            -7.3
+          ],
+          "room": "Prep",
+          "in_closet": false,
+          "attributes": {
+            "ZoneId": "zone_creamery",
+            "AllowGolden": false
+          }
+        },
+        {
+          "name": "SnackSpawn_9",
+          "position": [
+            -26.2,
+            2.82,
+            -8.0
+          ],
+          "room": "Prep",
+          "in_closet": false,
+          "attributes": {
+            "ZoneId": "zone_creamery",
+            "AllowGolden": false
+          }
+        },
+        {
+          "name": "SnackSpawn_10",
+          "position": [
+            0.0,
+            3.62,
+            -21.0
+          ],
+          "room": "Prep",
+          "in_closet": false,
+          "attributes": {
+            "ZoneId": "zone_creamery",
+            "AllowGolden": false
+          }
+        },
+        {
+          "name": "SnackSpawn_11",
+          "position": [
+            16.0,
+            2.62,
+            -21.0
+          ],
+          "room": "Freezer",
+          "in_closet": true,
+          "attributes": {
+            "ZoneId": "zone_creamery",
+            "AllowGolden": true
+          }
+        },
+        {
+          "name": "SnackSpawn_12",
+          "position": [
+            22.0,
+            4.62,
+            -21.0
+          ],
+          "room": "Freezer",
+          "in_closet": true,
+          "attributes": {
+            "ZoneId": "zone_creamery",
+            "AllowGolden": true
+          }
+        },
+        {
+          "name": "SnackSpawn_13",
+          "position": [
+            26.0,
+            2.62,
+            -13.0
+          ],
+          "room": "Freezer",
+          "in_closet": true,
+          "attributes": {
+            "ZoneId": "zone_creamery",
+            "AllowGolden": true
+          }
+        },
+        {
+          "name": "SnackSpawn_14",
+          "position": [
+            26.0,
+            4.62,
+            -16.5
+          ],
+          "room": "Freezer",
+          "in_closet": true,
+          "attributes": {
+            "ZoneId": "zone_creamery",
+            "AllowGolden": true
+          }
+        }
+      ],
+      "AlarmSlot": [
+        {
+          "name": "AlarmSlot_1",
+          "position": [
+            0.0,
+            0.0,
+            19.0
+          ],
+          "mesh": "gp_alarm_squeak_pad"
+        },
+        {
+          "name": "AlarmSlot_2",
+          "position": [
+            -6.0,
+            0.0,
+            -4.0
+          ],
+          "mesh": "gp_alarm_squeak_pad"
+        },
+        {
+          "name": "AlarmSlot_3",
+          "position": [
+            -16.0,
+            0.0,
+            -20.0
+          ],
+          "mesh": "gp_alarm_squeak_pad"
+        },
+        {
+          "name": "AlarmSlot_4",
+          "position": [
+            20.0,
+            0.0,
+            -7.5
+          ],
+          "mesh": "gp_alarm_squeak_pad"
+        },
+        {
+          "name": "AlarmSlot_5",
+          "position": [
+            18.0,
+            0.0,
+            2.0
+          ],
+          "mesh": "gp_alarm_squeak_pad"
+        }
+      ],
+      "NightLight": [
+        {
+          "name": "NightLight_1",
+          "position": [
+            -27.0,
+            11.0,
+            22.0
+          ],
+          "look_at": [
+            2.0,
+            0.0,
+            5.0
+          ],
+          "mesh": "gp_night_light_head",
+          "note": "CFrame.lookAt(position, look_at); lamp head pivot = lamp centre"
+        },
+        {
+          "name": "NightLight_2",
+          "position": [
+            -27.0,
+            11.0,
+            -22.0
+          ],
+          "look_at": [
+            0.0,
+            0.0,
+            -10.0
+          ],
+          "mesh": "gp_night_light_head",
+          "note": "CFrame.lookAt(position, look_at); lamp head pivot = lamp centre"
+        }
+      ],
+      "AlarmBell": [
+        {
+          "position": [
+            8.0,
+            8.5,
+            22.5
+          ],
+          "note": "S wall inside, by the front door",
+          "mesh": "gp_alarm_bell_box",
+          "face": "away from the wall"
+        },
+        {
+          "position": [
+            -23.0,
+            8.5,
+            -22.5
+          ],
+          "note": "N wall, by the staff exit",
+          "mesh": "gp_alarm_bell_box",
+          "face": "away from the wall"
+        }
+      ],
+      "HideSpot": [
+        {
+          "name": "HideSpot_1",
+          "HideType": "Counter",
+          "position": [
+            26.2,
+            0.0,
+            11.5
+          ],
+          "size": [
+            2.4,
+            12.0,
+            4.0
+          ],
+          "note": "behind the sundae bar (E wall gap)"
+        },
+        {
+          "name": "HideSpot_2",
+          "HideType": "Booth",
+          "position": [
+            -24.8,
+            0.0,
+            16.0
+          ],
+          "size": [
+            4.6,
+            3.0,
+            3.0
+          ],
+          "note": "under the south booth table"
+        }
+      ],
+      "Closet": {
+        "centre": [
+          19.75,
+          0.0,
+          -16.25
+        ],
+        "size": [
+          15.5,
+          13.0,
+          12.5
+        ],
+        "key_colour": "Purple",
+        "note": "locked pantry room; its SnackSpawns have in_closet = true"
+      },
+      "KeyDoor": {
+        "name": "PantryDoor",
+        "position": [
+          20.0,
+          0.0,
+          -9.0
+        ],
+        "yaw_deg": 0.0,
+        "mesh": "gp_pantry_door_purple",
+        "opening_w_h": [
+          6.4,
+          8.4
+        ],
+        "attributes": {
+          "ZoneId": "zone_creamery",
+          "PantryId": "creamery_closet",
+          "KeyColor": "Purple",
+          "TapsNeeded": 4
+        },
+        "note": "pivot = PantryDoor frame on the outer face of the closet wall, LookVector into the closet (gp_pantry_door: hinge local -X, swings 100 deg into the room)"
+      },
+      "WorkerSpot": {
+        "position": [
+          0.0,
+          0.0,
+          1.8
+        ],
+        "faces": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "note": "shop-worker critter stands here behind the counter (VisionService 'Worker')"
+      },
+      "EntranceFront": {
+        "position": [
+          0.0,
+          0.0,
+          26.0
+        ],
+        "note": "S wall centre, 8 wide double doors"
+      },
+      "ExitBack": {
+        "position": [
+          -16.0,
+          0.0,
+          -24.2
+        ],
+        "note": "N wall, 8 wide"
+      },
+      "ExitRoute": [
+        [
+          0.0,
+          0.0,
+          26.0
+        ],
+        [
+          0.0,
+          0.0,
+          14.0
+        ],
+        [
+          -14.0,
+          0.0,
+          2.5
+        ],
+        [
+          -6.0,
+          0.0,
+          -0.0
+        ],
+        [
+          -6.0,
+          0.0,
+          -5.0
+        ],
+        [
+          -14.0,
+          0.0,
+          -12.0
+        ],
+        [
+          -16.0,
+          0.0,
+          -22.0
+        ],
+        [
+          -16.0,
+          0.0,
+          -27.0
+        ]
+      ],
+      "KeySpawn": [
+        [
+          -26.2,
+          5.12,
+          -14.0
+        ]
+      ],
+      "CrateSpawn": [
+        [
+          18.0,
+          0.0,
+          -3.6
+        ]
+      ],
+      "IngredientSpawn": [
+        [
+          2.0,
+          3.62,
+          -7.0
+        ],
+        [
+          8.0,
+          3.62,
+          -21.0
+        ],
+        [
+          -26.2,
+          0.52,
+          -4.5
+        ],
+        [
+          16.0,
+          4.8,
+          -8.0
+        ]
+      ],
+      "SignPlates": [
+        {
+          "centre": [
+            0.0,
+            12.9,
+            26.91
+          ],
+          "size": [
+            10.0,
+            1.4
+          ],
+          "normal": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "text": "FROSTY PAWS"
+        },
+        {
+          "centre": [
+            -14.0,
+            12.7,
+            24.46
+          ],
+          "size": [
+            16.0,
+            2.2
+          ],
+          "normal": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "text": "ICE CREAM"
+        },
+        {
+          "centre": [
+            14.0,
+            12.7,
+            24.46
+          ],
+          "size": [
+            16.0,
+            2.2
+          ],
+          "normal": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "text": "SUNDAES & CONES"
+        },
+        {
+          "centre": [
+            -16.0,
+            11.45,
+            -24.26
+          ],
+          "size": [
+            6.0,
+            1.1
+          ],
+          "normal": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "text": "STAFF"
+        },
+        {
+          "centre": [
+            -29.46,
+            12.7,
+            9.0
+          ],
+          "size": [
+            14.0,
+            2.2
+          ],
+          "normal": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "text": "FROSTY PAWS"
+        },
+        {
+          "centre": [
+            -18.0,
+            10.25,
+            -1.13
+          ],
+          "size": [
+            11.4,
+            2.9
+          ],
+          "normal": [
+            0,
+            0.0,
+            1
+          ],
+          "text": "FLAVOURS"
+        },
+        {
+          "centre": [
+            5.0,
+            10.25,
+            -1.13
+          ],
+          "size": [
+            9.4,
+            2.9
+          ],
+          "normal": [
+            0,
+            0.0,
+            1
+          ],
+          "text": "CONES / CUPS / SHAKES"
+        },
+        {
+          "centre": [
+            0.0,
+            28.35,
+            16.82
+          ],
+          "size": [
+            19.0,
+            3.2
+          ],
+          "normal": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "text": "FROSTY PAWS"
+        }
+      ],
+      "Instances": [
+        {
+          "mesh": "gp_alarm_squeak_pad",
+          "note": "one per AlarmSlot (active ones visible)"
+        }
+      ]
+    },
+    "cereal": {
+      "display_name": "Crunchtime Cereal Depot",
+      "lot": "heist_lot_cereal",
+      "zone_id": "zone_cereal",
+      "tier": "3.5",
+      "lot_size_studs": [
+        90,
+        70
+      ],
+      "meshes": {
+        "shell": "dh_cereal_shell",
+        "fitout": "dh_cereal_fitout",
+        "lod1": [
+          "dh_cereal_shell_LOD1",
+          "dh_cereal_fitout_LOD1"
+        ],
+        "atlas": "textures/dh_cereal_*"
+      },
+      "suggested_config": {
+        "squeak_pads_active": 7,
+        "night_lights": 3,
+        "pantry_key": "Gold",
+        "note": "tier between the existing zones; final odds/pads are the director's call"
+      },
+      "SnackSpawn": [
+        {
+          "name": "SnackSpawn_1",
+          "position": [
+            -20.0,
+            3.62,
+            26.5
+          ],
+          "room": "Lobby",
+          "in_closet": false,
+          "attributes": {
+            "ZoneId": "zone_cereal",
+            "AllowGolden": false
+          }
+        },
+        {
+          "name": "SnackSpawn_2",
+          "position": [
+            4.0,
+            10.4,
+            28.5
+          ],
+          "room": "Lobby",
+          "in_closet": false,
+          "attributes": {
+            "ZoneId": "zone_cereal",
+            "AllowGolden": false
+          }
+        },
+        {
+          "name": "SnackSpawn_3",
+          "position": [
+            -36.5,
+            1.1,
+            12.0
+          ],
+          "room": "Floor",
+          "in_closet": false,
+          "attributes": {
+            "ZoneId": "zone_cereal",
+            "AllowGolden": false
+          }
+        },
+        {
+          "name": "SnackSpawn_4",
+          "position": [
+            -30.5,
+            1.1,
+            -2.0
+          ],
+          "room": "Floor",
+          "in_closet": false,
+          "attributes": {
+            "ZoneId": "zone_cereal",
+            "AllowGolden": false
+          }
+        },
+        {
+          "name": "SnackSpawn_5",
+          "position": [
+            -25.5,
+            1.1,
+            8.0
+          ],
+          "room": "Floor",
+          "in_closet": false,
+          "attributes": {
+            "ZoneId": "zone_cereal",
+            "AllowGolden": false
+          }
+        },
+        {
+          "name": "SnackSpawn_6",
+          "position": [
+            -19.5,
+            1.1,
+            -10.0
+          ],
+          "room": "Floor",
+          "in_closet": false,
+          "attributes": {
+            "ZoneId": "zone_cereal",
+            "AllowGolden": false
+          }
+        },
+        {
+          "name": "SnackSpawn_7",
+          "position": [
+            -14.5,
+            1.1,
+            4.0
+          ],
+          "room": "Floor",
+          "in_closet": false,
+          "attributes": {
+            "ZoneId": "zone_cereal",
+            "AllowGolden": false
+          }
+        },
+        {
+          "name": "SnackSpawn_8",
+          "position": [
+            6.0,
+            4.0,
+            16.0
+          ],
+          "room": "Floor",
+          "in_closet": false,
+          "attributes": {
+            "ZoneId": "zone_cereal",
+            "AllowGolden": false
+          }
+        },
+        {
+          "name": "SnackSpawn_9",
+          "position": [
+            10.0,
+            4.0,
+            -0.0
+          ],
+          "room": "Floor",
+          "in_closet": false,
+          "attributes": {
+            "ZoneId": "zone_cereal",
+            "AllowGolden": false
+          }
+        },
+        {
+          "name": "SnackSpawn_10",
+          "position": [
+            -33.0,
+            4.0,
+            -27.0
+          ],
+          "room": "UnderMezz",
+          "in_closet": false,
+          "attributes": {
+            "ZoneId": "zone_cereal",
+            "AllowGolden": false
+          }
+        },
+        {
+          "name": "SnackSpawn_11",
+          "position": [
+            34.0,
+            1.6,
+            -22.0
+          ],
+          "room": "Yard",
+          "in_closet": false,
+          "attributes": {
+            "ZoneId": "zone_cereal",
+            "AllowGolden": false
+          }
+        },
+        {
+          "name": "SnackSpawn_12",
+          "position": [
+            -36.0,
+            12.22,
+            -28.7
+          ],
+          "room": "Office",
+          "in_closet": true,
+          "attributes": {
+            "ZoneId": "zone_cereal",
+            "AllowGolden": true
+          }
+        },
+        {
+          "name": "SnackSpawn_13",
+          "position": [
+            -20.5,
+            11.82,
+            -31.3
+          ],
+          "room": "Office",
+          "in_closet": true,
+          "attributes": {
+            "ZoneId": "zone_cereal",
+            "AllowGolden": true
+          }
+        },
+        {
+          "name": "SnackSpawn_14",
+          "position": [
+            -18.0,
+            14.22,
+            -31.3
+          ],
+          "room": "Office",
+          "in_closet": true,
+          "attributes": {
+            "ZoneId": "zone_cereal",
+            "AllowGolden": true
+          }
+        },
+        {
+          "name": "SnackSpawn_15",
+          "position": [
+            -28.0,
+            15.4,
+            -31.2
+          ],
+          "room": "Office",
+          "in_closet": true,
+          "attributes": {
+            "ZoneId": "zone_cereal",
+            "AllowGolden": true
+          }
+        }
+      ],
+      "AlarmSlot": [
+        {
+          "name": "AlarmSlot_1",
+          "position": [
+            -5.0,
+            0.0,
+            20.0
+          ],
+          "mesh": "gp_alarm_squeak_pad"
+        },
+        {
+          "name": "AlarmSlot_2",
+          "position": [
+            -32.5,
+            0.0,
+            -0.0
+          ],
+          "mesh": "gp_alarm_squeak_pad"
+        },
+        {
+          "name": "AlarmSlot_3",
+          "position": [
+            -21.5,
+            0.0,
+            -0.0
+          ],
+          "mesh": "gp_alarm_squeak_pad"
+        },
+        {
+          "name": "AlarmSlot_4",
+          "position": [
+            -8.5,
+            0.0,
+            -4.0
+          ],
+          "mesh": "gp_alarm_squeak_pad"
+        },
+        {
+          "name": "AlarmSlot_5",
+          "position": [
+            12.0,
+            0.0,
+            14.0
+          ],
+          "mesh": "gp_alarm_squeak_pad"
+        },
+        {
+          "name": "AlarmSlot_6",
+          "position": [
+            12.0,
+            0.0,
+            -12.0
+          ],
+          "mesh": "gp_alarm_squeak_pad"
+        },
+        {
+          "name": "AlarmSlot_7",
+          "position": [
+            -19.0,
+            0.0,
+            -20.5
+          ],
+          "mesh": "gp_alarm_squeak_pad"
+        }
+      ],
+      "NightLight": [
+        {
+          "name": "NightLight_1",
+          "position": [
+            14.0,
+            18.0,
+            21.0
+          ],
+          "look_at": [
+            -20.0,
+            0.0,
+            -0.0
+          ],
+          "mesh": "gp_night_light_head",
+          "note": "CFrame.lookAt(position, look_at); lamp head pivot = lamp centre"
+        },
+        {
+          "name": "NightLight_2",
+          "position": [
+            -42.0,
+            18.0,
+            -17.0
+          ],
+          "look_at": [
+            -20.0,
+            0.0,
+            5.0
+          ],
+          "mesh": "gp_night_light_head",
+          "note": "CFrame.lookAt(position, look_at); lamp head pivot = lamp centre"
+        },
+        {
+          "name": "NightLight_3",
+          "position": [
+            44.0,
+            8.0,
+            -0.0
+          ],
+          "look_at": [
+            28.0,
+            0.0,
+            -0.0
+          ],
+          "mesh": "gp_night_light_head",
+          "note": "CFrame.lookAt(position, look_at); lamp head pivot = lamp centre"
+        }
+      ],
+      "AlarmBell": [
+        {
+          "position": [
+            -22.0,
+            9.0,
+            23.0
+          ],
+          "note": "P1 lobby side, over the warehouse door",
+          "mesh": "gp_alarm_bell_box",
+          "face": "away from the wall"
+        },
+        {
+          "position": [
+            14.4,
+            9.0,
+            -0.0
+          ],
+          "note": "E wall inside between the roll doors",
+          "mesh": "gp_alarm_bell_box",
+          "face": "away from the wall"
+        },
+        {
+          "position": [
+            16.0,
+            6.0,
+            -24.0
+          ],
+          "note": "E wall outside, yard",
+          "mesh": "gp_alarm_bell_box",
+          "face": "away from the wall"
+        }
+      ],
+      "HideSpot": [
+        {
+          "name": "HideSpot_1",
+          "HideType": "Rack",
+          "position": [
+            -22.5,
+            0.0,
+            12.0
+          ],
+          "size": [
+            3.0,
+            5.0,
+            4.0
+          ],
+          "note": "between racks, behind the low pallet stacks"
+        },
+        {
+          "name": "HideSpot_2",
+          "HideType": "Crates",
+          "position": [
+            41.0,
+            0.0,
+            8.0
+          ],
+          "size": [
+            4.0,
+            8.0,
+            4.0
+          ],
+          "note": "behind the gp_dock_crate stack in the yard"
+        },
+        {
+          "name": "HideSpot_3",
+          "HideType": "UnderMezz",
+          "position": [
+            -29.5,
+            0.0,
+            -30.5
+          ],
+          "size": [
+            5.0,
+            6.0,
+            3.0
+          ],
+          "note": "under the mezzanine behind the pallets"
+        }
+      ],
+      "Closet": {
+        "centre": [
+          -28.5,
+          9.0,
+          -28.5
+        ],
+        "size": [
+          28.0,
+          8.5,
+          8.0
+        ],
+        "key_colour": "Gold",
+        "note": "locked pantry room; its SnackSpawns have in_closet = true"
+      },
+      "KeyDoor": {
+        "name": "PantryDoor",
+        "position": [
+          -19.0,
+          9.0,
+          -23.5
+        ],
+        "yaw_deg": 0.0,
+        "mesh": "gp_pantry_door_gold",
+        "opening_w_h": [
+          6.4,
+          8.0
+        ],
+        "attributes": {
+          "ZoneId": "zone_cereal",
+          "PantryId": "cereal_closet",
+          "KeyColor": "Gold",
+          "TapsNeeded": 5
+        },
+        "note": "pivot = PantryDoor frame on the outer face of the closet wall, LookVector into the closet (gp_pantry_door: hinge local -X, swings 100 deg into the room)"
+      },
+      "WorkerSpot": {
+        "position": [
+          -20.0,
+          0.0,
+          23.6
+        ],
+        "faces": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "note": "shop-worker critter stands here behind the counter (VisionService 'Worker')"
+      },
+      "EntranceFront": {
+        "position": [
+          -32.0,
+          0.0,
+          36.0
+        ],
+        "note": "S wall office door, 8 wide double doors"
+      },
+      "ExitBack": {
+        "position": [
+          31.0,
+          0.0,
+          -36.0
+        ],
+        "note": "yard back gate (14 wide) to the back lane; also the N wall door (LOADING) at x 2"
+      },
+      "ExitRoute": [
+        [
+          -32.0,
+          0.0,
+          36.0
+        ],
+        [
+          -30.0,
+          0.0,
+          28.0
+        ],
+        [
+          -5.0,
+          0.0,
+          24.0
+        ],
+        [
+          -5.0,
+          0.0,
+          18.0
+        ],
+        [
+          4.0,
+          0.0,
+          14.0
+        ],
+        [
+          14.0,
+          0.0,
+          14.0
+        ],
+        [
+          22.0,
+          0.0,
+          14.0
+        ],
+        [
+          31.0,
+          0.0,
+          -0.0
+        ],
+        [
+          31.0,
+          0.0,
+          -30.0
+        ],
+        [
+          31.0,
+          0.0,
+          -36.0
+        ]
+      ],
+      "KeySpawn": [
+        [
+          -8.5,
+          0.0,
+          28.0
+        ],
+        [
+          -40.0,
+          0.0,
+          -30.0
+        ]
+      ],
+      "CrateSpawn": [
+        [
+          30.0,
+          0.0,
+          20.0
+        ],
+        [
+          8.0,
+          0.0,
+          -20.0
+        ]
+      ],
+      "IngredientSpawn": [
+        [
+          -36.5,
+          1.1,
+          -8.0
+        ],
+        [
+          -25.5,
+          1.1,
+          -12.0
+        ],
+        [
+          37.0,
+          0.0,
+          -10.0
+        ],
+        [
+          -10.0,
+          0.0,
+          -28.0
+        ]
+      ],
+      "SignPlates": [
+        {
+          "centre": [
+            -32.0,
+            12.9,
+            36.91
+          ],
+          "size": [
+            10.0,
+            1.4
+          ],
+          "normal": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "text": "CRUNCHTIME CEREAL DEPOT"
+        },
+        {
+          "centre": [
+            16.46,
+            12.7,
+            1.0
+          ],
+          "size": [
+            10.0,
+            2.2
+          ],
+          "normal": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "text": "DOCK"
+        },
+        {
+          "centre": [
+            2.0,
+            11.45,
+            -34.26
+          ],
+          "size": [
+            6.0,
+            1.1
+          ],
+          "normal": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "text": "LOADING"
+        },
+        {
+          "centre": [
+            -44.46,
+            12.7,
+            -0.0
+          ],
+          "size": [
+            36.0,
+            2.2
+          ],
+          "normal": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "text": "CRUNCHTIME"
+        },
+        {
+          "centre": [
+            -20.0,
+            9.25,
+            22.87
+          ],
+          "size": [
+            11.4,
+            2.9
+          ],
+          "normal": [
+            0,
+            0.0,
+            1
+          ],
+          "text": "ORDERS & PICK-UP"
+        },
+        {
+          "centre": [
+            -38.0,
+            7.5,
+            22.77
+          ],
+          "size": [
+            3.6,
+            4.6
+          ],
+          "normal": [
+            0,
+            0.0,
+            1
+          ],
+          "text": "POSTER"
+        },
+        {
+          "centre": [
+            8.0,
+            7.5,
+            22.77
+          ],
+          "size": [
+            3.6,
+            4.6
+          ],
+          "normal": [
+            0,
+            0.0,
+            1
+          ],
+          "text": "POSTER"
+        },
+        {
+          "centre": [
+            -14.0,
+            28.5,
+            28.82
+          ],
+          "size": [
+            31.0,
+            3.8
+          ],
+          "normal": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "text": "CRUNCHTIME"
+        }
+      ],
+      "Instances": [
+        {
+          "mesh": "gp_dock_crate",
+          "position": [
+            41.0,
+            0.0,
+            10.0
+          ],
+          "yaw_deg": 0.0,
+          "note": "yard crate stack"
+        },
+        {
+          "mesh": "gp_dock_crate",
+          "position": [
+            41.0,
+            0.0,
+            6.0
+          ],
+          "yaw_deg": 8.0,
+          "note": ""
+        },
+        {
+          "mesh": "gp_dock_crate",
+          "position": [
+            41.0,
+            4.0,
+            8.0
+          ],
+          "yaw_deg": -5.0,
+          "note": ""
+        },
+        {
+          "mesh": "gp_dock_crate",
+          "position": [
+            37.0,
+            0.0,
+            -14.0
+          ],
+          "yaw_deg": 15.0,
+          "note": "yard"
+        },
+        {
+          "mesh": "dh_cereal_pallet_mover",
+          "position": [
+            0.0,
+            0.0,
+            -4.0
+          ],
+          "yaw_deg": 0.0,
+          "note": "parked in the open floor, forks toward the racks (separate mesh; can be re-parked)"
+        },
+        {
+          "mesh": "gp_alarm_squeak_pad",
+          "note": "one per AlarmSlot (active ones visible)"
+        }
+      ]
+    }
+  },
+  "loot": [
+    {
+      "mesh": "dh_loot_donut_glazed",
+      "shop": "donuts",
+      "note": "honey-glazed ring donut",
+      "family": "Loot"
+    },
+    {
+      "mesh": "dh_loot_donut_sprinkle",
+      "shop": "donuts",
+      "note": "pink frosting + rainbow sprinkles",
+      "family": "Loot"
+    },
+    {
+      "mesh": "dh_loot_donut_filled",
+      "shop": "donuts",
+      "note": "powdered jam-filled donut",
+      "family": "Loot"
+    },
+    {
+      "mesh": "dh_loot_icecream_tub",
+      "shop": "creamery",
+      "note": "strawberry pint tub",
+      "family": "Loot"
+    },
+    {
+      "mesh": "dh_loot_icecream_cone",
+      "shop": "creamery",
+      "note": "two-scoop waffle cone",
+      "family": "Loot"
+    },
+    {
+      "mesh": "dh_loot_icecream_sundae",
+      "shop": "creamery",
+      "note": "three-scoop sundae, whipped cream, cherry",
+      "family": "Loot"
+    },
+    {
+      "mesh": "dh_loot_cereal_box",
+      "shop": "cereal",
+      "note": "family-size cereal box (blank front for a label decal)",
+      "family": "Loot"
+    },
+    {
+      "mesh": "dh_loot_cereal_bag",
+      "shop": "cereal",
+      "note": "cereal bag with clear window",
+      "family": "Loot"
+    },
+    {
+      "mesh": "dh_loot_cereal_crate",
+      "shop": "cereal",
+      "note": "slatted crate of mini cereal boxes (crate-type pickup)",
+      "family": "Loot"
+    }
+  ],
+  "glow": "*_Glow MeshParts: Material Neon, no SurfaceAppearance, Color = tint in the material name (gp_glow_<hex>). *_Glass MeshParts: Material Glass, Transparency 0.6, Color 221,238,242, no SurfaceAppearance (display-case and sneeze-guard glass; max 1 layer between camera and loot).",
+  "motion": [
+    "dh_cereal_fitout_RollDoor: tween -Z (down) 11 studs to close the roll-up doors (closing phase)",
+    "dh_cereal_pallet_mover: static prop (Anchored); optional client idle bob of the beacon *_Glow",
+    "Rooftop *_Glow bulbs: client chase-light pulse, off when the zone is Closing/Restocking"
+  ],
+  "lights": "Interior PointLights at the *_Glow fixtures: Range 14-16, Brightness 0.8, 255,236,200, Shadows false; <= 8 per shop (PERF_BUDGET 7). NightLights keep their SpotLight.",
+  "import_checklist": [
+    "Import each FBX with the repo importer preset (FBX scale 0.01 = 1 stud, -Z forward, Y up); upload each mesh once.",
+    "Shell MeshParts use the SHARED island/crumbton maps already uploaded for the city (IslBase<Colour>/IslWall<Colour> tinted via SurfaceAppearance.Color: Pink #F4A2B4, Mint #97D3BB, Cream #F0E3C8; IslPlaster, IslTrim, DecoGlass, crumbton Tile/Brick, PlazaPaving). Reuse those SurfaceAppearances by ID; no new uploads for shells.",
+    "Fit-out / mover / loot: upload textures/dh_<family>_*.png once per family (Color 1024 / Normal 512 / Roughness 256 / Metalness 256; Loot Color 512). One SurfaceAppearance per family shared by every MeshPart in it.",
+    "Every visual MeshPart: Anchored, CanCollide/CanTouch/CanQuery false, CollisionFidelity Box, RenderFidelity Automatic, CastShadow off for Decor/Glow/Glass and items < 4 studs.",
+    "Collision from _Collision.json (box Parts, Transparency 1) + the cereal stair WedgePart.",
+    "Model per shop: <Shop>/Exterior (shell + RoofSign MeshPart, ModelStreamingMode Atomic, LevelOfDetail SLIM) and <Shop>/Interior (fit-out, markers; Atomic) so the interior streams only near the doors.",
+    "Markers: invisible anchored Parts at every anchor (SnackSpawn 1x0.2x1, AlarmSlot 1.5x0.4x1.5 with the squeak pad mesh, KeySpawn, CrateSpawn, IngredientSpawn), tagged per SPEC 8.1 with the listed attributes; HideSpot = Model with an invisible box Part of the given size, tagged HideSpot.",
+    "Text: invisible plate Parts (size w x h x 0.05) at SignPlates.centre, 0.05 out along normal, SurfaceGui on the outward face (names here are suggestions)."
+  ],
+  "families": {
+    "Donuts": {
+      "px_per_stud": 9.7,
+      "uv_fill": 0.345,
+      "culled_faces": 655,
+      "maps": {
+        "Color": "textures\\dh_donuts_Color.png",
+        "Normal": "textures\\dh_donuts_Normal.png",
+        "Roughness": "textures\\dh_donuts_Roughness.png",
+        "Metalness": "textures\\dh_donuts_Metalness.png"
+      },
+      "memory_mb": 7.33
+    },
+    "Creamery": {
+      "px_per_stud": 10.2,
+      "uv_fill": 0.443,
+      "culled_faces": 1686,
+      "maps": {
+        "Color": "textures\\dh_creamery_Color.png",
+        "Normal": "textures\\dh_creamery_Normal.png",
+        "Roughness": "textures\\dh_creamery_Roughness.png",
+        "Metalness": "textures\\dh_creamery_Metalness.png"
+      },
+      "memory_mb": 7.33
+    },
+    "Cereal": {
+      "px_per_stud": 4.4,
+      "uv_fill": 0.143,
+      "culled_faces": 1418,
+      "maps": {
+        "Color": "textures\\dh_cereal_Color.png",
+        "Normal": "textures\\dh_cereal_Normal.png",
+        "Roughness": "textures\\dh_cereal_Roughness.png",
+        "Metalness": "textures\\dh_cereal_Metalness.png"
+      },
+      "memory_mb": 7.33
+    },
+    "Loot": {
+      "px_per_stud": 37.5,
+      "uv_fill": 0.564,
+      "culled_faces": 293,
+      "maps": {
+        "Color": "textures\\dh_loot_Color.png",
+        "Normal": "textures\\dh_loot_Normal.png",
+        "Roughness": "textures\\dh_loot_Roughness.png",
+        "Metalness": "textures\\dh_loot_Metalness.png"
+      },
+      "memory_mb": 3.33
+    }
+  }
+}

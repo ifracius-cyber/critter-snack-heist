@@ -1,0 +1,322 @@
+{
+  "name": "downtown_heists",
+  "assets": {
+    "donuts": {
+      "shell_lod0": 2339,
+      "shell_lod1": 213,
+      "fitout_lod0": 24232,
+      "shell_meshparts": 10,
+      "fitout_meshparts": 11,
+      "collision_boxes": 33,
+      "plates": 7,
+      "shell_tris_lod0": 2339,
+      "shell_tris_lod1": 213
+    },
+    "creamery": {
+      "shell_lod0": 2602,
+      "shell_lod1": 382,
+      "fitout_lod0": 19806,
+      "shell_meshparts": 10,
+      "fitout_meshparts": 10,
+      "collision_boxes": 36,
+      "plates": 8,
+      "shell_tris_lod0": 2602,
+      "shell_tris_lod1": 382
+    },
+    "cereal": {
+      "shell_lod0": 2230,
+      "shell_lod1": 204,
+      "fitout_lod0": 24950,
+      "shell_meshparts": 12,
+      "fitout_meshparts": 12,
+      "collision_boxes": 34,
+      "plates": 8,
+      "shell_tris_lod0": 2230,
+      "shell_tris_lod1": 204
+    },
+    "dh_loot_donut_glazed": {
+      "tris": 480,
+      "size": [
+        1.6,
+        0.49,
+        1.6
+      ],
+      "tris_lod0": 480,
+      "tris_lod1": 240,
+      "meshparts": {
+        "dh_loot_donut_glazed_Body": 480
+      }
+    },
+    "dh_loot_donut_sprinkle": {
+      "tris": 688,
+      "size": [
+        1.6,
+        0.55,
+        1.6
+      ],
+      "tris_lod0": 668,
+      "tris_lod1": 333,
+      "meshparts": {
+        "dh_loot_donut_sprinkle_Body": 668
+      }
+    },
+    "dh_loot_donut_filled": {
+      "tris": 372,
+      "size": [
+        1.5,
+        0.8,
+        1.42
+      ],
+      "tris_lod0": 344,
+      "tris_lod1": 172,
+      "meshparts": {
+        "dh_loot_donut_filled_Body": 344
+      }
+    },
+    "dh_loot_icecream_tub": {
+      "tris": 308,
+      "size": [
+        1.22,
+        1.25,
+        1.22
+      ],
+      "tris_lod0": 308,
+      "tris_lod1": 154,
+      "meshparts": {
+        "dh_loot_icecream_tub_Body": 308
+      }
+    },
+    "dh_loot_icecream_cone": {
+      "tris": 558,
+      "size": [
+        0.86,
+        2.31,
+        0.86
+      ],
+      "tris_lod0": 549,
+      "tris_lod1": 273,
+      "meshparts": {
+        "dh_loot_icecream_cone_Body": 549
+      }
+    },
+    "dh_loot_icecream_sundae": {
+      "tris": 1034,
+      "size": [
+        1.32,
+        2.17,
+        1.32
+      ],
+      "tris_lod0": 944,
+      "tris_lod1": 471,
+      "meshparts": {
+        "dh_loot_icecream_sundae_Body": 944
+      }
+    },
+    "dh_loot_cereal_box": {
+      "tris": 374,
+      "size": [
+        1.3,
+        1.92,
+        0.64
+      ],
+      "tris_lod0": 347,
+      "tris_lod1": 173,
+      "meshparts": {
+        "dh_loot_cereal_box_Body": 347
+      }
+    },
+    "dh_loot_cereal_bag": {
+      "tris": 278,
+      "size": [
+        1.18,
+        1.57,
+        0.52
+      ],
+      "tris_lod0": 254,
+      "tris_lod1": 127,
+      "meshparts": {
+        "dh_loot_cereal_bag_Body": 254
+      }
+    },
+    "dh_loot_cereal_crate": {
+      "tris": 1570,
+      "size": [
+        2.26,
+        1.2,
+        1.54
+      ],
+      "tris_lod0": 1475,
+      "tris_lod1": 737,
+      "meshparts": {
+        "dh_loot_cereal_crate_Body": 1475
+      }
+    },
+    "dh_cereal_pallet_mover": {
+      "tris": 1286,
+      "tris_lod0": 1216,
+      "tris_lod1": 607,
+      "meshparts": {
+        "dh_cereal_pallet_mover_Glow": 138,
+        "dh_cereal_pallet_mover_Mover": 1078
+      }
+    },
+    "dh_donuts_fitout": {
+      "tris_lod0": 23531,
+      "tris_lod1": 11763,
+      "meshparts": {
+        "dh_donuts_fitout_Counter": 3769,
+        "dh_donuts_fitout_Counter2": 3741,
+        "dh_donuts_fitout_Counter3": 2294,
+        "dh_donuts_fitout_Decor": 522,
+        "dh_donuts_fitout_Glass": 14,
+        "dh_donuts_fitout_Glow": 1018,
+        "dh_donuts_fitout_Kitchen": 3826,
+        "dh_donuts_fitout_Kitchen2": 1235,
+        "dh_donuts_fitout_RoofSign": 1492,
+        "dh_donuts_fitout_Seating": 2935,
+        "dh_donuts_fitout_Store": 2685
+      }
+    },
+    "dh_creamery_fitout": {
+      "tris_lod0": 18110,
+      "tris_lod1": 9054,
+      "meshparts": {
+        "dh_creamery_fitout_Cabinet": 2281,
+        "dh_creamery_fitout_Decor": 478,
+        "dh_creamery_fitout_Freezer": 3500,
+        "dh_creamery_fitout_Freezer2": 3235,
+        "dh_creamery_fitout_Glass": 10,
+        "dh_creamery_fitout_Glow": 678,
+        "dh_creamery_fitout_Prep": 2043,
+        "dh_creamery_fitout_RoofSign": 1034,
+        "dh_creamery_fitout_Seating": 2338,
+        "dh_creamery_fitout_SundaeBar": 2513
+      }
+    },
+    "dh_cereal_fitout": {
+      "tris_lod0": 23382,
+      "tris_lod1": 11683,
+      "meshparts": {
+        "dh_cereal_fitout_Decor": 1608,
+        "dh_cereal_fitout_Glow": 1202,
+        "dh_cereal_fitout_Lobby": 1316,
+        "dh_cereal_fitout_Mezz": 1708,
+        "dh_cereal_fitout_Office": 1364,
+        "dh_cereal_fitout_Racks": 3580,
+        "dh_cereal_fitout_Racks2": 3660,
+        "dh_cereal_fitout_Racks3": 1804,
+        "dh_cereal_fitout_RollDoor": 368,
+        "dh_cereal_fitout_RoofSign": 3540,
+        "dh_cereal_fitout_RoofSign2": 157,
+        "dh_cereal_fitout_Yard": 3075
+      }
+    }
+  },
+  "families": {
+    "Donuts": {
+      "px_per_stud": 9.7,
+      "uv_fill": 0.345,
+      "culled_faces": 655,
+      "maps": {
+        "Color": "textures\\dh_donuts_Color.png",
+        "Normal": "textures\\dh_donuts_Normal.png",
+        "Roughness": "textures\\dh_donuts_Roughness.png",
+        "Metalness": "textures\\dh_donuts_Metalness.png"
+      },
+      "memory_mb": 7.33
+    },
+    "Creamery": {
+      "px_per_stud": 10.2,
+      "uv_fill": 0.443,
+      "culled_faces": 1686,
+      "maps": {
+        "Color": "textures\\dh_creamery_Color.png",
+        "Normal": "textures\\dh_creamery_Normal.png",
+        "Roughness": "textures\\dh_creamery_Roughness.png",
+        "Metalness": "textures\\dh_creamery_Metalness.png"
+      },
+      "memory_mb": 7.33
+    },
+    "Cereal": {
+      "px_per_stud": 4.4,
+      "uv_fill": 0.143,
+      "culled_faces": 1418,
+      "maps": {
+        "Color": "textures\\dh_cereal_Color.png",
+        "Normal": "textures\\dh_cereal_Normal.png",
+        "Roughness": "textures\\dh_cereal_Roughness.png",
+        "Metalness": "textures\\dh_cereal_Metalness.png"
+      },
+      "memory_mb": 7.33
+    },
+    "Loot": {
+      "px_per_stud": 37.5,
+      "uv_fill": 0.564,
+      "culled_faces": 293,
+      "maps": {
+        "Color": "textures\\dh_loot_Color.png",
+        "Normal": "textures\\dh_loot_Normal.png",
+        "Roughness": "textures\\dh_loot_Roughness.png",
+        "Metalness": "textures\\dh_loot_Metalness.png"
+      },
+      "memory_mb": 3.33
+    }
+  },
+  "texture_memory_mb": {
+    "donuts": {
+      "shop_atlas_mb": 7.33,
+      "loot_atlas_mb": 3.33,
+      "new_total_mb": 10.66,
+      "shared_city_maps": "0 new (shell uses the already-loaded island/crumbton tiling maps)"
+    },
+    "creamery": {
+      "shop_atlas_mb": 7.33,
+      "loot_atlas_mb": 3.33,
+      "new_total_mb": 10.66,
+      "shared_city_maps": "0 new (shell uses the already-loaded island/crumbton tiling maps)"
+    },
+    "cereal": {
+      "shop_atlas_mb": 7.33,
+      "loot_atlas_mb": 3.33,
+      "new_total_mb": 10.66,
+      "shared_city_maps": "0 new (shell uses the already-loaded island/crumbton tiling maps)"
+    }
+  },
+  "budget_note": "<= ~12 MB per shop (zones stream in); RGBA8 + mips estimate (PERF_BUDGET 6)",
+  "fbx_mb": {
+    "dh_donuts_shell": 0.16,
+    "dh_donuts_shell_LOD1": 0.07,
+    "dh_creamery_shell": 0.17,
+    "dh_creamery_shell_LOD1": 0.08,
+    "dh_cereal_shell": 0.16,
+    "dh_cereal_shell_LOD1": 0.07,
+    "dh_donuts_fitout": 1.88,
+    "dh_donuts_fitout_LOD1": 1.34,
+    "dh_creamery_fitout": 1.35,
+    "dh_creamery_fitout_LOD1": 0.97,
+    "dh_cereal_fitout": 1.43,
+    "dh_cereal_fitout_LOD1": 1.04,
+    "dh_cereal_pallet_mover": 0.1,
+    "dh_cereal_pallet_mover_LOD1": 0.08,
+    "dh_loot_donut_glazed": 0.05,
+    "dh_loot_donut_glazed_LOD1": 0.04,
+    "dh_loot_donut_sprinkle": 0.07,
+    "dh_loot_donut_sprinkle_LOD1": 0.05,
+    "dh_loot_donut_filled": 0.04,
+    "dh_loot_donut_filled_LOD1": 0.03,
+    "dh_loot_icecream_tub": 0.04,
+    "dh_loot_icecream_tub_LOD1": 0.03,
+    "dh_loot_icecream_cone": 0.06,
+    "dh_loot_icecream_cone_LOD1": 0.04,
+    "dh_loot_icecream_sundae": 0.09,
+    "dh_loot_icecream_sundae_LOD1": 0.07,
+    "dh_loot_cereal_box": 0.05,
+    "dh_loot_cereal_box_LOD1": 0.04,
+    "dh_loot_cereal_bag": 0.04,
+    "dh_loot_cereal_bag_LOD1": 0.03,
+    "dh_loot_cereal_crate": 0.1,
+    "dh_loot_cereal_crate_LOD1": 0.09
+  },
+  "warnings": [],
+  "errors": []
+}

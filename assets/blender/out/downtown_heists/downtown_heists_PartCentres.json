@@ -1,0 +1,994 @@
+{
+  "pivot_note": "offsets from each shop's lot pivot (lot centre, ground); Roblox axes X east, Y up, Z south",
+  "axes": "Roblox (X east, Y up, Z south), studs from the pivot",
+  "parts": [
+    {
+      "meshpart": "dh_donuts_shell_CeilingInt",
+      "centre": [
+        0.0,
+        13.0,
+        -0.0
+      ],
+      "size": [
+        55.0,
+        0.0,
+        45.0
+      ]
+    },
+    {
+      "meshpart": "dh_donuts_shell_DecoGlass",
+      "centre": [
+        0.0,
+        21.05,
+        -0.0
+      ],
+      "size": [
+        57.0,
+        6.3,
+        47.0
+      ]
+    },
+    {
+      "meshpart": "dh_donuts_shell_FloorTile",
+      "centre": [
+        0.0,
+        0.02,
+        -0.0
+      ],
+      "size": [
+        55.0,
+        0.0,
+        45.0
+      ]
+    },
+    {
+      "meshpart": "dh_donuts_shell_IslBasePink",
+      "centre": [
+        0.0,
+        7.5,
+        -0.0
+      ],
+      "size": [
+        58.0,
+        15.0,
+        48.0
+      ]
+    },
+    {
+      "meshpart": "dh_donuts_shell_IslPlaster",
+      "centre": [
+        -0.303,
+        15.75,
+        0.302
+      ],
+      "size": [
+        60.406,
+        31.5,
+        50.405
+      ]
+    },
+    {
+      "meshpart": "dh_donuts_shell_IslTrim",
+      "centre": [
+        -1.056,
+        16.2,
+        0.8
+      ],
+      "size": [
+        59.112,
+        32.4,
+        52.4
+      ]
+    },
+    {
+      "meshpart": "dh_donuts_shell_IslWallCoral",
+      "centre": [
+        19.0,
+        27.5,
+        -16.5
+      ],
+      "size": [
+        6.0,
+        5.0,
+        5.0
+      ]
+    },
+    {
+      "meshpart": "dh_donuts_shell_IslWallPink",
+      "centre": [
+        0.0,
+        20.0,
+        -0.0
+      ],
+      "size": [
+        58.0,
+        10.0,
+        48.0
+      ]
+    },
+    {
+      "meshpart": "dh_donuts_shell_Sign",
+      "centre": [
+        -0.797,
+        12.35,
+        0.166
+      ],
+      "size": [
+        57.594,
+        2.9,
+        48.852
+      ]
+    },
+    {
+      "meshpart": "dh_donuts_shell_Tile",
+      "centre": [
+        0.0,
+        2.0,
+        -0.0
+      ],
+      "size": [
+        55.0,
+        4.0,
+        45.0
+      ]
+    },
+    {
+      "meshpart": "dh_creamery_shell_CeilingInt",
+      "centre": [
+        0.0,
+        13.0,
+        -0.0
+      ],
+      "size": [
+        55.0,
+        0.0,
+        45.0
+      ]
+    },
+    {
+      "meshpart": "dh_creamery_shell_DecoGlass",
+      "centre": [
+        0.0,
+        21.05,
+        -0.0
+      ],
+      "size": [
+        57.0,
+        6.3,
+        47.0
+      ]
+    },
+    {
+      "meshpart": "dh_creamery_shell_FloorTile",
+      "centre": [
+        0.0,
+        0.02,
+        -0.0
+      ],
+      "size": [
+        55.0,
+        0.0,
+        45.0
+      ]
+    },
+    {
+      "meshpart": "dh_creamery_shell_IslBaseMint",
+      "centre": [
+        0.0,
+        7.5,
+        -0.0
+      ],
+      "size": [
+        58.0,
+        15.0,
+        48.0
+      ]
+    },
+    {
+      "meshpart": "dh_creamery_shell_IslPlaster",
+      "centre": [
+        0.0,
+        15.75,
+        1.15
+      ],
+      "size": [
+        59.8,
+        31.5,
+        52.1
+      ]
+    },
+    {
+      "meshpart": "dh_creamery_shell_IslTrim",
+      "centre": [
+        0.0,
+        16.2,
+        0.95
+      ],
+      "size": [
+        57.0,
+        32.4,
+        52.7
+      ]
+    },
+    {
+      "meshpart": "dh_creamery_shell_IslWallCoral",
+      "centre": [
+        17.0,
+        27.5,
+        -16.5
+      ],
+      "size": [
+        6.0,
+        5.0,
+        5.0
+      ]
+    },
+    {
+      "meshpart": "dh_creamery_shell_IslWallMint",
+      "centre": [
+        0.0,
+        20.0,
+        -0.0
+      ],
+      "size": [
+        58.0,
+        10.0,
+        48.0
+      ]
+    },
+    {
+      "meshpart": "dh_creamery_shell_Sign",
+      "centre": [
+        -3.73,
+        12.35,
+        1.325
+      ],
+      "size": [
+        51.46,
+        2.9,
+        51.17
+      ]
+    },
+    {
+      "meshpart": "dh_creamery_shell_Tile",
+      "centre": [
+        0.0,
+        6.5,
+        -0.0
+      ],
+      "size": [
+        55.0,
+        13.0,
+        45.0
+      ]
+    },
+    {
+      "meshpart": "dh_cereal_shell_Brick",
+      "centre": [
+        -14.0,
+        11.5,
+        -0.0
+      ],
+      "size": [
+        57.0,
+        23.0,
+        65.0
+      ]
+    },
+    {
+      "meshpart": "dh_cereal_shell_CeilingInt",
+      "centre": [
+        -14.0,
+        20.25,
+        -0.0
+      ],
+      "size": [
+        57.0,
+        5.5,
+        65.0
+      ]
+    },
+    {
+      "meshpart": "dh_cereal_shell_DecoGlass",
+      "centre": [
+        -14.0,
+        21.05,
+        -0.0
+      ],
+      "size": [
+        59.0,
+        6.3,
+        67.0
+      ]
+    },
+    {
+      "meshpart": "dh_cereal_shell_FloorPave",
+      "centre": [
+        -14.0,
+        0.02,
+        -0.0
+      ],
+      "size": [
+        57.0,
+        0.0,
+        65.0
+      ]
+    },
+    {
+      "meshpart": "dh_cereal_shell_IslBaseCream",
+      "centre": [
+        -14.0,
+        7.5,
+        -0.0
+      ],
+      "size": [
+        60.0,
+        15.0,
+        68.0
+      ]
+    },
+    {
+      "meshpart": "dh_cereal_shell_IslPlaster",
+      "centre": [
+        -14.0,
+        15.75,
+        1.15
+      ],
+      "size": [
+        61.8,
+        31.5,
+        72.1
+      ]
+    },
+    {
+      "meshpart": "dh_cereal_shell_IslTrim",
+      "centre": [
+        -13.3,
+        16.2,
+        0.95
+      ],
+      "size": [
+        60.4,
+        32.4,
+        72.7
+      ]
+    },
+    {
+      "meshpart": "dh_cereal_shell_IslWallCoral",
+      "centre": [
+        5.0,
+        27.5,
+        -22.5
+      ],
+      "size": [
+        6.0,
+        5.0,
+        5.0
+      ]
+    },
+    {
+      "meshpart": "dh_cereal_shell_IslWallCream",
+      "centre": [
+        -14.0,
+        20.0,
+        -0.0
+      ],
+      "size": [
+        60.0,
+        10.0,
+        68.0
+      ]
+    },
+    {
+      "meshpart": "dh_cereal_shell_Sign",
+      "centre": [
+        -14.0,
+        12.35,
+        1.325
+      ],
+      "size": [
+        60.92,
+        2.9,
+        71.17
+      ]
+    },
+    {
+      "meshpart": "dh_cereal_shell_Tile",
+      "centre": [
+        -14.0,
+        2.0,
+        22.5
+      ],
+      "size": [
+        57.0,
+        4.0,
+        0.0
+      ]
+    },
+    {
+      "meshpart": "dh_cereal_shell_Yard",
+      "centre": [
+        30.5,
+        0.02,
+        -0.0
+      ],
+      "size": [
+        29.0,
+        0.0,
+        70.0
+      ]
+    },
+    {
+      "meshpart": "dh_donuts_fitout_Counter",
+      "centre": [
+        7.1,
+        2.335,
+        4.605
+      ],
+      "size": [
+        26.2,
+        4.67,
+        4.29
+      ]
+    },
+    {
+      "meshpart": "dh_donuts_fitout_Counter2",
+      "centre": [
+        7.5,
+        4.1,
+        2.125
+      ],
+      "size": [
+        37.0,
+        8.2,
+        9.25
+      ]
+    },
+    {
+      "meshpart": "dh_donuts_fitout_Counter3",
+      "centre": [
+        7.5,
+        6.6,
+        -1.695
+      ],
+      "size": [
+        35.0,
+        10.8,
+        1.51
+      ]
+    },
+    {
+      "meshpart": "dh_donuts_fitout_Decor",
+      "centre": [
+        -3.3,
+        6.5,
+        0.2
+      ],
+      "size": [
+        42.4,
+        13.0,
+        36.6
+      ]
+    },
+    {
+      "meshpart": "dh_donuts_fitout_Glass",
+      "centre": [
+        4.0,
+        3.66,
+        4.625
+      ],
+      "size": [
+        20.0,
+        1.88,
+        3.25
+      ]
+    },
+    {
+      "meshpart": "dh_donuts_fitout_Glow",
+      "centre": [
+        2.65,
+        19.67,
+        -1.319
+      ],
+      "size": [
+        48.7,
+        21.38,
+        37.361
+      ]
+    },
+    {
+      "meshpart": "dh_donuts_fitout_Kitchen",
+      "centre": [
+        8.5,
+        5.8,
+        -13.0
+      ],
+      "size": [
+        38.0,
+        11.6,
+        15.0
+      ]
+    },
+    {
+      "meshpart": "dh_donuts_fitout_Kitchen2",
+      "centre": [
+        0.35,
+        4.1,
+        -18.88
+      ],
+      "size": [
+        21.3,
+        8.2,
+        7.24
+      ]
+    },
+    {
+      "meshpart": "dh_donuts_fitout_RoofSign",
+      "centre": [
+        -14.327,
+        37.65,
+        11.327
+      ],
+      "size": [
+        11.97,
+        25.3,
+        11.97
+      ]
+    },
+    {
+      "meshpart": "dh_donuts_fitout_Seating",
+      "centre": [
+        -15.023,
+        2.235,
+        8.986
+      ],
+      "size": [
+        21.646,
+        4.471,
+        15.628
+      ]
+    },
+    {
+      "meshpart": "dh_donuts_fitout_Store",
+      "centre": [
+        -20.15,
+        3.75,
+        -13.583
+      ],
+      "size": [
+        14.3,
+        7.5,
+        17.433
+      ]
+    },
+    {
+      "meshpart": "dh_creamery_fitout_Cabinet",
+      "centre": [
+        -7.75,
+        6.0,
+        2.97
+      ],
+      "size": [
+        36.9,
+        12.0,
+        8.94
+      ]
+    },
+    {
+      "meshpart": "dh_creamery_fitout_Decor",
+      "centre": [
+        6.25,
+        6.5,
+        2.9
+      ],
+      "size": [
+        30.5,
+        13.0,
+        39.0
+      ]
+    },
+    {
+      "meshpart": "dh_creamery_fitout_Freezer",
+      "centre": [
+        19.8,
+        6.45,
+        -16.275
+      ],
+      "size": [
+        15.2,
+        12.9,
+        12.15
+      ]
+    },
+    {
+      "meshpart": "dh_creamery_fitout_Freezer2",
+      "centre": [
+        21.736,
+        3.8,
+        -16.455
+      ],
+      "size": [
+        10.748,
+        7.6,
+        11.31
+      ]
+    },
+    {
+      "meshpart": "dh_creamery_fitout_Glass",
+      "centre": [
+        5.2,
+        4.95,
+        11.5
+      ],
+      "size": [
+        34.4,
+        3.3,
+        12.8
+      ]
+    },
+    {
+      "meshpart": "dh_creamery_fitout_Glow",
+      "centre": [
+        5.681,
+        20.095,
+        0.31
+      ],
+      "size": [
+        31.039,
+        20.93,
+        33.42
+      ]
+    },
+    {
+      "meshpart": "dh_creamery_fitout_Prep",
+      "centre": [
+        -0.578,
+        4.0,
+        -12.665
+      ],
+      "size": [
+        53.244,
+        8.0,
+        19.669
+      ]
+    },
+    {
+      "meshpart": "dh_creamery_fitout_RoofSign",
+      "centre": [
+        0.0,
+        38.424,
+        13.5
+      ],
+      "size": [
+        20.0,
+        26.848,
+        7.776
+      ]
+    },
+    {
+      "meshpart": "dh_creamery_fitout_Seating",
+      "centre": [
+        -7.052,
+        2.275,
+        12.002
+      ],
+      "size": [
+        40.796,
+        4.55,
+        14.844
+      ]
+    },
+    {
+      "meshpart": "dh_creamery_fitout_SundaeBar",
+      "centre": [
+        22.925,
+        3.3,
+        11.5
+      ],
+      "size": [
+        4.35,
+        6.6,
+        13.4
+      ]
+    },
+    {
+      "meshpart": "dh_cereal_fitout_Decor",
+      "centre": [
+        -14.0,
+        18.0,
+        6.26
+      ],
+      "size": [
+        57.141,
+        10.0,
+        44.88
+      ]
+    },
+    {
+      "meshpart": "dh_cereal_fitout_Glow",
+      "centre": [
+        -12.75,
+        21.895,
+        0.06
+      ],
+      "size": [
+        42.06,
+        18.13,
+        57.92
+      ]
+    },
+    {
+      "meshpart": "dh_cereal_fitout_Lobby",
+      "centre": [
+        -13.5,
+        5.5,
+        27.075
+      ],
+      "size": [
+        53.0,
+        11.0,
+        9.05
+      ]
+    },
+    {
+      "meshpart": "dh_cereal_fitout_Mezz",
+      "centre": [
+        -24.09,
+        6.25,
+        -18.688
+      ],
+      "size": [
+        37.02,
+        12.5,
+        27.623
+      ]
+    },
+    {
+      "meshpart": "dh_cereal_fitout_Office",
+      "centre": [
+        -27.75,
+        13.25,
+        -29.15
+      ],
+      "size": [
+        24.5,
+        8.5,
+        6.3
+      ]
+    },
+    {
+      "meshpart": "dh_cereal_fitout_Racks",
+      "centre": [
+        -33.5,
+        8.289,
+        1.0
+      ],
+      "size": [
+        15.1,
+        16.578,
+        30.7
+      ]
+    },
+    {
+      "meshpart": "dh_cereal_fitout_Racks2",
+      "centre": [
+        -22.475,
+        8.294,
+        1.0
+      ],
+      "size": [
+        15.05,
+        16.589,
+        30.7
+      ]
+    },
+    {
+      "meshpart": "dh_cereal_fitout_Racks3",
+      "centre": [
+        -3.45,
+        8.333,
+        2.0
+      ],
+      "size": [
+        30.5,
+        16.667,
+        31.4
+      ]
+    },
+    {
+      "meshpart": "dh_cereal_fitout_RollDoor",
+      "centre": [
+        14.0,
+        13.05,
+        1.0
+      ],
+      "size": [
+        2.0,
+        3.3,
+        39.2
+      ]
+    },
+    {
+      "meshpart": "dh_cereal_fitout_RoofSign",
+      "centre": [
+        -14.0,
+        30.927,
+        20.4
+      ],
+      "size": [
+        32.0,
+        11.855,
+        16.8
+      ]
+    },
+    {
+      "meshpart": "dh_cereal_fitout_RoofSign2",
+      "centre": [
+        -16.763,
+        38.3,
+        18.66
+      ],
+      "size": [
+        6.988,
+        5.876,
+        3.982
+      ]
+    },
+    {
+      "meshpart": "dh_cereal_fitout_Yard",
+      "centre": [
+        30.5,
+        4.4,
+        -0.0
+      ],
+      "size": [
+        28.9,
+        8.8,
+        69.9
+      ]
+    },
+    {
+      "meshpart": "dh_cereal_pallet_mover_Glow",
+      "centre": [
+        0.0,
+        3.275,
+        0.669
+      ],
+      "size": [
+        2.2,
+        1.75,
+        2.062
+      ]
+    },
+    {
+      "meshpart": "dh_cereal_pallet_mover_Mover",
+      "centre": [
+        0.033,
+        2.71,
+        2.026
+      ],
+      "size": [
+        3.466,
+        5.42,
+        10.748
+      ]
+    },
+    {
+      "meshpart": "dh_loot_donut_glazed_Body",
+      "centre": [
+        0.0,
+        0.246,
+        -0.0
+      ],
+      "size": [
+        1.6,
+        0.492,
+        1.6
+      ]
+    },
+    {
+      "meshpart": "dh_loot_donut_sprinkle_Body",
+      "centre": [
+        0.0,
+        0.276,
+        -0.0
+      ],
+      "size": [
+        1.6,
+        0.551,
+        1.6
+      ]
+    },
+    {
+      "meshpart": "dh_loot_donut_filled_Body",
+      "centre": [
+        0.03,
+        0.4,
+        -0.0
+      ],
+      "size": [
+        1.5,
+        0.8,
+        1.418
+      ]
+    },
+    {
+      "meshpart": "dh_loot_icecream_tub_Body",
+      "centre": [
+        0.0,
+        0.625,
+        -0.0
+      ],
+      "size": [
+        1.22,
+        1.25,
+        1.22
+      ]
+    },
+    {
+      "meshpart": "dh_loot_icecream_cone_Body",
+      "centre": [
+        0.0,
+        1.155,
+        -0.0
+      ],
+      "size": [
+        0.864,
+        2.31,
+        0.864
+      ]
+    },
+    {
+      "meshpart": "dh_loot_icecream_sundae_Body",
+      "centre": [
+        0.0,
+        1.083,
+        -0.0
+      ],
+      "size": [
+        1.32,
+        2.166,
+        1.32
+      ]
+    },
+    {
+      "meshpart": "dh_loot_cereal_box_Body",
+      "centre": [
+        0.0,
+        0.96,
+        0.067
+      ],
+      "size": [
+        1.3,
+        1.92,
+        0.635
+      ]
+    },
+    {
+      "meshpart": "dh_loot_cereal_bag_Body",
+      "centre": [
+        0.028,
+        0.834,
+        0.007
+      ],
+      "size": [
+        1.179,
+        1.572,
+        0.524
+      ]
+    },
+    {
+      "meshpart": "dh_loot_cereal_crate_Body",
+      "centre": [
+        0.0,
+        0.6,
+        -0.0
+      ],
+      "size": [
+        2.26,
+        1.2,
+        1.54
+      ]
+    }
+  ]
+}
