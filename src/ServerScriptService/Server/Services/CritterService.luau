@@ -374,6 +374,17 @@ function CritterService.init()
 		player:SetAttribute("NewbieUntil", if newbie then Util.now() + Constants.NEWBIE_GLOW else 0)
 		CritterService.refresh(player)
 		if critterSpawning and not Actor.isBot(player) then
+			-- Race: a player who joined before CharacterAutoLoads went false still gets Roblox's default avatar,
+			-- which can land after (and replace) the critter. Any non-critter character is swapped back once.
+			player.CharacterAdded:Connect(function(char)
+				if not char:GetAttribute("CritterRig") and CritterRig.ready() then
+					task.defer(function()
+						if player.Character == char then
+							CritterRig.spawnPlayer(player, char:GetPivot())
+						end
+					end)
+				end
+			end)
 			CritterRig.spawnPlayer(player)
 			player:GetAttributeChangedSignal("Team"):Connect(function()
 				local char = player.Character
