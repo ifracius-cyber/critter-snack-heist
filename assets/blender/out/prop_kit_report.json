@@ -1,0 +1,532 @@
+{
+  "blender": "5.3.0",
+  "style": "realistic",
+  "assets": [
+    {
+      "id": "snack_roll",
+      "kind": "Snack",
+      "tier": "Common",
+      "budget": 2000,
+      "tris": 874,
+      "size": [
+        1.3,
+        0.9,
+        0.72
+      ],
+      "ok": true,
+      "issues": [],
+      "notes": [
+        "raw 586, bevel 874, LOD1 436, 512x512 maps, 1s"
+      ],
+      "lod1_tris": 436,
+      "texture": "512x512",
+      "maps": [
+        "fbx\\snack_roll\\snack_roll_Color.png",
+        "fbx\\snack_roll\\snack_roll_Normal.png",
+        "fbx\\snack_roll\\snack_roll_Roughness.png",
+        "fbx\\snack_roll\\snack_roll_Metalness.png"
+      ]
+    },
+    {
+      "id": "snack_donut",
+      "kind": "Snack",
+      "tier": "Common",
+      "budget": 2000,
+      "tris": 1842,
+      "size": [
+        1.13,
+        1.13,
+        0.35
+      ],
+      "ok": true,
+      "issues": [],
+      "notes": [
+        "raw 852, bevel 3468, LOD1 920, 512x512 maps, 1s"
+      ],
+      "lod1_tris": 920,
+      "texture": "512x512",
+      "maps": [
+        "fbx\\snack_donut\\snack_donut_Color.png",
+        "fbx\\snack_donut\\snack_donut_Normal.png",
+        "fbx\\snack_donut\\snack_donut_Roughness.png",
+        "fbx\\snack_donut\\snack_donut_Metalness.png"
+      ]
+    },
+    {
+      "id": "snack_cookie_choc",
+      "kind": "Snack",
+      "tier": "Common",
+      "budget": 2000,
+      "tris": 1114,
+      "size": [
+        1.23,
+        1.23,
+        0.25
+      ],
+      "ok": true,
+      "issues": [],
+      "notes": [
+        "raw 454, bevel 1114, LOD1 556, 512x512 maps, 1s"
+      ],
+      "lod1_tris": 556,
+      "texture": "512x512",
+      "maps": [
+        "fbx\\snack_cookie_choc\\snack_cookie_choc_Color.png",
+        "fbx\\snack_cookie_choc\\snack_cookie_choc_Normal.png",
+        "fbx\\snack_cookie_choc\\snack_cookie_choc_Roughness.png",
+        "fbx\\snack_cookie_choc\\snack_cookie_choc_Metalness.png"
+      ]
+    },
+    {
+      "id": "snack_pretzel",
+      "kind": "Snack",
+      "tier": "Common",
+      "budget": 2000,
+      "tris": 1220,
+      "size": [
+        1.2,
+        0.21,
+        1.25
+      ],
+      "ok": true,
+      "issues": [],
+      "notes": [
+        "raw 548, bevel 1220, LOD1 610, 512x512 maps, 1s"
+      ],
+      "lod1_tris": 610,
+      "texture": "512x512",
+      "maps": [
+        "fbx\\snack_pretzel\\snack_pretzel_Color.png",
+        "fbx\\snack_pretzel\\snack_pretzel_Normal.png",
+        "fbx\\snack_pretzel\\snack_pretzel_Roughness.png",
+        "fbx\\snack_pretzel\\snack_pretzel_Metalness.png"
+      ]
+    },
+    {
+      "id": "snack_gummy",
+      "kind": "Snack",
+      "tier": "Common",
+      "budget": 2000,
+      "tris": 1842,
+      "size": [
+        0.78,
+        0.5,
+        1.15
+      ],
+      "ok": true,
+      "issues": [],
+      "notes": [
+        "raw 1296, bevel 2064, LOD1 920, 512x512 maps, 1s"
+      ],
+      "lod1_tris": 920,
+      "texture": "512x512",
+      "maps": [
+        "fbx\\snack_gummy\\snack_gummy_Color.png",
+        "fbx\\snack_gummy\\snack_gummy_Normal.png",
+        "fbx\\snack_gummy\\snack_gummy_Roughness.png",
+        "fbx\\snack_gummy\\snack_gummy_Metalness.png"
+      ]
+    },
+    {
+      "id": "snack_corndog",
+      "kind": "Snack",
+      "tier": "Common",
+      "budget": 2000,
+      "tris": 1014,
+      "size": [
+        1.58,
+        0.45,
+        0.45
+      ],
+      "ok": true,
+      "issues": [],
+      "notes": [
+        "raw 466, bevel 1014, LOD1 506, 512x512 maps, 1s"
+      ],
+      "lod1_tris": 506,
+      "texture": "512x512",
+      "maps": [
+        "fbx\\snack_corndog\\snack_corndog_Color.png",
+        "fbx\\snack_corndog\\snack_corndog_Normal.png",
+        "fbx\\snack_corndog\\snack_corndog_Roughness.png",
+        "fbx\\snack_corndog\\snack_corndog_Metalness.png"
+      ]
+    },
+    {
+      "id": "snack_cake_slice",
+      "kind": "Snack",
+      "tier": "Rare",
+      "budget": 3000,
+      "tris": 1886,
+      "size": [
+        1.19,
+        0.89,
+        0.93
+      ],
+      "ok": true,
+      "issues": [],
+      "notes": [
+        "raw 1422, bevel 1886, LOD1 942, 512x512 maps, 1s"
+      ],
+      "lod1_tris": 942,
+      "texture": "512x512",
+      "maps": [
+        "fbx\\snack_cake_slice\\snack_cake_slice_Color.png",
+        "fbx\\snack_cake_slice\\snack_cake_slice_Normal.png",
+        "fbx\\snack_cake_slice\\snack_cake_slice_Roughness.png",
+        "fbx\\snack_cake_slice\\snack_cake_slice_Metalness.png"
+      ]
+    },
+    {
+      "id": "snack_candy_apple",
+      "kind": "Snack",
+      "tier": "Rare",
+      "budget": 3000,
+      "tris": 1692,
+      "size": [
+        1.36,
+        1.36,
+        1.21
+      ],
+      "ok": true,
+      "issues": [],
+      "notes": [
+        "raw 1212, bevel 1692, LOD1 846, 512x512 maps, 1s"
+      ],
+      "lod1_tris": 846,
+      "texture": "512x512",
+      "maps": [
+        "fbx\\snack_candy_apple\\snack_candy_apple_Color.png",
+        "fbx\\snack_candy_apple\\snack_candy_apple_Normal.png",
+        "fbx\\snack_candy_apple\\snack_candy_apple_Roughness.png",
+        "fbx\\snack_candy_apple\\snack_candy_apple_Metalness.png"
+      ]
+    },
+    {
+      "id": "snack_taco",
+      "kind": "Snack",
+      "tier": "Rare",
+      "budget": 3000,
+      "tris": 2764,
+      "size": [
+        1.2,
+        0.39,
+        0.72
+      ],
+      "ok": true,
+      "issues": [],
+      "notes": [
+        "raw 1380, bevel 3644, LOD1 1382, 512x512 maps, 1s"
+      ],
+      "lod1_tris": 1382,
+      "texture": "512x512",
+      "maps": [
+        "fbx\\snack_taco\\snack_taco_Color.png",
+        "fbx\\snack_taco\\snack_taco_Normal.png",
+        "fbx\\snack_taco\\snack_taco_Roughness.png",
+        "fbx\\snack_taco\\snack_taco_Metalness.png"
+      ]
+    },
+    {
+      "id": "snack_cupcake_tower",
+      "kind": "Snack",
+      "tier": "Rare",
+      "budget": 3000,
+      "tris": 2778,
+      "size": [
+        0.91,
+        0.91,
+        1.76
+      ],
+      "ok": true,
+      "issues": [],
+      "notes": [
+        "raw 1578, bevel 2778, LOD1 1388, 512x512 maps, 1s"
+      ],
+      "lod1_tris": 1388,
+      "texture": "512x512",
+      "maps": [
+        "fbx\\snack_cupcake_tower\\snack_cupcake_tower_Color.png",
+        "fbx\\snack_cupcake_tower\\snack_cupcake_tower_Normal.png",
+        "fbx\\snack_cupcake_tower\\snack_cupcake_tower_Roughness.png",
+        "fbx\\snack_cupcake_tower\\snack_cupcake_tower_Metalness.png"
+      ]
+    },
+    {
+      "id": "snack_lollipop_giant",
+      "kind": "Snack",
+      "tier": "Epic",
+      "budget": 4000,
+      "tris": 1912,
+      "size": [
+        1.24,
+        0.22,
+        1.87
+      ],
+      "ok": true,
+      "issues": [],
+      "notes": [
+        "raw 1272, bevel 1912, LOD1 956, 1024x1024 maps, 2s"
+      ],
+      "lod1_tris": 956,
+      "texture": "1024x1024",
+      "maps": [
+        "fbx\\snack_lollipop_giant\\snack_lollipop_giant_Color.png",
+        "fbx\\snack_lollipop_giant\\snack_lollipop_giant_Normal.png",
+        "fbx\\snack_lollipop_giant\\snack_lollipop_giant_Roughness.png",
+        "fbx\\snack_lollipop_giant\\snack_lollipop_giant_Metalness.png"
+      ]
+    },
+    {
+      "id": "snack_cheese_wheel",
+      "kind": "Snack",
+      "tier": "Epic",
+      "budget": 4000,
+      "tris": 2616,
+      "size": [
+        1.4,
+        1.63,
+        0.6
+      ],
+      "ok": true,
+      "issues": [],
+      "notes": [
+        "raw 976, bevel 2616, LOD1 1308, 1024x1024 maps, 2s"
+      ],
+      "lod1_tris": 1308,
+      "texture": "1024x1024",
+      "maps": [
+        "fbx\\snack_cheese_wheel\\snack_cheese_wheel_Color.png",
+        "fbx\\snack_cheese_wheel\\snack_cheese_wheel_Normal.png",
+        "fbx\\snack_cheese_wheel\\snack_cheese_wheel_Roughness.png",
+        "fbx\\snack_cheese_wheel\\snack_cheese_wheel_Metalness.png"
+      ]
+    },
+    {
+      "id": "snack_sundae_triple",
+      "kind": "Snack",
+      "tier": "Epic",
+      "budget": 4000,
+      "tris": 3686,
+      "size": [
+        1.0,
+        0.99,
+        1.88
+      ],
+      "ok": true,
+      "issues": [],
+      "notes": [
+        "raw 2978, bevel 4778, LOD1 1842, 1024x1024 maps, 2s"
+      ],
+      "lod1_tris": 1842,
+      "texture": "1024x1024",
+      "maps": [
+        "fbx\\snack_sundae_triple\\snack_sundae_triple_Color.png",
+        "fbx\\snack_sundae_triple\\snack_sundae_triple_Normal.png",
+        "fbx\\snack_sundae_triple\\snack_sundae_triple_Roughness.png",
+        "fbx\\snack_sundae_triple\\snack_sundae_triple_Metalness.png"
+      ]
+    },
+    {
+      "id": "snack_golden_pie",
+      "kind": "Snack",
+      "tier": "Legendary",
+      "budget": 8000,
+      "tris": 4998,
+      "size": [
+        1.62,
+        1.62,
+        0.78
+      ],
+      "ok": true,
+      "issues": [],
+      "notes": [
+        "raw 2342, bevel 4998, LOD1 2498, 1024x1024 maps, 2s"
+      ],
+      "lod1_tris": 2498,
+      "texture": "1024x1024",
+      "maps": [
+        "fbx\\snack_golden_pie\\snack_golden_pie_Color.png",
+        "fbx\\snack_golden_pie\\snack_golden_pie_Normal.png",
+        "fbx\\snack_golden_pie\\snack_golden_pie_Roughness.png",
+        "fbx\\snack_golden_pie\\snack_golden_pie_Metalness.png"
+      ]
+    },
+    {
+      "id": "snack_golden_cheese",
+      "kind": "Snack",
+      "tier": "Legendary",
+      "budget": 8000,
+      "tris": 3734,
+      "size": [
+        1.31,
+        1.05,
+        1.01
+      ],
+      "ok": true,
+      "issues": [],
+      "notes": [
+        "raw 1134, bevel 3734, LOD1 1866, 1024x1024 maps, 2s"
+      ],
+      "lod1_tris": 1866,
+      "texture": "1024x1024",
+      "maps": [
+        "fbx\\snack_golden_cheese\\snack_golden_cheese_Color.png",
+        "fbx\\snack_golden_cheese\\snack_golden_cheese_Normal.png",
+        "fbx\\snack_golden_cheese\\snack_golden_cheese_Roughness.png",
+        "fbx\\snack_golden_cheese\\snack_golden_cheese_Metalness.png"
+      ]
+    },
+    {
+      "id": "snack_golden_burger",
+      "kind": "Snack",
+      "tier": "Legendary",
+      "budget": 8000,
+      "tris": 6850,
+      "size": [
+        1.69,
+        1.69,
+        0.95
+      ],
+      "ok": true,
+      "issues": [],
+      "notes": [
+        "raw 2802, bevel 6850, LOD1 3424, 1024x1024 maps, 2s"
+      ],
+      "lod1_tris": 3424,
+      "texture": "1024x1024",
+      "maps": [
+        "fbx\\snack_golden_burger\\snack_golden_burger_Color.png",
+        "fbx\\snack_golden_burger\\snack_golden_burger_Normal.png",
+        "fbx\\snack_golden_burger\\snack_golden_burger_Roughness.png",
+        "fbx\\snack_golden_burger\\snack_golden_burger_Metalness.png"
+      ]
+    },
+    {
+      "id": "shelf",
+      "kind": "Den",
+      "tier": "-",
+      "budget": 4000,
+      "tris": 3188,
+      "size": [
+        4.21,
+        1.4,
+        5.52
+      ],
+      "ok": true,
+      "issues": [],
+      "notes": [
+        "raw 1292, bevel 3188, LOD1 1594, 1024x1024 maps, 2s"
+      ],
+      "lod1_tris": 1594,
+      "texture": "1024x1024",
+      "maps": [
+        "fbx\\shelf\\shelf_Color.png",
+        "fbx\\shelf\\shelf_Normal.png",
+        "fbx\\shelf\\shelf_Roughness.png",
+        "fbx\\shelf\\shelf_Metalness.png"
+      ]
+    },
+    {
+      "id": "safe_shelf",
+      "kind": "Den",
+      "tier": "-",
+      "budget": 5000,
+      "tris": 4606,
+      "size": [
+        4.25,
+        1.47,
+        5.72
+      ],
+      "ok": true,
+      "issues": [],
+      "notes": [
+        "raw 1960, bevel 5840, LOD1 2302, 1024x1024 maps, 3s"
+      ],
+      "lod1_tris": 2302,
+      "texture": "1024x1024",
+      "maps": [
+        "fbx\\safe_shelf\\safe_shelf_Color.png",
+        "fbx\\safe_shelf\\safe_shelf_Normal.png",
+        "fbx\\safe_shelf\\safe_shelf_Roughness.png",
+        "fbx\\safe_shelf\\safe_shelf_Metalness.png"
+      ]
+    },
+    {
+      "id": "crumb_jar",
+      "kind": "Den",
+      "tier": "-",
+      "budget": 4000,
+      "tris": 3686,
+      "size": [
+        2.99,
+        2.61,
+        3.14
+      ],
+      "ok": true,
+      "issues": [],
+      "notes": [
+        "raw 2668, bevel 4108, LOD1 1842, 1024x1024 maps, 2s"
+      ],
+      "lod1_tris": 1842,
+      "texture": "1024x1024",
+      "maps": [
+        "fbx\\crumb_jar\\crumb_jar_Color.png",
+        "fbx\\crumb_jar\\crumb_jar_Normal.png",
+        "fbx\\crumb_jar\\crumb_jar_Roughness.png",
+        "fbx\\crumb_jar\\crumb_jar_Metalness.png"
+      ]
+    },
+    {
+      "id": "burrow_entrance",
+      "kind": "Den",
+      "tier": "-",
+      "budget": 10000,
+      "tris": 9214,
+      "size": [
+        9.12,
+        11.16,
+        7.48
+      ],
+      "ok": true,
+      "issues": [],
+      "notes": [
+        "base not at z=0 (min z -0.08)",
+        "raw 5182, bevel 19302, LOD1 4606, 1024x1024 maps, 3s"
+      ],
+      "lod1_tris": 4606,
+      "texture": "1024x1024",
+      "maps": [
+        "fbx\\burrow_entrance\\burrow_entrance_Color.png",
+        "fbx\\burrow_entrance\\burrow_entrance_Normal.png",
+        "fbx\\burrow_entrance\\burrow_entrance_Roughness.png",
+        "fbx\\burrow_entrance\\burrow_entrance_Metalness.png"
+      ]
+    },
+    {
+      "id": "trap_banana_peel",
+      "kind": "Trap",
+      "tier": "-",
+      "budget": 2000,
+      "tris": 1258,
+      "size": [
+        1.41,
+        1.41,
+        0.44
+      ],
+      "ok": true,
+      "issues": [],
+      "notes": [
+        "raw 398, bevel 1258, LOD1 628, 512x512 maps, 1s"
+      ],
+      "lod1_tris": 628,
+      "texture": "512x512",
+      "maps": [
+        "fbx\\trap_banana_peel\\trap_banana_peel_Color.png",
+        "fbx\\trap_banana_peel\\trap_banana_peel_Normal.png",
+        "fbx\\trap_banana_peel\\trap_banana_peel_Roughness.png",
+        "fbx\\trap_banana_peel\\trap_banana_peel_Metalness.png"
+      ]
+    }
+  ]
+}

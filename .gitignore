@@ -13,3 +13,10 @@ Packages/
 .DS_Store
 Thumbs.db
 .vscode/
+
+# Blender build outputs (regenerate with assets/blender/*.py); previews are committed
+__pycache__/
+assets/blender/out/*.blend
+assets/blender/out/fbx/
+Assets/blender/out/*.blend
+Assets/blender/out/fbx/
