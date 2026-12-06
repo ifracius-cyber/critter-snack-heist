@@ -12,3 +12,4 @@ Before any work, read `docs/PLAYBOOK.md` (market, monetization, UI/VFX, engine r
 - Realistic props: baked PBR maps (max 1024x1024 PNG) for SurfaceAppearance. Critters: shared palette/vertex-color atlas.
 - FBX: scale 0.01 (or Studio importer preset), Apply Scalings FBX All, -Z Forward, Y Up, smoothing Face/Edge.
 - Output runnable bpy scripts to generate/validate/export plus a Studio 3D Importer checklist.
+- VFX (owner decision 2026-12-06): no big clouds around characters. Make custom meshes + flipbook textures (ring, rune, spark, paw-print, energy wisp, swirl, streak; white/grayscale on alpha, Grid4x4 1024 sheets) into `assets/vfx/` so the critter itself looks like it channels magical power/charge-ups. See PLAYBOOK §5.

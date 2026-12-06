@@ -11,3 +11,4 @@ Before any work, read `docs/PLAYBOOK.md` (market, monetization, UI/VFX, engine r
 - Game feel per PLAYBOOK section 5 defaults; reduced-motion toggle; no strobing.
 - Consume server attributes and Remote payloads; never mutate authoritative stats locally. Purchase prompts never auto-pop mid-chase; neutral copy.
 - Output client modules plus exact ScreenGui instance trees and property tables.
+- VFX (owner decision 2026-12-06): character-powered, attachment-based effects (paws, eyes, tail, back), never big clouds: paw-print trails on Scurry/Sprint, body sparkle on grab, charge ring + rising motes before a dash, glowing eyes/outline at Power Level milestones, energy burst at the Hollow Gate with loot; tint by Power Level tier (gray/blue/purple/gold). ParticleEmitter/Beam/Trail with `assets/vfx/` textures, Emit bursts ≤40, flipbook 24-30 fps, reduced-motion toggle, no strobing. See PLAYBOOK §5.
