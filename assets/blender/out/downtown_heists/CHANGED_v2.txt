@@ -1,0 +1,28 @@
+Downtown heists v2 (2026-12-06). Mesh names, footprints, collision and _Layout anchors unchanged unless listed.
+
+CRUNCHTIME CEREAL DEPOT
+- dh_cereal_shell(+_LOD1): butter deco walls (IslBaseButter / IslWallButter = island wall maps tinted #F2CF7E), brick
+  base band, coral/cream brand stripes, corner pilasters, dock canopies, downpipes, skylights, E-wall CRUNCHTIME plate.
+  New shell MeshParts on shared maps (no new textures): RackFrame, Mezz, MezzDeck (CoastWood), Stairs, Truss (IslTrim),
+  RollDoor, Fence, YardKit, Facade, FacadeIron. Rack frames, mezzanine, stairs, trusses, roll doors and fence moved here
+  from the fit-out.
+- dh_cereal_fitout(+_LOD1): new MeshParts Stock, Mural (painted cereal-hoop mural, E/yard wall), Dock (rubber dock
+  bumpers, dock lamps), Roof (turbine vents, HVAC). Racks now hold pallet loads only.
+  Removed fit-out MeshParts: Mezz, RollDoor.
+- Atlas split: textures/dh_cereal_* = Racks* + Stock* (21.9 px/stud); NEW textures/dh_cereal_ext_* = every other cereal
+  fit-out MeshPart + dh_cereal_pallet_mover (12.5 px/stud). Each one: Color 1024 / Normal 512 / Roughness 256 /
+  Metalness 256, 7.33 MB. The shop's two atlases are 14.3 MB together, plus 3.33 MB for its loot atlas.
+
+LOOT (all 9 re-modelled, same names)
+- dh_loot_donut_glazed / _sprinkle / _filled, dh_loot_icecream_tub / _cone / _sundae: smoother (more segments, 0.7-1.3k
+  tris), glaze / ice-cream / chocolate drips, powdered sugar crystals, waffle ridges on the cone.
+- dh_loot_cereal_box / _bag: printed label art (CRUNCHTIME logo lettering, mascot-free cereal-hoop bowl illustration,
+  colour bands, nutrition panel on the box side); the bag has a printed window showing the hoops.
+- dh_loot_cereal_crate: slim steel corner brackets + nail heads (no black blocks).
+- Loot atlases per shop: NEW textures/dh_loot_donuts_*, dh_loot_creamery_*, dh_loot_cereal_* (Color 512, 54-83 px/stud).
+  OBSOLETE: textures/dh_loot_* (old shared atlas, no longer referenced; safe to delete).
+
+PREVIEWS: previews/downtown_heists.png (heroes + snack tiles) and previews/downtown_heists_interiors.png re-rendered.
+Note: Donuts/Creamery walls render with the island WALL_TINTS colours (pink #F4A2B4, mint #97D3BB). Their meshes did not
+change.
+JSON: _Layout (atlas fields, loot family), _PartCentres, _Report regenerated.

@@ -17,7 +17,8 @@
           "dh_donuts_shell_LOD1",
           "dh_donuts_fitout_LOD1"
         ],
-        "atlas": "textures/dh_donuts_*"
+        "atlas": "textures/dh_donuts_*",
+        "loot_atlas": "textures/dh_loot_donuts_*"
       },
       "suggested_config": {
         "squeak_pads_active": 3,
@@ -653,7 +654,8 @@
           "dh_creamery_shell_LOD1",
           "dh_creamery_fitout_LOD1"
         ],
-        "atlas": "textures/dh_creamery_*"
+        "atlas": "textures/dh_creamery_*",
+        "loot_atlas": "textures/dh_loot_creamery_*"
       },
       "suggested_config": {
         "squeak_pads_active": 5,
@@ -1295,7 +1297,11 @@
           "dh_cereal_shell_LOD1",
           "dh_cereal_fitout_LOD1"
         ],
-        "atlas": "textures/dh_cereal_*"
+        "atlas": [
+          "textures/dh_cereal_* (racks + boxes: Racks, Stock)",
+          "textures/dh_cereal_ext_* (all other fit-out groups + dh_cereal_pallet_mover)"
+        ],
+        "loot_atlas": "textures/dh_loot_cereal_*"
       },
       "suggested_config": {
         "squeak_pads_active": 7,
@@ -1905,6 +1911,23 @@
         },
         {
           "centre": [
+            16.46,
+            21.0,
+            -0.0
+          ],
+          "size": [
+            18.0,
+            3.2
+          ],
+          "normal": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "text": "CRUNCHTIME"
+        },
+        {
+          "centre": [
             2.0,
             11.45,
             -34.26
@@ -2068,56 +2091,65 @@
     {
       "mesh": "dh_loot_donut_glazed",
       "shop": "donuts",
-      "note": "honey-glazed ring donut",
-      "family": "Loot"
+      "note": "honey-glazed ring donut, glaze drips",
+      "family": "LootDonuts",
+      "atlas": "textures/dh_loot_donuts_*"
     },
     {
       "mesh": "dh_loot_donut_sprinkle",
       "shop": "donuts",
       "note": "pink frosting + rainbow sprinkles",
-      "family": "Loot"
+      "family": "LootDonuts",
+      "atlas": "textures/dh_loot_donuts_*"
     },
     {
       "mesh": "dh_loot_donut_filled",
       "shop": "donuts",
       "note": "powdered jam-filled donut",
-      "family": "Loot"
+      "family": "LootDonuts",
+      "atlas": "textures/dh_loot_donuts_*"
     },
     {
       "mesh": "dh_loot_icecream_tub",
       "shop": "creamery",
       "note": "strawberry pint tub",
-      "family": "Loot"
+      "family": "LootCreamery",
+      "atlas": "textures/dh_loot_creamery_*"
     },
     {
       "mesh": "dh_loot_icecream_cone",
       "shop": "creamery",
       "note": "two-scoop waffle cone",
-      "family": "Loot"
+      "family": "LootCreamery",
+      "atlas": "textures/dh_loot_creamery_*"
     },
     {
       "mesh": "dh_loot_icecream_sundae",
       "shop": "creamery",
       "note": "three-scoop sundae, whipped cream, cherry",
-      "family": "Loot"
+      "family": "LootCreamery",
+      "atlas": "textures/dh_loot_creamery_*"
     },
     {
       "mesh": "dh_loot_cereal_box",
       "shop": "cereal",
-      "note": "family-size cereal box (blank front for a label decal)",
-      "family": "Loot"
+      "note": "Crunchtime cereal box (printed label art)",
+      "family": "LootCereal",
+      "atlas": "textures/dh_loot_cereal_*"
     },
     {
       "mesh": "dh_loot_cereal_bag",
       "shop": "cereal",
-      "note": "cereal bag with clear window",
-      "family": "Loot"
+      "note": "Crunchtime cereal bag with printed window",
+      "family": "LootCereal",
+      "atlas": "textures/dh_loot_cereal_*"
     },
     {
       "mesh": "dh_loot_cereal_crate",
       "shop": "cereal",
       "note": "slatted crate of mini cereal boxes (crate-type pickup)",
-      "family": "Loot"
+      "family": "LootCereal",
+      "atlas": "textures/dh_loot_cereal_*"
     }
   ],
   "glow": "*_Glow MeshParts: Material Neon, no SurfaceAppearance, Color = tint in the material name (gp_glow_<hex>). *_Glass MeshParts: Material Glass, Transparency 0.6, Color 221,238,242, no SurfaceAppearance (display-case and sneeze-guard glass; max 1 layer between camera and loot).",
@@ -2130,7 +2162,8 @@
   "import_checklist": [
     "Import each FBX with the repo importer preset (FBX scale 0.01 = 1 stud, -Z forward, Y up); upload each mesh once.",
     "Shell MeshParts use the SHARED island/crumbton maps already uploaded for the city (IslBase<Colour>/IslWall<Colour> tinted via SurfaceAppearance.Color: Pink #F4A2B4, Mint #97D3BB, Cream #F0E3C8; IslPlaster, IslTrim, DecoGlass, crumbton Tile/Brick, PlazaPaving). Reuse those SurfaceAppearances by ID; no new uploads for shells.",
-    "Fit-out / mover / loot: upload textures/dh_<family>_*.png once per family (Color 1024 / Normal 512 / Roughness 256 / Metalness 256; Loot Color 512). One SurfaceAppearance per family shared by every MeshPart in it.",
+    "Fit-out / mover / loot: upload textures/dh_<family>_*.png once per family (Color 1024 / Normal 512 / Roughness 256 / Metalness 256; loot atlases dh_loot_<shop>_* Color 512 / Normal 512). One SurfaceAppearance per family shared by every MeshPart in it. Cereal: Racks*/Stock* MeshParts use dh_cereal_*, every other cereal fit-out MeshPart and the pallet mover use dh_cereal_ext_*.",
+    "Cereal shell extras on shared maps: RackFrame/Mezz/Stairs/Fence/YardKit/Facade/RollDoor = crumbton Paint atlas, Truss = IslTrim, MezzDeck = CoastWood tiling, walls IslBaseButter/IslWallButter = island wall maps tinted #F2CF7E, base band = crumbton Brick.",
     "Every visual MeshPart: Anchored, CanCollide/CanTouch/CanQuery false, CollisionFidelity Box, RenderFidelity Automatic, CastShadow off for Decor/Glow/Glass and items < 4 studs.",
     "Collision from _Collision.json (box Parts, Transparency 1) + the cereal stair WedgePart.",
     "Model per shop: <Shop>/Exterior (shell + RoofSign MeshPart, ModelStreamingMode Atomic, LevelOfDetail SLIM) and <Shop>/Interior (fit-out, markers; Atomic) so the interior streams only near the doors.",
@@ -2141,7 +2174,7 @@
     "Donuts": {
       "px_per_stud": 9.7,
       "uv_fill": 0.345,
-      "culled_faces": 655,
+      "culled_faces": 625,
       "maps": {
         "Color": "textures\\dh_donuts_Color.png",
         "Normal": "textures\\dh_donuts_Normal.png",
@@ -2153,7 +2186,7 @@
     "Creamery": {
       "px_per_stud": 10.2,
       "uv_fill": 0.443,
-      "culled_faces": 1686,
+      "culled_faces": 1722,
       "maps": {
         "Color": "textures\\dh_creamery_Color.png",
         "Normal": "textures\\dh_creamery_Normal.png",
@@ -2163,26 +2196,59 @@
       "memory_mb": 7.33
     },
     "Cereal": {
-      "px_per_stud": 4.4,
-      "uv_fill": 0.143,
-      "culled_faces": 1418,
+      "px_per_stud": 21.9,
+      "uv_fill": 0.48,
+      "culled_faces": 0,
       "maps": {
         "Color": "textures\\dh_cereal_Color.png",
         "Normal": "textures\\dh_cereal_Normal.png",
-        "Roughness": "textures\\dh_cereal_Roughness.png",
-        "Metalness": "textures\\dh_cereal_Metalness.png"
+        "Roughness": "textures\\dh_cereal_Roughness.png"
+      },
+      "memory_mb": 7.0
+    },
+    "CerealExt": {
+      "px_per_stud": 12.5,
+      "uv_fill": 0.381,
+      "culled_faces": 670,
+      "maps": {
+        "Color": "textures\\dh_cereal_ext_Color.png",
+        "Normal": "textures\\dh_cereal_ext_Normal.png",
+        "Roughness": "textures\\dh_cereal_ext_Roughness.png",
+        "Metalness": "textures\\dh_cereal_ext_Metalness.png"
       },
       "memory_mb": 7.33
     },
-    "Loot": {
-      "px_per_stud": 37.5,
-      "uv_fill": 0.564,
-      "culled_faces": 293,
+    "LootDonuts": {
+      "px_per_stud": 82.8,
+      "uv_fill": 0.439,
+      "culled_faces": 164,
       "maps": {
-        "Color": "textures\\dh_loot_Color.png",
-        "Normal": "textures\\dh_loot_Normal.png",
-        "Roughness": "textures\\dh_loot_Roughness.png",
-        "Metalness": "textures\\dh_loot_Metalness.png"
+        "Color": "textures\\dh_loot_donuts_Color.png",
+        "Normal": "textures\\dh_loot_donuts_Normal.png",
+        "Roughness": "textures\\dh_loot_donuts_Roughness.png"
+      },
+      "memory_mb": 3.0
+    },
+    "LootCreamery": {
+      "px_per_stud": 74.2,
+      "uv_fill": 0.464,
+      "culled_faces": 226,
+      "maps": {
+        "Color": "textures\\dh_loot_creamery_Color.png",
+        "Normal": "textures\\dh_loot_creamery_Normal.png",
+        "Roughness": "textures\\dh_loot_creamery_Roughness.png"
+      },
+      "memory_mb": 3.0
+    },
+    "LootCereal": {
+      "px_per_stud": 54.0,
+      "uv_fill": 0.573,
+      "culled_faces": 183,
+      "maps": {
+        "Color": "textures\\dh_loot_cereal_Color.png",
+        "Normal": "textures\\dh_loot_cereal_Normal.png",
+        "Roughness": "textures\\dh_loot_cereal_Roughness.png",
+        "Metalness": "textures\\dh_loot_cereal_Metalness.png"
       },
       "memory_mb": 3.33
     }
