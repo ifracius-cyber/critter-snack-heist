@@ -18,7 +18,9 @@ export type KeyColor = "Green" | "Purple" | "Gold"
 export type PowerId = "PawSwipe" | "ChargeDash" | "EnergyBolt" | "Gadget"
 export type AttackPhase = "Tap" | "Release"
 export type GadgetType = "GumballSlingshot" | "WaterBalloonBag" | "FoamBonkBat" | "JellyBlobLauncher" | "BubbleWrapShield"
-export type SellVenue = "SnackSwapCart" | "CrateDock" | "HollowMarket"
+	-- C13 spin-unlock gadgets (Config/Gadgets.SpinTypes)
+	| "PillowPounder" | "FrostyPuffWand" | "RainbowBoomerang" | "LeafShieldCharm" | "BubblegumBomb" | "GlitterComet"
+export type SellVenue = "SnackSwapCart" | "CrateDock" | "HollowMarket" | "SellStation" -- C9 SellStation
 export type DenState = "Empty" | "Home" | "Away" | "Snoozing"
 export type SafeTier = "CookieTin" | "PantrySafe" | "VaultBox"
 export type TravelIntent = "Critter" | "Ranger" | "KORespawn"
@@ -131,6 +133,7 @@ export type SeasonBlock = {           -- everything here resets weekly (SPEC §4
 	charms: { Green: boolean, Purple: boolean, Gold: boolean },
 	kitchen: { [string]: KitchenBatch },  -- oven pid -> batch
 	raids: { cooldownUntil: number, recent: { number } },  -- den-side successful raid timestamps (unix)
+	gadgetLevels: { [string]: number },  -- C13: gadget type -> level 2..6 (absent = 1); resets weekly
 }
 
 export type Settings = {
@@ -145,6 +148,21 @@ export type SnackPassState = {
 
 export type DenLayout = { v: number, nextPid: number, items: { string } }   -- item = "pid,itemId,x,y,z,r,layer"
 export type FurnitureOwned = { count: number, boughtSeason: { number } }
+
+-- C13 den Spin Machine state (permanent). Earned in play only; never sold (Config/Spins, CONTRACTS §8l).
+export type SpinState = {
+	tickets: number,                      -- held spins (cap Spins.Earn.MaxTickets)
+	progress: number,                     -- 0..1 toward the next ticket
+	earnDay: number, earnedToday: number, -- UTC day index + tickets earned from play that day (DailyEarnCap)
+	lastFreeDay: number,                  -- UTC day index of the last daily free spin
+	gumDay: number, gumToday: number,     -- UTC day index + Gumdrop spins bought that day (Spins.Gumdrops.DailyCap)
+	total: number,                        -- spins done
+	sinceEpic: number, sinceLegendary: number,  -- pity counters
+	gadgets: { [string]: boolean },       -- unlocked spin gadget types
+	species: { [string]: boolean },       -- unlocked non-starter species (starters are implicit)
+	parts: number,                        -- Gizmo Parts (gadget duplicates) for gadget level-ups
+	history: { string },                  -- last Spins.HistoryMax result ids ("gadget:X" / "species:Y")
+}
 
 export type PermanentBlock = {        -- never reset by Season or Hibernate
 	snoozeStars: number,
@@ -176,6 +194,7 @@ export type PermanentBlock = {        -- never reset by Season or Hibernate
 	cityVisits: number,
 	codesRedeemed: { [string]: number }, -- CODE -> times redeemed (CONTRACTS §8e)
 	denUnlocked: boolean,                 -- first den unlock at the end of the tutorial heist; needed to enter The Hollow
+	spin: SpinState,                      -- C13 den Spin Machine (permanent unlocks, tickets, pity)
 }
 
 export type CarryBlock = {            -- autosaved in Crumbton; never applied in The Hollow
@@ -189,7 +208,7 @@ export type CarryBlock = {            -- autosaved in Crumbton; never applied in
 	saddle: { CarryItem },
 }
 
-export type TravelTicket = { ticket: string, toPlace: PlaceKind, intent: TravelIntent, crewId: string, at: number }
+export type TravelTicket = { ticket: string, toPlace: PlaceKind, intent: TravelIntent, crewId: string, at: number, dest: string? } -- C10 dest = Config/ExitPoints destination id
 
 export type ProfileMeta = {
 	schemaVersion: number,            -- 2

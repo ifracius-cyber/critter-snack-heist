@@ -169,15 +169,41 @@ function RoleService.requestOnArrival(player: Player)
 	publish()
 end
 
+-- Owner feedback #2 (2026-12-06):
+--  B6: locked first person for everyone, everywhere (no zoom out; carry / swim / ride / KO force no other view).
+--  B5: no overhead names. CritterRig.prepare hides them on every critter body; this also covers the default
+--      Roblox character used before the critter templates are imported.
+local FIRST_PERSON_ZOOM = 0.5
+
+local function applyPlayerView(player: Player)
+	player.CameraMode = Enum.CameraMode.LockFirstPerson
+	player.CameraMinZoomDistance = FIRST_PERSON_ZOOM
+	player.CameraMaxZoomDistance = FIRST_PERSON_ZOOM
+	player.NameDisplayDistance = 0
+	local function hideName(char: Model)
+		local hum = char:WaitForChild("Humanoid", 10)
+		if hum and hum:IsA("Humanoid") then
+			hum.DisplayDistanceType = Enum.HumanoidDisplayDistanceType.None
+			hum.NameDisplayDistance = 0
+		end
+	end
+	player.CharacterAdded:Connect(hideName)
+	if player.Character then
+		task.spawn(hideName, player.Character)
+	end
+end
+
 function RoleService.init()
 	Players.PlayerAdded:Connect(function(player: Player)
 		player:SetAttribute("Role", "Critter")
 		player:SetAttribute("RangerQueuePos", 0)
+		applyPlayerView(player)
 		publish()
 	end)
 	for _, player in Players:GetPlayers() do
 		player:SetAttribute("Role", "Critter")
 		player:SetAttribute("RangerQueuePos", 0)
+		applyPlayerView(player)
 	end
 	Players.PlayerRemoving:Connect(function(player: Player)
 		removeFromQueue(player)

@@ -17,6 +17,13 @@ local NpcAwarenessController = {}
 
 local C = UiTheme.Colors
 
+-- Owner feedback #2 (2026-12-06), parked behind flags (not deleted):
+--  B5: no overhead names for townsfolk -> the Name label is never shown.
+--  Bots blend in as real players (coordinator, same day): no overhead UI on bot models at all, so bot Rangers
+--  lose their "?" / "!" sight badge (a real Ranger has none). Townsfolk keep theirs.
+local SHOW_TOWNSFOLK_NAMES = false
+local SHOW_BOT_AWARENESS = false
+
 type Ui = {
 	gui: BillboardGui, badge: Frame, fill: Frame, mark: TextLabel,
 	call: Frame?, callFill: Frame?, speech: TextLabel?, name: TextLabel?, townsfolk: boolean,
@@ -65,6 +72,9 @@ local function build(model: Model)
 	local townsfolk = model:GetAttribute("IsTownsfolk") == true
 	if not townsfolk and model:GetAttribute("IsBot") ~= true then
 		return
+	end
+	if not townsfolk and not SHOW_BOT_AWARENESS then
+		return -- parked: bots carry no visible marker
 	end
 	local head = model:WaitForChild("Head", 5)
 	if not head or not head:IsA("BasePart") then
@@ -207,7 +217,7 @@ local function refresh()
 			local name = ui.name
 			local head = ui.gui.Adornee
 			if name and head and head:IsA("BasePart") then
-				local near = (head.Position - camPos).Magnitude < 40
+				local near = SHOW_TOWNSFOLK_NAMES and (head.Position - camPos).Magnitude < 40
 				name.Visible = near
 				any = any or near
 			end

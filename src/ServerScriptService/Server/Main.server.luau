@@ -51,14 +51,17 @@ local core: { Service } = {
 	svc("MovementService"),
 	svc("CritterService"),
 	svc("RoleService"),
+	svc("TransformService"),  -- C7 hold F: Civilian -> Bandit, server-timed (Config/Transform)
 	svc("PickupService"),
 	svc("HeatService"),
 	svc("CombatService"),
+	svc("UnderMapService"),   -- F2 A3: sets players back if they slip under the map
 	svc("BoundaryService"),   -- island edge: shore current, swim-out loot rule, bot sea barrier (Crumbton only)
 	svc("VisionService"),     -- NPC sight ("?" -> "!"): bot Rangers + townsfolk (CONTRACTS §8g); idle where no viewers
 	svc("TravelService"),
 	svc("RideService"),
 	svc("GadgetService"),
+	svc("SpinService"),       -- C13 den Spin Machine: earned tickets, server roll (Config/Spins); no purchase path
 	svc("CrewService"),
 	svc("SocialService"),
 	svc("RewardService"),
@@ -75,6 +78,7 @@ local city: { Service } = {
 	svc("CivilianService"),  -- AI townsfolk: tenants + workers, call the Rangers (CONTRACTS §8g)
 	svc("HoldUpService"),    -- kid-safe hold-up of townsfolk ("Paws up!")
 	svc("TutorialService"),
+	svc("HeistEventService"), -- C11 Big Heists every 30 min (Config/Heists, CONTRACTS §8k)
 	svc("BotService"),      -- AI players (Config/Npc.luau); last so every rule service is ready
 }
 

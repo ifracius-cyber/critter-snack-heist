@@ -9,6 +9,7 @@ local Rides = require(script.Parent.Config.Rides)
 local Safes = require(script.Parent.Config.Safes)
 local Charms = require(script.Parent.Config.Charms)
 local BuildItems = require(script.Parent.Config.BuildItems)
+local Critters = require(script.Parent.Config.Critters)
 
 local Formulas = {}
 
@@ -30,11 +31,56 @@ function Formulas.carryMax(bagLevel: number, backpackTier: number): number
 	return Formulas.carryBase(bagLevel) * math.max(backpackTier, 1)
 end
 
-function Formulas.walkSpeed(carryWeight: number, bagLevel: number): number
-	local f = math.max(carryWeight, 0) / Formulas.carryBase(bagLevel)
-	local speed = Constants.CRITTER_BASE_SPEED
+-- species (optional, C13): base speed x the species speed stat; the load fraction uses the species carry stat, so a
+-- big-cheeked Hamster slows down later. nil = the old uniform critter (BackpackController previews keep working).
+function Formulas.walkSpeed(carryWeight: number, bagLevel: number, species: string?): number
+	local st = Critters.statsOf(species)
+	local f = math.max(carryWeight, 0) / (Formulas.carryBase(bagLevel) * st.carry)
+	local speed = Constants.CRITTER_BASE_SPEED * st.speed
 		* (1 - Constants.LOAD_SLOW_TO_FULL * math.min(f, 1) - Constants.LOAD_SLOW_OVER * math.max(f - 1, 0))
 	return math.max(speed, Constants.MIN_WALK_SPEED)
+end
+
+------------------------------------------------------------------ species stats (C13, Config/Critters.Stats)
+-- These are THE functions every system uses for species stats (never read Critters.Stats fields directly in rules).
+-- Carry hand-off to the backpack / slot system: capacity = carryMaxFor(bagLevel, backpackTier, species), or, for a
+-- slot grid, slots = baseSlots + speciesCarrySlots(baseSlots, species) (bonus may be negative for small carriers).
+
+-- Carry capacity multiplier (Hamster 1.20 ... Squirrel 0.86).
+function Formulas.speciesCarryMult(species: string?): number
+	return Critters.statsOf(species).carry
+end
+
+-- Bonus (or fewer) slots for a slot-capacity backpack: round(baseSlots x (carry - 1)).
+function Formulas.speciesCarrySlots(baseSlots: number, species: string?): number
+	local d = baseSlots * (Critters.statsOf(species).carry - 1)
+	return if d >= 0 then math.floor(d + 0.5) else -math.floor(-d + 0.5)
+end
+
+-- Weight capacity with the species stat: carryMax(bag, backpack) x species carry.
+function Formulas.carryMaxFor(bagLevel: number, backpackTier: number, species: string?): number
+	return Formulas.carryMax(bagLevel, backpackTier) * Formulas.speciesCarryMult(species)
+end
+
+-- Ranger on-foot walk speed (RANGER_WALK x species speed).
+function Formulas.rangerWalkSpeed(species: string?): number
+	return Constants.RANGER_WALK * Critters.statsOf(species).speed
+end
+
+-- Humanoid JumpPower (UseJumpPower rigs) and JumpHeight (the rest) for a species. Height grows with power squared.
+function Formulas.speciesJump(species: string?): (number, number)
+	local m = Critters.statsOf(species).jump
+	return Critters.BaseJumpPower * m, Critters.BaseJumpHeight * m * m
+end
+
+-- MaxHealth for a species (integer). Net threshold (NET_HP_THRESHOLD) stays an absolute 40.
+function Formulas.speciesMaxHealth(species: string?): number
+	return math.floor(Constants.MAX_HEALTH * Critters.statsOf(species).health + 0.5)
+end
+
+-- NPC sight meter fill multiplier for a target of this species (VisionService): 1 / stealth.
+function Formulas.speciesDetectionMult(species: string?): number
+	return 1 / math.max(Critters.statsOf(species).stealth, 0.1)
 end
 
 ------------------------------------------------------------------ upgrades (§4.3)
@@ -218,6 +264,30 @@ end
 function Formulas.rarityMult(rarity: string): (number, number)
 	local r = Gadgets.Rarity[rarity] or Gadgets.Rarity.Common
 	return r.dmg, r.cd
+end
+
+-- Gadget damage/block and cooldown multipliers for rarity x level (C13), with the Gadgets.Levels caps.
+function Formulas.gadgetLevelMult(level: number): (number, number)
+	local L = Gadgets.Levels
+	local lv = math.clamp(math.floor(level), 1, L.MaxLevel)
+	return 1 + L.DamagePerLevel * (lv - 1), 1 - L.CooldownPerLevel * (lv - 1)
+end
+
+function Formulas.gadgetMults(rarity: string, level: number): (number, number)
+	local rd, rc = Formulas.rarityMult(rarity)
+	local ld, lc = Formulas.gadgetLevelMult(level)
+	local L = Gadgets.Levels
+	return math.min(rd * ld, L.MaxDamageMult), math.max(rc * lc, L.MinCooldownMult)
+end
+
+-- Cost to go from level to level + 1: (crumbs, parts), or nil at max.
+function Formulas.gadgetLevelCost(level: number): (number?, number?)
+	local nextLv = math.floor(level) + 1
+	local L = Gadgets.Levels
+	if nextLv < 2 or nextLv > L.MaxLevel then
+		return nil, nil
+	end
+	return L.Crumbs[nextLv], L.Parts[nextLv]
 end
 
 function Formulas.nextRarity(rarity: string): string?

@@ -119,15 +119,17 @@ local function hitShake()
 	local token = shakeToken
 	local mag = if UserInputService.TouchEnabled then 0.15 else 0.28
 	local h = hum :: Humanoid
+	-- B6 first person: shake around the critter's eye height (CritterController), not the head centre.
+	local base = Vector3.new(0, tonumber(h:GetAttribute("BaseCameraOffsetY")) or 0, 0)
 	task.spawn(function()
 		local t0 = os.clock()
 		while os.clock() - t0 < 0.2 and shakeToken == token and h.Parent do
 			local k = 1 - (os.clock() - t0) / 0.2
-			h.CameraOffset = Vector3.new((math.random() - 0.5) * 2 * mag * k, (math.random() - 0.5) * 2 * mag * k, 0)
+			h.CameraOffset = base + Vector3.new((math.random() - 0.5) * 2 * mag * k, (math.random() - 0.5) * 2 * mag * k, 0)
 			task.wait()
 		end
 		if shakeToken == token and h.Parent then
-			h.CameraOffset = Vector3.zero
+			h.CameraOffset = base
 		end
 	end)
 end

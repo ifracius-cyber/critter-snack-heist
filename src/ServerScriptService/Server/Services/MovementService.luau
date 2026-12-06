@@ -2,6 +2,8 @@
 -- MovementService (CONTRACTS §7): WalkSpeed is computed only on the server from carry (SPEC §3.4),
 -- team, ride (RideService sets the mounted top speed), Charge Dash / Sprint / Gallop boosts, gadget + trap slows,
 -- knockback and freezes; plus a simple speed/teleport audit (v2: SPEC v0.4 §2.6, §3.8).
+-- C13: species stats (Config/Critters.Stats via Formulas): walk speed x speed stat (critters and Rangers), carry load
+-- measured against the species carry stat, Humanoid JumpPower/JumpHeight from the jump stat. Server-set only.
 -- TODO(Q6): enable Server Authority for character movement once the exact property is pinned.
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -49,16 +51,21 @@ local function stateFor(player: Player): MoveState
 	return st :: MoveState
 end
 
+local function speciesOf(player: Player): string?
+	local sp = player:GetAttribute("Species")
+	return if type(sp) == "string" then sp else nil
+end
+
 local function computeSpeed(player: Player, st: MoveState, now: number): number
 	local speed: number
 	if st.rideSpeed > 0 then
 		speed = st.rideSpeed
 	elseif Util.strAttr(player, "Team", "Civilian") == "Ranger" then
-		speed = Constants.RANGER_WALK
+		speed = Formulas.rangerWalkSpeed(speciesOf(player))
 	else
 		local p = DataService.get(player)
 		local bagLevel = if p then p.season.den.bagLevel else 0
-		speed = Formulas.walkSpeed(Util.numAttr(player, "CarryWeight", 0), bagLevel)
+		speed = Formulas.walkSpeed(Util.numAttr(player, "CarryWeight", 0), bagLevel, speciesOf(player))
 	end
 	if now < st.boostUntil then
 		speed = math.max(speed, st.boostSpeed)
@@ -86,6 +93,14 @@ function MovementService.refresh(player: Player)
 	end
 	if math.abs(hum.WalkSpeed - speed) > 0.01 then
 		hum.WalkSpeed = speed
+	end
+	-- Species jump (C13). Both properties are set so it works whichever UseJumpPower the rig has.
+	local power, height = Formulas.speciesJump(speciesOf(player))
+	if math.abs(hum.JumpPower - power) > 0.01 then
+		hum.JumpPower = power
+	end
+	if math.abs(hum.JumpHeight - height) > 0.01 then
+		hum.JumpHeight = height
 	end
 end
 

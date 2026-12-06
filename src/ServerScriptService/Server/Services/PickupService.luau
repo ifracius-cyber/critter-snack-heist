@@ -21,6 +21,7 @@ local Zones = require(Shared.Config.Zones)
 local Economy = require(Shared.Config.Economy)
 local Ingredients = require(Shared.Config.Ingredients)
 local Gadgets = require(Shared.Config.Gadgets)
+local Backpack = require(Shared.Config.Backpack)   -- C8 slot model
 local Util = require(script.Parent.Parent.Util)
 local Actor = require(script.Parent.Parent.Actor)
 local DataService = require(script.Parent.DataService)
@@ -188,6 +189,10 @@ local function setAttrs(e: Entry)
 	m:SetAttribute("KeyColor", it.keyColor or "")
 	m:SetAttribute("Crumbs", it.crumbs)
 	m:SetAttribute("Rarity", it.rarity or "")
+	m:SetAttribute("Slots", Backpack.slotCost(it.kind, it.tier))   -- C8: grid cells (0 = pocket item)
+	if it.carrierUserId == 0 then
+		m:SetAttribute("CarryIndex", 0)                            -- C8: index in the carrier's list (updateCarry)
+	end
 end
 
 ------------------------------------------------------------------ carry bookkeeping
@@ -203,7 +208,29 @@ end
 function PickupService.capacityOf(player: Player): number
 	local p = DataService.get(player)
 	local bagLevel = if p then p.season.den.bagLevel else 0
-	return Formulas.carryMax(bagLevel, ShopService.ladderTier(player, "Backpack"))
+	-- C13: the species carry stat scales capacity (Hamster x1.20 ... Squirrel x0.86), so it reaches slots too
+	return Formulas.carryMaxFor(bagLevel, ShopService.ladderTier(player, "Backpack"), player:GetAttribute("Species") :: string?)
+end
+
+-- C8 slot model (Config/Backpack): grid slots mapped from capacityOf, and the cells the carry uses.
+function PickupService.slotsOf(player: Player): number
+	return Backpack.slotCount(PickupService.capacityOf(player))
+end
+
+function PickupService.slotsUsed(player: Player): number
+	local used = 0
+	for _, uid in carried[player] or {} do
+		local e = registry[uid]
+		if e then
+			used += Backpack.slotCost(e.item.kind, e.item.tier)
+		end
+	end
+	return used
+end
+
+local function setCapacityAttrs(player: Player)
+	Util.setAttr(player, "CarryCapacity", PickupService.capacityOf(player))
+	Util.setAttr(player, "CarrySlots", PickupService.slotsOf(player))
 end
 
 local function toCarryItem(it: Types.PickupItem): Types.CarryItem
@@ -219,12 +246,16 @@ local function updateCarry(player: Player)
 	local keys: { Types.KeyColor } = {}
 	local items: { Types.CarryItem } = {}
 	local hasCrate = false
-	for _, uid in carried[player] or {} do
+	local slotsUsed = 0
+	for i, uid in carried[player] or {} do
 		local e = registry[uid]
 		if e then
 			count += 1
 			weight += e.item.weight
 			value += e.item.value
+			slotsUsed += Backpack.slotCost(e.item.kind, e.item.tier)
+			-- C8: carried-list index (= RequestSellSnacks `indices` for carts / Dock) for the Backpack UI.
+			e.model:SetAttribute("CarryIndex", i)
 			if e.item.kind == "Key" and e.item.keyColor then
 				table.insert(keys, e.item.keyColor :: any)
 			else
@@ -239,7 +270,8 @@ local function updateCarry(player: Player)
 	Util.setAttr(player, "CarryValue", value)
 	Util.setAttr(player, "CarryCount", count)
 	Util.setAttr(player, "CarryingCrate", hasCrate)
-	Util.setAttr(player, "CarryCapacity", PickupService.capacityOf(player))
+	Util.setAttr(player, "CarrySlotsUsed", slotsUsed)
+	setCapacityAttrs(player)
 	Util.setAttr(player, "Keys", table.concat(keys :: { string }, ","))
 	local p = DataService.get(player)
 	if p and PlaceRole.kind == "City" then
@@ -316,6 +348,35 @@ local function groundAt(pos: Vector3): Vector3
 	return pos
 end
 
+-- Feedback #2 A2: snacks used to hang ~1 stud over shelves/floors (pivot placed 1 stud above the surface).
+-- Drops the model straight down onto the first VISIBLE surface just under it (within 2.5 studs), so it rests on
+-- the shelf mesh rather than on an invisible collision box or in mid-air. Never lifts it.
+local function settle(model: Model)
+	local cf, size = model:GetBoundingBox()
+	local bottom = cf.Position - Vector3.new(0, size.Y / 2, 0)
+	local exclude = Util.characters()
+	table.insert(exclude, folder())
+	table.insert(exclude, model)
+	local params = RaycastParams.new()
+	params.FilterType = Enum.RaycastFilterType.Exclude
+	for _ = 1, 6 do
+		params.FilterDescendantsInstances = exclude
+		local hit = workspace:Raycast(bottom + Vector3.new(0, 0.6, 0), Vector3.new(0, -3.1, 0), params)
+		if not hit then
+			return
+		end
+		if hit.Instance.Transparency >= 0.99 then
+			table.insert(exclude, hit.Instance)
+		else
+			local drop = bottom.Y - hit.Position.Y - 0.03
+			if drop > 0 then
+				model:PivotTo(model:GetPivot() - Vector3.new(0, drop, 0))
+			end
+			return
+		end
+	end
+end
+
 local function placeInWorld(e: Entry, pos: Vector3, dropped: boolean)
 	local weld = e.root:FindFirstChild("CarryWeld")
 	if weld then
@@ -328,6 +389,7 @@ local function placeInWorld(e: Entry, pos: Vector3, dropped: boolean)
 	end
 	local ground = groundAt(pos)
 	e.model:PivotTo(CFrame.new(ground))
+	settle(e.model)
 	e.item.carrierUserId = 0
 	e.isDropped = dropped
 	e.despawnAt = if dropped then Util.now() + Constants.DROPPED_LIFETIME else 0
@@ -348,6 +410,7 @@ end
 local function register(item: Types.PickupItem, cf: CFrame, opts: SpawnOpts): string
 	local model, root = buildFor(item)
 	model:PivotTo(cf)
+	settle(model)
 	local prompt = Instance.new("ProximityPrompt")
 	prompt.Name = "GrabPrompt"
 	prompt.ActionText = "Grab"
@@ -529,8 +592,14 @@ local function grabError(player: Player, e: Entry): Types.ErrorCode?
 	if e.item.kind == "Crate" and Util.boolAttr(player, "CarryingCrate", false) then
 		return "BagFull"   -- max 1 crate
 	end
-	if e.item.weight > 0 and Util.numAttr(player, "CarryWeight", 0) + e.item.weight > PickupService.capacityOf(player) then
-		return "BagFull"
+	if Backpack.Mode == "Slots" then
+		-- C8: the bag is full when the item's cells don't fit in the free slots (weight only slows you down).
+		local cost = Backpack.slotCost(e.item.kind, e.item.tier)
+		if cost > 0 and PickupService.slotsUsed(player) + cost > PickupService.slotsOf(player) then
+			return "BagFull"
+		end
+	elseif e.item.weight > 0 and Util.numAttr(player, "CarryWeight", 0) + e.item.weight > PickupService.capacityOf(player) then
+		return "BagFull"   -- parked pre-C8 weight gate (Backpack.Mode = "Weight")
 	end
 	return nil
 end
@@ -1085,7 +1154,8 @@ function PickupService.init()
 		Util.setAttr(player, "CarryValue", 0)
 		Util.setAttr(player, "CarryCount", 0)
 		Util.setAttr(player, "Keys", "")
-		Util.setAttr(player, "CarryCapacity", PickupService.capacityOf(player))
+		Util.setAttr(player, "CarrySlotsUsed", 0)
+		setCapacityAttrs(player)
 		Util.setAttr(player, "PendingCarryUntil",
 			if p and p.carry.status == "Pending" and PlaceRole.kind == "City" then p.carry.pendingUntil else 0)
 	end)
@@ -1132,7 +1202,7 @@ function PickupService.start()
 				end
 			end
 			for _, player in DataService.loadedPlayers() do
-				Util.setAttr(player, "CarryCapacity", PickupService.capacityOf(player))
+				setCapacityAttrs(player)
 				local p = DataService.get(player)
 				local root = Util.getRoot(player)
 				if p and root and PlaceRole.kind == "City" and p.carry.status == "InCity" then

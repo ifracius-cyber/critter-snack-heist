@@ -34,6 +34,7 @@ local TEXT: { [string]: string } = {
 	NotOwner = "That's not your den.",
 	NotEnoughCrumbs = "Not enough Crumbs.",
 	NotEnoughCaps = "Not enough Shiny Caps.",
+	NotEnoughGumdrops = "Not enough Gumdrops.",
 	BagFull = "Your bag is full! Head home.",
 	PantryFull = "Your pantry is full.",
 	MaxLevel = "Already at max level.",
@@ -57,6 +58,25 @@ local TEXT: { [string]: string } = {
 	townsfolk_called = "{name} called the Rangers on you!",
 	holdup_taken = "Someone else already has their paws up.",
 	ranger_spotted = "A Ranger spotted you!",
+	-- hold-to-transform (C7, TransformService; reuses the bandana rule codes)
+	transform_interrupted = "Ouch! Transform interrupted.",
+	under_map_rescue = "Whoops, you slipped under the town! Back you go.",
+	bandana_locked_carrying = "Drop your snacks first to go back to Civilian.",
+	bandana_locked_zone = "Leave the shop first to go back to Civilian.",
+	bandana_locked_calm = "Stay calm a few seconds before going back to Civilian.",
+	-- C9 Sell Stations (EconomyService prompt) / C10 Exit Points / C11 Big Heists
+	station_sold = "Sold {count} for {crumbs} Crumbs! Bank them at an Exit Point.",
+	station_nothing = "Nothing to sell. Grab some snacks first!",
+	station_bandits_only = "Only Bandits can sell here.",
+	station_wrongstate = "Not right now!",
+	station_toofar = "Get a bit closer to the stand.",
+	station_locked = "This stand is closed.",
+	station_badpayload = "",
+	station_ratelimited = "",
+	station_unavailable = "That's unavailable right now.",
+	station_datanotloaded = "Still loading...",
+	Carrying = "Your paws are full! Sell or bank first.",
+	heist_bandits_only = "Only Bandits can crack the Snack-o-Matic.",
 }
 
 local PAYOUT_TEXT: { [string]: string } = {

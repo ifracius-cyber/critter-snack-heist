@@ -6,6 +6,8 @@
 -- the hub), per-power cooldowns, range + slack, 120° cone, LOS,
 -- server-simulated projectiles and dash, attack rate (RemoteGuard bucket 6/s). KO -> dizzy stars -> team respawn.
 -- Health is an attribute (Health / MaxHealth); the Humanoid never dies from combat.
+-- C13: MaxHealth comes from the species health stat (Formulas.speciesMaxHealth); gadget def + rarity x level
+-- multipliers come from GadgetService.statsFor (caps in Config/Gadgets.Levels).
 local Players = game:GetService("Players")
 local RunService = game:GetService("RunService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -27,6 +29,7 @@ local MovementService = require(script.Parent.MovementService)
 local CritterService = require(script.Parent.CritterService)
 local PickupService = require(script.Parent.PickupService)
 local HeatService = require(script.Parent.HeatService)
+local GadgetService = require(script.Parent.GadgetService)
 
 export type DamageEvent = { victim: Player, attacker: Player?, amount: number, power: Types.PowerId }
 export type KOEvent = {
@@ -72,17 +75,23 @@ local function rt(player: Player): Rt
 end
 
 ------------------------------------------------------------------ health
+-- Species max health (C13): Squirrel 85 ... Red Panda 115. Never sold, never levelled.
+function CombatService.maxHealth(player: Player): number
+	return Formulas.speciesMaxHealth(player:GetAttribute("Species") :: any)
+end
+
 function CombatService.health(player: Player): number
-	return Util.numAttr(player, "Health", Constants.MAX_HEALTH)
+	return Util.numAttr(player, "Health", CombatService.maxHealth(player))
 end
 
 local function setHealth(player: Player, hp: number)
-	Util.setAttr(player, "Health", math.clamp(math.floor(hp + 0.5), 0, Constants.MAX_HEALTH))
+	Util.setAttr(player, "Health", math.clamp(math.floor(hp + 0.5), 0, CombatService.maxHealth(player)))
 end
 
 function CombatService.restore(player: Player)
-	Util.setAttr(player, "MaxHealth", Constants.MAX_HEALTH)
-	setHealth(player, Constants.MAX_HEALTH)
+	local maxHp = CombatService.maxHealth(player)
+	Util.setAttr(player, "MaxHealth", maxHp)
+	setHealth(player, maxHp)
 end
 
 ------------------------------------------------------------------ rules
@@ -261,8 +270,10 @@ function CombatService.damage(attacker: Player?, target: Player, amount: number,
 		if aRoot then
 			local toAttacker = (aRoot.Position - tRoot.Position) * Vector3.new(1, 0, 1)
 			if toAttacker.Magnitude > 0.01 and tRoot.CFrame.LookVector:Dot(toAttacker.Unit) >= math.cos(math.rad(Constants.MELEE_CONE_DEG / 2)) then
+				-- ShieldBlock = the active shield's block fraction x rarity/level, capped (GadgetService.statsFor)
 				local def = Gadgets.Types.BubbleWrapShield
-				dmg *= 1 - (def.blockFraction or 0.6) * Util.numAttr(target, "ShieldMult", 1)
+				local block = Util.numAttr(target, "ShieldBlock", (def.blockFraction or 0.6) * Util.numAttr(target, "ShieldMult", 1))
+				dmg *= 1 - math.min(block, Gadgets.Levels.MaxBlockFraction)
 			end
 		end
 	end
@@ -482,11 +493,10 @@ local function doGadget(player: Player, dir: Vector3, hint: Player?)
 	if not g then
 		return
 	end
-	local def = Gadgets.Types[g.type]
+	local def, dmgMult, cdMult, blockFraction = GadgetService.statsFor(player, g)
 	if not def then
 		return
 	end
-	local dmgMult, cdMult = Formulas.rarityMult(g.rarity)
 	local r = rt(player)
 	local now = Util.now()
 	if def.shape == "Thrown" then
@@ -509,6 +519,7 @@ local function doGadget(player: Player, dir: Vector3, hint: Player?)
 	if def.shape == "Shield" then
 		r.shieldUntil = now + (def.blockTime or 3)
 		player:SetAttribute("ShieldMult", dmgMult)
+		player:SetAttribute("ShieldBlock", blockFraction)
 		player:SetAttribute("ShieldUntil", r.shieldUntil)
 		return
 	elseif def.shape == "Melee" then
@@ -645,8 +656,16 @@ function CombatService.start()
 		while true do
 			local dt = task.wait(0.5)
 			for _, player in DataService.loadedPlayers() do
+				-- Species swap (C13): keep MaxHealth in step with the species, health scaled to the same fraction.
+				local maxHp = CombatService.maxHealth(player)
+				local shown = Util.numAttr(player, "MaxHealth", 0)
+				if shown > 0 and shown ~= maxHp then
+					local frac = CombatService.health(player) / shown
+					Util.setAttr(player, "MaxHealth", maxHp)
+					Util.setAttr(player, "Health", math.clamp(math.floor(frac * maxHp + 0.5), 0, maxHp))
+				end
 				local hp = CombatService.health(player)
-				if hp > 0 and hp < Constants.MAX_HEALTH and Status.sinceDamaged(player) >= Constants.REGEN_DELAY then
+				if hp > 0 and hp < maxHp and Status.sinceDamaged(player) >= Constants.REGEN_DELAY then
 					setHealth(player, hp + Constants.REGEN_PER_S * dt)
 				end
 			end

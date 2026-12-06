@@ -11,6 +11,11 @@ local UiTheme = require(script.Parent.UiTheme)
 
 local BotController = {}
 
+-- PARKED (owner via coordinator, 2026-12-06): bots blend in as real players, so no overhead BOT tag, name or "!"
+-- bubble. The tag code below is kept for a later "show bots" setting; set true to bring it back.
+-- Bots stay server NPCs: not in Players / the player list, no chat, not in player counts or leaderboards.
+local SHOW_BOT_TAG = false
+
 local TEAM_COLORS: { [string]: Color3 } = {
 	Civilian = Color3.fromRGB(200, 200, 210),
 	Bandit = UiTheme.Colors.RobberOrange,
@@ -104,6 +109,9 @@ local function refreshTags()
 end
 
 function BotController.init()
+	if not SHOW_BOT_TAG then
+		return
+	end
 	local function watch(folder: Instance)
 		for _, m in folder:GetChildren() do
 			if m:IsA("Model") then

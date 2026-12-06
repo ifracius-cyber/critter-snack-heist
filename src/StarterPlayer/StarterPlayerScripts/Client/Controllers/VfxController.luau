@@ -314,6 +314,23 @@ local EFFECTS: { [string]: EffectDef } = {
 	boop = { steps = { worldBurst("star", 1), worldBurst("ring", 1) } },
 	bandana_up = { steps = { burst("wisp", "Eyes", 4), burst("star", "Eyes", 1) } },
 	bandana_down = { steps = { burst("motes", "Eyes", 6), burst("ring", "Eyes", 1) } },
+	-- Hold-to-transform (C7, TransformService): paw + eye glow, a charge ring expanding at the feet, a short
+	-- sparkle. No clouds; about 20 particles total.
+	transform_bandit = {
+		steps = {
+			{ kind = "highlight", duration = 0.7 },
+			stream("glow", "Eyes", 10, 0.7),
+			burst("glow", "PawL", 2),
+			burst("glow", "PawR", 2),
+			burst("ring_flat", "Ground", 1),
+			burst("ring_flat", "Ground", 1, 0.15),
+			burst("motes", "Feet", 10),
+			burst("star", "Back", 1, 0.2),
+		},
+	},
+	transform_civilian = {
+		steps = { stream("glow", "Eyes", 6, 0.4), burst("ring_flat", "Ground", 1), burst("motes", "Feet", 8) },
+	},
 	role_swap = {
 		steps = {
 			burst("rune_spin", "Ground", 1),
@@ -372,6 +389,13 @@ local CHARGES: { [string]: { Step } } = {
 		stream("rune_spin", "Ground", 1.5),
 		stream("motes", "Feet", 24),
 		stream("swirl", "Feet", 1.7),
+	},
+	-- Hold-to-transform (C7): rune at the feet, rising motes, glowing paws while the hold fills.
+	Transform = {
+		stream("rune_spin", "Ground", 1.5),
+		stream("motes", "Feet", 16),
+		stream("glow", "PawL", 5),
+		stream("glow", "PawR", 5),
 	},
 }
 VfxController.Charges = CHARGES

@@ -128,6 +128,7 @@ local function prepare(model: Model, species: string)
 	local hum = model:FindFirstChildOfClass("Humanoid") :: Humanoid
 	hum.HipHeight = (Critters.HipHeight :: any)[species] or hum.HipHeight
 	hum.RigType = Enum.HumanoidRigType.R15
+	hum.DisplayDistanceType, hum.NameDisplayDistance = Enum.HumanoidDisplayDistanceType.None, 0 -- B5: no overhead names
 	if not hum:FindFirstChildOfClass("Animator") then
 		Instance.new("Animator").Parent = hum
 	end

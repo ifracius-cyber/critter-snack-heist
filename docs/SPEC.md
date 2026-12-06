@@ -59,6 +59,7 @@ Goal: follow the extraction-heist genre's *mechanics* much more closely. Names, 
 | 2026-12-06 | **Passive bots:** "Tone down aggression from bots, make it so that bots only attack if you attack them, they should be more passive than anything." Bots never start a fight with, chase, net, bubble, rob or raid a real player; they hit back (softly, 15 s) only at the real player who hit them; they leave real players' drops alone for 8 s and step away from high-Heat players. Bot-vs-bot play is unchanged. Bots in The Hollow follow trail nodes for long trips and stroll between dens (§12). |
 | 2026-12-06 | **Island picks:** layout option 3 (curved downtown streets, green forested NW spawn corner with the tunnel in a cliff face, wavy cliff coastline); downtown "gray zone" fully filled with Blender buildings + plazas + street furniture; textured animated ocean with shoreline foam. **Critters to start: Squirrel, Raccoon, Hamster (recoloured golden-cream/white), Red Panda** (Hedgehog/Possum shelved); all role outfits approved. |
 | 2026-12-06 | **3 new downtown heist sites** ("make a couple more buildings in that gray zone robable"): **Sprinkle Ring Donuts** (between Bakery and Candy: unlock den lvl 1, odds C70/R25/E5/L0, 3 alarms), **Frosty Paws Creamery** (between Candy and Trucks: den lvl 3, C52/R33/E13/L2, 4 alarms), **Crunchtime Cereal Depot** (top tier just above Trucks: den lvl 5, C40/R35/E20/L5, 6 alarms, loading-yard exit). Each: Blender + PBR, walkable interior, worker critter (calls Rangers, hold-up works), back exit route, Ranger patrol loop, cart corner nearby. Heat per grab scales with tier like existing zones. Config goes into Config/Zones.luau when the buildings are placed in Studio. |
+| 2026-12-06 | **C13 Spin Machine + gadget levels + species stats:** a spin machine in each den unlocks cartoon gadgets / magic and new animals ("weapons" = kid-safe gadgets and magic powers, never guns); duplicates convert to Gizmo Parts or Crumbs; spins are **earned in play** (daily free spin, heist trips, deliveries) **and sold for Gumdrops** (owner pick: 150 Gumdrops a spin, 10 a day max, same shown odds + pity, every spin logged); never sold for Robux directly. Unlocked gadgets level up with Crumbs or Parts. Each species gets stats from its real traits with a trade-off (fast = fragile, slow = tanky). See §2.11. |
 
 ## 1. Pitch & Pillars
 Cartoon critters roam the cozy town of **Crumbton** after closing time. Pull up your Snack Bandana and you're a **Snack Bandit**: tiptoe past night-lights, nibble pantry locks open, stack snacks on your head, then race to a **Burrow Tunnel** at the edge of town. Slide down it and everything you carried is banked in **The Hollow**, where your den shows off your treats, bakes new ones and earns crumbs while you're away. Other Bandits may bonk you with glowing paw swipes and grab what you drop, or sneak into your den, so build it cozy and lock it tight. Park Rangers chase Bandits with butterfly nets and bubble wands. Get netted and you sit in the Lost & Found Pen for 15 silly seconds. Get KO'd and you see dizzy stars and wake up at home. Your ride always comes back.
@@ -119,9 +120,10 @@ A pending carry is never banked by joining The Hollow.
 ### 2.1 Critter teams: Civilian and Snack Bandit
 | Item | Rule |
 |---|---|
-| Species | Raccoon, Possum, Squirrel, Hedgehog in MVP. Identical stats and powers; each has its own Power Level (looks + PvE, §4.9) and cosmetics. |
+| Species | Raccoon, Possum, Squirrel, Hedgehog in MVP. Identical stats and powers; each has its own Power Level (looks + PvE, §4.9) and cosmetics. **Superseded by C13 (§2.11):** launch critters are Squirrel, Raccoon, Hamster, Red Panda, each with a species stat profile (speed, jump, carry, health, stealth); powers stay identical. |
 | **Civilian** (default) | Not criminal. **Cannot attack at all** and can't be netted. Can walk anywhere in Crumbton incl. inside zones to scout. Can't grab, nibble, pick up keys, sell at carts or raid. Doesn't trigger sensors. Can be KO'd by Bandits (respawns in town, loses nothing; the Bandit gains only Heat). No collision with Rangers. |
 | **Snack Bandit** | Toggle with the **Snack Bandana**: key **E**, gamepad **ButtonY**, touch button left of Jump (≥ 44 pt). Pull-up 0.75 s. Needed to grab, nibble, pick keys, sell at carts, attack and raid. Bandits can be attacked by Bandits and Rangers and netted by Rangers anywhere outside no-combat zones. Orange outline + footprint trail. |
+| **Hold to transform** (owner 2026-12-06, C7; supersedes the toggle keys above for players) | **Hold F** (PC), **hold L1** (gamepad) or **hold the on-screen "Bandit" button** (phone) for 1.5 s to become a Snack Bandit; a circle left of the health bar fills while held. Server-timed (start/cancel only; damage, KO or breaking a rule cancels). Completion: transform clip (reuses "cheer" for now) + paw/eye glow, a charge ring at the feet and a short sparkle, outfit swaps to Bandit. Holding again as a Bandit goes back to Civilian under the pull-down rules below. Values: `Config/Transform`. |
 | Pull-down (back to Civilian) | Only if carrying nothing (snacks, crates, keys, Pocket Crumbs), outside zones, no damage dealt or taken and not revealed/bubbled in the last 15 s; 1.5 s animation (still Bandit). Toggle cd 5 s. **Carrying anything locks the bandana up.** |
 | No-combat zones | Hollow Gate Plaza, all of The Hollow except den plots during raids (§5.2), 15 studs around `PenExit`s, `RespawnPoint`s and `TrolleyStop`s, Tunnel Lobby. |
 | Mobility | **Charge Dash** replaces Scurry (§2.6). **Hide** in `HideSpot` (max 6 s, cd 10 s; revealed by Whistle; can't attack while hidden). **Tiptoe** (hold C, or stick under half: speed ≤ 8). **Pop** a bubbled crewmate (hold 1 s). |
@@ -179,7 +181,7 @@ At Ranger HQ, both ways. 3 s animation, 60 s cd. Only as Civilian carrying nothi
 | Ranger | no | yes | no |
 In The Hollow: only inside a den plot during a raid: the raider (Bandit) and the owner + crew ("Home Defense", any team) can hit each other (§5.2).
 
-**Health.** `MaxHealth = 100` for everyone (never sold, never levelled). Regen 5/s after 6 s without taking damage. Health bars over heads (crew + current enemies), own bar on HUD.
+**Health.** `MaxHealth = 100` for everyone (never sold, never levelled). **C13:** MaxHealth = 100 x the species health stat (Squirrel 85 ... Red Panda 115, §2.11); still never sold or levelled. Regen 5/s after 6 s without taking damage. Health bars over heads (crew + current enemies), own bar on HUD.
 
 **Powers (identical for everyone, Q12 = A).** Each power is the critter's own magic: charge glow on paws, energy swirls, rune ring at feet, streak on release, star burst on hit (PLAYBOOK §5 attachment VFX). Glow color = Power Level tier (1–3 gray, 4–6 blue, 7–9 purple, 10–11 gold); **looks only**.
 | Power | Input | Damage | Range / shape | Cooldown | Notes |
@@ -245,6 +247,47 @@ Cap: the best gadget is at most +30% over Common; powers (everyone's main kit) n
 | Skins | Robux/Gumdrop gadget and power-VFX skins: identical stats, looks only. |
 | Season | Gadgets reset weekly with the economy. |
 Never sold for Robux/Gumdrops: any gadget, rarity, damage, cooldown or Health.
+**C13:** six more gadgets are unlocked at the den Spin Machine and every unlocked gadget levels up (§2.11). Bots and heist finds keep using the five launch gadgets.
+
+### 2.11 Den Spin Machine, gadget levels, species stats (owner feedback #2 C13, 2026-12-06)
+Config: `Shared/Config/Spins.luau`, `Config/Gadgets.luau` (SpinTypes, Levels), `Config/Critters.luau` (Stats). Server: SpinService, GadgetService, MovementService, CombatService, VisionService. Contract: CONTRACTS §8l.
+
+**Spin Machine.** One per den plot (tag `SpinMachine`, attr `PlotIndex`; tools/studio/PlaceSpinMachines.luau puts it at plot-local (17.2, 0, 15.5), mirroring the Crumb Jar). Only the den owner can spin it (shared machines use PlotIndex 0). The server rolls: rarity weights Common 60 / Rare 28 / Epic 10 / Legendary 2 (empty rarities are skipped and the odds shown on the machine are renormalized), pity = Epic or better at least every 12 spins, Legendary at least every 50. The pool = the spin gadgets plus non-starter species that have a model.
+| Result | Rule |
+|---|---|
+| New gadget | Unlocked permanently (it can now be bought in the Gadget Burrow at Common 500 / Rare 2,000, and levelled); a Common copy goes into the season inventory if there is room. |
+| Duplicate gadget | Gizmo Parts: Common 1, Rare 2, Epic 4, Legendary 8. |
+| New species | Unlocked permanently (pick it in the Wardrobe). |
+| Duplicate species | Banked Crumbs: 300 / 800 / 2,000 / 5,000 by rarity. |
+
+**Earning spins (play only, no Robux path).** 1 free spin per UTC day. Ticket progress: +1 per 1,000 Crumbs of value banked through a tunnel delivery, +0.25 per heist trip that banked something; max 6 tickets earned per day, max 20 held. Codes and dev grants may add tickets. A purchase source does not exist; adding one needs an owner decision (§6) and must never sell power.
+
+**Spin gadgets (kid-safe, cartoon).** Sidegrades of the launch five; "rarity" here is how rare the unlock is, not more power.
+| Gadget | Spin rarity | Type | Damage | Range | Cooldown | Special |
+|---|---|---|---|---|---|---|
+| Pillow Pounder | Common | Melee | 20 | 8 | 1.3 s | 6-stud knockback |
+| Frosty Puff Wand (magic) | Common | Projectile | 11 | 60 | 1.6 s | chill: -15% speed 1.5 s |
+| Rainbow Boomerang | Rare | Projectile | 14 | 65 | 2 s | |
+| Leaf Shield Charm (magic) | Rare | Shield | - | - | 9 s | blocks 50% for 4 s |
+| Bubblegum Bomb | Epic | Thrown, 8-stud splash | 18 | 45 | 5 s, 2 then 9 s refill | sticky: -30% speed 2 s |
+| Glitter Comet (magic) | Legendary | Projectile | 16 | 80 | 2.5 s | fast streak |
+
+**Gadget levels (Lv 1-6).** At the Gadget Burrow / Bench or your den's Spin Machine. Cost to reach a level: Lv2 400 Crumbs or 1 Part, Lv3 900 / 2, Lv4 1,800 / 3, Lv5 3,500 / 5, Lv6 6,500 / 8. Each level above 1: +4% damage/block, -2% cooldown, stacked with item rarity and capped at x1.45 damage and x0.78 cooldown; shield block capped at 80%. Levels are per gadget type and reset with the weekly Season (like other Crumb upgrades); unlocks are permanent.
+
+**Species stats** (multipliers; every row's five (stat - 1) values sum to 0, and health falls as speed rises).
+| Species | Speed | Jump | Carry | Health | Stealth | Status | Why |
+|---|---|---|---|---|---|---|---|
+| Squirrel | 1.10 | 1.22 | 0.86 | 0.85 | 0.97 | starter | Tree-top sprinter: fastest and best jumper, small cheeks, fragile, the bushy tail gives it away. |
+| Hamster | 1.02 | 0.80 | 1.20 | 0.90 | 1.08 | starter | Wheel-runner with cheek pouches: most carry and tiny to spot, stubby legs barely jump, bruises easily. |
+| Raccoon | 0.96 | 0.88 | 1.10 | 1.00 | 1.06 | starter | Masked night prowler with clever hands: sneaky and carries a lot, plodding walker and heavy jumper. |
+| Red Panda | 0.92 | 1.06 | 0.96 | 1.15 | 0.91 | starter | Sure-footed climber in a thick coat: toughest and a good jumper, slow on the ground, bright red fur stands out. |
+| Bunny | 1.05 | 1.35 | 0.85 | 0.85 | 0.90 | needs model (Rare) | Big jumper, light load. |
+| Otter | 0.98 | 0.96 | 1.06 | 0.98 | 1.02 | needs model (Rare) | All-rounder. |
+| Turtle | 0.80 | 0.70 | 1.15 | 1.40 | 0.95 | needs model (Epic) | Slow tank. |
+| Cheetah Cub | 1.22 | 1.10 | 0.85 | 0.75 | 1.08 | needs model (Legendary) | Fastest, glass cannon. |
+Applied server-side: WalkSpeed (critters and Rangers) x speed, JumpPower x jump (JumpHeight x jump²), carry capacity x carry (`Formulas.carryMaxFor` / `speciesCarrySlots`), MaxHealth = 100 x health, NPC sight fill speed / stealth. `needsModel` species are never rolled or selectable until their Blender model ships. Launch species stay free for everyone.
+
+**Never sold:** species, species stats, gadget unlocks, gadget levels, Parts and spin tickets have no Robux or Gumdrop path (Monetization.luau checked 2026-12-06). §6's "Gumdrops buy ... species" means species **skins/cosmetics** only.
 
 ## 3. Core Loop
 
@@ -284,6 +327,9 @@ Cycle (5:00): Open 3:30 → Closing 0:30 → Restocking 1:00; offsets 0, 1:40, 3
 
 ### 3.4 Carry weight & speed (unchanged formulas)
 `C_base = 6 + 2 × BagLv`; `C_max = C_base × BackpackTier` (1/1.5/2/3); `f = CarryWeight / C_base`; WalkSpeed `18 × (1 − 0.30 × min(f,1) − 0.30 × max(f−1,0))`, floor 8 (empty 18, full 12.6, 1.5× 9.9). Crate weight 6, max 1, no Dash/Hide while holding. Keys, gadgets and Pocket Crumbs weigh 0. Ranger 17 / sprint 22. Over 10 items the stack becomes a sack mesh.
+
+### 3.4b Backpack slots (owner feedback #2 C8, 2026-12-06; `Config/Backpack`, CONTRACTS §8j)
+The bag is a slot grid. Slots = `floor(C_max)` (min 6), so Bag upgrades and the Backpack ladder still raise it. Common snacks/ingredients take 1 slot, Rare 2, Epic 3, Legendary 4 (an Nx1 tile; owner pick 2026-12-06), a Crate 2; keys, found gadgets and Pocket Crumbs take none (Pocket). A grab is refused (`BagFull`) when the item's slots don't fit; weight no longer blocks a grab but still sets the walk speed above. The old weight gate is parked behind `Backpack.Mode = "Weight"`. Selling at a Sell Station (C9; the old cart / Crate Dock only while `SellStations.LegacyCartsForPlayers`) or from the Den stash at the Hollow Market stays the extract step; the Backpack UI only requests drops and sells.
 
 ### 3.5 Extraction, display, selling
 Tunnel entry banks everything (§1.1). Pantry max 40 items (overflow auto-sold at Hollow Market rate). Display on placed shelves (§5.4). Sell: §3.7.
@@ -795,3 +841,31 @@ Goal: solo testing and a lively, progression-friendly city when few players are 
 | Trigger | A Free Bandit in Crumbton holds the "Hold Up" action (H / gamepad R1 / touch button, shown only while facing a townsfolk within 20 studs) and aims the charged paw glow (no projectile, no damage). `HoldUp.Trigger = "gadget"` switches to a cartoon gadget (equipped gadget of `HoldUp.GadgetType`). |
 | Effect | "Paws up!": the NPC raises its paws, freezes and faces you; its call meter drains and is blocked. Kept while within 24 studs and roughly facing it (max 30 s). On release / walking away, ~4 s later it may resume calling. |
 | Limits | Workers and tenants only; Rangers (bot or player) ignore it. One holder per NPC. A hold-up counts as a crime for Rangers who see it. |
+
+## 13. Sell Stations, Exit Points, Big Heists (owner feedback #2 C9 / C10 / C11, 2026-12-06; CONTRACTS §8k)
+
+### 13.1 Sell Stations (C9)
+| Item | Rule |
+|---|---|
+| Where | 7 stands in shop streets, the harbor and the park edge, each >= 90 studs from a heist zone so selling is a real run: Gate Plaza Stand, Westside Corner, Crumbcake Row, Clock Square, Harbor Front, Park Gate, Seaview Kiosk (`Config/SellStations.Stations`, placed by `tools/studio/PlaceSellStations.luau`). |
+| Use | Bandits only. Walk up and hold "Sell snacks" (0.4 s) to sell everything sellable, or quick-move items from the Backpack panel. Buys snacks and crates (crates x1.3, crew bonus on snacks). Map pin + "SELL SNACKS" sign. |
+| Old carts | SnackSwapCart / Crate Dock are parked for players (flag `LegacyCartsForPlayers`), kept for AI bots; carts next to a new stand stay as dressing. Never deleted. |
+
+### 13.2 Exit Points (C10)
+| Item | Rule |
+|---|---|
+| Only way to travel | For players, Exit Points replace Burrow Tunnels and the Hollow trolleys (both parked by flags in `Config/ExitPoints`; AI bots still use them). |
+| Picker | Step into an exit ring: a small wood + gold panel lists destinations (den, Hollow Crossroads, Plaza, Downtown, Harbor, Park, South Lane, Ranger Station). Greyed rows say why ("Empty paws only", "Sell heist loot at a Sell Station first", "Rangers stay on patrol"...). X closes it until you step out. |
+| Rules | Leaving Crumbton for the Hollow banks your haul like the old tunnel (party = crewmates within the slide). Bandit city hops need empty paws and an empty Pocket. Rangers can't go to the Hollow; Bandits can't pick the Ranger Station. 8 s cooldown between hops. |
+| Exits | Crumbton: Hollow Gate (west), North Culvert, South Drainpipe, South Lane Stop, Harbor Front, Clock Square, Park Gate, Ranger Station. The Hollow: Hollow Crossroads (town trolley pad), Ranger Trolley, one "Den Lane" exit in front of each den plot. |
+
+### 13.3 Big Heists (C11)
+| Item | Rule |
+|---|---|
+| Schedule | Every 30 min (server-time slots), alternating themes. 2 min warning banner + countdown, then 8 min live. Map star pin, world star marker with distance; tap the banner to open the map. |
+| Snack-o-Matic Drop | A big snack dispenser crate drops in the park meadow, Cinnamon Square or the South Lane lawn. A Bandit holds "Crack open" for 5 s next to it; it spills 8 big snack bags (300 Crumbs each, Epic). |
+| Harbor Cargo Run | A sealed cargo crate appears on the pier, dock or east quay; one Bandit carries it (heavy, Legendary). Its value is the sum of the rolled sweets inside. |
+| Cash in | Heist loot only pays at a Sell Station (or when banked by leaving town, if `BlockHeistLootExit` is turned off). Uncarried loot vanishes when the event ends. |
+| Rangers | Live = alarm blip on the site for Rangers; cracking / grabbing adds Heat and a short blip on the Bandit. Banner text tells Rangers to guard the site. |
+| Kid-safe | Snacks and Crumbs only; no cash, ATMs, vaults or weapons. |
+| Dev | `game.ServerStorage.DevHook:Invoke("HeistEventService","devTriggerNow","SnackDrop",nil,10)` (or "Cargo"); `"devEnd"`; `"status"`. |

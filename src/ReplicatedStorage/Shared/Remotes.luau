@@ -24,7 +24,8 @@ local Registry: { [string]: RemoteSpec } = {
 	RequestSpendGumdrops = { kind = "RF", rate = 2 },
 	RequestUpgradePower = { kind = "RF", rate = 2 },
 	-- teams / combat / movement
-	RequestToggleBandana = { kind = "RE", rate = 1 },
+	RequestToggleBandana = { kind = "RE", rate = 1 },    -- parked for real players (C7): bots only
+	RequestTransform = { kind = "RE", rate = 4 },        -- C7 hold F: { action = "start" | "cancel" }, server-timed
 	RequestAttack = { kind = "RE", rate = 6 },            -- global attack cap 6/s
 	RequestHide = { kind = "RE", rate = 1 },
 	RequestPopBubble = { kind = "RE", rate = 2 },
@@ -91,6 +92,11 @@ local Registry: { [string]: RemoteSpec } = {
 	RequestCapShopBuy = { kind = "RF", rate = 1 },
 	RequestRedeemCode = { kind = "RF", rate = 0.5, burst = 3 }, -- §8e: {code: string} (1-20 chars)
 	RequestHoldUp = { kind = "RE", rate = 4 },            -- §8g: {phase: "Begin"|"End", target: Model?} (townsfolk)
+	-- C13 den Spin Machine + gadget levels (CONTRACTS §8l). Earned in play only; there is no purchase path.
+	RequestSpin = { kind = "RF", rate = 0.4, burst = 2 },           -- {machine: Instance(tag SpinMachine), gumdrops: boolean?} -> {ok, data = SpinResult}
+	RequestGadgetLevelUp = { kind = "RF", rate = 1 },               -- {gadgetType: string, pay: "Crumbs"|"Parts"} -> {ok, data = {gadgetType, level}}
+	-- C10 exit points (CONTRACTS §8k). The only player travel path; the server tracks which ExitPoint you stand in.
+	RequestExitTravel = { kind = "RF", rate = 0.5, burst = 2 },     -- {exitId: string, dest: string} -> {ok, data = {dest}}
 
 	------------------------------------------------ server -> client (CONTRACTS v2 §3.3)
 	PlayerDataChanged = { kind = "RE" },
@@ -112,6 +118,9 @@ local Registry: { [string]: RemoteSpec } = {
 	NotifyKO = { kind = "RE" },
 	NotifyRangerRadar = { kind = "URE" },
 	NotifyEffect = { kind = "URE" },
+	-- C10 / C11 (CONTRACTS §8k)
+	NotifyExitPoint = { kind = "RE" },    -- ExitPoints.ExitNotify: {phase="Enter"|"Leave", exitId, title?, options?}
+	NotifyHeistEvent = { kind = "RE" },   -- Heists.Notify: {phase, kind, siteId, title, position, startsAt, endsAt, ...}
 	NotifyHit = { kind = "URE" },
 }
 

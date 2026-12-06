@@ -9,6 +9,7 @@
 --     MapClip (Frame, Position/Size inset 6.5%, ClipsDescendants)
 --       MapImage (ImageLabel, island_map_1024 = clean Blender top-down render, Size {1,0},{1,0})
 --       Pins (Frame) -> Pin_<tag>_<n> (ImageButton, atlas pin glyph, Size {0.05,0} AR 1, min 32 px)
+--                        (C9 Sell Stations pin_cart, C10 Exit Points pin_tunnel, C11 heist = glyph star 0.075)
 --                     -> Zone_<zoneId> (Frame) -> Ring (ZoneRingWidget, Size {0.085,0} wide) + Hit (TextButton, 44 pt min)
 --                     -> Player (ImageLabel, atlas pin_player, Rotation = character heading, north up)
 --       Tooltip (ImageLabel tooltip_wood, Slice, AutomaticSize XY) -> UIPadding, UIListLayout, Name, Detail
@@ -131,7 +132,13 @@ local function addZonePin(zone: ZoneInfo.Zone)
 	zonePins[zone.id] = { zone = zone, holder = holder, ring = ring }
 end
 
-local function addPoiPin(glyph: string, label: string, pos: Vector3)
+-- True when pos lies on the island map image (The Hollow, AllInOne test areas etc. fall off it).
+local function onMap(pos: Vector3): boolean
+	local uv = MapView.toUV(pos)
+	return uv.X >= 0 and uv.X <= 1 and uv.Y >= 0 and uv.Y <= 1
+end
+
+local function addPoiPin(glyph: string, label: string, pos: Vector3, detail: string?): ImageButton
 	local pin: ImageButton = create("ImageButton", {
 		Name = "Pin_" .. glyph .. "_" .. (#poiPins + 1),
 		BackgroundTransparency = 1,
@@ -142,16 +149,43 @@ local function addPoiPin(glyph: string, label: string, pos: Vector3)
 		ZIndex = 10,
 		Parent = pinsFrame,
 	})
-	UiAssets.applyHud(pin, glyph)
+	if UiAssets.HudRects[glyph] then
+		UiAssets.applyHud(pin, glyph)
+	else
+		pin.Image = UiAssets.glyph(glyph)   -- C11: plain glyph pins (heist star)
+		pin.ScaleType = Enum.ScaleType.Fit
+	end
 	create("UISizeConstraint", { MinSize = Vector2.new(28, 28), Parent = pin })
 	UiTheme.attachPress(pin, nil, nil, {})
 	pin.Activated:Connect(function()
 		tipZone = nil
-		tipStatic = { name = label, detail = "" }
-		showTipAt(pin.Position, 0.03, label, "", C.Cream)
-		tipDetail.Visible = false
+		tipStatic = { name = label, detail = detail or "" }
+		showTipAt(pin.Position, 0.03, label, detail or "", C.Gold)
+		tipDetail.Visible = detail ~= nil and detail ~= ""
 	end)
 	table.insert(poiPins, pin)
+	return pin
+end
+
+-- C11: the current Big Heist (ServerState Heist* attributes), drawn bigger than the static pins.
+local function addHeistPin()
+	local state = ReplicatedStorage:FindFirstChild("ServerState")
+	if not state then
+		return
+	end
+	local phase = state:GetAttribute("HeistPhase")
+	local pos = state:GetAttribute("HeistPos")
+	if (phase ~= "Warning" and phase ~= "Live") or typeof(pos) ~= "Vector3" or not onMap(pos) then
+		return
+	end
+	local title = state:GetAttribute("HeistTitle")
+	local site = state:GetAttribute("HeistSiteName")
+	local label = if type(title) == "string" and title ~= "" then title else "Big Heist"
+	local detail = (if phase == "Live" then "LIVE NOW" else "Starting soon")
+		.. (if type(site) == "string" and site ~= "" then " - " .. site else "")
+	local pin = addPoiPin(MapView.heistGlyph, label, pos, detail)
+	pin.Size = UDim2.fromScale(0.075, 0.075)
+	pin.ZIndex = 12
 end
 
 local function rebuildPois()
@@ -160,7 +194,10 @@ local function rebuildPois()
 	end
 	table.clear(poiPins)
 	for _, def in MapView.pins do
-		local found: { Vector3 } = {}
+		if def.parked then
+			continue   -- C9/C10: replaced for players (kept in MapView for reference)
+		end
+		local found: { { pos: Vector3, label: string } } = {}
 		for _, inst in CollectionService:GetTagged(def.tag) do
 			local pos: Vector3? = nil
 			if inst:IsA("BasePart") then
@@ -168,27 +205,36 @@ local function rebuildPois()
 			elseif inst:IsA("Model") then
 				pos = inst:GetPivot().Position
 			end
-			if pos then
-				table.insert(found, pos)
+			if pos and onMap(pos) then
+				local label = def.label
+				local attr = def.labelAttr
+				if attr then
+					local v = inst:GetAttribute(attr)
+					if type(v) == "string" and v ~= "" then
+						label = v
+					end
+				end
+				table.insert(found, { pos = pos, label = label })
 			end
 		end
 		-- Streamed-out markers: use the config positions for any not seen (match by proximity).
 		for _, fb in def.fallback do
 			local near = false
 			for _, f in found do
-				if (Vector2.new(f.X, f.Z) - Vector2.new(fb.X, fb.Z)).Magnitude < 40 then
+				if (Vector2.new(f.pos.X, f.pos.Z) - Vector2.new(fb.X, fb.Z)).Magnitude < 40 then
 					near = true
 					break
 				end
 			end
 			if not near then
-				table.insert(found, fb)
+				table.insert(found, { pos = fb, label = def.label })
 			end
 		end
-		for _, pos in found do
-			addPoiPin(def.glyph, def.label, pos)
+		for _, f in found do
+			addPoiPin(def.glyph, f.label, f.pos)
 		end
 	end
+	addHeistPin()
 end
 
 local function refreshPins()
@@ -400,9 +446,25 @@ function MapController.init()
 	UiAssets.applyHud(tipPointer, "tooltip_pointer")
 	-- re-show the detail line for zone tooltips
 	tipName:GetPropertyChangedSignal("Text"):Connect(function()
-		tipDetail.Visible = tipZone ~= nil
+		local static = tipStatic
+		tipDetail.Visible = tipZone ~= nil or (static ~= nil and static.detail ~= "")   -- C11 heist pin has a detail
 	end)
 	ZoneInfo.onAdded(addZonePin)
+	-- C11: redraw the heist pin while the map is open when the event changes phase / site.
+	task.spawn(function()
+		local state = ReplicatedStorage:WaitForChild("ServerState", 30)
+		if not state then
+			return
+		end
+		for _, attr in { "HeistPhase", "HeistPos" } do
+			state:GetAttributeChangedSignal(attr):Connect(function()
+				if isOpen then
+					hideTip()
+					rebuildPois()
+				end
+			end)
+		end
+	end)
 	InputController.onHudAction("Map", MapController.toggle)
 end
 

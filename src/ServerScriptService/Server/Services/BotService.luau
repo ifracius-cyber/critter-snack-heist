@@ -1162,13 +1162,19 @@ local function goSellAndBank(b: Bot)
 		end
 	end
 	if snacks > 0 then
-		local cart, cartPos = nearestTaggedPos("SnackSwapCart", pos)
+		-- C9: Sell Stations first (they replace the carts for players); old carts if any are still placed.
+		local cart, cartPos = nearestTaggedPos("SellStation", pos)
+		local venue = "SellStation"
+		if not cart then
+			cart, cartPos = nearestTaggedPos("SnackSwapCart", pos)
+			venue = "SnackSwapCart"
+		end
 		if cart and cartPos then
 			if flat(cartPos - pos).Magnitude <= Constants.SELL_RANGE - 3 then
 				b.hum:MoveTo(pos)   -- don't climb the cart
 				if now() >= b.waitUntil then
 					b.waitUntil = now() + 1
-					act(b, "RequestSellSnacks", { venue = "SnackSwapCart" })
+					act(b, "RequestSellSnacks", { venue = venue })
 				end
 			else
 				navTo(b, cartPos)

@@ -16,13 +16,18 @@
 --     Punch (UIScale), Bar (progress_bar gold = Heat/5), Label "Heat 3"
 --   CombatTag (Frame, AnchorPoint (0.5,0), Position {0.5,0},{0.155,0}, Size {0.3,0},{0.046,0} RelativeYY, hidden)
 --     Bg (currency_pill_bg)  Glyph (combat)  Label "In combat 7"   (server attribute InCombatUntil)
---   LeftStack (Frame, Position {0.012,0},{0.14,0}, Size {0.12,0},{0.72,0} RelativeYY; touch: 0.11 H buttons)
+--   LeftStack (Frame, Position {0,margin},{0.14,0}, margin = 0.25 x button px + 10 px (captions never clip at the
+--       left edge; the gui itself is inside CoreUISafeInsets), Size {0.12,0},{0.72,0} RelativeYY; touch: 0.11 H)
 --     UIListLayout (Vertical, Padding 0.012 H)
 --     Backpack (ImageButton round_button_wood) -> Icon (3D pass_backpack), Badge (atlas badge_cream/orange/red,
 --       "4/6"; orange >= 80 %, red when full), Key ("B", keyboard only), Caption "Backpack"
 --     Map (round_button_wood) -> Glyph (atlas glyph_map), Key ("M"), Caption "Map"
 --     Shop / Den / Settings (round_button_wood + flat glyph + caption)
---   HealthBar (Frame, AnchorPoint (0.5,1), Position {0.5,0},{0.975,0}, Size {0.56,0},{0.085,0} RelativeYY,
+--   TransformHold (Frame, AnchorPoint (1,1), left of the HealthBar, Size {0.105,0},{0.105,0} RelativeYY, max 86 px;
+--       shown while a transform is possible)  C7 hold-F circle
+--     Punch (UIScale)  Bezel (round_button_wood_normal)  Well (WoodDeep disc) -> Fill (Gold disc, Grow UIScale
+--       0 -> 1 = hold progress), Key ("F" / "L1" / none on touch)   Caption ("Bandit" / "Civilian")
+--   HealthBar (Frame, AnchorPoint (0.5,1), Position {0.5,+half circle px},{0.975,0}, Size {0.56,0},{0.085,0} RelativeYY,
 --       UISizeConstraint max 460 x 70; bottom centre, clear of the thumbstick (bottom-left) and jump cluster)
 --     Pulse (UIScale) 1 -> 1.035 sine while red (not in reduced motion)
 --     Shake (Frame, offset-only shake on hit) -> Frame (hp_frame ImageLabel, Slice, SliceScale = height / 80)
@@ -44,6 +49,7 @@ local UiTheme = require(Controllers.UiTheme)
 local UiAssets = require(Controllers.UiAssets)
 local DataController = require(Controllers.DataController)
 local Net = require(Controllers.Net)
+local TransformController = require(Controllers.TransformController)
 
 local player = Players.LocalPlayer
 local create = UiTheme.create
@@ -472,6 +478,121 @@ local function buildHealth(parent: Instance)
 	end)
 end
 
+------------------------------------------------------------------ transform hold circle (C7, left of the health bar)
+-- Wood bezel (round_button_wood) + dark flat well + a solid gold disc that grows from the centre while the hold
+-- runs (UIScale 0 -> 1, no gradient). Key hint "F" / "L1" in the well (nothing on touch: the on-screen "Bandit"
+-- button is the input there). Caption = what you turn into. Progress comes from TransformController (server
+-- attributes TransformStartedAt / TransformEndsAt; cosmetic only).
+local tfRoot: Frame
+local tfPunch: UIScale
+local tfFill: UIScale
+local tfKey: TextLabel
+local tfCaption: TextLabel
+local tfDoneSeen = math.huge
+
+local function layoutBottom()
+	-- Health bar moves right by ~half a circle; the circle sits left of the bar (and its overhanging heart).
+	-- Sizes from the gui height (not AbsoluteSize: the punch / low-health pulse UIScales would jiggle the layout).
+	local H = gui.AbsoluteSize.Y
+	if H < 2 then
+		return
+	end
+	local circle = math.min(0.105 * H, 86)
+	local hpW, hpH = math.min(0.56 * H, 460), math.min(0.085 * H, 70)
+	local shift = math.floor(circle * 0.55 + 0.5)
+	hpRoot.Position = UDim2.new(0.5, shift, 0.975, 0)
+	local gap = math.floor(hpH * 0.65 + 6) -- the heart glyph overhangs the bar's left end
+	tfRoot.Position = UDim2.new(0.5, shift - math.floor(hpW / 2) - gap, 0.975, 0)
+end
+
+local function buildTransformCircle(parent: Instance)
+	tfRoot = create("Frame", {
+		Name = "TransformHold",
+		AnchorPoint = Vector2.new(1, 1),
+		Position = UDim2.fromScale(0.3, 0.975),
+		Size = UDim2.fromScale(0.105, 0.105),
+		SizeConstraint = Enum.SizeConstraint.RelativeYY,
+		BackgroundTransparency = 1,
+		Visible = false,
+		Parent = parent,
+	})
+	create("UISizeConstraint", { MaxSize = Vector2.new(86, 86), Parent = tfRoot })
+	create("UIAspectRatioConstraint", { AspectRatio = 1, Parent = tfRoot })
+	tfPunch = create("UIScale", { Name = "Punch", Scale = 1, Parent = tfRoot })
+	UiTheme.image("round_button_wood_normal", { Name = "Bezel", Size = UDim2.fromScale(1, 1), ZIndex = 2, Parent = tfRoot })
+	local well: Frame = create("Frame", {
+		Name = "Well",
+		AnchorPoint = Vector2.new(0.5, 0.5),
+		Position = UDim2.fromScale(0.5, 0.46),
+		Size = UDim2.fromScale(0.64, 0.64),
+		BackgroundColor3 = C.WoodDeep,
+		ZIndex = 3,
+		Parent = tfRoot,
+	})
+	UiTheme.corner(well, UDim.new(0.5, 0))
+	local disc: Frame = create("Frame", {
+		Name = "Fill",
+		AnchorPoint = Vector2.new(0.5, 0.5),
+		Position = UDim2.fromScale(0.5, 0.5),
+		Size = UDim2.fromScale(1, 1),
+		BackgroundColor3 = C.Gold,
+		ZIndex = 4,
+		Parent = well,
+	})
+	UiTheme.corner(disc, UDim.new(0.5, 0))
+	UiTheme.stroke(disc, 1, C.GoldLip)
+	tfFill = create("UIScale", { Name = "Grow", Scale = 0, Parent = disc })
+	tfKey = UiTheme.text({
+		Name = "Key",
+		Size = UDim2.fromScale(1, 1),
+		Text = "F",
+		TextWrapped = false,
+		ZIndex = 6,
+		Parent = well,
+	}, { size = 15, font = UiTheme.HeaderFont, color = C.Cream, stroke = 1 })
+	tfCaption = UiTheme.text({
+		Name = "Caption",
+		AnchorPoint = Vector2.new(0.5, 0.5),
+		Position = UDim2.fromScale(0.5, 0.95),
+		Size = UDim2.fromScale(1.5, 0.3),
+		Text = "Bandit",
+		TextWrapped = false,
+		ZIndex = 7,
+		Parent = tfRoot,
+	}, { size = 11, font = UiTheme.HeaderFont, color = C.Cream, stroke = 1 })
+
+	gui:GetPropertyChangedSignal("AbsoluteSize"):Connect(layoutBottom)
+	task.defer(layoutBottom)
+
+	local function keyText(): string
+		local last = UserInputService:GetLastInputType()
+		if last == Enum.UserInputType.Touch then
+			return ""
+		elseif string.sub(last.Name, 1, 7) == "Gamepad" then
+			return "L1"
+		end
+		return "F"
+	end
+	RunService.RenderStepped:Connect(function()
+		local on = TransformController.available()
+		tfRoot.Visible = on
+		if not on then
+			tfFill.Scale = 0
+			return
+		end
+		tfCaption.Text = TransformController.target()
+		local p = TransformController.progress()
+		tfFill.Scale = p
+		tfKey.Text = if p > 0 then "" else keyText()
+		local done = TransformController.sinceDone()
+		if done < tfDoneSeen then
+			-- completed: one punch (no flash, nothing strobes)
+			UiTheme.punch(tfPunch, 1.15)
+		end
+		tfDoneSeen = done
+	end)
+end
+
 ------------------------------------------------------------------ in-combat tag
 local combatTag: Frame
 local combatLabel: TextLabel
@@ -594,7 +715,7 @@ end
 local function buildLeftStack(parent: Instance)
 	leftStack = create("Frame", {
 		Name = "LeftStack",
-		Position = UDim2.fromScale(0.012, 0.14),
+		Position = UDim2.new(0, 22, 0.14, 0), -- offset re-set in relayout (left margin)
 		Size = UDim2.fromScale(0.12, 0.72),
 		SizeConstraint = Enum.SizeConstraint.RelativeYY,
 		BackgroundTransparency = 1,
@@ -662,6 +783,11 @@ local function buildLeftStack(parent: Instance)
 		local touch = UserInputService.TouchEnabled and not UserInputService.KeyboardEnabled
 		local b = if touch then 0.11 else 0.12
 		leftStack.Size = UDim2.fromScale(b, 0.72)
+		-- Left margin (phone bug 2026-12-06: "ackpack" clipped at the screen edge). The Hud ScreenGui already sits
+		-- inside CoreUISafeInsets (notch / GuiInset); captions are 1.3x the button and centred, so they overhang
+		-- the button by 0.15 of its width (plus the stroke). Margin = that overhang + a 10 px gutter.
+		local btnPx = b * gui.AbsoluteSize.Y
+		leftStack.Position = UDim2.new(0, math.floor(btnPx * 0.25) + 10, 0.14, 0)
 		stackLayout.Padding = UDim.new(0.012 / 0.72, 0)
 		for _, n in { "Backpack", "Map", "Shop", "Den", "Settings" } do
 			local btn = buttons[n]
@@ -675,12 +801,15 @@ local function buildLeftStack(parent: Instance)
 	end
 	relayout()
 	UserInputService.LastInputTypeChanged:Connect(relayout)
+	gui:GetPropertyChangedSignal("AbsoluteSize"):Connect(relayout)
 end
 
 local function refreshCarry()
 	local role = player:GetAttribute("Role")
-	local weight = tonumber(player:GetAttribute("CarryWeight")) or 0
-	local cap = tonumber(player:GetAttribute("CarryCapacity")) or 0
+	-- C8: the badge counts bag slots (CarrySlotsUsed / CarrySlots); weight only before the slot attributes arrive
+	local slots = tonumber(player:GetAttribute("CarrySlots"))
+	local weight = tonumber(player:GetAttribute("CarrySlotsUsed")) or tonumber(player:GetAttribute("CarryWeight")) or 0
+	local cap = slots or tonumber(player:GetAttribute("CarryCapacity")) or 0
 	backpackBadge.Visible = role ~= "Ranger" and cap > 0
 	local function w(n: number): string
 		return if n == math.floor(n) then tostring(n) else string.format("%.1f", n)
@@ -762,13 +891,14 @@ function HudController.init()
 	refreshGumdrops()
 
 	-- Carry -> Backpack badge (same attributes the old Bag pill used)
-	for _, attr in { "CarryWeight", "CarryCapacity", "CarryValue", "Role" } do
+	for _, attr in { "CarryWeight", "CarryCapacity", "CarrySlots", "CarrySlotsUsed", "CarryValue", "Role" } do
 		player:GetAttributeChangedSignal(attr):Connect(refreshCarry)
 	end
 	refreshCarry()
 
 	-- Health (CombatService) bottom centre + Heat (HeatService) top; read-only mirrors of server attributes.
 	buildHealth(gui)
+	buildTransformCircle(gui) -- C7 hold circle, left of the health bar (moves the bar right)
 	buildHeat(gui)
 	for _, attr in { "Health", "MaxHealth" } do
 		player:GetAttributeChangedSignal(attr):Connect(refreshHealth)

@@ -57,21 +57,51 @@ MapView.ring = {
 }
 
 -- Map pins (tag -> glyph). Positions come from the tagged instances; fallbacks cover streamed-out ones.
+-- glyph: a UiAssets.HudRects pin (pin_*) or a UiAssets.Glyphs name. labelAttr: per-marker label attribute.
+-- parked = true: kept for reference, not drawn (C9/C10 replaced the carts and tunnels for players).
+export type PinDef = { tag: string, glyph: string, label: string, labelAttr: string?, parked: boolean, fallback: { Vector3 } }
 MapView.pins = {
-	{ tag = "LostFoundPen", glyph = "pin_pen", label = "The Pen", fallback = { Vector3.new(332, 1, 300) } },
-	{ tag = "RangerHQ", glyph = "pin_ranger", label = "Ranger Station", fallback = { Vector3.new(300, 2.85, -293) } },
+	{ tag = "LostFoundPen", glyph = "pin_pen", label = "The Pen", parked = false, fallback = { Vector3.new(332, 1, 300) } },
+	{ tag = "RangerHQ", glyph = "pin_ranger", label = "Ranger Station", parked = false, fallback = { Vector3.new(300, 2.85, -293) } },
 	{
 		tag = "BurrowTunnel",
 		glyph = "pin_tunnel",
 		label = "Burrow Tunnel",
+		parked = true, -- C10: Exit Points replace the tunnels for players (pins below)
 		fallback = { Vector3.new(135.8, 5.3, -339), Vector3.new(836, 5.3, 7.5), Vector3.new(823.6, 5.3, -394.4) },
 	},
 	{
 		tag = "SnackSwapCart",
 		glyph = "pin_cart",
 		label = "Snack Cart",
+		parked = true, -- C9: Sell Stations replace the carts for players (pins below)
 		fallback = { Vector3.new(222, 2.5, 140), Vector3.new(168, 2.5, -262), Vector3.new(376, 2.5, 66) },
 	},
-}
+	{
+		tag = "SellStation",
+		glyph = "pin_cart",
+		label = "Sell Station",
+		labelAttr = "DisplayName",
+		parked = false,
+		-- Config/SellStations.Stations (PlaceSellStations.luau)
+		fallback = {
+			Vector3.new(168, 0.5, -262), Vector3.new(80, 0.5, -85), Vector3.new(244, 0.5, 92), Vector3.new(470, 0.5, -100),
+			Vector3.new(532, 0.5, 44), Vector3.new(600, 0.5, -240), Vector3.new(780, 0.5, -110),
+		},
+	},
+	{
+		tag = "ExitPoint",
+		glyph = "pin_tunnel",
+		label = "Exit Point",
+		labelAttr = "DisplayName",
+		parked = false,
+		-- Crumbton exits (PlaceExitPoints.luau CITY list); Hollow exits fall off this map and are skipped
+		fallback = {
+			Vector3.new(136, 0.5, -339), Vector3.new(824, 0.5, -394), Vector3.new(836, 0.5, 8), Vector3.new(310, 0.5, 200),
+			Vector3.new(575, 0.5, 35), Vector3.new(500, 0.5, -150), Vector3.new(660, 0.5, -250), Vector3.new(300, 0.5, -262),
+		},
+	},
+} :: { PinDef }
+MapView.heistGlyph = "star"   -- C11 live heist pin (UiAssets.Glyphs), drawn from ServerState Heist* attributes
 
 return MapView

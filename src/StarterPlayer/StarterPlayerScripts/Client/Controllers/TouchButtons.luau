@@ -7,7 +7,8 @@
 -- ScreenGui "TouchControls" (DisplayOrder 4, ResetOnSpawn false; ScreenInsets/IgnoreGuiInset copied
 -- from PlayerGui.TouchGui so AbsolutePositions line up with the jump button)
 --   ThemeLink (StyleLink)
---   Critter (Frame, full screen, transparent)  -> Grab, Drop, Scurry, Hide, Ping, Emote (TextButton)
+--   Critter (Frame, full screen, transparent)  -> Grab, Drop, Scurry, Hide, Ping, Emote, Transform (TextButton;
+--     Transform = hold, label "Bandit"/"Civilian", only visible while a transform is possible)
 --   Ranger  (Frame, full screen, transparent)  -> Net, Bubble, Whistle, Sprint, Ping (TextButton)
 --     each button: UICorner 0.5, UIStroke, Cooldown (Frame, dark, height = remaining fraction)
 
@@ -30,6 +31,7 @@ local SLOTS: { Vector2 } = {
 	Vector2.new(-2.35, 0.1),
 	Vector2.new(-2.15, -1.05),
 	Vector2.new(-1.15, -2.05),
+	Vector2.new(-3.3, -0.55), -- 7: Transform (hold), left of the cluster, clear of the thumbstick
 }
 
 type Entry = { button: TextButton, cooldown: Frame, slot: number }
@@ -187,6 +189,15 @@ end
 function TouchButtons.setMenuHidden(hidden: boolean)
 	menuHidden = hidden
 	refreshVisibility()
+end
+
+-- Shows / hides one action's button inside its set (e.g. Transform only while a transform is possible).
+function TouchButtons.setActionVisible(ctxName: string, actionName: string, visible: boolean)
+	local group = entries[ctxName]
+	local e = group and group[actionName]
+	if e then
+		e.button.Visible = visible
+	end
 end
 
 -- Visual cooldown sweep (purely cosmetic; the server enforces real cooldowns).

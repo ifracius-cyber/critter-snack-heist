@@ -209,6 +209,7 @@ local function defaultSeason(seasonId: number): Types.SeasonBlock
 		charms = { Green = false, Purple = false, Gold = false },
 		kitchen = {},
 		raids = { cooldownUntil = 0, recent = {} },
+		gadgetLevels = {},   -- C13 gadget levels (absent = 1); Reconcile adds it to older saves
 	}
 end
 
@@ -283,6 +284,12 @@ local function defaultProfile(): Profile
 			cityVisits = 0,
 			codesRedeemed = {},
 			denUnlocked = false,
+			-- C13 den Spin Machine. Older saves get this block from Reconcile (no schema bump); SpinService's
+			-- "SpinSanitize" load step then clamps it and drops unknown ids (CONTRACTS §8l).
+			spin = {
+				tickets = 0, progress = 0, earnDay = 0, earnedToday = 0, lastFreeDay = 0, gumDay = 0, gumToday = 0, total = 0,
+				sinceEpic = 0, sinceLegendary = 0, gadgets = {}, species = {}, parts = 0, history = {},
+			},
 		},
 		carry = defaultCarry(),
 	}

@@ -2,6 +2,9 @@
 -- GadgetService (SPEC v0.4 §2.7, §3.6): gadget inventory (6, Season), equip (Hollow or Plaza), Gadget Burrow shop
 -- (Common/Rare gadgets, Nibble Picks, Wiggle Whisk, Pocket Scanner; Banked crumbs only), buy-back, crafting
 -- (3 same type + rarity -> next rarity), Snack Scanner scan + trade-up. Never sold for Robux/Gumdrops.
+-- C13: spin gadgets (Gadgets.SpinTypes) are buyable only once unlocked at the den Spin Machine; per-type gadget levels
+-- (Season, Gadgets.Levels) bought with Banked Crumbs or Gizmo Parts (RequestGadgetLevelUp); GadgetService.statsFor is
+-- the one place combat reads a gadget def + rarity x level multipliers (with caps).
 local Players = game:GetService("Players")
 local HttpService = game:GetService("HttpService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -13,6 +16,7 @@ local Formulas = require(Shared.Formulas)
 local Remotes = require(Shared.Remotes)
 local Gadgets = require(Shared.Config.Gadgets)
 local Scanner = require(Shared.Config.Scanner)
+local Spins = require(Shared.Config.Spins)
 local Util = require(script.Parent.Parent.Util)
 local DataService = require(script.Parent.DataService)
 local RemoteGuard = require(script.Parent.RemoteGuard)
@@ -35,6 +39,33 @@ local function atBurrow(player: Player, tag: string): boolean
 	return root ~= nil and Util.isHollow(root.Position) and Util.playerNearTagged(player, tag, Constants.STATION_RANGE) ~= nil
 end
 
+-- Launch gadget types are unlocked for everyone; spin types once the Spin Machine rolled them.
+local function unlocked(p: Types.PlayerProfile, gadgetType: string): boolean
+	if Gadgets.isLaunch(gadgetType) then
+		return true
+	end
+	return Gadgets.SpinTypes[gadgetType] ~= nil and p.permanent.spin.gadgets[gadgetType] == true
+end
+
+function GadgetService.levelOf(p: Types.PlayerProfile, gadgetType: string): number
+	local lv = p.season.gadgetLevels[gadgetType]
+	return if type(lv) == "number" then math.clamp(math.floor(lv), 1, Gadgets.Levels.MaxLevel) else 1
+end
+
+-- Combat stats for an owned gadget item: def, damage/block mult, cooldown mult, capped shield block fraction.
+-- Bots and unknown profiles get level 1. nil def = unknown type (combat ignores it).
+function GadgetService.statsFor(player: Player, item: Types.GadgetItem): (Gadgets.GadgetDef?, number, number, number)
+	local def = Gadgets.def(item.type)
+	local p = DataService.get(player)
+	local level = if p then GadgetService.levelOf(p, item.type) else 1
+	local dmg, cd = Formulas.gadgetMults(item.rarity, level)
+	local block = 0
+	if def and def.blockFraction then
+		block = math.min(def.blockFraction * dmg, Gadgets.Levels.MaxBlockFraction)
+	end
+	return def, dmg, cd, block
+end
+
 local function find(p: Types.PlayerProfile, gid: string): (number?, Types.GadgetItem?)
 	for i, g in p.season.gadgets.items do
 		if g.gid == gid then
@@ -55,6 +86,9 @@ local function handleBuy(player: Player, payload: Types.GadgetBuyPayload): any
 	end
 	if p.season.den.denLevel < sku.denLevel then
 		return fail("Locked")
+	end
+	if sku.needsUnlock and not (sku.gadgetType and unlocked(p, sku.gadgetType)) then
+		return fail("Locked")   -- C13: spin gadget not rolled at the Spin Machine yet
 	end
 	local tools = p.season.tools
 	if sku.kind == "Gadget" then
@@ -179,6 +213,55 @@ local function handleEquip(player: Player, payload: Types.EquipGadgetPayload)
 	changed(player)
 end
 
+------------------------------------------------------------------ gadget levels (C13)
+-- At the Gadget Burrow / Bench, or at a Spin Machine (own den or shared). Any unlocked type, owned item or not.
+local function atLevelStation(player: Player): boolean
+	if atBurrow(player, "GadgetBurrow") or atBurrow(player, "GadgetBench") then
+		return true
+	end
+	local m = Util.playerNearTagged(player, "SpinMachine", Spins.MachineRange)
+	if not m then
+		return false
+	end
+	local plot = Util.numAttr(m, "PlotIndex", 0)
+	return plot == 0 or plot == Util.numAttr(player, "DenPlotIndex", 0)
+end
+
+local function handleLevelUp(player: Player, payload: { gadgetType: string, pay: string }): any
+	local p = DataService.get(player)
+	if not p then
+		return fail("DataNotLoaded")
+	end
+	if not Gadgets.def(payload.gadgetType) then
+		return fail("BadPayload")
+	end
+	if not unlocked(p, payload.gadgetType) then
+		return fail("Locked")
+	end
+	if not atLevelStation(player) then
+		return fail("TooFar")
+	end
+	local level = GadgetService.levelOf(p, payload.gadgetType)
+	local crumbs, parts = Formulas.gadgetLevelCost(level)
+	if not crumbs or not parts then
+		return fail("MaxLevel")
+	end
+	if payload.pay == "Parts" then
+		local s = p.permanent.spin
+		if s.parts < parts then
+			return fail("NotEligible")
+		end
+		s.parts -= parts
+		DataService.markChanged(player, { "permanent", "spin" })
+	elseif not EconomyService.spendBanked(player, crumbs) then
+		return fail("NotEnoughCrumbs")
+	end
+	p.season.gadgetLevels[payload.gadgetType] = level + 1
+	DataService.markChanged(player, { "season", "gadgetLevels" })
+	DataService.refresh(player)
+	return ok({ gadgetType = payload.gadgetType, level = level + 1 })
+end
+
 ------------------------------------------------------------------ Snack Scanner
 local function handleScan(player: Player)
 	local p = DataService.get(player)
@@ -297,6 +380,17 @@ function GadgetService.init()
 		handleScan(player)
 	end)
 	RemoteGuard.onInvoke("RequestScannerTradeUp", RemoteGuard.V.empty, handleTradeUp)
+	RemoteGuard.onInvoke("RequestGadgetLevelUp", function(v: any): { gadgetType: string, pay: string }?
+		if type(v) ~= "table" then
+			return nil
+		end
+		local gadgetType = RemoteGuard.V.str(v.gadgetType, 40)
+		local pay = RemoteGuard.V.enum(v.pay, { "Crumbs", "Parts" })
+		if not gadgetType or not pay or not Gadgets.def(gadgetType) then
+			return nil
+		end
+		return { gadgetType = gadgetType, pay = pay }
+	end, handleLevelUp)
 	Players.PlayerRemoving:Connect(function(player: Player)
 		scanReady[player] = nil
 	end)

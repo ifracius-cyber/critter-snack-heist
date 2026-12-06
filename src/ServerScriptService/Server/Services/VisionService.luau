@@ -5,7 +5,8 @@
 --   Sight: field-of-view cone + range + line of sight. Walls (CanCollide) block, and so do parts under the
 --   Vision.BlockerTags (HideSpot bushes/bins, VisionBlocker) even when non-collidable. Hidden critters are unseen
 --   unless revealed (RevealedUntil, Whistle), exactly like the HideSpot rules. Peripheral notice is slower than
---   centre notice; far is slower than near.
+--   centre notice; far is slower than near. C13: the target's species stealth stat scales the fill speed
+--   (Formulas.speciesDetectionMult = 1 / stealth: Hamster 0.93x, Red Panda 1.10x).
 --   Crimes (Bandits in Crumbton only): a grab, an attack or a hold-up in the last Vision.CrimeWindow s, or carrying
 --   stolen snacks with Heat. A seen crime fills the per-target meter "?" -> "!" (alert). Alerted viewers keep
 --   tracking the target while it is in sight (crime or not); out of sight for Vision.LoseSightAfter s -> "Searching"
@@ -22,6 +23,7 @@ local CollectionService = game:GetService("CollectionService")
 
 local Shared = ReplicatedStorage.Shared
 local Vision = require(Shared.Config.Vision)
+local Formulas = require(Shared.Formulas)
 local Util = require(script.Parent.Parent.Util)
 local Actor = require(script.Parent.Parent.Actor)
 local PickupService = require(script.Parent.PickupService)
@@ -418,7 +420,7 @@ local function stepViewer(v: Viewer, dt: number, candidates: { Player })
 					a.reported = false
 				end
 			elseif seen and crime and not heldUp then
-				m += dt / p.fillTime * weight
+				m += dt / p.fillTime * weight * Formulas.speciesDetectionMult(target:GetAttribute("Species") :: any)
 				if m >= 1 then
 					v.meters[target] = 1
 					v.alerts[target] = { lastPos = tr.Position, lastSeenT = t, firstT = t, reported = false }

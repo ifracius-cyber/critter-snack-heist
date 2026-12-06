@@ -3,7 +3,7 @@
 --
 -- Instance tree (client-local, PlayerScripts.InputContexts):
 --   InputContexts (Folder)
---     Critter (InputContext, Priority 1000)  Grab Drop Scurry Hide Ping Emote
+--     Critter (InputContext, Priority 1000)  Grab Drop Scurry Hide Ping Emote Transform (hold F / L1 / "Bandit")
 --     Ranger  (InputContext, Priority 1000)  Net Bubble Whistle Sprint Ping
 --     Menu    (InputContext, Priority 2000, Sink true)  Back Confirm TabLeft TabRight
 --     Hud     (InputContext, Priority 2500, always on)  Backpack (B / DPadRight)  Map (M / ButtonSelect)
@@ -29,6 +29,7 @@ local CollectionService = game:GetService("CollectionService")
 local Controllers = script.Parent
 local Net = require(Controllers.Net)
 local TouchButtons = require(Controllers.TouchButtons)
+local TransformController = require(Controllers.TransformController)
 local Constants = require(ReplicatedStorage.Shared.Constants)
 
 local player = Players.LocalPlayer
@@ -51,6 +52,8 @@ local SPECS: { [string]: { ActionSpec } } = {
 		{ name = "Drop", label = "Drop", key = Enum.KeyCode.G, pad = Enum.KeyCode.DPadDown, slot = 4 },
 		{ name = "Ping", label = "Ping", key = Enum.KeyCode.T, pad = Enum.KeyCode.DPadUp, slot = 5 },
 		{ name = "Emote", label = "Emote", key = Enum.KeyCode.V, pad = Enum.KeyCode.DPadLeft, slot = 6 }, -- B moved to Backpack (owner 2026-12-06)
+		-- C7 (owner 2026-12-06): HOLD to transform Civilian <-> Bandit (TransformController, server-timed).
+		{ name = "Transform", label = "Bandit", key = Enum.KeyCode.F, pad = Enum.KeyCode.ButtonL1, slot = 7 },
 	},
 	Ranger = {
 		{ name = "Net", label = "Net", key = Enum.KeyCode.F, pad = Enum.KeyCode.ButtonR2, slot = 1 },
@@ -245,6 +248,7 @@ end
 -- Open a menu layer. Returns a function that closes it. Enables the Menu context.
 function InputController.pushMenu(h: MenuHandlers): () -> ()
 	table.insert(menuStack, h)
+	TransformController.ended() -- a hold never keeps running behind a menu
 	setContextEnabled("Menu", true)
 	TouchButtons.setMenuHidden(true)
 	local popped = false
@@ -614,6 +618,12 @@ local function registerHandlers()
 		end,
 	}
 	critter.Ping = { began = sendPing }
+	-- Hold: began = press, ended = release. Opening a menu also cancels (pushMenu), since dispatch drops the
+	-- release while a menu is open.
+	critter.Transform = {
+		began = TransformController.began,
+		ended = TransformController.ended,
+	}
 	critter.Emote = {
 		began = function()
 			if tryCooldown("Critter", "Emote", 2) then
@@ -726,6 +736,19 @@ function InputController.init()
 	applyRole()
 	setContextEnabled("Hud", true)
 	player:GetAttributeChangedSignal("Role"):Connect(applyRole)
+	-- Hold-to-transform touch button: only while a transform can happen; label says what you become.
+	local function refreshTransformButton()
+		local on = TransformController.available()
+		TouchButtons.setActionVisible("Critter", "Transform", on)
+		local btn = TouchButtons.get("Critter", "Transform")
+		if btn then
+			btn.Text = TransformController.target()
+		end
+	end
+	for _, attr in { "Team", "Role" } do
+		player:GetAttributeChangedSignal(attr):Connect(refreshTransformButton)
+	end
+	refreshTransformButton()
 	setupGrabFlow()
 end
 

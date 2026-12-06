@@ -34,6 +34,67 @@ Critters.TailFade = {
 }
 Critters.CameraOffsetY = { Squirrel = 0.6, Raccoon = 0.35, Hamster = 0.3, RedPanda = 0.4 }
 
+------------------------------------------------------------------ species stats (owner feedback #2 C13, 2026-12-06)
+-- Every species has its own physical stats from its real traits. Each stat is a multiplier on the shared base
+-- (1.00 = old uniform critter): speed x CRITTER_BASE_SPEED (Rangers: x RANGER_WALK), jump x JumpPower 50,
+-- carry x carry capacity (Formulas.speciesCarryMult / carryMaxFor), health x MAX_HEALTH 100, stealth = how hard the
+-- critter is to notice (NPC sight meters fill at 1 / stealth speed, VisionService). Trade-off rule: the five
+-- (mult - 1) values of every species sum to 0 (+-0.01), and health falls as speed rises (fast = fragile, slow = tanky).
+-- Applied server-side only (MovementService, CombatService, PickupService via Formulas, VisionService); clients may
+-- read the same table for the picker UI. Never sold: species come from play (starter or the den Spin Machine).
+export type SpeciesStats = {
+	speed: number, jump: number, carry: number, health: number, stealth: number,
+	starter: boolean,           -- owned by everyone from the start
+	needsModel: boolean,        -- true = no Blender rig yet: never offered by spins, never selectable
+	spinRarity: string?,        -- Config/Spins pool rarity for non-starter species
+	displayName: string,
+	why: string,                -- one-line rationale from the real animal
+}
+Critters.Stats = {
+	-- Launch line-up (all starters).
+	Squirrel = { speed = 1.10, jump = 1.22, carry = 0.86, health = 0.85, stealth = 0.97, starter = true, needsModel = false,
+		displayName = "Squirrel",
+		why = "Tree-top sprinter with springy legs: fastest runner and best jumper, but small cheeks and a fragile frame; the bushy tail gives it away." },
+	Hamster = { speed = 1.02, jump = 0.80, carry = 1.20, health = 0.90, stealth = 1.08, starter = true, needsModel = false,
+		displayName = "Hamster",
+		why = "Wheel-runner with stretchy cheek pouches: carries the most and is tiny to spot, but stubby legs barely jump and it bruises easily." },
+	Raccoon = { speed = 0.96, jump = 0.88, carry = 1.10, health = 1.00, stealth = 1.06, starter = true, needsModel = false,
+		displayName = "Raccoon",
+		why = "Masked night prowler with clever hands: sneaky and carries a lot, but a plodding walker and heavy jumper." },
+	RedPanda = { speed = 0.92, jump = 1.06, carry = 0.96, health = 1.15, stealth = 0.91, starter = true, needsModel = false,
+		displayName = "Red Panda",
+		why = "Sure-footed climber in a thick fluffy coat: toughest critter and a good jumper, but slow on the ground and its bright red fur stands out in town." },
+	-- Future animals: config only until a Blender model + rig exists (needsModel = true keeps them out of spins).
+	Bunny = { speed = 1.05, jump = 1.35, carry = 0.85, health = 0.85, stealth = 0.90, starter = false, needsModel = true,
+		spinRarity = "Rare", displayName = "Bunny",
+		why = "Big hind legs make it the champion hopper, but it carries little, tires easily and those tall ears poke out of every hiding spot." },
+	Otter = { speed = 0.98, jump = 0.96, carry = 1.06, health = 0.98, stealth = 1.02, starter = false, needsModel = true,
+		spinRarity = "Rare", displayName = "Otter",
+		why = "Sleek all-rounder that tucks snacks in its arm-pit pocket, but a waddler on land with no standout strength." },
+	Turtle = { speed = 0.80, jump = 0.70, carry = 1.15, health = 1.40, stealth = 0.95, starter = false, needsModel = true,
+		spinRarity = "Epic", displayName = "Turtle",
+		why = "Shell-armoured tank that can stack snacks on its back, but the slowest walker and barely leaves the ground." },
+	CheetahCub = { speed = 1.22, jump = 1.10, carry = 0.85, health = 0.75, stealth = 1.08, starter = false, needsModel = true,
+		spinRarity = "Legendary", displayName = "Cheetah Cub",
+		why = "Spotted speedster with a camouflage coat: fastest of all and well hidden, but light-boned and fragile with tiny carrying paws." },
+} :: { [string]: SpeciesStats }
+
+-- Roblox Humanoid defaults the jump stat multiplies (Formulas.speciesJump).
+Critters.BaseJumpPower = 50
+Critters.BaseJumpHeight = 7.2
+
+-- Order for pickers / docs (launch first).
+Critters.AllSpecies = { "Squirrel", "Hamster", "Raccoon", "RedPanda", "Bunny", "Otter", "Turtle", "CheetahCub" }
+
+local NEUTRAL: SpeciesStats = { speed = 1, jump = 1, carry = 1, health = 1, stealth = 1, starter = true, needsModel = false,
+	displayName = "Critter", why = "" }
+
+-- Stats for a species (neutral 1.0 profile for unknown / placeholder species).
+function Critters.statsOf(species: any): SpeciesStats
+	local s = if type(species) == "string" then Critters.Stats[species] else nil
+	return s or NEUTRAL
+end
+
 -- Animation ids (filled after upload; "" = not uploaded yet, the caller falls back to Roblox defaults for
 -- locomotion and skips the rest). Keys are clip names from anim_clips.json; a species variant is
 -- "<clip>_<filekey>" (e.g. "paws_up_squirrel", "walk_hamster") and wins over the base clip.

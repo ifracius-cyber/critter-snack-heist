@@ -99,7 +99,7 @@ local Npc = {
 		MinFactor = 0.1,
 	},
 
-	-- Names: cute generated critter names + a "BOT" tag in the UI
+	-- Names: cute generated critter names, never shown (owner 2026-12-06: bots blend in as real players, no BOT tag)
 	NameFirst = { "Pip", "Bun", "Mochi", "Tater", "Waffles", "Biscuit", "Nugget", "Pudding", "Sprinkle", "Doodle",
 		"Pickle", "Muffin", "Toffee", "Bean", "Crumpet", "Noodle", "Peanut", "Jellybean", "Sesame", "Clover" },
 	NameSecond = { "Whiskers", "Paws", "Snout", "Tail", "Nibbles", "Fluff", "Scoot", "Bop", "Sniff", "Wiggle" },

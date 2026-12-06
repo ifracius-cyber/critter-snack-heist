@@ -14,7 +14,7 @@
 	  HealthBar (bottom centre: hp_frame + tinted hp_fill, trail, flash, heart, label)
 	ZoneRings (Folder in PlayerGui) -> Billboard_<zoneId> (BillboardGui) -> Ring_<zoneId>   -- ZoneRingController
 	Map (ScreenGui, DisplayOrder 32, Enabled false) -> Dim, Window (panel_wood, ISLAND MAP, MapClip -> MapImage, Pins) -- MapController
-	Backpack (ScreenGui, DisplayOrder 33, Enabled false) -> Dim, Window (panel_wood, BACKPACK, WeightRow, Well, Footer) -- BackpackController
+	Backpack (ScreenGui, DisplayOrder 33, Enabled false) -> Dim, Window (panel_wood, BACKPACK, Body -> BagPanel / TargetPanel / EquipPanel, Footer) -- BackpackController (C8)
 	Toasts (ScreenGui, DisplayOrder 20)                                         -- ToastController
 	  ThemeLink
 	  Stack (Frame, top-right) -> Toast_<n> (Frame) -> Plank (header_plank), Icon, Text   (max 3, ~2.5 s)
@@ -28,12 +28,21 @@
 	  Window (Frame, Bounce UIScale) -> Panel (panel_wood), Header (header_plank "SHOP"), Close (close_button),
 	    Body -> Tabs (Tab_Passes/Gumdrops/Boosts/Bundles/Codes), Hint, Well (panel_inner) -> Grid
 	      (Tile_<key> = rarity_frame ImageButton -> Tag?, Icon (3D), Name, Detail, PricePill, Buy (green)), Codes, Status
+	Spin (ScreenGui, DisplayOrder 34, Enabled false) -> Dim, Window (panel_wood, SPIN MACHINE, ReelWell, Status, Progress,
+	  Odds, SpinButton, Result, Workshop -> List -> Row_<gadget>)            -- SpinController (C13)
+	ExitPicker (ScreenGui, DisplayOrder 35, Enabled false) -> Window (panel_wood, exit name, Well -> List -> Row_<dest>) -- ExitPointController (C10)
+	HeistBanner (ScreenGui, DisplayOrder 6) -> Banner (header_plank ImageButton: Star, Title, Detail countdown)        -- HeistBannerController (C11)
+	  + PlayerGui.HeistMarkerGui (BillboardGui on workspace.Terrain.HeistMarker Attachment)
+	PlayerGui.WorldSigns (Folder) -> Sign_<n> (BillboardGui over SellStation / ExitPoint markers)          -- WorldSignsController (C9/C10)
 	Settings (ScreenGui, DisplayOrder 31, Enabled false)                        -- SettingsController
 	  ThemeLink
 	  Dim (TextButton)
 	  Window (Frame) -> Panel, Header "SETTINGS", Close, ReducedMotionRow -> Well, Label, Toggle (toggle_on/off)
 
 	KoOverlay (ScreenGui, DisplayOrder 25, Enabled false)                       -- FeedbackController
+	KoScreen (ScreenGui, DisplayOrder 24, Enabled while KO) -> Border (4 flat frames), Stars (Star1..5) -- FirstPersonController
+	  + Lighting.KoDesaturate (ColorCorrectionEffect, client-local)
+	Hud.TransformHold (wood bezel + gold Fill disc, left of HealthBar)          -- HudController + TransformController
 	  Dim (Frame), Card (Frame) -> Panel (panel_wood), Header "Knocked out!", Stars (glyph_star x3), Detail, Countdown
 	TravelFade (ScreenGui, DisplayOrder 40, Enabled false)                      -- FeedbackController
 	  Fade (Frame) -> Label
@@ -77,6 +86,12 @@ local CritterController = require(Controllers.CritterController)
 local ZoneRingController = require(Controllers.ZoneRingController)
 local MapController = require(Controllers.MapController)
 local BackpackController = require(Controllers.BackpackController)
+local TransformController = require(Controllers.TransformController)
+local FirstPersonController = require(Controllers.FirstPersonController)
+local SpinController = require(Controllers.SpinController)
+local ExitPointController = require(Controllers.ExitPointController)
+local HeistBannerController = require(Controllers.HeistBannerController)
+local WorldSignsController = require(Controllers.WorldSignsController)
 
 local function start(name: string, fn: () -> ())
 	local ok, err = pcall(fn)
@@ -93,7 +108,7 @@ start("TouchButtons", TouchButtons.init)
 start("InputController", InputController.init)
 start("ShopController", ShopController.init)
 start("SettingsController", SettingsController.init)
-start("BotController", BotController.init) -- AI bot overhead tags ("BOT" label) + "!" bubbles
+start("BotController", BotController.init) -- bot overhead tags, parked off (SHOW_BOT_TAG=false): bots blend in as players
 start("WindController", WindController.init) -- foliage sway (tag WindSway) + park leaf drift; off with reduced motion
 start("WaterController", WaterController.init) -- ocean ripple/sparkle drift (tag WaterSurface) + shore foam pulse (tag ShoreFoam)
 start("NeonSignController", NeonSignController.init) -- shop neon signs: day/night look + HeistZone State (tag NeonSign)
@@ -104,6 +119,12 @@ start("CritterController", CritterController.init) -- Blender critter: animation
 start("ZoneRingController", ZoneRingController.init) -- heist-site rings above the shops, distance fade
 start("MapController", MapController.init) -- island map (M / Map button)
 start("BackpackController", BackpackController.init) -- backpack panel (B / Backpack button)
+start("TransformController", TransformController.init) -- C7 hold F / "Bandit" button: Civilian <-> Bandit (server-timed)
+start("FirstPersonController", FirstPersonController.init) -- B6 locked first person: own paws visible + KO screen
+start("SpinController", SpinController.init) -- C13 den Spin Machine modal + gadget workshop (SpinPrompt)
+start("ExitPointController", ExitPointController.init) -- C10 Exit Point destination picker (NotifyExitPoint)
+start("HeistBannerController", HeistBannerController.init) -- C11 Big Heist banner + countdown + site marker
+start("WorldSignsController", WorldSignsController.init) -- C9/C10 signs over Sell Stations / Exit Points; Bandit-only prompts
 
 local function closeModals(except: string?)
 	if except ~= "Shop" then
@@ -118,6 +139,19 @@ local function closeModals(except: string?)
 	if except ~= "Backpack" then
 		BackpackController.close()
 	end
+	if except ~= "Spin" then
+		SpinController.close()
+	end
+	if except ~= "Exit" then
+		ExitPointController.close()
+	end
+end
+SpinController.beforeOpen = function()
+	closeModals("Spin")
+end
+HeistBannerController.onOpenMap = function()   -- C11: tap the heist banner = map with the heist pin
+	closeModals("Map")
+	MapController.open()
 end
 
 -- Left stack buttons. Shop/Settings open only from these taps (never auto-opened).

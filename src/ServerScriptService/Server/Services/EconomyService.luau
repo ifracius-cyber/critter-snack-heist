@@ -7,6 +7,7 @@
 -- crumbsEarned only ever receives UNBOOSTED amounts.
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local CollectionService = game:GetService("CollectionService")
 
 local Shared = ReplicatedStorage.Shared
 local Types = require(Shared.Types)
@@ -21,6 +22,8 @@ local Safes = require(Shared.Config.Safes)
 local Power = require(Shared.Config.Power)
 local GumdropShop = require(Shared.Config.GumdropShop)
 local Cosmetics = require(Shared.Config.Cosmetics)
+local SellStations = require(Shared.Config.SellStations)   -- C9
+local Heists = require(Shared.Config.Heists)               -- C11 loot values
 local Util = require(script.Parent.Parent.Util)
 local Actor = require(script.Parent.Parent.Actor)
 local DataService = require(script.Parent.DataService)
@@ -62,6 +65,11 @@ EconomyService.carryHooks = carryHooks
 EconomyService.districtBonusOf = function(_player: Player): number
 	return 0
 end
+-- C11: set by HeistEventService. Called after a Crumbton sale that included heist loot (Config/Heists.isLoot).
+EconomyService.onCitySold = function(_player: Player, _heistItems: { Types.PickupItem }, _heistCrumbs: number) end
+-- C13: set by SpinService. Called after any Sell Station sale with the unboosted value sold (spin ticket progress,
+-- same rule as tunnel banking).
+EconomyService.onStationSold = function(_player: Player, _value: number) end
 
 local sellLog: { [Player]: { SellEntry } } = {}
 local lastMarketSell: { [Player]: SellEntry } = {}
@@ -361,24 +369,41 @@ local function sellCity(player: Player, p: Profile, venue: Types.SellVenue, indi
 	if Util.strAttr(player, "RideId", "") ~= "" then
 		return fail("WrongState")
 	end
-	local tag = if venue == "SnackSwapCart" then "SnackSwapCart" else "CrateDock"
+	-- C9: Sell Stations are the player venue; the old carts / Crate Dock are parked for humans (flag), bots keep them.
+	local station = venue == "SellStation"
+	if station and not SellStations.Enabled then
+		return fail("Locked")
+	end
+	if not station then
+		local legacyOk = if Actor.isBot(player) then SellStations.LegacyCartsForBots else SellStations.LegacyCartsForPlayers
+		if not legacyOk then
+			return fail("Locked")
+		end
+	end
+	local tag = if station then "SellStation" elseif venue == "SnackSwapCart" then "SnackSwapCart" else "CrateDock"
 	if not Util.playerNearTagged(player, tag, Constants.SELL_RANGE) then
 		return fail("TooFar")
 	end
 	local wantKind = if venue == "SnackSwapCart" then "Snack" else "Crate"
+	local function wanted(kind: string): boolean
+		if station then
+			return SellStations.Kinds[kind] == true
+		end
+		return kind == wantKind
+	end
 	local carried = carryHooks.list(player)
 	local chosen: { CarriedEntry } = {}
 	if indices then
 		for _, i in indices do
 			local e = carried[i]
-			if not e or e.item.kind ~= wantKind then
+			if not e or not wanted(e.item.kind) or table.find(chosen, e) then
 				return fail("BadPayload")
 			end
 			table.insert(chosen, e)
 		end
 	else
 		for _, e in carried do
-			if e.item.kind == wantKind then
+			if wanted(e.item.kind) then
 				table.insert(chosen, e)
 			end
 		end
@@ -392,25 +417,45 @@ local function sellCity(player: Player, p: Profile, venue: Types.SellVenue, indi
 	local venueMult = if venue == "CrateDock" then Constants.CRATE_DOCK_MULT else 1
 	local starPerk = starPerkReady[player] == true and (p.permanent.power[p.permanent.species] or 1) >= Power.StarPerkLevel
 	local total, unboosted = 0, 0
+	local heistTotal = 0
+	local heistItems: { Types.PickupItem } = {}
 	local uids: { string } = {}
 	for n, e in chosen do
-		local base = EconomyService.itemValue(e.item.kind, e.item.itemId, e.item.crateContents, nil)
-		local value = base * venueMult * mult * (if venue == "SnackSwapCart" then 1 + crew else 1)
+		local loot = Heists.isLoot(e.item.itemId)
+		-- C11 heist loot carries its own value (no Snacks def); everything else is priced from config as before.
+		local base = EconomyService.itemValue(e.item.kind, e.item.itemId, e.item.crateContents, if loot then e.item.value else nil)
+		local kindMult = venueMult
+		local crewMult = if venue == "SnackSwapCart" then 1 + crew else 1
+		if station then
+			kindMult = if e.item.kind == "Crate" then SellStations.CrateMult else 1
+			crewMult = if e.item.kind == "Snack" and SellStations.CrewBonusOnSnacks then 1 + crew else 1
+		end
+		local value = base * kindMult * mult * crewMult * (if loot then Heists.SellBonus else 1)
 		if n == 1 and starPerk then
 			value *= 1 + Power.StarPerkBonus
 		end
 		total += value
 		unboosted += base
+		if loot then
+			heistTotal += value
+			table.insert(heistItems, e.item)
+		end
 		table.insert(uids, e.uid)
 	end
 	starPerkReady[player] = nil
 	carryHooks.remove(player, uids)
+	if #heistItems > 0 then
+		task.spawn(EconomyService.onCitySold, player, heistItems, math.floor(heistTotal))
+	end
 	local paid = math.floor(total)
 	local balance = p.carry.pocketCrumbs
 	if paid > 0 then
 		balance = EconomyService.addPocket(player, paid, "Sell", unboosted)
 	end
 	recordSell(player, unboosted)
+	if station and unboosted > 0 then
+		task.spawn(EconomyService.onStationSold, player, unboosted)
+	end
 	if not p.permanent.firstHaulPaid then
 		p.permanent.firstHaulPaid = true
 		-- TODO(TutorialService): the tutorial end unlocks the den; until it exists the first cart sale does.
@@ -751,7 +796,74 @@ end
 
 ------------------------------------------------------------------ lifecycle
 local SPECIES_AND_RANGER = { "Squirrel", "Raccoon", "Hamster", "RedPanda", "Ranger" }
-local VENUES = { "SnackSwapCart", "CrateDock", "HollowMarket" }
+local VENUES = { "SnackSwapCart", "CrateDock", "HollowMarket", "SellStation" }   -- C9 SellStation
+
+------------------------------------------------------------------ C9 Sell Station prompts (Crumbton)
+-- Each SellStation marker (invisible part) gets a server-created "Sell" ProximityPrompt. Triggered = the same
+-- server path as RequestSellSnacks {venue = "SellStation"} (all carried snacks / crates / heist loot), with a small
+-- per-player cooldown. Feedback goes out as toasts (ToastController codes station_*).
+local stationCooldown: { [Player]: number } = {}
+
+local function stationAnchor(inst: Instance): BasePart?
+	if inst:IsA("BasePart") then
+		return inst
+	end
+	if inst:IsA("Model") then
+		local primary = inst.PrimaryPart
+		if primary then
+			return primary
+		end
+		return inst:FindFirstChildWhichIsA("BasePart", true)
+	end
+	return nil
+end
+
+local function onStationTriggered(player: Player)
+	local now = Util.now()
+	if now < (stationCooldown[player] or 0) then
+		return
+	end
+	stationCooldown[player] = now + SellStations.PromptCooldown
+	local res = handleSell(player, { venue = "SellStation", indices = nil })
+	if type(res) ~= "table" then
+		return
+	end
+	if res.ok then
+		local data = res.data
+		if type(data) == "table" and (tonumber(data.sold) or 0) > 0 then
+			Util.toast(player, "station_sold", { count = tonumber(data.sold) or 0, crumbs = tonumber(data.crumbs) or 0 })
+		else
+			Util.toast(player, "station_nothing")
+		end
+	else
+		local err = tostring(res.err)
+		Util.toast(player, if err == "WrongTeam" then "station_bandits_only" else "station_" .. string.lower(err))
+	end
+end
+
+local function addStationPrompt(inst: Instance)
+	if not inst:IsDescendantOf(workspace) then
+		return   -- parked copies (ServerStorage) never get a prompt
+	end
+	local anchor = stationAnchor(inst)
+	if not anchor or anchor:FindFirstChild("SellPrompt") then
+		return
+	end
+	if not Util.isCity(anchor.Position) then
+		return
+	end
+	local prompt = Instance.new("ProximityPrompt")
+	prompt.Name = "SellPrompt"
+	prompt.ActionText = "Sell snacks"
+	prompt.ObjectText = Util.strAttr(inst, "DisplayName", "Sell Station")
+	prompt.HoldDuration = SellStations.PromptHold
+	prompt.MaxActivationDistance = Constants.SELL_RANGE
+	prompt.RequiresLineOfSight = false
+	prompt.KeyboardKeyCode = Enum.KeyCode.E
+	prompt:SetAttribute("BanditOnly", true)   -- client hides it for non-Bandits (WorldSignsController)
+	prompt.Parent = anchor
+	prompt.Triggered:Connect(onStationTriggered)
+end
 
 function EconomyService.init()
 	ShopService.adDoubleHaulAmount = function(player: Player): number
@@ -863,6 +975,16 @@ function EconomyService.init()
 end
 
 function EconomyService.start()
+	-- C9: Sell prompts on every SellStation marker (and on markers placed / un-parked later).
+	for _, inst in CollectionService:GetTagged("SellStation") do
+		addStationPrompt(inst)
+	end
+	CollectionService:GetInstanceAddedSignal("SellStation"):Connect(function(inst: Instance)
+		task.defer(addStationPrompt, inst)
+	end)
+	Players.PlayerRemoving:Connect(function(player: Player)
+		stationCooldown[player] = nil
+	end)
 	task.spawn(function()
 		while true do
 			recomputeMedian()

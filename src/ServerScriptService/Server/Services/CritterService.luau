@@ -22,6 +22,7 @@ local MovementService = require(script.Parent.MovementService)
 local ZoneService = require(script.Parent.ZoneService)
 local CritterRig = require(script.Parent.Parent.CritterRig)
 local Critters = require(Shared.Config.Critters)
+local TransformCfg = require(Shared.Config.Transform)
 
 type Override = {
 	inPen: boolean,
@@ -175,6 +176,61 @@ local function handleBandana(player: Player, up: boolean)
 			CritterService.setTeam(player, "Civilian")
 		end
 	end)
+end
+
+------------------------------------------------------------------ hold-to-transform (C7, TransformService)
+-- Same rules as the bandana toggle above (which stays for bots; players' RequestToggleBandana is parked by
+-- Config/Transform.LegacyBandanaForPlayers). up = Civilian -> Bandit. Returns ok + an optional toast code.
+-- Read-only: safe to call every tick while a hold runs.
+function CritterService.transformCheck(player: Player, up: boolean): (boolean, string?)
+	local o = ov(player)
+	local team = Util.team(player)
+	local state = CritterService.computeState(player)
+	local root = Util.getRoot(player)
+	if not root or team == "Ranger" or o.bandanaPending ~= 0 then
+		return false, nil
+	end
+	if Util.now() < o.bandanaReadyAt then
+		return false, "OnCooldown"
+	end
+	if state == "KO" or state == "InPen" or state == "Traveling" or state == "Bubbled" then
+		return false, nil
+	end
+	if not bandanaPlaceOk(root.Position) then
+		return false, nil
+	end
+	if up then
+		return team == "Civilian", nil
+	end
+	if team ~= "Bandit" then
+		return false, nil
+	end
+	if carryingAnything(player) then
+		return false, "bandana_locked_carrying"
+	end
+	if ZoneService.zoneAt(root.Position) ~= nil then
+		return false, "bandana_locked_zone"
+	end
+	if Status.sinceCombat(player) < Constants.BANDANA_CALM or Util.now() - o.lastRevealOrBubble < Constants.BANDANA_CALM then
+		return false, "bandana_locked_calm"
+	end
+	return true, nil
+end
+
+-- Completes a server-timed hold: re-checks, starts the shared cooldown, switches team (outfit follows the Team
+-- attribute listener in init). Returns true when the team changed.
+function CritterService.transformCommit(player: Player, up: boolean): boolean
+	if not CritterService.transformCheck(player, up) then
+		return false
+	end
+	ov(player).bandanaReadyAt = Util.now() + Constants.BANDANA_CD
+	if up then
+		CritterService.setTeam(player, "Bandit")
+		CritterService.onBanditStart(player)
+	else
+		CritterService.setTeam(player, "Civilian")
+	end
+	return true
 end
 
 ------------------------------------------------------------------ hot / calm (disconnect rule)
@@ -406,6 +462,11 @@ function CritterService.init()
 		end
 		return { up = up }
 	end, function(player: Player, payload: Types.ToggleBandanaPayload)
+		-- PARKED for real players (C7 2026-12-06): hold-to-transform (TransformService) replaces the instant toggle.
+		-- Bots still call this through RemoteGuard.actAs. Flip Config/Transform.LegacyBandanaForPlayers to restore.
+		if not TransformCfg.LegacyBandanaForPlayers and not Actor.isBot(player) then
+			return
+		end
 		handleBandana(player, payload.up)
 	end)
 
@@ -429,7 +490,8 @@ function CritterService.init()
 		if type(v) ~= "table" then
 			return nil
 		end
-		local species = RemoteGuard.V.enum(v.species, Cosmetics.Species :: { any })
+		-- C13: any species with a stat profile may be named; ownership is checked in the handler.
+		local species = RemoteGuard.V.enum(v.species, Critters.AllSpecies :: { any })
 		if not species then
 			return nil
 		end
@@ -439,6 +501,17 @@ function CritterService.init()
 		local root = Util.getRoot(player)
 		if not p or not root or (Util.team(player) ~= "Civilian" and not Util.isHollow(root.Position)) then
 			return
+		end
+		-- C13 species unlock: starters always; others only once won at the Spin Machine and modelled.
+		local st = Critters.statsOf(payload.species)
+		if st.needsModel then
+			return
+		end
+		if not st.starter then
+			local spin = (p.permanent :: any).spin
+			if not (spin and spin.species and spin.species[payload.species] == true) then
+				return
+			end
 		end
 		p.permanent.species = payload.species
 		DataService.markChanged(player, { "permanent", "species" })
