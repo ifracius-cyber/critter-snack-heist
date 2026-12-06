@@ -219,6 +219,58 @@ LOTS = [
     dict(id="ranger_lawn_walk", cls="Walk", poly=rot_rect((300, -296), 0, -6, 6, -12, 8)),
 ]
 
+# =============================================================== variants (owner options; --variant N)
+# 1 = first blockout; 2 = A curved downtown streets + B green forested NW corner (tunnel in a rock face);
+# 3 = 2 + C wavy organic coast (coves, headlands, cliffs all round; beaches only W, S coves, SE harbour).
+VARIANT = {"n": 1, "green_ridge": False, "wobble": (3.2, (61.0, 23.0, 9.0), (1.0, 0.6, 0.3)), "beach_wobble": 0.0}
+ROADS_A = {
+    "boulevard": [(200, -200), (246, -150), (312, -134), (372, -102), (410, -58), (470, -36), (528, -20), (565, 0)],
+    "clock_st": [(450, -238), (430, -196), (424, -152), (398, -104), (368, -62), (386, -18), (420, 30)],
+    "alley_cocoa": [(350, -240), (334, -206), (352, -172), (330, -138)],
+    "alley_toffee": [(170, -60), (226, -40), (282, -54), (330, -22), (372, -30)],
+    "alley_clock": [(528, -134), (560, -160), (600, -150), (628, -160)],
+}
+COAST_C = {  # index -> (px, type) replacements / beach removal for the wavy coast
+    7: ((575, 132), "C"), 8: ((640, 118), "C"), 9: ((700, 70), "C"), 13: ((952, 232), "C"), 14: ((892, 304), "C"),
+    15: ((946, 392), "C"), 35: ((66, 650), "C"), 41: ((146, 306), "C"), 43: ((78, 214), "C"), 27: ((470, 848), "C"),
+}
+
+
+def apply_variant(n):
+    VARIANT["n"] = n
+    if n >= 2:
+        for rd in ROADS:
+            if rd["id"] in ROADS_A:
+                rd["pts"] = ROADS_A[rd["id"]]
+        VARIANT["green_ridge"] = True
+        # downtown proxies: push clear of the new curved streets
+        for k, pr in enumerate(PROXIES):
+            pid, kind, x, z, w, d, h, yaw = pr
+            if kind not in ("tower", "storefront"):
+                continue
+            for _ in range(40):
+                best = None
+                for rd in ROADS:
+                    if rd["kind"] not in ("road", "boulevard", "alley"):
+                        continue
+                    hw = rd["w"] / 2.0 + (SW if rd["kind"] != "alley" else 1.0) + max(w, d) / 2.0 + 1.0
+                    P = spline(rd["pts"], 4.0, False)
+                    for q in P:
+                        dd = math.hypot(x - q[0], z - q[1])
+                        if dd < hw and (best is None or dd - hw < best[0]):
+                            best = (dd - hw, q, dd)
+                if best is None:
+                    break
+                q, dd = best[1], best[2] or 1.0
+                x, z = x + (x - q[0]) / dd * 3.0, z + (z - q[1]) / dd * 3.0
+            PROXIES[k] = (pid, kind, round(x, 1), round(z, 1), w, d, h, yaw)
+    if n >= 3:
+        for i, v in COAST_C.items():
+            COAST[i] = v
+        VARIANT["wobble"] = (11.0, (150.0, 53.0, 17.0), (1.0, 0.55, 0.25))
+        VARIANT["beach_wobble"] = 0.35
+
+
 # =============================================================== layout: buildings, proxies, markers
 OUT_FBX = "../fbx/"
 BUILDINGS = [
@@ -438,7 +490,9 @@ def coast_samples(step=4.0):
         if i:
             s += math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1])
         nx, nz = T[i][1], -T[i][0]
-        d = 3.2 * noise1(s, 11, (61.0, 23.0, 9.0), (1.0, 0.6, 0.3)) * w_cliff[i]
+        amp, wl_, am_ = VARIANT["wobble"]
+        wgt = w_cliff[i] + VARIANT["beach_wobble"] * (1 - w_cliff[i]) * (0.0 if types[i] == "W" else 1.0)
+        d = amp * noise1(s, 11, wl_, am_) * wgt
         out.append((pts[i][0] + nx * d, pts[i][1] + nz * d))
     return out, types
 
@@ -628,7 +682,14 @@ def heightfield(mb, origin, U, V, nu, nv, step, hfun, edge, fam=ROCK):
                 continue
             if max(p[2] for p in q) < 0.3:
                 continue
-            mb.face([(p[0], -p[1], p[2]) for p in q], fam, None, (0, 0, 1))
+            f2 = fam
+            if fam == "auto":
+                ax, az, ay = q[2][0] - q[0][0], q[2][1] - q[0][1], q[2][2] - q[0][2]
+                bx, bz, by = q[3][0] - q[1][0], q[3][1] - q[1][1], q[3][2] - q[1][2]
+                nx_, ny_, nz_ = ay * bz - az * by, az * bx - ax * bz, ax * by - ay * bx
+                nl = math.sqrt(nx_ * nx_ + ny_ * ny_ + nz_ * nz_) or 1.0
+                f2 = GRASS if abs(ny_) / nl > 0.8 else ROCK
+            mb.face([(p[0], -p[1], p[2]) for p in q], f2, None, (0, 0, 1))
             cells.append(q)
     return cells
 
@@ -783,6 +844,13 @@ def ridge_fn(edge):
 
     def h(x, z, u, v):
         dc = poly_dist(edge, x, z)
+        if VARIANT["green_ridge"]:
+            # grassy wooded hill; only the tunnel face (v ~ 0, middle of the run) and the sea side are rock
+            mid = smooth(0.0, 60.0, u) * smooth(0.0, 60.0, L - u)
+            face = smooth(0.0, 3.0 + 40.0 * (1 - mid), v)
+            f = face * smooth(0.0, 10.0, dc) * smooth(0.0, 30.0, u) * smooth(0.0, 30.0, L - u)
+            hill = (26.0 + 6.0 * noise2(x, z, 77, 80.0)) * (0.55 + 0.45 * smooth(0.0, 90.0, v)) + 2.0 * noise2(x, z, 78, 21.0)
+            return -0.6 + f * hill
         f = smooth(0.0, 7.0, v) * smooth(0.0, 14.0, dc) * smooth(0.0, 45.0, u) * smooth(0.0, 45.0, L - u)
         hill = 38.0 + 12.0 * noise2(x, z, 77, 70.0) + 4.0 * noise2(x, z, 78, 17.0)
         return -0.6 + f * hill
@@ -1020,7 +1088,8 @@ def build_geometry():
     groups = MB()
     build_skirt(groups, rows, wt)
     U, V, Lr, hfun = ridge_fn(edge)
-    ridge_cells = heightfield(groups, RIDGE_A, U, V, int(Lr / 6) + 1, 26, 6.0, hfun, edge)
+    ridge_cells = heightfield(groups, RIDGE_A, U, V, int(Lr / 6) + 1, 26, 6.0, hfun, edge,
+                              "auto" if VARIANT["green_ridge"] else ROCK)
     outcrops = []
     for c, R, H, seed in (((842.0, -404.0), 30.0, 16.0, 91), ((852.0, 10.0), 26.0, 13.0, 92), ((20.0, -300.0), 26.0, 10.0, 93)):
         oc = heightfield(groups, (c[0] - R, c[1] - R), (1, 0), (0, 1), int(2 * R / 4), int(2 * R / 4), 4.0,
@@ -1632,6 +1701,8 @@ def build_preview(geo, out, fbx_dir, stage, hidden):
         U, V, Lr, _ = ridge_fn(edge)
         u = (x - RIDGE_A[0]) * U[0] + (z - RIDGE_A[1]) * U[1]
         v = (x - RIDGE_A[0]) * V[0] + (z - RIDGE_A[1]) * V[1]
+        if VARIANT["green_ridge"]:
+            return 0 < u < Lr and 4 < v < 150
         return 40 < u < Lr - 40 and 14 < v < 140
     forest = lambda x, z: land(x, z) and clear_of_roads(x, z, 3) and not in_ridge(x, z)  # noqa: E731
     shade = [k for k in ("fol_tree_shade", "fol_tree_sapling") if k in lib] or ["prop_palm"]
@@ -1641,10 +1712,23 @@ def build_preview(geo, out, fbx_dir, stage, hidden):
         instance(lib, rng.choice(shade), x, z, rng.uniform(0, 360), rng.uniform(1.4, 2.2), stage)
     # ridge top trees
     U, V, Lr, hfun = ridge_fn(edge)
-    for x, z in scatter(rng, 40, lambda x, z: land(x, z, 16) and in_ridge(x, z), -60, 260, -470, -240, 16, taken):
+    ridge_n = 130 if VARIANT["green_ridge"] else 40
+
+    def ridge_ok(x, z):
+        if not (land(x, z, 12) and in_ridge(x, z)):
+            return False
+        if not VARIANT["green_ridge"]:
+            return True
         u = (x - RIDGE_A[0]) * U[0] + (z - RIDGE_A[1]) * U[1]
         v = (x - RIDGE_A[0]) * V[0] + (z - RIDGE_A[1]) * V[1]
-        instance(lib, rng.choice(shade), x, z, rng.uniform(0, 360), rng.uniform(1.4, 2.0), stage, y=hfun(x, z, u, v) - 0.5)
+        return v > 10 or u < 60 or u > Lr - 60
+    for x, z in scatter(rng, ridge_n, ridge_ok, -60, 260, -470, -240, 11 if VARIANT["green_ridge"] else 16, taken):
+        u = (x - RIDGE_A[0]) * U[0] + (z - RIDGE_A[1]) * U[1]
+        v = (x - RIDGE_A[0]) * V[0] + (z - RIDGE_A[1]) * V[1]
+        kinds = shade + ([k for k in ("fol_bush_round", "fol_bush_flowering") if k in lib] if VARIANT["green_ridge"] else [])
+        a = rng.choice(kinds)
+        instance(lib, a, x, z, rng.uniform(0, 360), rng.uniform(1.4, 2.0) if "tree" in a else rng.uniform(1.5, 2.4), stage,
+                 y=hfun(x, z, u, v) - 0.5)
     # park: palms + blossoms
     park = lambda x, z: forest(x, z) and x > 560 and z < -150  # noqa: E731
     bl = [k for k in ("fol_tree_blossom",) if k in lib] or shade
@@ -1719,6 +1803,27 @@ def compose_side_by_side(concept_png, render_png, out_png):
     img.save()
 
 
+def compose_row(pngs, out_png, gap=24):
+    np = K._np()
+    arrs = []
+    for f in pngs:
+        im = bpy.data.images.load(f, check_existing=False)
+        arrs.append(np.array(im.pixels[:], np.float32).reshape(im.size[1], im.size[0], 4))
+    h = max(a.shape[0] for a in arrs)
+    W = sum(a.shape[1] for a in arrs) + gap * (len(arrs) - 1)
+    out = np.ones((h, W, 4), np.float32)
+    out[..., :3] = 0.12
+    x = 0
+    for a in arrs:
+        out[h - a.shape[0]:, x:x + a.shape[1]] = a
+        x += a.shape[1] + gap
+    img = bpy.data.images.new("_row", width=W, height=h, alpha=False)
+    img.pixels.foreach_set(out.ravel())
+    img.filepath_raw = out_png
+    img.file_format = "PNG"
+    img.save()
+
+
 def render(cam, path, res, ortho=None, loc=None, target=None, lens=35):
     import pbr_bake
     scene = bpy.context.scene
@@ -1752,6 +1857,12 @@ def run_blender(args):
     prev_dir = os.path.join(out, "previews")
     for d in (root, tex_dir, tile_dir, prev_dir):
         os.makedirs(d, exist_ok=True)
+    apply_variant(args.variant)
+    if args.option:
+        root = os.path.join(root, "options", "option%d" % args.variant)
+        tile_dir = os.path.join(root, "tiles")
+        os.makedirs(root, exist_ok=True)
+        args.no_export = True
     pbr_bake.clear_scene()
     gen_textures(tex_dir, args.regen_textures)
     geo = build_geometry()
@@ -1929,7 +2040,24 @@ def run_blender(args):
                  ("The Pen", 332, 342), ("Seawall Boardwalk", 520, 130), ("Lighthouse", 690, 360), ("Harbor", 690, 210),
                  ("N. Culvert", 800, -430), ("S. Drainpipe", 850, 50), ("Cinnamon Bun", 205, -165),
                  ("Dune Beach", 540, -470), ("Bakery Beach", -20, 40)]
+        if VARIANT["n"] >= 3:
+            items = [it for it in items if it[0] != "Dune Beach"]
         labels(lbl, items)
+        if args.option:
+            titles = {1: "1 Current", 2: "2 Streets + green NW", 3: "3 + wavy coast"}
+            OPT = (402.65, 52.9, 1070.2)        # fixed top-down camera = option 1 framing
+            labels(lbl, [(titles[args.variant], OPT[0], -OPT[1] - OPT[2] / 2 + 34)], size=40.0)
+            topo = os.path.join(prev_dir, "island_option%d_topdown.png" % args.variant)
+            render(cam, topo, (1024, 1024), ortho=OPT)
+            if args.variant == 3:
+                lbl.hide_render = True
+                render(cam, os.path.join(prev_dir, "island_option3_coast_aerial.png"), (1600, 900),
+                       loc=(1000, -190, 48), target=(700, 40, -6), lens=24)
+            opts = [os.path.join(prev_dir, "island_option%d_topdown.png" % k) for k in (1, 2, 3)]
+            if all(os.path.exists(f) for f in opts):
+                compose_row(opts, os.path.join(prev_dir, "island_options_3panel.png"))
+            bpy.ops.wm.save_as_mainfile(filepath=os.path.join(root, NAME + "_option%d.blend" % args.variant))
+            return False
         top = os.path.join(prev_dir, NAME + "_topdown.png")
         render(cam, top, (1024, 1024), ortho=(cxm, -czm, span))
         compose_side_by_side(concept, top, os.path.join(prev_dir, NAME + "_topdown_vs_concept.png"))
@@ -1977,6 +2105,7 @@ def setup_scene():
 
 
 def run_dry(args):
+    apply_variant(args.variant)
     geo = build_geometry()
     edge = geo["edge"]
     xs, zs = [p[0] for p in edge], [p[1] for p in edge]
@@ -1995,6 +2124,8 @@ def _parse(argv):
     p = argparse.ArgumentParser(description="Build the Crumbton island map tiles.")
     p.add_argument("--out")
     p.add_argument("--grid", default="3x3")
+    p.add_argument("--variant", type=int, default=1, help="1 first blockout, 2 = A+B, 3 = A+B+C")
+    p.add_argument("--option", action="store_true", help="owner-option preview only (no export/JSON in the main folder)")
     p.add_argument("--no-previews", action="store_true")
     p.add_argument("--no-export", action="store_true")
     p.add_argument("--no-fail", action="store_true")
