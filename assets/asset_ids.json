@@ -28,16 +28,31 @@
     "vfx_rune_disc": 108411925168437
   },
   "vfx_images": {
-    "vfx_charge_swirl": 108812583113751, "vfx_charge_swirl_color": 108176187454780,
-    "vfx_energy_ring": 120746375546182, "vfx_energy_ring_color": 90990917910098,
-    "vfx_energy_wisp": 98600496800343, "vfx_energy_wisp_color": 93912751325421,
-    "vfx_paw_print_fade": 105900857013356, "vfx_paw_print_fade_color": 121956884002130,
-    "vfx_rune_circle_spin": 78767106415084, "vfx_rune_circle_spin_color": 123344272196499,
-    "vfx_spark_crackle": 125088938802363, "vfx_spark_crackle_color": 99717550386879,
-    "vfx_sparkle_motes": 96449160776776, "vfx_sparkle_motes_color": 93663108145244,
-    "vfx_star_burst": 72502814392179, "vfx_star_burst_color": 94491411878063,
-    "vfx_glow_soft": 84673126577768, "vfx_paw_print": 87986455541762,
-    "vfx_rune_circle": 107072367931192, "vfx_streak": 119163300239890,
-    "vfx_charge_ring_Color": 97584729120036, "vfx_rune_disc_Color": 71532981049581
+    "vfx_charge_swirl": 108812583113751,
+    "vfx_charge_swirl_color": 108176187454780,
+    "vfx_energy_ring": 120746375546182,
+    "vfx_energy_ring_color": 90990917910098,
+    "vfx_energy_wisp": 98600496800343,
+    "vfx_energy_wisp_color": 93912751325421,
+    "vfx_paw_print_fade": 105900857013356,
+    "vfx_paw_print_fade_color": 121956884002130,
+    "vfx_rune_circle_spin": 78767106415084,
+    "vfx_rune_circle_spin_color": 123344272196499,
+    "vfx_spark_crackle": 125088938802363,
+    "vfx_spark_crackle_color": 99717550386879,
+    "vfx_sparkle_motes": 96449160776776,
+    "vfx_sparkle_motes_color": 93663108145244,
+    "vfx_star_burst": 72502814392179,
+    "vfx_star_burst_color": 94491411878063,
+    "vfx_glow_soft": 84673126577768,
+    "vfx_paw_print": 87986455541762,
+    "vfx_rune_circle": 107072367931192,
+    "vfx_streak": 119163300239890,
+    "vfx_charge_ring_Color": 97584729120036,
+    "vfx_rune_disc_Color": 71532981049581
+  },
+  "buildings": {
+    "bld_butterbun_bakery": 135974195349939,
+    "bld_butterbun_bakery_Interior": 123222696490817
   }
 }
