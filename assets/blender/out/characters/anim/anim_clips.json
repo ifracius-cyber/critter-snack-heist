@@ -1,0 +1,824 @@
+{
+ "fps": 30,
+ "clips": {
+  "walk": {
+   "frames": 32,
+   "seconds": 1.067,
+   "loop": true,
+   "priority": "Movement",
+   "mask": "full",
+   "desc": "walk cycle, in place",
+   "markers": [
+    {
+     "name": "Footstep",
+     "frame": 8,
+     "time": 0.267,
+     "value": "L"
+    },
+    {
+     "name": "Footstep",
+     "frame": 24,
+     "time": 0.8,
+     "value": "R"
+    }
+   ],
+   "channels": "body",
+   "variants": [
+    "squirrel",
+    "raccoon",
+    "hamster",
+    "redpanda"
+   ]
+  },
+  "run": {
+   "frames": 20,
+   "seconds": 0.667,
+   "loop": true,
+   "priority": "Movement",
+   "mask": "full",
+   "desc": "run / sprint cycle",
+   "markers": [
+    {
+     "name": "Footstep",
+     "frame": 5,
+     "time": 0.167,
+     "value": "L"
+    },
+    {
+     "name": "Footstep",
+     "frame": 15,
+     "time": 0.5,
+     "value": "R"
+    }
+   ],
+   "channels": "body",
+   "variants": [
+    "squirrel",
+    "raccoon",
+    "hamster",
+    "redpanda"
+   ]
+  },
+  "sneak": {
+   "frames": 48,
+   "seconds": 1.6,
+   "loop": true,
+   "priority": "Movement",
+   "mask": "full",
+   "desc": "tiptoe sneak (Snack Bandit mode)",
+   "markers": [
+    {
+     "name": "Footstep",
+     "frame": 12,
+     "time": 0.4,
+     "value": "L"
+    },
+    {
+     "name": "Footstep",
+     "frame": 36,
+     "time": 1.2,
+     "value": "R"
+    }
+   ],
+   "channels": "body",
+   "variants": [
+    "squirrel",
+    "raccoon",
+    "hamster",
+    "redpanda"
+   ]
+  },
+  "carry_walk": {
+   "frames": 36,
+   "seconds": 1.2,
+   "loop": true,
+   "priority": "Movement",
+   "mask": "full",
+   "desc": "walk with the loot sack over the right shoulder",
+   "markers": [
+    {
+     "name": "Footstep",
+     "frame": 9,
+     "time": 0.3,
+     "value": "L"
+    },
+    {
+     "name": "Footstep",
+     "frame": 27,
+     "time": 0.9,
+     "value": "R"
+    }
+   ],
+   "channels": "body",
+   "variants": [
+    "squirrel",
+    "raccoon",
+    "hamster",
+    "redpanda"
+   ]
+  },
+  "carry_run": {
+   "frames": 24,
+   "seconds": 0.8,
+   "loop": true,
+   "priority": "Movement",
+   "mask": "full",
+   "desc": "run with the loot sack",
+   "markers": [
+    {
+     "name": "Footstep",
+     "frame": 6,
+     "time": 0.2,
+     "value": "L"
+    },
+    {
+     "name": "Footstep",
+     "frame": 18,
+     "time": 0.6,
+     "value": "R"
+    }
+   ],
+   "channels": "body",
+   "variants": []
+  },
+  "carry_walk_heavy": {
+   "frames": 44,
+   "seconds": 1.467,
+   "loop": true,
+   "priority": "Movement",
+   "mask": "full",
+   "desc": "heavy sack: slower, deeper bob, waddle",
+   "markers": [
+    {
+     "name": "Footstep",
+     "frame": 11,
+     "time": 0.367,
+     "value": "L"
+    },
+    {
+     "name": "Footstep",
+     "frame": 33,
+     "time": 1.1,
+     "value": "R"
+    }
+   ],
+   "channels": "body",
+   "variants": []
+  },
+  "idle": {
+   "frames": 120,
+   "seconds": 4.0,
+   "loop": true,
+   "priority": "Idle",
+   "mask": "full",
+   "desc": "breathing idle, weight shift, tail sway",
+   "markers": [],
+   "channels": "body",
+   "variants": [
+    "squirrel",
+    "raccoon",
+    "hamster",
+    "redpanda"
+   ]
+  },
+  "idle2": {
+   "frames": 180,
+   "seconds": 6.0,
+   "loop": true,
+   "priority": "Idle",
+   "mask": "full",
+   "desc": "idle variant: look around, tail flick",
+   "markers": [],
+   "channels": "body",
+   "variants": []
+  },
+  "jump": {
+   "frames": 12,
+   "seconds": 0.4,
+   "loop": false,
+   "priority": "Movement",
+   "mask": "full",
+   "desc": "take-off into tuck (Roblox plays it as the jump starts)",
+   "markers": [],
+   "channels": "body",
+   "variants": []
+  },
+  "fall": {
+   "frames": 24,
+   "seconds": 0.8,
+   "loop": true,
+   "priority": "Movement",
+   "mask": "full",
+   "desc": "falling: paws flail, legs bicycle",
+   "markers": [],
+   "channels": "body",
+   "variants": []
+  },
+  "land": {
+   "frames": 14,
+   "seconds": 0.467,
+   "loop": false,
+   "priority": "Movement",
+   "mask": "full",
+   "desc": "landing squash and recover",
+   "markers": [
+    {
+     "name": "Footstep",
+     "frame": 1,
+     "time": 0.033,
+     "value": "L"
+    },
+    {
+     "name": "Footstep",
+     "frame": 2,
+     "time": 0.067,
+     "value": "R"
+    }
+   ],
+   "channels": "body",
+   "variants": []
+  },
+  "swim": {
+   "frames": 36,
+   "seconds": 1.2,
+   "loop": true,
+   "priority": "Movement",
+   "mask": "full",
+   "desc": "surface dog-paddle, head up, tail rudder",
+   "markers": [],
+   "channels": "body",
+   "variants": []
+  },
+  "climb": {
+   "frames": 30,
+   "seconds": 1.0,
+   "loop": false,
+   "priority": "Action",
+   "mask": "full",
+   "desc": "short ledge mantle: reach, pull, knee up, stand (script moves the HRP)",
+   "markers": [
+    {
+     "name": "GrabFrame",
+     "frame": 4,
+     "time": 0.133,
+     "value": "ledge"
+    },
+    {
+     "name": "Footstep",
+     "frame": 22,
+     "time": 0.733,
+     "value": "L"
+    },
+    {
+     "name": "Footstep",
+     "frame": 28,
+     "time": 0.933,
+     "value": "R"
+    }
+   ],
+   "channels": "body",
+   "variants": []
+  },
+  "carry_idle": {
+   "frames": 90,
+   "seconds": 3.0,
+   "loop": true,
+   "priority": "Idle",
+   "mask": "full",
+   "desc": "standing with the loot sack over the right shoulder",
+   "markers": [],
+   "channels": "body",
+   "variants": []
+  },
+  "grab": {
+   "frames": 18,
+   "seconds": 0.6,
+   "loop": false,
+   "priority": "Action",
+   "mask": "full",
+   "desc": "reach, snatch, sling the sack onto the shoulder (ends in carry_idle)",
+   "markers": [
+    {
+     "name": "GrabFrame",
+     "frame": 7,
+     "time": 0.233,
+     "value": "snatch"
+    }
+   ],
+   "channels": "body",
+   "variants": []
+  },
+  "drop": {
+   "frames": 14,
+   "seconds": 0.467,
+   "loop": false,
+   "priority": "Action",
+   "mask": "full",
+   "desc": "shrug the sack off the shoulder (detach the sack at HitFrame)",
+   "markers": [
+    {
+     "name": "HitFrame",
+     "frame": 7,
+     "time": 0.233,
+     "value": "release"
+    }
+   ],
+   "channels": "body",
+   "variants": []
+  },
+  "throw": {
+   "frames": 22,
+   "seconds": 0.733,
+   "loop": false,
+   "priority": "Action",
+   "mask": "full",
+   "desc": "two-paw heave of the sack forward (detach at HitFrame)",
+   "markers": [
+    {
+     "name": "HitFrame",
+     "frame": 10,
+     "time": 0.333,
+     "value": "release"
+    }
+   ],
+   "channels": "body",
+   "variants": []
+  },
+  "paw_swipe": {
+   "frames": 16,
+   "seconds": 0.533,
+   "loop": false,
+   "priority": "Action",
+   "mask": "upper",
+   "desc": "Paw Swipe: wind-up, glowing paw arc across the front",
+   "markers": [
+    {
+     "name": "VFXTrigger",
+     "frame": 2,
+     "time": 0.067,
+     "value": "PawGlow"
+    },
+    {
+     "name": "HitFrame",
+     "frame": 6,
+     "time": 0.2,
+     "value": "swipe"
+    }
+   ],
+   "channels": "body",
+   "variants": []
+  },
+  "charge_dash": {
+   "frames": 24,
+   "seconds": 0.8,
+   "loop": false,
+   "priority": "Action",
+   "mask": "full",
+   "desc": "Charge Dash: crouch wind-up (rune ring), zoom lean, recover",
+   "markers": [
+    {
+     "name": "VFXTrigger",
+     "frame": 1,
+     "time": 0.033,
+     "value": "RuneRing"
+    },
+    {
+     "name": "VFXTrigger",
+     "frame": 8,
+     "time": 0.267,
+     "value": "DashStreak"
+    },
+    {
+     "name": "HitFrame",
+     "frame": 9,
+     "time": 0.3,
+     "value": "dash"
+    }
+   ],
+   "channels": "body",
+   "variants": []
+  },
+  "energy_bolt": {
+   "frames": 24,
+   "seconds": 0.8,
+   "loop": false,
+   "priority": "Action",
+   "mask": "upper",
+   "desc": "Energy Bolt: two-paw gather at the chest, push both paws forward",
+   "markers": [
+    {
+     "name": "VFXTrigger",
+     "frame": 2,
+     "time": 0.067,
+     "value": "BoltCharge"
+    },
+    {
+     "name": "HitFrame",
+     "frame": 13,
+     "time": 0.433,
+     "value": "release"
+    }
+   ],
+   "channels": "body",
+   "variants": []
+  },
+  "hit_react": {
+   "frames": 14,
+   "seconds": 0.467,
+   "loop": false,
+   "priority": "Action",
+   "mask": "full",
+   "desc": "cartoon flinch back and recover",
+   "markers": [],
+   "channels": "body",
+   "variants": []
+  },
+  "ko": {
+   "frames": 40,
+   "seconds": 1.333,
+   "loop": false,
+   "priority": "Action4",
+   "mask": "full",
+   "desc": "KO: dizzy wobble, legs buckle, flop onto the back (no injury), ends in ko_loop",
+   "markers": [
+    {
+     "name": "VFXTrigger",
+     "frame": 26,
+     "time": 0.867,
+     "value": "Stars"
+    }
+   ],
+   "channels": "body",
+   "variants": [
+    "squirrel",
+    "raccoon",
+    "hamster",
+    "redpanda"
+   ]
+  },
+  "ko_loop": {
+   "frames": 60,
+   "seconds": 2.0,
+   "loop": true,
+   "priority": "Action4",
+   "mask": "full",
+   "desc": "KO lying loop: head lolls, chest breathes, foot twitch",
+   "markers": [
+    {
+     "name": "VFXTrigger",
+     "frame": 0,
+     "time": 0.0,
+     "value": "Stars"
+    }
+   ],
+   "channels": "body",
+   "variants": [
+    "squirrel",
+    "raccoon",
+    "hamster",
+    "redpanda"
+   ]
+  },
+  "get_up": {
+   "frames": 30,
+   "seconds": 1.0,
+   "loop": false,
+   "priority": "Action4",
+   "mask": "full",
+   "desc": "KO recovery: sit up, squat, pop up, head shake",
+   "markers": [],
+   "channels": "body",
+   "variants": [
+    "squirrel",
+    "raccoon",
+    "hamster",
+    "redpanda"
+   ]
+  },
+  "paws_up": {
+   "frames": 40,
+   "seconds": 1.333,
+   "loop": true,
+   "priority": "Action",
+   "mask": "full",
+   "desc": "hold-up reaction \"Paws up!\": paws raised, frozen, nervous tremble",
+   "markers": [],
+   "channels": "body",
+   "variants": []
+  },
+  "wave": {
+   "frames": 36,
+   "seconds": 1.2,
+   "loop": true,
+   "priority": "Action",
+   "mask": "upper",
+   "desc": "friendly wave (right paw)",
+   "markers": [],
+   "channels": "body",
+   "variants": []
+  },
+  "dance": {
+   "frames": 64,
+   "seconds": 2.133,
+   "loop": true,
+   "priority": "Action",
+   "mask": "full",
+   "desc": "bouncy side-step dance with arm pumps and tail wag",
+   "markers": [],
+   "channels": "body",
+   "variants": []
+  },
+  "cheer": {
+   "frames": 40,
+   "seconds": 1.333,
+   "loop": true,
+   "priority": "Action",
+   "mask": "full",
+   "desc": "happy hop with both paws up",
+   "markers": [],
+   "channels": "body",
+   "variants": []
+  },
+  "laugh": {
+   "frames": 30,
+   "seconds": 1.0,
+   "loop": true,
+   "priority": "Action",
+   "mask": "full",
+   "desc": "belly laugh: paws on tummy, chuckling bob",
+   "markers": [],
+   "channels": "body",
+   "variants": []
+  },
+  "sit": {
+   "frames": 90,
+   "seconds": 3.0,
+   "loop": true,
+   "priority": "Idle",
+   "mask": "full",
+   "desc": "seated (bench / Roblox Seat): paws on knees, breathing",
+   "markers": [],
+   "channels": "body",
+   "variants": []
+  },
+  "ride_sit": {
+   "frames": 40,
+   "seconds": 1.333,
+   "loop": true,
+   "priority": "Movement",
+   "mask": "full",
+   "desc": "astride an animal ride: legs wrapped, paws on the reins, gait bob",
+   "markers": [],
+   "channels": "body",
+   "variants": []
+  },
+  "ranger_net_throw": {
+   "frames": 26,
+   "seconds": 0.867,
+   "loop": false,
+   "priority": "Action",
+   "mask": "upper",
+   "desc": "Ranger butterfly-net swing (net in the right paw)",
+   "markers": [
+    {
+     "name": "HitFrame",
+     "frame": 13,
+     "time": 0.433,
+     "value": "net"
+    }
+   ],
+   "channels": "body",
+   "variants": []
+  },
+  "ranger_whistle_point": {
+   "frames": 44,
+   "seconds": 1.467,
+   "loop": false,
+   "priority": "Action",
+   "mask": "upper",
+   "desc": "Ranger whistle (paw to mouth) then point ahead",
+   "markers": [
+    {
+     "name": "VFXTrigger",
+     "frame": 8,
+     "time": 0.267,
+     "value": "Whistle"
+    }
+   ],
+   "channels": "body",
+   "variants": []
+  },
+  "baker_knead": {
+   "frames": 40,
+   "seconds": 1.333,
+   "loop": true,
+   "priority": "Action",
+   "mask": "full",
+   "desc": "baker kneading dough at a table (alternating pushes)",
+   "markers": [
+    {
+     "name": "VFXTrigger",
+     "frame": 10,
+     "time": 0.333,
+     "value": "Flour"
+    },
+    {
+     "name": "VFXTrigger",
+     "frame": 30,
+     "time": 1.0,
+     "value": "Flour"
+    }
+   ],
+   "channels": "body",
+   "variants": []
+  },
+  "cashier_idle": {
+   "frames": 120,
+   "seconds": 4.0,
+   "loop": true,
+   "priority": "Idle",
+   "mask": "full",
+   "desc": "cashier behind the counter: paws on the counter, finger taps, glances",
+   "markers": [
+    {
+     "name": "Footstep",
+     "frame": 64,
+     "time": 2.133,
+     "value": "tap"
+    },
+    {
+     "name": "Footstep",
+     "frame": 70,
+     "time": 2.333,
+     "value": "tap"
+    },
+    {
+     "name": "Footstep",
+     "frame": 76,
+     "time": 2.533,
+     "value": "tap"
+    }
+   ],
+   "channels": "body",
+   "variants": []
+  },
+  "cook_flip": {
+   "frames": 40,
+   "seconds": 1.333,
+   "loop": true,
+   "priority": "Action",
+   "mask": "full",
+   "desc": "cook flipping with the spatula (right paw), other paw on the hip",
+   "markers": [
+    {
+     "name": "HitFrame",
+     "frame": 15,
+     "time": 0.5,
+     "value": "flip"
+    },
+    {
+     "name": "VFXTrigger",
+     "frame": 30,
+     "time": 1.0,
+     "value": "Sizzle"
+    }
+   ],
+   "channels": "body",
+   "variants": []
+  },
+  "face_blink": {
+   "frames": 120,
+   "seconds": 4.0,
+   "loop": true,
+   "priority": "Action4",
+   "mask": "full",
+   "desc": "blink loop (blink at 3.2 s)",
+   "markers": [],
+   "channels": "face",
+   "variants": []
+  },
+  "face_neutral": {
+   "frames": 2,
+   "seconds": 0.067,
+   "loop": true,
+   "priority": "Action4",
+   "mask": "full",
+   "desc": "neutral expression (hold)",
+   "markers": [],
+   "channels": "face",
+   "variants": []
+  },
+  "face_happy": {
+   "frames": 2,
+   "seconds": 0.067,
+   "loop": true,
+   "priority": "Action4",
+   "mask": "full",
+   "desc": "happy expression (hold)",
+   "markers": [],
+   "channels": "face",
+   "variants": []
+  },
+  "face_worried": {
+   "frames": 2,
+   "seconds": 0.067,
+   "loop": true,
+   "priority": "Action4",
+   "mask": "full",
+   "desc": "worried expression (hold)",
+   "markers": [],
+   "channels": "face",
+   "variants": []
+  },
+  "face_surprised": {
+   "frames": 2,
+   "seconds": 0.067,
+   "loop": true,
+   "priority": "Action4",
+   "mask": "full",
+   "desc": "surprised expression (hold)",
+   "markers": [],
+   "channels": "face",
+   "variants": []
+  },
+  "face_dizzy": {
+   "frames": 30,
+   "seconds": 1.0,
+   "loop": true,
+   "priority": "Action4",
+   "mask": "full",
+   "desc": "KO dizzy eyes (eyes roll in circles, half lids)",
+   "markers": [],
+   "channels": "face",
+   "variants": []
+  }
+ },
+ "carry_arm": {
+  "swing": 99.0,
+  "rais": 14.0,
+  "sweep": -30,
+  "elbow": 136.5,
+  "wrist": 20.0,
+  "residual": 0.009
+ },
+ "channels": {
+  "body": [
+   "Head",
+   "UpperTorso",
+   "LowerTorso",
+   "LeftUpperArm",
+   "LeftLowerArm",
+   "LeftHand",
+   "RightUpperArm",
+   "RightLowerArm",
+   "RightHand",
+   "LeftUpperLeg",
+   "LeftLowerLeg",
+   "LeftFoot",
+   "RightUpperLeg",
+   "RightLowerLeg",
+   "RightFoot",
+   "Tail1",
+   "Tail2",
+   "Tail3",
+   "Tail4"
+  ],
+  "face": [
+   "Eye_L",
+   "Eye_R",
+   "Lid_L",
+   "Lid_R",
+   "Brow_L",
+   "Brow_R",
+   "Mouth_L",
+   "Mouth_R"
+  ],
+  "upper_mask": [
+   "UpperTorso",
+   "Head",
+   "LeftUpperArm",
+   "LeftLowerArm",
+   "LeftHand",
+   "RightUpperArm",
+   "RightLowerArm",
+   "RightHand"
+  ]
+ },
+ "motor6d": {
+  "LowerTorso": "Root",
+  "UpperTorso": "Waist",
+  "Head": "Neck",
+  "LeftUpperArm": "LeftShoulder",
+  "LeftLowerArm": "LeftElbow",
+  "LeftHand": "LeftWrist",
+  "RightUpperArm": "RightShoulder",
+  "RightLowerArm": "RightElbow",
+  "RightHand": "RightWrist",
+  "LeftUpperLeg": "LeftHip",
+  "LeftLowerLeg": "LeftKnee",
+  "LeftFoot": "LeftAnkle",
+  "RightUpperLeg": "RightHip",
+  "RightLowerLeg": "RightKnee",
+  "RightFoot": "RightAnkle"
+ }
+}

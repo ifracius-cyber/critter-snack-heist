@@ -1,0 +1,1571 @@
+{
+ "species": {
+  "squirrel": {
+   "seam_pairs": [
+    [
+     "Head",
+     "LowerTorso"
+    ],
+    [
+     "Head",
+     "UpperTorso"
+    ],
+    [
+     "LeftFoot",
+     "LeftLowerLeg"
+    ],
+    [
+     "LeftHand",
+     "LeftLowerArm"
+    ],
+    [
+     "LeftHand",
+     "LowerTorso"
+    ],
+    [
+     "LeftLowerArm",
+     "LeftUpperArm"
+    ],
+    [
+     "LeftLowerArm",
+     "LowerTorso"
+    ],
+    [
+     "LeftLowerArm",
+     "UpperTorso"
+    ],
+    [
+     "LeftLowerLeg",
+     "LeftUpperLeg"
+    ],
+    [
+     "LeftUpperArm",
+     "UpperTorso"
+    ],
+    [
+     "LeftUpperLeg",
+     "LowerTorso"
+    ],
+    [
+     "LowerTorso",
+     "RightHand"
+    ],
+    [
+     "LowerTorso",
+     "RightLowerArm"
+    ],
+    [
+     "LowerTorso",
+     "RightUpperLeg"
+    ],
+    [
+     "LowerTorso",
+     "UpperTorso"
+    ],
+    [
+     "RightFoot",
+     "RightLowerLeg"
+    ],
+    [
+     "RightHand",
+     "RightLowerArm"
+    ],
+    [
+     "RightLowerArm",
+     "RightUpperArm"
+    ],
+    [
+     "RightLowerArm",
+     "UpperTorso"
+    ],
+    [
+     "RightLowerLeg",
+     "RightUpperLeg"
+    ],
+    [
+     "RightUpperArm",
+     "UpperTorso"
+    ]
+   ],
+   "nonhier_seams_cut_and_capped": [
+    [
+     "Head",
+     "LowerTorso"
+    ],
+    [
+     "LeftHand",
+     "LowerTorso"
+    ],
+    [
+     "LeftLowerArm",
+     "LowerTorso"
+    ],
+    [
+     "LeftLowerArm",
+     "UpperTorso"
+    ],
+    [
+     "LowerTorso",
+     "RightHand"
+    ],
+    [
+     "LowerTorso",
+     "RightLowerArm"
+    ],
+    [
+     "RightLowerArm",
+     "UpperTorso"
+    ]
+   ],
+   "cap_faces": 10,
+   "blended_verts": 3098,
+   "max_influences": 4,
+   "verts": 6692,
+   "lid_loops_remapped": 1920,
+   "hip_z": 1.246
+  },
+  "raccoon": {
+   "seam_pairs": [
+    [
+     "Head",
+     "UpperTorso"
+    ],
+    [
+     "LeftFoot",
+     "LeftLowerLeg"
+    ],
+    [
+     "LeftHand",
+     "LeftLowerArm"
+    ],
+    [
+     "LeftHand",
+     "LowerTorso"
+    ],
+    [
+     "LeftHand",
+     "UpperTorso"
+    ],
+    [
+     "LeftLowerArm",
+     "LeftUpperArm"
+    ],
+    [
+     "LeftLowerArm",
+     "LowerTorso"
+    ],
+    [
+     "LeftLowerArm",
+     "UpperTorso"
+    ],
+    [
+     "LeftLowerLeg",
+     "LeftUpperLeg"
+    ],
+    [
+     "LeftUpperArm",
+     "UpperTorso"
+    ],
+    [
+     "LeftUpperLeg",
+     "LowerTorso"
+    ],
+    [
+     "LowerTorso",
+     "RightHand"
+    ],
+    [
+     "LowerTorso",
+     "RightLowerArm"
+    ],
+    [
+     "LowerTorso",
+     "RightUpperLeg"
+    ],
+    [
+     "LowerTorso",
+     "UpperTorso"
+    ],
+    [
+     "RightFoot",
+     "RightLowerLeg"
+    ],
+    [
+     "RightHand",
+     "RightLowerArm"
+    ],
+    [
+     "RightLowerArm",
+     "RightUpperArm"
+    ],
+    [
+     "RightLowerArm",
+     "UpperTorso"
+    ],
+    [
+     "RightLowerLeg",
+     "RightUpperLeg"
+    ],
+    [
+     "RightUpperArm",
+     "UpperTorso"
+    ]
+   ],
+   "nonhier_seams_cut_and_capped": [
+    [
+     "LeftHand",
+     "LowerTorso"
+    ],
+    [
+     "LeftHand",
+     "UpperTorso"
+    ],
+    [
+     "LeftLowerArm",
+     "LowerTorso"
+    ],
+    [
+     "LeftLowerArm",
+     "UpperTorso"
+    ],
+    [
+     "LowerTorso",
+     "RightHand"
+    ],
+    [
+     "LowerTorso",
+     "RightLowerArm"
+    ],
+    [
+     "RightLowerArm",
+     "UpperTorso"
+    ]
+   ],
+   "cap_faces": 8,
+   "blended_verts": 2030,
+   "max_influences": 4,
+   "verts": 7009,
+   "lid_loops_remapped": 1920,
+   "hip_z": 1.2
+  },
+  "hamster": {
+   "seam_pairs": [
+    [
+     "Head",
+     "UpperTorso"
+    ],
+    [
+     "LeftFoot",
+     "LeftLowerLeg"
+    ],
+    [
+     "LeftFoot",
+     "LeftUpperLeg"
+    ],
+    [
+     "LeftHand",
+     "LeftLowerArm"
+    ],
+    [
+     "LeftHand",
+     "LowerTorso"
+    ],
+    [
+     "LeftHand",
+     "UpperTorso"
+    ],
+    [
+     "LeftLowerArm",
+     "LeftUpperArm"
+    ],
+    [
+     "LeftLowerArm",
+     "LowerTorso"
+    ],
+    [
+     "LeftLowerArm",
+     "UpperTorso"
+    ],
+    [
+     "LeftLowerLeg",
+     "LeftUpperLeg"
+    ],
+    [
+     "LeftUpperArm",
+     "UpperTorso"
+    ],
+    [
+     "LeftUpperLeg",
+     "LowerTorso"
+    ],
+    [
+     "LowerTorso",
+     "RightHand"
+    ],
+    [
+     "LowerTorso",
+     "RightLowerArm"
+    ],
+    [
+     "LowerTorso",
+     "RightUpperLeg"
+    ],
+    [
+     "LowerTorso",
+     "UpperTorso"
+    ],
+    [
+     "RightFoot",
+     "RightLowerLeg"
+    ],
+    [
+     "RightFoot",
+     "RightUpperLeg"
+    ],
+    [
+     "RightHand",
+     "RightLowerArm"
+    ],
+    [
+     "RightHand",
+     "UpperTorso"
+    ],
+    [
+     "RightLowerArm",
+     "RightUpperArm"
+    ],
+    [
+     "RightLowerArm",
+     "UpperTorso"
+    ],
+    [
+     "RightLowerLeg",
+     "RightUpperLeg"
+    ],
+    [
+     "RightUpperArm",
+     "UpperTorso"
+    ]
+   ],
+   "nonhier_seams_cut_and_capped": [
+    [
+     "LeftFoot",
+     "LeftUpperLeg"
+    ],
+    [
+     "LeftHand",
+     "LowerTorso"
+    ],
+    [
+     "LeftHand",
+     "UpperTorso"
+    ],
+    [
+     "LeftLowerArm",
+     "LowerTorso"
+    ],
+    [
+     "LeftLowerArm",
+     "UpperTorso"
+    ],
+    [
+     "LowerTorso",
+     "RightHand"
+    ],
+    [
+     "LowerTorso",
+     "RightLowerArm"
+    ],
+    [
+     "RightFoot",
+     "RightUpperLeg"
+    ],
+    [
+     "RightHand",
+     "UpperTorso"
+    ],
+    [
+     "RightLowerArm",
+     "UpperTorso"
+    ]
+   ],
+   "cap_faces": 12,
+   "blended_verts": 1546,
+   "max_influences": 4,
+   "verts": 7048,
+   "lid_loops_remapped": 1920,
+   "hip_z": 0.961
+  },
+  "redpanda": {
+   "seam_pairs": [
+    [
+     "Head",
+     "RightUpperArm"
+    ],
+    [
+     "Head",
+     "UpperTorso"
+    ],
+    [
+     "LeftFoot",
+     "LeftLowerLeg"
+    ],
+    [
+     "LeftHand",
+     "LeftLowerArm"
+    ],
+    [
+     "LeftHand",
+     "LowerTorso"
+    ],
+    [
+     "LeftLowerArm",
+     "LeftUpperArm"
+    ],
+    [
+     "LeftLowerArm",
+     "LowerTorso"
+    ],
+    [
+     "LeftLowerArm",
+     "UpperTorso"
+    ],
+    [
+     "LeftLowerLeg",
+     "LeftUpperLeg"
+    ],
+    [
+     "LeftUpperArm",
+     "UpperTorso"
+    ],
+    [
+     "LeftUpperLeg",
+     "LowerTorso"
+    ],
+    [
+     "LowerTorso",
+     "RightHand"
+    ],
+    [
+     "LowerTorso",
+     "RightLowerArm"
+    ],
+    [
+     "LowerTorso",
+     "RightUpperLeg"
+    ],
+    [
+     "LowerTorso",
+     "UpperTorso"
+    ],
+    [
+     "RightFoot",
+     "RightLowerLeg"
+    ],
+    [
+     "RightHand",
+     "RightLowerArm"
+    ],
+    [
+     "RightLowerArm",
+     "RightUpperArm"
+    ],
+    [
+     "RightLowerArm",
+     "UpperTorso"
+    ],
+    [
+     "RightLowerLeg",
+     "RightUpperLeg"
+    ],
+    [
+     "RightUpperArm",
+     "UpperTorso"
+    ]
+   ],
+   "nonhier_seams_cut_and_capped": [
+    [
+     "Head",
+     "RightUpperArm"
+    ],
+    [
+     "LeftHand",
+     "LowerTorso"
+    ],
+    [
+     "LeftLowerArm",
+     "LowerTorso"
+    ],
+    [
+     "LeftLowerArm",
+     "UpperTorso"
+    ],
+    [
+     "LowerTorso",
+     "RightHand"
+    ],
+    [
+     "LowerTorso",
+     "RightLowerArm"
+    ],
+    [
+     "RightLowerArm",
+     "UpperTorso"
+    ]
+   ],
+   "cap_faces": 9,
+   "blended_verts": 2056,
+   "max_influences": 4,
+   "verts": 7096,
+   "lid_loops_remapped": 1920,
+   "hip_z": 1.2
+  }
+ },
+ "clips": {
+  "walk": {
+   "frames": 32,
+   "seconds": 1.067,
+   "loop": true,
+   "priority": "Movement",
+   "mask": "full",
+   "desc": "walk cycle, in place",
+   "markers": [
+    {
+     "name": "Footstep",
+     "frame": 8,
+     "time": 0.267,
+     "value": "L"
+    },
+    {
+     "name": "Footstep",
+     "frame": 24,
+     "time": 0.8,
+     "value": "R"
+    }
+   ],
+   "channels": "body",
+   "variants": [
+    "squirrel",
+    "raccoon",
+    "hamster",
+    "redpanda"
+   ]
+  },
+  "run": {
+   "frames": 20,
+   "seconds": 0.667,
+   "loop": true,
+   "priority": "Movement",
+   "mask": "full",
+   "desc": "run / sprint cycle",
+   "markers": [
+    {
+     "name": "Footstep",
+     "frame": 5,
+     "time": 0.167,
+     "value": "L"
+    },
+    {
+     "name": "Footstep",
+     "frame": 15,
+     "time": 0.5,
+     "value": "R"
+    }
+   ],
+   "channels": "body",
+   "variants": [
+    "squirrel",
+    "raccoon",
+    "hamster",
+    "redpanda"
+   ]
+  },
+  "sneak": {
+   "frames": 48,
+   "seconds": 1.6,
+   "loop": true,
+   "priority": "Movement",
+   "mask": "full",
+   "desc": "tiptoe sneak (Snack Bandit mode)",
+   "markers": [
+    {
+     "name": "Footstep",
+     "frame": 12,
+     "time": 0.4,
+     "value": "L"
+    },
+    {
+     "name": "Footstep",
+     "frame": 36,
+     "time": 1.2,
+     "value": "R"
+    }
+   ],
+   "channels": "body",
+   "variants": [
+    "squirrel",
+    "raccoon",
+    "hamster",
+    "redpanda"
+   ]
+  },
+  "carry_walk": {
+   "frames": 36,
+   "seconds": 1.2,
+   "loop": true,
+   "priority": "Movement",
+   "mask": "full",
+   "desc": "walk with the loot sack over the right shoulder",
+   "markers": [
+    {
+     "name": "Footstep",
+     "frame": 9,
+     "time": 0.3,
+     "value": "L"
+    },
+    {
+     "name": "Footstep",
+     "frame": 27,
+     "time": 0.9,
+     "value": "R"
+    }
+   ],
+   "channels": "body",
+   "variants": [
+    "squirrel",
+    "raccoon",
+    "hamster",
+    "redpanda"
+   ]
+  },
+  "carry_run": {
+   "frames": 24,
+   "seconds": 0.8,
+   "loop": true,
+   "priority": "Movement",
+   "mask": "full",
+   "desc": "run with the loot sack",
+   "markers": [
+    {
+     "name": "Footstep",
+     "frame": 6,
+     "time": 0.2,
+     "value": "L"
+    },
+    {
+     "name": "Footstep",
+     "frame": 18,
+     "time": 0.6,
+     "value": "R"
+    }
+   ],
+   "channels": "body",
+   "variants": []
+  },
+  "carry_walk_heavy": {
+   "frames": 44,
+   "seconds": 1.467,
+   "loop": true,
+   "priority": "Movement",
+   "mask": "full",
+   "desc": "heavy sack: slower, deeper bob, waddle",
+   "markers": [
+    {
+     "name": "Footstep",
+     "frame": 11,
+     "time": 0.367,
+     "value": "L"
+    },
+    {
+     "name": "Footstep",
+     "frame": 33,
+     "time": 1.1,
+     "value": "R"
+    }
+   ],
+   "channels": "body",
+   "variants": []
+  },
+  "idle": {
+   "frames": 120,
+   "seconds": 4.0,
+   "loop": true,
+   "priority": "Idle",
+   "mask": "full",
+   "desc": "breathing idle, weight shift, tail sway",
+   "markers": [],
+   "channels": "body",
+   "variants": [
+    "squirrel",
+    "raccoon",
+    "hamster",
+    "redpanda"
+   ]
+  },
+  "idle2": {
+   "frames": 180,
+   "seconds": 6.0,
+   "loop": true,
+   "priority": "Idle",
+   "mask": "full",
+   "desc": "idle variant: look around, tail flick",
+   "markers": [],
+   "channels": "body",
+   "variants": []
+  },
+  "jump": {
+   "frames": 12,
+   "seconds": 0.4,
+   "loop": false,
+   "priority": "Movement",
+   "mask": "full",
+   "desc": "take-off into tuck (Roblox plays it as the jump starts)",
+   "markers": [],
+   "channels": "body",
+   "variants": []
+  },
+  "fall": {
+   "frames": 24,
+   "seconds": 0.8,
+   "loop": true,
+   "priority": "Movement",
+   "mask": "full",
+   "desc": "falling: paws flail, legs bicycle",
+   "markers": [],
+   "channels": "body",
+   "variants": []
+  },
+  "land": {
+   "frames": 14,
+   "seconds": 0.467,
+   "loop": false,
+   "priority": "Movement",
+   "mask": "full",
+   "desc": "landing squash and recover",
+   "markers": [
+    {
+     "name": "Footstep",
+     "frame": 1,
+     "time": 0.033,
+     "value": "L"
+    },
+    {
+     "name": "Footstep",
+     "frame": 2,
+     "time": 0.067,
+     "value": "R"
+    }
+   ],
+   "channels": "body",
+   "variants": []
+  },
+  "swim": {
+   "frames": 36,
+   "seconds": 1.2,
+   "loop": true,
+   "priority": "Movement",
+   "mask": "full",
+   "desc": "surface dog-paddle, head up, tail rudder",
+   "markers": [],
+   "channels": "body",
+   "variants": []
+  },
+  "climb": {
+   "frames": 30,
+   "seconds": 1.0,
+   "loop": false,
+   "priority": "Action",
+   "mask": "full",
+   "desc": "short ledge mantle: reach, pull, knee up, stand (script moves the HRP)",
+   "markers": [
+    {
+     "name": "GrabFrame",
+     "frame": 4,
+     "time": 0.133,
+     "value": "ledge"
+    },
+    {
+     "name": "Footstep",
+     "frame": 22,
+     "time": 0.733,
+     "value": "L"
+    },
+    {
+     "name": "Footstep",
+     "frame": 28,
+     "time": 0.933,
+     "value": "R"
+    }
+   ],
+   "channels": "body",
+   "variants": []
+  },
+  "carry_idle": {
+   "frames": 90,
+   "seconds": 3.0,
+   "loop": true,
+   "priority": "Idle",
+   "mask": "full",
+   "desc": "standing with the loot sack over the right shoulder",
+   "markers": [],
+   "channels": "body",
+   "variants": []
+  },
+  "grab": {
+   "frames": 18,
+   "seconds": 0.6,
+   "loop": false,
+   "priority": "Action",
+   "mask": "full",
+   "desc": "reach, snatch, sling the sack onto the shoulder (ends in carry_idle)",
+   "markers": [
+    {
+     "name": "GrabFrame",
+     "frame": 7,
+     "time": 0.233,
+     "value": "snatch"
+    }
+   ],
+   "channels": "body",
+   "variants": []
+  },
+  "drop": {
+   "frames": 14,
+   "seconds": 0.467,
+   "loop": false,
+   "priority": "Action",
+   "mask": "full",
+   "desc": "shrug the sack off the shoulder (detach the sack at HitFrame)",
+   "markers": [
+    {
+     "name": "HitFrame",
+     "frame": 7,
+     "time": 0.233,
+     "value": "release"
+    }
+   ],
+   "channels": "body",
+   "variants": []
+  },
+  "throw": {
+   "frames": 22,
+   "seconds": 0.733,
+   "loop": false,
+   "priority": "Action",
+   "mask": "full",
+   "desc": "two-paw heave of the sack forward (detach at HitFrame)",
+   "markers": [
+    {
+     "name": "HitFrame",
+     "frame": 10,
+     "time": 0.333,
+     "value": "release"
+    }
+   ],
+   "channels": "body",
+   "variants": []
+  },
+  "paw_swipe": {
+   "frames": 16,
+   "seconds": 0.533,
+   "loop": false,
+   "priority": "Action",
+   "mask": "upper",
+   "desc": "Paw Swipe: wind-up, glowing paw arc across the front",
+   "markers": [
+    {
+     "name": "VFXTrigger",
+     "frame": 2,
+     "time": 0.067,
+     "value": "PawGlow"
+    },
+    {
+     "name": "HitFrame",
+     "frame": 6,
+     "time": 0.2,
+     "value": "swipe"
+    }
+   ],
+   "channels": "body",
+   "variants": []
+  },
+  "charge_dash": {
+   "frames": 24,
+   "seconds": 0.8,
+   "loop": false,
+   "priority": "Action",
+   "mask": "full",
+   "desc": "Charge Dash: crouch wind-up (rune ring), zoom lean, recover",
+   "markers": [
+    {
+     "name": "VFXTrigger",
+     "frame": 1,
+     "time": 0.033,
+     "value": "RuneRing"
+    },
+    {
+     "name": "VFXTrigger",
+     "frame": 8,
+     "time": 0.267,
+     "value": "DashStreak"
+    },
+    {
+     "name": "HitFrame",
+     "frame": 9,
+     "time": 0.3,
+     "value": "dash"
+    }
+   ],
+   "channels": "body",
+   "variants": []
+  },
+  "energy_bolt": {
+   "frames": 24,
+   "seconds": 0.8,
+   "loop": false,
+   "priority": "Action",
+   "mask": "upper",
+   "desc": "Energy Bolt: two-paw gather at the chest, push both paws forward",
+   "markers": [
+    {
+     "name": "VFXTrigger",
+     "frame": 2,
+     "time": 0.067,
+     "value": "BoltCharge"
+    },
+    {
+     "name": "HitFrame",
+     "frame": 13,
+     "time": 0.433,
+     "value": "release"
+    }
+   ],
+   "channels": "body",
+   "variants": []
+  },
+  "hit_react": {
+   "frames": 14,
+   "seconds": 0.467,
+   "loop": false,
+   "priority": "Action",
+   "mask": "full",
+   "desc": "cartoon flinch back and recover",
+   "markers": [],
+   "channels": "body",
+   "variants": []
+  },
+  "ko": {
+   "frames": 40,
+   "seconds": 1.333,
+   "loop": false,
+   "priority": "Action4",
+   "mask": "full",
+   "desc": "KO: dizzy wobble, legs buckle, flop onto the back (no injury), ends in ko_loop",
+   "markers": [
+    {
+     "name": "VFXTrigger",
+     "frame": 26,
+     "time": 0.867,
+     "value": "Stars"
+    }
+   ],
+   "channels": "body",
+   "variants": [
+    "squirrel",
+    "raccoon",
+    "hamster",
+    "redpanda"
+   ]
+  },
+  "ko_loop": {
+   "frames": 60,
+   "seconds": 2.0,
+   "loop": true,
+   "priority": "Action4",
+   "mask": "full",
+   "desc": "KO lying loop: head lolls, chest breathes, foot twitch",
+   "markers": [
+    {
+     "name": "VFXTrigger",
+     "frame": 0,
+     "time": 0.0,
+     "value": "Stars"
+    }
+   ],
+   "channels": "body",
+   "variants": [
+    "squirrel",
+    "raccoon",
+    "hamster",
+    "redpanda"
+   ]
+  },
+  "get_up": {
+   "frames": 30,
+   "seconds": 1.0,
+   "loop": false,
+   "priority": "Action4",
+   "mask": "full",
+   "desc": "KO recovery: sit up, squat, pop up, head shake",
+   "markers": [],
+   "channels": "body",
+   "variants": [
+    "squirrel",
+    "raccoon",
+    "hamster",
+    "redpanda"
+   ]
+  },
+  "paws_up": {
+   "frames": 40,
+   "seconds": 1.333,
+   "loop": true,
+   "priority": "Action",
+   "mask": "full",
+   "desc": "hold-up reaction \"Paws up!\": paws raised, frozen, nervous tremble",
+   "markers": [],
+   "channels": "body",
+   "variants": []
+  },
+  "wave": {
+   "frames": 36,
+   "seconds": 1.2,
+   "loop": true,
+   "priority": "Action",
+   "mask": "upper",
+   "desc": "friendly wave (right paw)",
+   "markers": [],
+   "channels": "body",
+   "variants": []
+  },
+  "dance": {
+   "frames": 64,
+   "seconds": 2.133,
+   "loop": true,
+   "priority": "Action",
+   "mask": "full",
+   "desc": "bouncy side-step dance with arm pumps and tail wag",
+   "markers": [],
+   "channels": "body",
+   "variants": []
+  },
+  "cheer": {
+   "frames": 40,
+   "seconds": 1.333,
+   "loop": true,
+   "priority": "Action",
+   "mask": "full",
+   "desc": "happy hop with both paws up",
+   "markers": [],
+   "channels": "body",
+   "variants": []
+  },
+  "laugh": {
+   "frames": 30,
+   "seconds": 1.0,
+   "loop": true,
+   "priority": "Action",
+   "mask": "full",
+   "desc": "belly laugh: paws on tummy, chuckling bob",
+   "markers": [],
+   "channels": "body",
+   "variants": []
+  },
+  "sit": {
+   "frames": 90,
+   "seconds": 3.0,
+   "loop": true,
+   "priority": "Idle",
+   "mask": "full",
+   "desc": "seated (bench / Roblox Seat): paws on knees, breathing",
+   "markers": [],
+   "channels": "body",
+   "variants": []
+  },
+  "ride_sit": {
+   "frames": 40,
+   "seconds": 1.333,
+   "loop": true,
+   "priority": "Movement",
+   "mask": "full",
+   "desc": "astride an animal ride: legs wrapped, paws on the reins, gait bob",
+   "markers": [],
+   "channels": "body",
+   "variants": []
+  },
+  "ranger_net_throw": {
+   "frames": 26,
+   "seconds": 0.867,
+   "loop": false,
+   "priority": "Action",
+   "mask": "upper",
+   "desc": "Ranger butterfly-net swing (net in the right paw)",
+   "markers": [
+    {
+     "name": "HitFrame",
+     "frame": 13,
+     "time": 0.433,
+     "value": "net"
+    }
+   ],
+   "channels": "body",
+   "variants": []
+  },
+  "ranger_whistle_point": {
+   "frames": 44,
+   "seconds": 1.467,
+   "loop": false,
+   "priority": "Action",
+   "mask": "upper",
+   "desc": "Ranger whistle (paw to mouth) then point ahead",
+   "markers": [
+    {
+     "name": "VFXTrigger",
+     "frame": 8,
+     "time": 0.267,
+     "value": "Whistle"
+    }
+   ],
+   "channels": "body",
+   "variants": []
+  },
+  "baker_knead": {
+   "frames": 40,
+   "seconds": 1.333,
+   "loop": true,
+   "priority": "Action",
+   "mask": "full",
+   "desc": "baker kneading dough at a table (alternating pushes)",
+   "markers": [
+    {
+     "name": "VFXTrigger",
+     "frame": 10,
+     "time": 0.333,
+     "value": "Flour"
+    },
+    {
+     "name": "VFXTrigger",
+     "frame": 30,
+     "time": 1.0,
+     "value": "Flour"
+    }
+   ],
+   "channels": "body",
+   "variants": []
+  },
+  "cashier_idle": {
+   "frames": 120,
+   "seconds": 4.0,
+   "loop": true,
+   "priority": "Idle",
+   "mask": "full",
+   "desc": "cashier behind the counter: paws on the counter, finger taps, glances",
+   "markers": [
+    {
+     "name": "Footstep",
+     "frame": 64,
+     "time": 2.133,
+     "value": "tap"
+    },
+    {
+     "name": "Footstep",
+     "frame": 70,
+     "time": 2.333,
+     "value": "tap"
+    },
+    {
+     "name": "Footstep",
+     "frame": 76,
+     "time": 2.533,
+     "value": "tap"
+    }
+   ],
+   "channels": "body",
+   "variants": []
+  },
+  "cook_flip": {
+   "frames": 40,
+   "seconds": 1.333,
+   "loop": true,
+   "priority": "Action",
+   "mask": "full",
+   "desc": "cook flipping with the spatula (right paw), other paw on the hip",
+   "markers": [
+    {
+     "name": "HitFrame",
+     "frame": 15,
+     "time": 0.5,
+     "value": "flip"
+    },
+    {
+     "name": "VFXTrigger",
+     "frame": 30,
+     "time": 1.0,
+     "value": "Sizzle"
+    }
+   ],
+   "channels": "body",
+   "variants": []
+  },
+  "face_blink": {
+   "frames": 120,
+   "seconds": 4.0,
+   "loop": true,
+   "priority": "Action4",
+   "mask": "full",
+   "desc": "blink loop (blink at 3.2 s)",
+   "markers": [],
+   "channels": "face",
+   "variants": []
+  },
+  "face_neutral": {
+   "frames": 2,
+   "seconds": 0.067,
+   "loop": true,
+   "priority": "Action4",
+   "mask": "full",
+   "desc": "neutral expression (hold)",
+   "markers": [],
+   "channels": "face",
+   "variants": []
+  },
+  "face_happy": {
+   "frames": 2,
+   "seconds": 0.067,
+   "loop": true,
+   "priority": "Action4",
+   "mask": "full",
+   "desc": "happy expression (hold)",
+   "markers": [],
+   "channels": "face",
+   "variants": []
+  },
+  "face_worried": {
+   "frames": 2,
+   "seconds": 0.067,
+   "loop": true,
+   "priority": "Action4",
+   "mask": "full",
+   "desc": "worried expression (hold)",
+   "markers": [],
+   "channels": "face",
+   "variants": []
+  },
+  "face_surprised": {
+   "frames": 2,
+   "seconds": 0.067,
+   "loop": true,
+   "priority": "Action4",
+   "mask": "full",
+   "desc": "surprised expression (hold)",
+   "markers": [],
+   "channels": "face",
+   "variants": []
+  },
+  "face_dizzy": {
+   "frames": 30,
+   "seconds": 1.0,
+   "loop": true,
+   "priority": "Action4",
+   "mask": "full",
+   "desc": "KO dizzy eyes (eyes roll in circles, half lids)",
+   "markers": [],
+   "channels": "face",
+   "variants": []
+  }
+ },
+ "carry": {
+  "swing": 99.0,
+  "rais": 14.0,
+  "sweep": -30,
+  "elbow": 136.5,
+  "wrist": 20.0,
+  "residual": 0.009
+ },
+ "checks": {
+  "outfit_penetration": {
+   "squirrel/civilian": {
+    "rest_inside_pct": 20.18,
+    "mean_new_inside_pct": 1.5,
+    "worst_new_inside_pct": 2.74,
+    "worst_at": "ko@26"
+   },
+   "squirrel/bandit": {
+    "rest_inside_pct": 19.39,
+    "mean_new_inside_pct": 1.98,
+    "worst_new_inside_pct": 3.2,
+    "worst_at": "paws_up@0"
+   },
+   "squirrel/ranger": {
+    "rest_inside_pct": 17.09,
+    "mean_new_inside_pct": 1.64,
+    "worst_new_inside_pct": 3.73,
+    "worst_at": "ride_sit@26"
+   },
+   "squirrel/baker": {
+    "rest_inside_pct": 20.84,
+    "mean_new_inside_pct": 5.5,
+    "worst_new_inside_pct": 14.1,
+    "worst_at": "paws_up@0"
+   },
+   "squirrel/cashier": {
+    "rest_inside_pct": 23.31,
+    "mean_new_inside_pct": 1.57,
+    "worst_new_inside_pct": 3.59,
+    "worst_at": "energy_bolt@8"
+   },
+   "squirrel/cook": {
+    "rest_inside_pct": 17.08,
+    "mean_new_inside_pct": 5.69,
+    "worst_new_inside_pct": 15.59,
+    "worst_at": "cheer@13"
+   },
+   "raccoon/civilian": {
+    "rest_inside_pct": 19.11,
+    "mean_new_inside_pct": 1.62,
+    "worst_new_inside_pct": 2.68,
+    "worst_at": "charge_dash@16"
+   },
+   "raccoon/bandit": {
+    "rest_inside_pct": 16.7,
+    "mean_new_inside_pct": 1.54,
+    "worst_new_inside_pct": 3.98,
+    "worst_at": "laugh@10"
+   },
+   "raccoon/ranger": {
+    "rest_inside_pct": 15.23,
+    "mean_new_inside_pct": 1.88,
+    "worst_new_inside_pct": 2.94,
+    "worst_at": "ride_sit@0"
+   },
+   "raccoon/baker": {
+    "rest_inside_pct": 20.47,
+    "mean_new_inside_pct": 2.94,
+    "worst_new_inside_pct": 8.59,
+    "worst_at": "paws_up@0"
+   },
+   "raccoon/cashier": {
+    "rest_inside_pct": 14.07,
+    "mean_new_inside_pct": 1.25,
+    "worst_new_inside_pct": 2.34,
+    "worst_at": "ride_sit@26"
+   },
+   "raccoon/cook": {
+    "rest_inside_pct": 16.6,
+    "mean_new_inside_pct": 2.92,
+    "worst_new_inside_pct": 8.76,
+    "worst_at": "paws_up@0"
+   },
+   "hamster/civilian": {
+    "rest_inside_pct": 19.16,
+    "mean_new_inside_pct": 1.18,
+    "worst_new_inside_pct": 2.27,
+    "worst_at": "charge_dash@8"
+   },
+   "hamster/bandit": {
+    "rest_inside_pct": 18.44,
+    "mean_new_inside_pct": 0.95,
+    "worst_new_inside_pct": 1.88,
+    "worst_at": "ride_sit@13"
+   },
+   "hamster/ranger": {
+    "rest_inside_pct": 15.63,
+    "mean_new_inside_pct": 1.23,
+    "worst_new_inside_pct": 2.05,
+    "worst_at": "dance@21"
+   },
+   "hamster/baker": {
+    "rest_inside_pct": 19.63,
+    "mean_new_inside_pct": 1.96,
+    "worst_new_inside_pct": 3.22,
+    "worst_at": "climb@20"
+   },
+   "hamster/cashier": {
+    "rest_inside_pct": 14.53,
+    "mean_new_inside_pct": 0.85,
+    "worst_new_inside_pct": 1.71,
+    "worst_at": "ride_sit@13"
+   },
+   "hamster/cook": {
+    "rest_inside_pct": 15.04,
+    "mean_new_inside_pct": 2.12,
+    "worst_new_inside_pct": 3.41,
+    "worst_at": "climb@20"
+   },
+   "redpanda/civilian": {
+    "rest_inside_pct": 16.65,
+    "mean_new_inside_pct": 2.31,
+    "worst_new_inside_pct": 3.43,
+    "worst_at": "sit@60"
+   },
+   "redpanda/bandit": {
+    "rest_inside_pct": 14.31,
+    "mean_new_inside_pct": 2.06,
+    "worst_new_inside_pct": 3.09,
+    "worst_at": "climb@10"
+   },
+   "redpanda/ranger": {
+    "rest_inside_pct": 13.64,
+    "mean_new_inside_pct": 2.02,
+    "worst_new_inside_pct": 2.86,
+    "worst_at": "ride_sit@26"
+   },
+   "redpanda/baker": {
+    "rest_inside_pct": 15.26,
+    "mean_new_inside_pct": 3.76,
+    "worst_new_inside_pct": 6.24,
+    "worst_at": "sit@30"
+   },
+   "redpanda/cashier": {
+    "rest_inside_pct": 14.75,
+    "mean_new_inside_pct": 1.73,
+    "worst_new_inside_pct": 3.17,
+    "worst_at": "sneak@32"
+   },
+   "redpanda/cook": {
+    "rest_inside_pct": 14.43,
+    "mean_new_inside_pct": 2.25,
+    "worst_new_inside_pct": 3.77,
+    "worst_at": "sit@30"
+   }
+  },
+  "fbx_roundtrip_max_bone_head_error_studs": {
+   "walk": 0.0,
+   "paw_swipe": 0.0,
+   "ko": 0.0
+  }
+ },
+ "exports": {
+  "squirrel_R15": 1.550876,
+  "squirrel_civilian_R15": 1.809228,
+  "squirrel_civilian_skinned": 0.299468,
+  "squirrel_bandit_R15": 2.121452,
+  "squirrel_bandit_skinned": 0.611644,
+  "squirrel_ranger_R15": 2.09862,
+  "squirrel_ranger_skinned": 0.588828,
+  "squirrel_baker_R15": 1.981436,
+  "squirrel_baker_skinned": 0.471628,
+  "squirrel_cashier_R15": 1.907548,
+  "squirrel_cashier_skinned": 0.397756,
+  "squirrel_cook_R15": 1.975692,
+  "squirrel_cook_skinned": 0.465868,
+  "squirrel_LootSack": 0.215884,
+  "raccoon_R15": 1.59062,
+  "raccoon_civilian_R15": 1.849612,
+  "raccoon_civilian_skinned": 0.2999,
+  "raccoon_bandit_R15": 2.160668,
+  "raccoon_bandit_skinned": 0.61094,
+  "raccoon_ranger_R15": 2.137932,
+  "raccoon_ranger_skinned": 0.588204,
+  "raccoon_baker_R15": 2.020428,
+  "raccoon_baker_skinned": 0.4707,
+  "raccoon_cashier_R15": 1.94742,
+  "raccoon_cashier_skinned": 0.397708,
+  "raccoon_cook_R15": 2.016044,
+  "raccoon_cook_skinned": 0.466284,
+  "raccoon_LootSack": 0.215596,
+  "hamster_R15": 1.58958,
+  "hamster_civilian_R15": 1.844796,
+  "hamster_civilian_skinned": 0.296236,
+  "hamster_bandit_R15": 2.153548,
+  "hamster_bandit_skinned": 0.604972,
+  "hamster_ranger_R15": 2.133804,
+  "hamster_ranger_skinned": 0.585212,
+  "hamster_baker_R15": 2.019564,
+  "hamster_baker_skinned": 0.470972,
+  "hamster_cashier_R15": 1.94414,
+  "hamster_cashier_skinned": 0.395564,
+  "hamster_cook_R15": 2.012652,
+  "hamster_cook_skinned": 0.464044,
+  "hamster_LootSack": 0.215724,
+  "redpanda_R15": 1.60854,
+  "redpanda_civilian_R15": 1.866844,
+  "redpanda_civilian_skinned": 0.299244,
+  "redpanda_bandit_R15": 2.177804,
+  "redpanda_bandit_skinned": 0.610156,
+  "redpanda_ranger_R15": 2.155804,
+  "redpanda_ranger_skinned": 0.588172,
+  "redpanda_baker_R15": 2.040748,
+  "redpanda_baker_skinned": 0.473116,
+  "redpanda_cashier_R15": 1.9651,
+  "redpanda_cashier_skinned": 0.397484,
+  "redpanda_cook_R15": 2.035164,
+  "redpanda_cook_skinned": 0.4675,
+  "redpanda_LootSack": 0.215804,
+  "anim_walk.fbx": 0.251,
+  "anim_walk_squirrel.fbx": 0.252,
+  "anim_walk_raccoon.fbx": 0.251,
+  "anim_walk_hamster.fbx": 0.251,
+  "anim_walk_redpanda.fbx": 0.252,
+  "anim_run.fbx": 0.237,
+  "anim_run_squirrel.fbx": 0.237,
+  "anim_run_raccoon.fbx": 0.237,
+  "anim_run_hamster.fbx": 0.237,
+  "anim_run_redpanda.fbx": 0.237,
+  "anim_sneak.fbx": 0.283,
+  "anim_sneak_squirrel.fbx": 0.285,
+  "anim_sneak_raccoon.fbx": 0.283,
+  "anim_sneak_hamster.fbx": 0.283,
+  "anim_sneak_redpanda.fbx": 0.284,
+  "anim_carry_walk.fbx": 0.26,
+  "anim_carry_walk_squirrel.fbx": 0.26,
+  "anim_carry_walk_raccoon.fbx": 0.26,
+  "anim_carry_walk_hamster.fbx": 0.26,
+  "anim_carry_walk_redpanda.fbx": 0.26,
+  "anim_carry_run.fbx": 0.248,
+  "anim_carry_walk_heavy.fbx": 0.277,
+  "anim_idle.fbx": 0.406,
+  "anim_idle_squirrel.fbx": 0.408,
+  "anim_idle_raccoon.fbx": 0.405,
+  "anim_idle_hamster.fbx": 0.406,
+  "anim_idle_redpanda.fbx": 0.408,
+  "anim_idle2.fbx": 0.512,
+  "anim_jump.fbx": 0.22,
+  "anim_fall.fbx": 0.248,
+  "anim_land.fbx": 0.226,
+  "anim_swim.fbx": 0.257,
+  "anim_climb.fbx": 0.264,
+  "anim_carry_idle.fbx": 0.349,
+  "anim_grab.fbx": 0.231,
+  "anim_drop.fbx": 0.226,
+  "anim_throw.fbx": 0.242,
+  "anim_paw_swipe.fbx": 0.226,
+  "anim_charge_dash.fbx": 0.248,
+  "anim_energy_bolt.fbx": 0.248,
+  "anim_hit_react.fbx": 0.226,
+  "anim_ko.fbx": 0.268,
+  "anim_ko_squirrel.fbx": 0.268,
+  "anim_ko_raccoon.fbx": 0.268,
+  "anim_ko_hamster.fbx": 0.268,
+  "anim_ko_redpanda.fbx": 0.268,
+  "anim_ko_loop.fbx": 0.29,
+  "anim_ko_loop_squirrel.fbx": 0.29,
+  "anim_ko_loop_raccoon.fbx": 0.29,
+  "anim_ko_loop_hamster.fbx": 0.29,
+  "anim_ko_loop_redpanda.fbx": 0.29,
+  "anim_get_up.fbx": 0.264,
+  "anim_get_up_squirrel.fbx": 0.264,
+  "anim_get_up_raccoon.fbx": 0.264,
+  "anim_get_up_hamster.fbx": 0.264,
+  "anim_get_up_redpanda.fbx": 0.264,
+  "anim_paws_up.fbx": 0.254,
+  "anim_wave.fbx": 0.25,
+  "anim_dance.fbx": 0.309,
+  "anim_cheer.fbx": 0.257,
+  "anim_laugh.fbx": 0.264,
+  "anim_sit.fbx": 0.345,
+  "anim_ride_sit.fbx": 0.257,
+  "anim_ranger_net_throw.fbx": 0.253,
+  "anim_ranger_whistle_point.fbx": 0.269,
+  "anim_baker_knead.fbx": 0.261,
+  "anim_cashier_idle.fbx": 0.386,
+  "anim_cook_flip.fbx": 0.258,
+  "anim_face_blink.fbx": 0.177,
+  "anim_face_neutral.fbx": 0.092,
+  "anim_face_happy.fbx": 0.092,
+  "anim_face_worried.fbx": 0.092,
+  "anim_face_surprised.fbx": 0.092,
+  "anim_face_dizzy.fbx": 0.129
+ },
+ "bone_rename": "HumanoidRootPart -> HumanoidRootNode (Roblox character spec)"
+}
