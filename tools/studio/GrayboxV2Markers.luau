@@ -373,6 +373,39 @@ for _, plot in ipairs(CS:GetTagged("DenPlot")) do
 end
 
 ------------------------------------------------------------------------------------------------------------------
+-- 5b. Playtest fixes (2026-12-06):
+--   * v2 creates ShelfSlot/TrapSlot at runtime (children of placed shelves); the v0.3 fixed slot parts on DenPlots
+--     would be picked up by raid/den code, so their tags are removed (parts kept as decor; reversible).
+--   * New players spawn in the Hollow Gate Plaza as Civilians (SPEC §3.1): move SpawnLocations into PlazaSafeZone.
+------------------------------------------------------------------------------------------------------------------
+local untagged = 0
+for _, plot in CS:GetTagged("DenPlot") do
+	for _, d in plot:GetDescendants() do
+		for _, t in { "ShelfSlot", "TrapSlot" } do
+			if CS:HasTag(d, t) then
+				CS:RemoveTag(d, t)
+				d:SetAttribute("LegacyV03Tag", t)
+				untagged += 1
+			end
+		end
+	end
+end
+local plaza = CS:GetTagged("PlazaSafeZone")[1]
+if plaza and plaza:IsA("BasePart") then
+	local i = 0
+	for _, s in WS:GetDescendants() do
+		if s:IsA("SpawnLocation") then
+			i += 1
+			local x = plaza.Position.X + ((i - 1) % 3 - 1) * 8
+			local z = plaza.Position.Z + (math.floor((i - 1) / 3) - 0.5) * 8
+			local hit = WS:Raycast(Vector3.new(x, plaza.Position.Y + 40, z), Vector3.new(0, -120, 0))
+			s.CFrame = CFrame.new(x, (if hit then hit.Position.Y else 0) + s.Size.Y / 2, z)
+		end
+	end
+end
+print(("[CSH V2] untagged %d v0.3 den slot parts; spawns moved to the Plaza"):format(untagged))
+
+------------------------------------------------------------------------------------------------------------------
 -- 6. Tag-count table (live CollectionService counts, so retags and v0.3 tags are included)
 ------------------------------------------------------------------------------------------------------------------
 local EXPECT = {
