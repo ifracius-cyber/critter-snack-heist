@@ -1,0 +1,243 @@
+{
+  "name": "foliage_kit",
+  "assets": {
+    "fol_grass_clump_s": {
+      "meshparts": 1,
+      "parts": {
+        "fol_grass_clump_s_Grass": 40
+      },
+      "tris_lod0": 40,
+      "tris_lod1": 10,
+      "size_studs": [
+        2.0572,
+        1.4386,
+        2.0774
+      ],
+      "sway_parts": [
+        "fol_grass_clump_s_Grass"
+      ]
+    },
+    "fol_grass_clump_m": {
+      "meshparts": 1,
+      "parts": {
+        "fol_grass_clump_m_Grass": 72
+      },
+      "tris_lod0": 72,
+      "tris_lod1": 18,
+      "size_studs": [
+        3.0568,
+        2.0454,
+        3.4498
+      ],
+      "sway_parts": [
+        "fol_grass_clump_m_Grass"
+      ]
+    },
+    "fol_grass_patch_l": {
+      "meshparts": 1,
+      "parts": {
+        "fol_grass_patch_l_Grass": 144
+      },
+      "tris_lod0": 144,
+      "tris_lod1": 36,
+      "size_studs": [
+        8.2927,
+        1.8353,
+        7.9825
+      ],
+      "sway_parts": [
+        "fol_grass_patch_l_Grass"
+      ]
+    },
+    "fol_grass_tall": {
+      "meshparts": 1,
+      "parts": {
+        "fol_grass_tall_Grass": 72
+      },
+      "tris_lod0": 72,
+      "tris_lod1": 18,
+      "size_studs": [
+        3.6306,
+        3.3571,
+        3.0443
+      ],
+      "sway_parts": [
+        "fol_grass_tall_Grass"
+      ]
+    },
+    "fol_flowers_sunny": {
+      "meshparts": 1,
+      "parts": {
+        "fol_flowers_sunny_Flowers": 92
+      },
+      "tris_lod0": 92,
+      "tris_lod1": 24,
+      "size_studs": [
+        4.5513,
+        1.8794,
+        4.5573
+      ],
+      "sway_parts": [
+        "fol_flowers_sunny_Flowers"
+      ]
+    },
+    "fol_flowers_berry": {
+      "meshparts": 1,
+      "parts": {
+        "fol_flowers_berry_Flowers": 92
+      },
+      "tris_lod0": 92,
+      "tris_lod1": 24,
+      "size_studs": [
+        4.365,
+        1.8799,
+        4.6728
+      ],
+      "sway_parts": [
+        "fol_flowers_berry_Flowers"
+      ]
+    },
+    "fol_bush_round": {
+      "meshparts": 1,
+      "parts": {
+        "fol_bush_round_Leaves": 406
+      },
+      "tris_lod0": 406,
+      "tris_lod1": 196,
+      "size_studs": [
+        8.3351,
+        5.6894,
+        8.1529
+      ],
+      "sway_parts": [
+        "fol_bush_round_Leaves"
+      ]
+    },
+    "fol_bush_flowering": {
+      "meshparts": 1,
+      "parts": {
+        "fol_bush_flowering_Leaves": 270
+      },
+      "tris_lod0": 270,
+      "tris_lod1": 126,
+      "size_studs": [
+        6.2954,
+        4.0412,
+        5.6482
+      ],
+      "sway_parts": [
+        "fol_bush_flowering_Leaves"
+      ]
+    },
+    "fol_hedge_trimmed": {
+      "meshparts": 1,
+      "parts": {
+        "fol_hedge_trimmed_Hedge": 74
+      },
+      "tris_lod0": 74,
+      "tris_lod1": 54,
+      "size_studs": [
+        12.0,
+        4.8824,
+        4.6802
+      ],
+      "sway_parts": []
+    },
+    "fol_tree_shade": {
+      "meshparts": 2,
+      "parts": {
+        "fol_tree_shade_Leaves": 696,
+        "fol_tree_shade_Trunk": 174
+      },
+      "tris_lod0": 870,
+      "tris_lod1": 428,
+      "size_studs": [
+        22.5409,
+        23.7161,
+        19.2478
+      ],
+      "sway_parts": [
+        "fol_tree_shade_Leaves"
+      ]
+    },
+    "fol_tree_palm_twin": {
+      "meshparts": 2,
+      "parts": {
+        "fol_tree_palm_twin_Leaves": 288,
+        "fol_tree_palm_twin_Trunk": 348
+      },
+      "tris_lod0": 636,
+      "tris_lod1": 334,
+      "size_studs": [
+        20.5398,
+        20.8582,
+        15.8796
+      ],
+      "sway_parts": [
+        "fol_tree_palm_twin_Leaves"
+      ]
+    },
+    "fol_tree_blossom": {
+      "meshparts": 2,
+      "parts": {
+        "fol_tree_blossom_Leaves": 620,
+        "fol_tree_blossom_Trunk": 190
+      },
+      "tris_lod0": 810,
+      "tris_lod1": 390,
+      "size_studs": [
+        16.4756,
+        17.5615,
+        13.8702
+      ],
+      "sway_parts": [
+        "fol_tree_blossom_Leaves"
+      ]
+    },
+    "fol_tree_sapling": {
+      "meshparts": 2,
+      "parts": {
+        "fol_tree_sapling_Leaves": 352,
+        "fol_tree_sapling_Trunk": 36
+      },
+      "tris_lod0": 388,
+      "tris_lod1": 184,
+      "size_studs": [
+        7.0123,
+        10.7024,
+        6.4575
+      ],
+      "sway_parts": [
+        "fol_tree_sapling_Leaves"
+      ]
+    },
+    "fol_planter_pot": {
+      "meshparts": 2,
+      "parts": {
+        "fol_planter_pot_Plant": 48,
+        "fol_planter_pot_Pot": 116
+      },
+      "tris_lod0": 164,
+      "tris_lod1": 104,
+      "size_studs": [
+        3.44,
+        4.1976,
+        3.2716
+      ],
+      "sway_parts": [
+        "fol_planter_pot_Plant"
+      ]
+    }
+  },
+  "atlas": {
+    "color": "1024 RGBA",
+    "normal": "512",
+    "roughness": "512",
+    "gpu_mb_estimate": 8.0
+  },
+  "fbx_mb": {
+    "lod0": 0.41,
+    "lod1": 0.24
+  },
+  "errors": []
+}

@@ -5,36 +5,37 @@
 
 	ScreenGui instance tree created at runtime under PlayerGui (all ResetOnSpawn = false):
 
+	UI is Bakery Wood sprites (UiAssets ids + UiTheme components; no UIGradient, no tinting, no TextScaled).
+
 	Hud (ScreenGui, DisplayOrder 5, ScreenInsets CoreUISafeInsets)          -- HudController
-	  ThemeLink (StyleLink -> CritterTheme StyleSheet)
-	  TopBar (Frame, top-center) -> CrumbsPill, GumdropsPill
-	    <Pill> (Frame) -> Punch (UIScale), Icon (Frame), Amount (TextLabel), Pop (TextLabel "+N")
-	  CarryMeter (Frame, under TopBar) -> Fill (Frame), Label (TextLabel)
-	  Zones (Frame, top-left) -> Zone_<zoneId> (Frame) -> Dot, Label
-	  LeftStack (Frame, left middle) -> Shop, Den, Settings (TextButton)
+	  TopBar (Frame, top-center) -> CrumbsPill, GumdropsPill (currency_pill_bg + 3D currency icon, count-up + punch)
+	  BagBar (progress_bar_bg + gold fill, pass_backpack icon)   Vitals -> HealthBar (green/gold), HeatMeter (gold)
+	  Zones (panel_wood, top-left) -> Zone_<zoneId> (RichText label)
+	  LeftStack (Frame, left middle) -> Shop, Den, Settings (round_button_wood + flat glyph + caption)
 	Toasts (ScreenGui, DisplayOrder 20)                                         -- ToastController
 	  ThemeLink
-	  Stack (Frame, top-right) -> Toast_<n> (Frame) -> Accent, Text   (max 3, ~2.5 s)
+	  Stack (Frame, top-right) -> Toast_<n> (Frame) -> Plank (header_plank), Icon, Text   (max 3, ~2.5 s)
 	TouchControls (ScreenGui, DisplayOrder 4, insets copied from TouchGui)      -- TouchButtons
 	  ThemeLink
-	  Critter (Frame) -> Grab, Dash(Scurry), Hide, Drop, Ping, Emote (TextButton -> Cooldown Frame)
+	  Critter (Frame) -> Grab, Dash(Scurry), Hide, Drop, Ping, Emote (TextButton -> Face (round_button_wood), Label, Cooldown)
 	  Ranger (Frame)  -> Net, Bubble, Sprint, Whistle, Ping
 	Shop (ScreenGui, DisplayOrder 30, Enabled false)                            -- ShopController
 	  ThemeLink
 	  Dim (TextButton)
-	  Window (Frame) -> Title, Close, Tabs (Tab_Gumdrops/Tab_Passes/Tab_Products), Hint, Status,
-	                    Grid (ScrollingFrame -> UIGridLayout, Tile_<key> -> Ribbon?, Name, Detail, Price, Buy)
+	  Window (Frame, Bounce UIScale) -> Panel (panel_wood), Header (header_plank "SHOP"), Close (close_button),
+	    Body -> Tabs (Tab_Passes/Gumdrops/Boosts/Bundles/Codes), Hint, Well (panel_inner) -> Grid
+	      (Tile_<key> = rarity_frame ImageButton -> Tag?, Icon (3D), Name, Detail, PricePill, Buy (green)), Codes, Status
 	Settings (ScreenGui, DisplayOrder 31, Enabled false)                        -- SettingsController
 	  ThemeLink
 	  Dim (TextButton)
-	  Window (Frame) -> Title, Close, ReducedMotionRow -> Label, Toggle
+	  Window (Frame) -> Panel, Header "SETTINGS", Close, ReducedMotionRow -> Well, Label, Toggle (toggle_on/off)
 
-	  (Hud also has Vitals -> HealthBar (Health/MaxHealth) + HeatMeter (Heat 1-5), under CarryMeter)
+	  (Hud also has Vitals -> HealthBar (Health/MaxHealth) + HeatMeter (Heat 1-5), under BagBar)
 	KoOverlay (ScreenGui, DisplayOrder 25, Enabled false)                       -- FeedbackController
-	  Dim (Frame), Card (Frame) -> Stars, Title "Knocked out!", Detail, Countdown
+	  Dim (Frame), Card (Frame) -> Panel (panel_wood), Header "Knocked out!", Stars (glyph_star x3), Detail, Countdown
 	TravelFade (ScreenGui, DisplayOrder 40, Enabled false)                      -- FeedbackController
 	  Fade (Frame) -> Label
-	Board (ScreenGui, DisplayOrder 6) -> Panel -> Header (TextButton), Rows -> Row_<n> (Dot, Name, Bot, Crumbs) -- BotController
+	Board (ScreenGui, DisplayOrder 6) -> Panel (panel_wood) -> Header (TextButton), Rows -> Row_<n> (Name, Bot, Crumbs) -- BotController
 	Bot models (workspace.RuntimeNpcs.<Name>) -> BotTag (BillboardGui) -> Frame (Name, Bot), Alert "!"   -- BotController
 	PlayerGui.DamageNumbers (Folder) -> Dmg_<n> (BillboardGui) -> Amount       -- FeedbackController
 
@@ -45,6 +46,7 @@
 	  PlayerScripts.InputContexts (Folder) -> Critter / Ranger / Menu (InputContext) -- InputController
 	  Snack models: GrabPrompt (ProximityPrompt), only if the server didn't provide one
 	  Player attribute LocalReducedMotion (client-local)
+	  Foliage MeshParts tagged WindSway: client-local sway CFrames; AmbientFoliageFx emitters toggled -- WindController
 ]]
 
 local Controllers = script.Parent.Controllers
@@ -59,6 +61,7 @@ local ShopController = require(Controllers.ShopController)
 local SettingsController = require(Controllers.SettingsController)
 local FeedbackController = require(Controllers.FeedbackController)
 local BotController = require(Controllers.BotController)
+local WindController = require(Controllers.WindController)
 
 local function start(name: string, fn: () -> ())
 	local ok, err = pcall(fn)
@@ -76,6 +79,7 @@ start("InputController", InputController.init)
 start("ShopController", ShopController.init)
 start("SettingsController", SettingsController.init)
 start("BotController", BotController.init) -- AI bot overhead tags, "!" bubbles, Players/Bots board
+start("WindController", WindController.init) -- foliage sway (tag WindSway) + park leaf drift; off with reduced motion
 
 -- Left stack buttons. Shop/Settings open only from these taps (never auto-opened).
 HudController.bindButton("Shop", function()
@@ -85,6 +89,10 @@ end)
 HudController.bindButton("Settings", function()
 	ShopController.close()
 	SettingsController.open()
+end)
+HudController.bindButton("Gumdrops", function()
+	SettingsController.close()
+	ShopController.open("Gumdrops")
 end)
 HudController.bindButton("Den", function()
 	-- TODO(DenController): den panel (shelves, traps, upgrades).

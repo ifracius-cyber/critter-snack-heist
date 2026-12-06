@@ -185,5 +185,23 @@
     "tab_codes": 103835054474345,
     "tab_gumdrops": 90591964722363,
     "tab_passes": 90240573605888
+  },
+  "foliage_note": "Uploaded 2026-12-06 (all Approved). foliage_kit = one Model with 19 MeshParts (14 assets, build_foliage.py); every MeshPart shares one SurfaceAppearance built in Studio from the 3 atlas images (AlphaMode Transparency). Placement: tools/studio/PlaceFoliage.luau.",
+  "foliage": {
+    "foliage_kit": 121536053755280,
+    "foliage_atlas_Color": 86683757704679,
+    "foliage_atlas_Normal": 80203650685322,
+    "foliage_atlas_Roughness": 76428297402497,
+    "foliage_particles": 116444364060111
+  },
+  "sky_note": "Cartoon skybox (build_skybox.py), 1024 faces, Approved. Rt/Up are the v2 renders (warm sun glow); orientation measured with labelled test faces (skydbg_* images 80100544548102, 90569253034195, 77389585501718, 86446550348887, 121244867824273, 88239438742365 are throwaway tests).",
+  "sky": {
+    "SkyboxBk": 136982803960267,
+    "SkyboxDn": 123799000573297,
+    "SkyboxFt": 125796150791546,
+    "SkyboxLf": 119350422372028,
+    "SkyboxRt": 115869697935756,
+    "SkyboxUp": 110648114306915,
+    "SunTextureId": 85250509825802
   }
 }
