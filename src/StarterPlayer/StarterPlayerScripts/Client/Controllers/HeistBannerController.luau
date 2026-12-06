@@ -167,14 +167,8 @@ local function onNotify(msg: any)
 		site = st.site
 	end
 	local phase = msg.phase
-	if phase == "Warning" then
-		ToastController.show(("Big Heist in %s: %s at %s!"):format(
-			fmtTime((tonumber(msg.startsAt) or 0) - workspace:GetServerTimeNow()), title, site), C.Gold)
-	elseif phase == "Live" then
-		ToastController.show(if isRanger()
-			then ("%s is LIVE! Guard %s."):format(title, site)
-			else ("%s is LIVE at %s! Check the map."):format(title, site), C.Gold)
-	elseif phase == "Cracked" then
+	-- Warning / Live: the centre banner already says it (owner review: no duplicate toast).
+	if phase == "Cracked" then
 		ToastController.show(if msg.byUserId == player.UserId
 			then "You cracked it! Grab the snack bags and run to a Sell Station!"
 			else ("%s cracked the Snack-o-Matic!"):format(nameOf(msg.byUserId)), C.Gold)

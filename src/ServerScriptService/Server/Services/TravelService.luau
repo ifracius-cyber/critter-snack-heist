@@ -43,6 +43,7 @@ local EconomyService = require(script.Parent.EconomyService)
 local MovementService = require(script.Parent.MovementService)
 local CritterService = require(script.Parent.CritterService)
 local RoleService = require(script.Parent.RoleService)
+local RangerShift = require(ReplicatedStorage.Shared.Config.RangerShift)
 local PickupService = require(script.Parent.PickupService)
 local HeatService = require(script.Parent.HeatService)
 local CombatService = require(script.Parent.CombatService)
@@ -639,9 +640,7 @@ local function destState(player: Player, exitInst: Instance, d: ExitPoints.Desti
 	local team = Util.team(player)
 	local fromCity = Util.isCity(root.Position)
 	if d.place == "Hollow" then
-		if team == "Ranger" then
-			return false, "Rangers stay on patrol", "WrongTeam"
-		end
+		-- Rangers may leave: the hop ends their shift (Config/RangerShift; the picker warns, handleExitTravel ends it).
 		if d.id == "Den" and not p.permanent.denUnlocked then
 			return false, "Sell one haul to unlock", "Locked"
 		end
@@ -673,7 +672,8 @@ local function exitOptions(player: Player, inst: Instance): { ExitPoints.ExitOpt
 		local d = ExitPoints.Destinations[id]
 		local enabled, reason = destState(player, inst, d)
 		if reason ~= "You are here" then
-			table.insert(out, { id = d.id, label = d.label, sub = d.sub, enabled = enabled, reason = reason })
+			table.insert(out, { id = d.id, label = d.label, sub = d.sub, enabled = enabled, reason = reason,
+				warn = if enabled and Util.team(player) == "Ranger" then RangerShift.ExitWarning else nil })
 		end
 	end
 	return out
@@ -682,7 +682,7 @@ end
 local function optionsSig(options: { ExitPoints.ExitOption }): string
 	local parts: { string } = {}
 	for _, o in options do
-		table.insert(parts, o.id .. (if o.enabled then "+" else "-" .. (o.reason or "")))
+		table.insert(parts, o.id .. (if o.enabled then "+" else "-" .. (o.reason or "")) .. (if o.warn then "!" else ""))
 	end
 	return table.concat(parts, "|")
 end
@@ -815,6 +815,9 @@ local function handleExitTravel(player: Player, req: ExitPoints.ExitTravelReques
 	local enabled, _, code = destState(player, cur.inst, d)
 	if not enabled then
 		return RemoteGuard.fail(code or "WrongState")
+	end
+	if Util.team(player) == "Ranger" then
+		RoleService.endShift(player, "Exit")   -- owner rule: an exit hop gives up the Ranger shift (picker warned first)
 	end
 	return exitTravel(player, root, d)
 end

@@ -182,7 +182,7 @@ if #pads > 0 or #plots > 0 then
 		if root:FindFirstChild("ExitPoint_" .. id) then
 			id ..= "_" .. made   -- more than one pad of a mode: keep ids unique
 		end
-		marker(root, id, if ranger then "Ranger Trolley" else "Hollow Crossroads", pos, out, if ranger then RANGER_DESTS else HUB_DESTS)
+		marker(root, id, if ranger then "Ranger Trolley" else "Crossroads", pos, out, if ranger then RANGER_DESTS else HUB_DESTS)
 		table.insert(lines, ("  %-14s on TrolleyPad %s (%.0f, %.1f, %.0f)"):format(id, pad.Name, pos.X, pos.Y, pos.Z))
 	end
 	for _, plot in plots do

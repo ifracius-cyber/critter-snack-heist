@@ -53,8 +53,9 @@ ExitPoints.Order = { "Den", "HollowHub", "Plaza", "Downtown", "Harbor", "Park", 
 ------------------------------------------------------------------ remote payloads (CONTRACTS §8k)
 -- RequestExitTravel (RF, client -> server): ExitTravelRequest -> RemoteGuard result { ok, data = { dest } }
 export type ExitTravelRequest = { exitId: string, dest: string }
--- One picker row. enabled = false rows are shown greyed with `reason` (a short player-facing line).
-export type ExitOption = { id: string, label: string, sub: string, enabled: boolean, reason: string? }
+-- One picker row. enabled = false rows are shown greyed with `reason` (a short player-facing line). `warn` (Rangers:
+-- "Leaving ends your Ranger shift") makes the first tap show the warning and a second tap confirm.
+export type ExitOption = { id: string, label: string, sub: string, enabled: boolean, reason: string?, warn: string? }
 -- NotifyExitPoint (RE, server -> client). "Enter" is re-sent while inside when the options change.
 export type ExitNotify = { phase: "Enter" | "Leave", exitId: string, title: string?, options: { ExitOption }? }
 

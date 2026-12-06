@@ -23,6 +23,7 @@ local Net = require(Controllers.Net)
 local InputController = require(Controllers.InputController)
 local ToastController = require(Controllers.ToastController)
 local ExitPoints = require(ReplicatedStorage.Shared.Config.ExitPoints)
+local RangerShift = require(ReplicatedStorage.Shared.Config.RangerShift)
 
 local _player = Players.LocalPlayer
 local create = UiTheme.create
@@ -41,6 +42,7 @@ local closeMenu: (() -> ())? = nil
 local currentExit: string? = nil
 local dismissedExit: string? = nil
 local firstButton: ImageButton? = nil
+local armed: string? = nil -- a "warn" row (Ranger: leaving ends the shift) tapped once, waiting for the confirm tap
 
 local function clearRows()
 	for _, child in list:GetChildren() do
@@ -49,6 +51,7 @@ local function clearRows()
 		end
 	end
 	firstButton = nil
+	armed = nil
 end
 
 local function travel(exitId: string, dest: string)
@@ -81,6 +84,7 @@ local function buildRows(exitId: string, options: { ExitPoints.ExitOption })
 			LayoutOrder = i,
 			Parent = list,
 		})
+		local btnRef: any
 		local btn = UiTheme.Button({
 			style = "gold_m",
 			text = o.label,
@@ -91,13 +95,19 @@ local function buildRows(exitId: string, options: { ExitPoints.ExitOption })
 				Parent = row,
 			},
 			onClick = function()
-				if o.enabled then
+				if o.enabled and o.warn and armed ~= o.id then
+					armed = o.id   -- first tap: warn, second tap goes
+					hint.Text = o.warn
+					btnRef.setText(RangerShift.ExitConfirm)
+					ToastController.show(o.warn, C.Gold)
+				elseif o.enabled then
 					travel(exitId, o.id)
 				elseif o.reason then
 					ToastController.show(o.reason, C.Gold)
 				end
 			end,
 		})
+		btnRef = btn
 		btn.setEnabled(o.enabled)
 		UiTheme.minTouch(btn.button)
 		if o.enabled and not firstButton then
@@ -119,7 +129,11 @@ local function buildRows(exitId: string, options: { ExitPoints.ExitOption })
 			align = Enum.TextXAlignment.Left,
 		})
 	end
-	hint.Text = if #options == 0 then "Nowhere to go from here" else "Pick where to go"
+	local warnText: string? = nil
+	for _, o in options do
+		warnText = warnText or o.warn
+	end
+	hint.Text = if #options == 0 then "Nowhere to go from here" else (warnText or "Pick where to go")
 end
 
 function ExitPointController.close()
@@ -218,7 +232,7 @@ function ExitPointController.init()
 		Size = UDim2.fromScale(0.78, 0.14),
 		ZIndex = 5,
 		Parent = window,
-	}, 22)
+	}, 19) -- 22 overflowed "HOLLOW CROSSROADS" in play-test
 	local closeBtn = UiTheme.CloseButton({
 		AnchorPoint = Vector2.new(0.5, 0.5),
 		Position = UDim2.fromScale(0.96, 0.05),

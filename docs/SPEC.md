@@ -137,13 +137,14 @@ A pending carry is never banked by joining The Hollow.
 |---|---|
 | Sign-up | **Ranger HQ** in the Plaza, or the **Ranger Trolley** pad in The Hollow. Free kit, no grind gate. |
 | Cap | ≤ 30% of the city server (min 1; 30 players = 9). Queue shows your place. |
+| Shift (owner 2026-12-06) | Being a Ranger is a **timed shift: 15 min** (Config/RangerShift, tunable). A HUD pill above the health bar counts down and flashes red in the last minute (+ toast). At the end you are swapped back to Civilian (once you're not KO'd or travelling); taking any **Exit Point hop** also ends the shift (the picker warns "Leaving ends your Ranger shift", a second tap confirms, you hop as a Civilian). Then a **3 min re-enlist cooldown**, so the slot goes to the next critter in the queue. Bot Rangers follow the same rules. |
 | Kit (arrest tools) | **Butterfly Net** (8 studs, cd 1.2 s): arrests a Bandit who is **Bubbled or at ≤ 40 Health**; otherwise the Bandit "wiggles free" (full cd). **Bubble Wand** (40-stud projectile, bubbles 2.5 s, knocks a Bandit off a ride; cd 6 s). **Whistle** (reveals Bandits/hidden within 30 studs 3 s, cd 20 s). **Sprint** (17 → 22 for 3 s, cd 6 s). |
 | Combat | Same 3 powers and 1 gadget slot as critters (§2.6–2.7). Can damage/KO **Bandits only** (never Civilians, Rangers or crewmates). |
 | KO'd | Dizzy stars 3 s, respawn at Ranger HQ after 5 s with full kit, 10 s spawn protection. Loses nothing. |
 | Ranger ride | **Sprinty the Patrol Ostrich**: free, 34, **Gallop** 40 for 3 s (cd 10 s). Bubble Wand and Energy Bolt usable from the ostrich; Net and Paw Swipe aren't (dismount 0.5 s). Spawns at Ranger HQ or any Ride Garage. |
 | Radar | Sensor pings and Heat blips (§2.5). |
 | Keeps | Same wallet (all Ranger pay is **banked directly**), same den, cosmetics, Snack Book. |
-| Cannot | Grab, raid, attack non-Bandits, enter The Hollow as Ranger (leaving swaps you back to Civilian). |
+| Cannot | Grab, raid, attack non-Bandits, enter The Hollow as Ranger (leaving through an exit ends the shift; see Shift). |
 | Pay | §4.7. Ranger Rank 1–20: badges, colors, +5% pay per rank (pay only). |
 
 ### 2.3 Swapping
@@ -855,8 +856,8 @@ Goal: solo testing and a lively, progression-friendly city when few players are 
 | Item | Rule |
 |---|---|
 | Only way to travel | For players, Exit Points replace Burrow Tunnels and the Hollow trolleys (both parked by flags in `Config/ExitPoints`; AI bots still use them). |
-| Picker | Step into an exit ring: a small wood + gold panel lists destinations (den, Hollow Crossroads, Plaza, Downtown, Harbor, Park, South Lane, Ranger Station). Greyed rows say why ("Empty paws only", "Sell heist loot at a Sell Station first", "Rangers stay on patrol"...). X closes it until you step out. |
-| Rules | Leaving Crumbton for the Hollow banks your haul like the old tunnel (party = crewmates within the slide). Bandit city hops need empty paws and an empty Pocket. Rangers can't go to the Hollow; Bandits can't pick the Ranger Station. 8 s cooldown between hops. |
+| Picker | Step into an exit ring: a small wood + gold panel lists destinations (den, Hollow Crossroads, Plaza, Downtown, Harbor, Park, South Lane, Ranger Station). Greyed rows say why ("Empty paws only", "Sell heist loot at a Sell Station first"...). For a Ranger every row first warns "Leaving ends your Ranger shift"; a second tap confirms. X closes it until you step out. |
+| Rules | Leaving Crumbton for the Hollow banks your haul like the old tunnel (party = crewmates within the slide). Bandit city hops need empty paws and an empty Pocket. Any hop by a Ranger ends the Ranger shift (§2.2); Bandits can't pick the Ranger Station. 8 s cooldown between hops. |
 | Exits | Crumbton: Hollow Gate (west), North Culvert, South Drainpipe, South Lane Stop, Harbor Front, Clock Square, Park Gate, Ranger Station. The Hollow: Hollow Crossroads (town trolley pad), Ranger Trolley, one "Den Lane" exit in front of each den plot. |
 
 ### 13.3 Big Heists (C11)

@@ -50,6 +50,7 @@ local UiAssets = require(Controllers.UiAssets)
 local DataController = require(Controllers.DataController)
 local Net = require(Controllers.Net)
 local TransformController = require(Controllers.TransformController)
+local RangerShift = require(game:GetService("ReplicatedStorage").Shared.Config.RangerShift)
 
 local player = Players.LocalPlayer
 local create = UiTheme.create
@@ -641,6 +642,57 @@ local function refreshCombat()
 	end
 end
 
+-- Ranger shift timer (owner 2026-12-06, Config/RangerShift): pill above the health bar while on shift; turns red and
+-- gently pulses in the last WarnSeconds. Mirrors the server attribute RangerShiftEndsAt (server time).
+local shiftTag: Frame
+local shiftLabel: TextLabel
+local function buildShiftTag(parent: Instance)
+	shiftTag = create("Frame", {
+		Name = "RangerShift",
+		AnchorPoint = Vector2.new(0.5, 1),
+		Position = UDim2.fromScale(0.5, 0.875),
+		Size = UDim2.fromScale(0.42, 0.046),
+		SizeConstraint = Enum.SizeConstraint.RelativeYY,
+		BackgroundTransparency = 1,
+		Visible = false,
+		Parent = parent,
+	})
+	UiTheme.image("currency_pill_bg", { Name = "Bg", Size = UDim2.fromScale(1, 1), Parent = shiftTag })
+	UiTheme.glyphImage("star", {
+		AnchorPoint = Vector2.new(0, 0.5),
+		Position = UDim2.fromScale(0.02, 0.45),
+		Size = UDim2.fromScale(1.2, 1.2),
+		SizeConstraint = Enum.SizeConstraint.RelativeYY,
+		ZIndex = 6,
+		Parent = shiftTag,
+	})
+	shiftLabel = UiTheme.text({
+		Name = "Label",
+		AnchorPoint = Vector2.new(1, 0.5),
+		Position = UDim2.fromScale(0.95, 0.5),
+		Size = UDim2.fromScale(0.74, 1),
+		Text = "Ranger shift",
+		TextWrapped = false,
+		TextXAlignment = Enum.TextXAlignment.Center,
+		ZIndex = 5,
+		Parent = shiftTag,
+	}, { size = 13, font = UiTheme.HeaderFont, color = C.Cream, stroke = 1 })
+end
+
+local function refreshShift()
+	local endsAt = tonumber(player:GetAttribute("RangerShiftEndsAt")) or 0
+	local left = endsAt - workspace:GetServerTimeNow()
+	if endsAt > 0 and left > 0 and player:GetAttribute("Role") == "Ranger" then
+		local s = math.ceil(left)
+		shiftLabel.Text = ("Shift %d:%02d"):format(s // 60, s % 60)
+		local warn = left <= RangerShift.WarnSeconds
+		shiftLabel.TextColor3 = if warn and (s % 2 == 0) then C.Close else C.Cream
+		shiftTag.Visible = true
+	else
+		shiftTag.Visible = false
+	end
+end
+
 ------------------------------------------------------------------ left stack
 local leftStack: Frame
 local stackLayout: UIListLayout
@@ -913,6 +965,17 @@ function HudController.init()
 	buildCombatTag(gui)
 	player:GetAttributeChangedSignal("InCombatUntil"):Connect(refreshCombat)
 	refreshCombat()
+	buildShiftTag(gui)
+	player:GetAttributeChangedSignal("RangerShiftEndsAt"):Connect(refreshShift)
+	refreshShift()
+	task.spawn(function()
+		while gui.Parent do
+			if shiftTag.Visible or (tonumber(player:GetAttribute("RangerShiftEndsAt")) or 0) > 0 then
+				refreshShift()
+			end
+			task.wait(0.5)
+		end
+	end)
 	task.spawn(function()
 		while gui.Parent do
 			if combatTag.Visible or (tonumber(player:GetAttribute("InCombatUntil")) or 0) > workspace:GetServerTimeNow() then
