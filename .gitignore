@@ -20,3 +20,9 @@ assets/blender/out/*.blend
 assets/blender/out/fbx/
 Assets/blender/out/*.blend
 Assets/blender/out/fbx/
+
+# Large Blender working files (keep scripts + FBX/PNG outputs in git, not >50 MB .blend files)
+assets/blender/out/crumbton_island/options/
+*.blend1
+**/_tmp*/
+assets/blender/out/sky/debug/
