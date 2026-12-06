@@ -10,6 +10,7 @@ local Shared = ReplicatedStorage.Shared
 local Constants = require(Shared.Constants)
 local Formulas = require(Shared.Formulas)
 local Util = require(script.Parent.Parent.Util)
+local Actor = require(script.Parent.Parent.Actor)
 local DataService = require(script.Parent.DataService)
 local RemoteGuard = require(script.Parent.RemoteGuard)
 local TelemetryService = require(script.Parent.TelemetryService)
@@ -206,7 +207,7 @@ function MovementService.start()
 	task.spawn(function()
 		while true do
 			task.wait(0.1)
-			for _, player in Players:GetPlayers() do
+			for _, player in Actor.all() do   -- bots too (slows / boosts expire); the audit below is players only
 				MovementService.refresh(player)
 			end
 		end

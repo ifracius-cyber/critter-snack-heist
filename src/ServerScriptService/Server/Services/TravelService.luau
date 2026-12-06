@@ -26,6 +26,7 @@ local PlaceRole = require(Shared.PlaceRole)
 local Gadgets = require(Shared.Config.Gadgets)
 local Scanner = require(Shared.Config.Scanner)
 local Util = require(script.Parent.Parent.Util)
+local Actor = require(script.Parent.Parent.Actor)
 local Status = require(script.Parent.Parent.Status)
 local DataService = require(script.Parent.DataService)
 local RemoteGuard = require(script.Parent.RemoteGuard)
@@ -68,7 +69,7 @@ local function notify(player: Player, phase: Types.TravelPhase, reason: string?,
 		boardingEndsAt = if extra then extra.boardingEndsAt else nil,
 		banked = if extra then extra.banked else nil,
 	}
-	Remotes.event("NotifyTravel"):FireClient(player, payload)
+	Util.fireClient(Remotes.event("NotifyTravel"), player, payload)
 end
 
 ------------------------------------------------------------------ banking (tunnel entry, shutdown)
@@ -277,7 +278,26 @@ local function simulateArrival(player: Player, toPlace: Types.PlaceKind, intent:
 	toLobby(player, "StudioNoTeleport")
 end
 
+-- AI bots never TeleportAsync: they travel on this map (AllInOne) or BotService fakes the trip (hook below).
+TravelService.simulateArrival = simulateArrival
+TravelService.botTravel = function(bot: Player, toPlace: Types.PlaceKind, intent: Types.TravelIntent)
+	simulateArrival(bot, toPlace, intent)
+end
+
 local function teleportParty(party: { Player }, toPlace: Types.PlaceKind, intent: Types.TravelIntent)
+	local humans: { Player } = {}
+	for _, member in party do
+		if Actor.isBot(member) then
+			inFlight[member] = nil
+			task.spawn(TravelService.botTravel, member, toPlace, intent)
+		else
+			table.insert(humans, member)
+		end
+	end
+	party = humans
+	if #party == 0 then
+		return
+	end
 	local ready: { Player } = {}
 	for _, player in party do
 		if player.Parent and writeTicket(player, toPlace, intent) then
@@ -467,7 +487,7 @@ local function handleTravel(player: Player, payload: Types.TravelPayload): any
 			local inv: Invite = { id = id, from = player, to = mate, pad = pad, expiresAt = Util.now() + Constants.TRAVEL_INVITE_TIME }
 			invites[id] = inv
 			local msg: Types.TravelInvitePayload = { inviteId = id, fromUserId = player.UserId, expiresAt = inv.expiresAt }
-			Remotes.event("NotifyTravelInvite"):FireClient(mate, msg)
+			Util.fireClient(Remotes.event("NotifyTravelInvite"), mate, msg)
 		end
 	end
 	task.delay(Constants.BOARDING, function()

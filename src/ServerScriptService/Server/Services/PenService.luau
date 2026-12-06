@@ -76,7 +76,7 @@ function PenService.catch(target: Player, catcher: Player?): (number, number)
 		returnedCount = returned,
 		penUntil = untilT,
 	}
-	Remotes.event("NotifyCaught"):FireClient(target, payload)
+	Util.fireClient(Remotes.event("NotifyCaught"), target, payload)
 	task.delay(Constants.PEN_TIME, release, target, untilT)
 	return returned, bounty
 end

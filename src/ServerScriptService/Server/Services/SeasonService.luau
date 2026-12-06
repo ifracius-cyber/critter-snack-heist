@@ -80,7 +80,7 @@ local function rollover(player: Player, p: Profile, live: boolean)
 	-- 5. notify (live only; on load the snapshot carries the new state)
 	if live and leftovers > 0 then
 		local payout: Types.PayoutPayload = { source = "Leftovers", amount = leftovers, newBalance = fresh.crumbs, wallet = "Banked" }
-		Remotes.event("NotifyPayout"):FireClient(player, payout)
+		Util.fireClient(Remotes.event("NotifyPayout"), player, payout)
 	end
 	RolledOver.fire(player)
 end
@@ -101,7 +101,7 @@ function SeasonService.init()
 	end)
 
 	DataService.ProfileLoaded.connect(function(player: Player)
-		Remotes.event("SeasonChanged"):FireClient(player, seasonPayload(false))
+		Util.fireClient(Remotes.event("SeasonChanged"), player, seasonPayload(false))
 	end)
 end
 

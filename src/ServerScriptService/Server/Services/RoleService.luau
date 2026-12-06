@@ -23,16 +23,17 @@ local queue: { Player } = {}
 local lastSwap: { [Player]: number } = {}
 local swapping: { [Player]: Types.Role } = {}
 
+local Actor = require(script.Parent.Parent.Actor)
 local fail = RemoteGuard.fail
 local okResult = RemoteGuard.ok
 
 local function rangerCap(): number
-	return math.max(1, math.floor(Constants.RANGER_CAP_FRACTION * #Players:GetPlayers()))
+	return math.max(1, math.floor(Constants.RANGER_CAP_FRACTION * #Actor.all()))   -- bots count (30 % cap)
 end
 
 local function rangerCount(): number
 	local n = 0
-	for _, player in Players:GetPlayers() do
+	for _, player in Actor.all() do
 		if Util.strAttr(player, "Role", "") == "Ranger" or swapping[player] == "Ranger" then
 			n += 1
 		end

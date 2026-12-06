@@ -233,9 +233,9 @@ local function handleScan(player: Player)
 	end
 	local payload: Types.ScanPayload = { untilAt = now + Constants.SCAN_TIME, marks = marks }
 	local ev = Remotes.event("NotifyScan")
-	ev:FireClient(player, payload)
+	Util.fireClient(ev, player, payload)
 	for _, mate in Util.crewmates(player) do
-		ev:FireClient(mate, payload)
+		Util.fireClient(ev, mate, payload)
 	end
 end
 

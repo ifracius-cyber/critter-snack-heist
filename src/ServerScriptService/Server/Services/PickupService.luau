@@ -22,6 +22,7 @@ local Economy = require(Shared.Config.Economy)
 local Ingredients = require(Shared.Config.Ingredients)
 local Gadgets = require(Shared.Config.Gadgets)
 local Util = require(script.Parent.Parent.Util)
+local Actor = require(script.Parent.Parent.Actor)
 local DataService = require(script.Parent.DataService)
 local RemoteGuard = require(script.Parent.RemoteGuard)
 local ShopService = require(script.Parent.ShopService)
@@ -418,7 +419,7 @@ function PickupService.removePickup(uid: string, reason: string, byPlayer: Playe
 		spawnOccupant[e.spawnPart] = nil
 	end
 	if e.item.carrierUserId ~= 0 then
-		local carrier = Players:GetPlayerByUserId(e.item.carrierUserId)
+		local carrier = Actor.byUserId(e.item.carrierUserId)
 		local list = carrier and carried[carrier]
 		local i = list and table.find(list, uid)
 		if carrier and list and i then

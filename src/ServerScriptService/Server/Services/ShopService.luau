@@ -12,6 +12,7 @@ local Types = require(Shared.Types)
 local Remotes = require(Shared.Remotes)
 local Monetization = require(Shared.Config.Monetization)
 local Util = require(script.Parent.Parent.Util)
+local Actor = require(script.Parent.Parent.Actor)
 local DataService = require(script.Parent.DataService)
 local RemoteGuard = require(script.Parent.RemoteGuard)
 
@@ -47,6 +48,9 @@ local function isPlaceholderSubscription(id: string): boolean
 end
 
 function ShopService.ownsPass(player: Player, key: string): boolean
+	if Actor.isBot(player) then
+		return false   -- bots never own passes (no paid advantage, nothing to look up)
+	end
 	local p = DataService.get(player)
 	if p and p.permanent.giftedPasses[key] then
 		return true
@@ -93,6 +97,9 @@ function ShopService.ownedPasses(player: Player): { [string]: boolean }
 end
 
 function ShopService.denClubActive(player: Player): boolean
+	if Actor.isBot(player) then
+		return false
+	end
 	local cached = denClubCache[player]
 	if cached ~= nil then
 		return cached
@@ -224,7 +231,7 @@ local function applyGrant(player: Player, p: Profile, key: string, def: Monetiza
 			after = function()
 				DataService.recomputeBanked(player, p)
 				local payout: Types.PayoutPayload = { source = "Purchase", amount = amount, newBalance = p.season.crumbs, wallet = "Banked" }
-				Remotes.event("NotifyPayout"):FireClient(player, payout)
+				Util.fireClient(Remotes.event("NotifyPayout"), player, payout)
 			end,
 		}
 	elseif g.kind == "Bundle" then
@@ -320,7 +327,7 @@ local function applyGrant(player: Player, p: Profile, key: string, def: Monetiza
 				if amount > 0 then
 					DataService.recomputeBanked(player, p)
 					local payout: Types.PayoutPayload = { source = "AdDouble", amount = amount, newBalance = p.season.crumbs, wallet = "Banked" }
-					Remotes.event("NotifyPayout"):FireClient(player, payout)
+					Util.fireClient(Remotes.event("NotifyPayout"), player, payout)
 				end
 			end,
 		}

@@ -19,6 +19,7 @@ local Powers = require(Shared.Config.Powers)
 local Gadgets = require(Shared.Config.Gadgets)
 local Util = require(script.Parent.Parent.Util)
 local Status = require(script.Parent.Parent.Status)
+local Actor = require(script.Parent.Parent.Actor)
 local DataService = require(script.Parent.DataService)
 local RemoteGuard = require(script.Parent.RemoteGuard)
 local TelemetryService = require(script.Parent.TelemetryService)
@@ -154,7 +155,7 @@ local function notifyHit(attacker: Player?, target: Player, power: Types.PowerId
 	for _, plr in Players:GetPlayers() do
 		local r = Util.getRoot(plr)
 		if r and (r.Position - pos).Magnitude <= Constants.EFFECT_RANGE then
-			ev:FireClient(plr, payload)
+			Util.fireClient(ev, plr, payload)
 		end
 	end
 end
@@ -220,7 +221,7 @@ local function knockOut(victim: Player, attacker: Player?)
 	local payload: Types.KOPayload = {
 		byUserId = if attacker then attacker.UserId else 0, dropped = dropped, respawnAt = now + wait, respawnKind = respawnKind,
 	}
-	Remotes.event("NotifyKO"):FireClient(victim, payload)
+	Util.fireClient(Remotes.event("NotifyKO"), victim, payload)
 
 	task.delay(wait, function()
 		if not victim.Parent then
@@ -314,7 +315,7 @@ local function meleeTarget(attacker: Player, range: number, hint: Player?): Play
 	end
 	local best: Player? = nil
 	local bestDist = math.huge
-	for _, other in Players:GetPlayers() do
+	for _, other in Actor.all() do
 		local d = ok(other)
 		if d and d < bestDist then
 			best, bestDist = other, d
@@ -350,7 +351,7 @@ local function projectile(attacker: Player, origin: Vector3, dir: Vector3, range
 		local hit = workspace:Spherecast(pos, PROJECTILE_RADIUS, dir * step, params)
 		if hit then
 			local model = hit.Instance:FindFirstAncestorOfClass("Model")
-			local target = model and Players:GetPlayerFromCharacter(model)
+			local target = model and Actor.fromCharacter(model)
 			if target and CombatService.hitError(attacker, target) == nil then
 				onHit(target, hit.Position)
 			else
@@ -430,7 +431,7 @@ local function doDash(player: Player)
 			if not aRoot then
 				return
 			end
-			for _, other in Players:GetPlayers() do
+			for _, other in Actor.all() do
 				local oRoot = Util.getRoot(other)
 				if oRoot and other ~= player and (oRoot.Position - aRoot.Position).Magnitude <= Constants.DASH_HIT_RADIUS
 					and CombatService.hitError(player, other) == nil then
@@ -526,7 +527,7 @@ local function doGadget(player: Player, dir: Vector3, hint: Player?)
 	task.spawn(projectile, player, origin, dir, def.range, def.speed or 80, function(target: Player?, at: Vector3)
 		local victims: { Player } = {}
 		if def.splash then
-			for _, other in Players:GetPlayers() do
+			for _, other in Actor.all() do
 				local oRoot = Util.getRoot(other)
 				if oRoot and (oRoot.Position - at).Magnitude <= def.splash and CombatService.hitError(player, other) == nil then
 					table.insert(victims, other)

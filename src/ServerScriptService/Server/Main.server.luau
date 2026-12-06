@@ -64,13 +64,14 @@ local core: { Service } = {
 	svc("LeaderboardService"),
 }
 
--- Crumbton: heist zones, Golden Snacks, Pen, Rangers, tutorial.
+-- Crumbton: heist zones, Golden Snacks, Pen, Rangers, tutorial, AI bots.
 local city: { Service } = {
 	svc("ZoneService"),
 	svc("GoldenService"),
 	svc("PenService"),
 	svc("RangerService"),
 	svc("TutorialService"),
+	svc("BotService"),      -- AI players (Config/Npc.luau); last so every rule service is ready
 }
 
 -- The Hollow: dens, Build Mode, raids, safes, kitchen, traps.

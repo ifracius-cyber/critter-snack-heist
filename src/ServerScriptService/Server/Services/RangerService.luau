@@ -26,6 +26,7 @@ local PickupService = require(script.Parent.PickupService)
 local PenService = require(script.Parent.PenService)
 local HeatService = require(script.Parent.HeatService)
 local CombatService = require(script.Parent.CombatService)
+local Actor = require(script.Parent.Parent.Actor)
 
 type Sample = { t: number, pos: Vector3 }
 type RangerRt = {
@@ -92,7 +93,7 @@ local function broadcastRadar()
 		if #payload >= Constants.RADAR_MAX_BLIPS then
 			break
 		end
-		local plr = Players:GetPlayerByUserId(b.userId)
+		local plr = Actor.byUserId(b.userId)
 		local root = plr and Util.getRoot(plr)
 		-- Heat blips stay fuzzy (sampled position); sensor/whistle blips track the critter.
 		local live = b.kind ~= "Heat" and root ~= nil
@@ -105,7 +106,7 @@ local function broadcastRadar()
 	local ev = Remotes.unreliable("NotifyRangerRadar")
 	for _, player in Players:GetPlayers() do
 		if isRanger(player) then
-			ev:FireClient(player, payload)
+			Util.fireClient(ev, player, payload)
 		end
 	end
 end
@@ -215,7 +216,7 @@ local function handleNet(ranger: Player, hint: Player?)
 		best = hint
 	else
 		local bestDist = math.huge
-		for _, other in Players:GetPlayers() do
+		for _, other in Actor.all() do
 			local oRoot = Util.getRoot(other)
 			if oRoot then
 				local d = (oRoot.Position - root.Position).Magnitude
@@ -252,7 +253,7 @@ local function simulateBubble(ranger: Player, origin: Vector3, dir: Vector3)
 		local hit = workspace:Spherecast(pos, BUBBLE_RADIUS, dir * step, params)
 		if hit then
 			local model = hit.Instance:FindFirstAncestorOfClass("Model")
-			local target = model and Players:GetPlayerFromCharacter(model)
+			local target = model and Actor.fromCharacter(model)
 			if target and catchError(ranger, target, false) == nil then
 				CritterService.setBubbled(target, Util.now() + Constants.BUBBLE_TIME)   -- also knocks a rider off (RideService)
 				Util.effect("bubble_hit", hit.Position, target.UserId)
@@ -416,7 +417,7 @@ function RangerService.init()
 		end
 		r.whistleReady = now + Constants.WHISTLE_COOLDOWN
 		Util.effect("whistle", root.Position, player.UserId)
-		for _, other in Players:GetPlayers() do
+		for _, other in Actor.all() do
 			local oRoot = Util.getRoot(other)
 			if other ~= player and oRoot and Util.strAttr(other, "Role", "") == "Critter"
 				and (oRoot.Position - root.Position).Magnitude <= Constants.WHISTLE_RADIUS then

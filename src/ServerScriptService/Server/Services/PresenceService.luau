@@ -16,6 +16,7 @@ local Remotes = require(Shared.Remotes)
 local PlaceRole = require(Shared.PlaceRole)
 local SeasonClock = require(Shared.SeasonClock)
 local Util = require(script.Parent.Parent.Util)
+local Actor = require(script.Parent.Parent.Actor)
 local DataService = require(script.Parent.DataService)
 
 local MAP_NAME = "Presence_v1"
@@ -30,6 +31,9 @@ local cache: { [number]: { online: boolean, at: number } } = {}
 local subscriptions: { [Player]: RBXScriptConnection } = {}
 
 local function write(player: Player)
+	if Actor.isBot(player) then
+		return   -- bots are only "online" in this server (isOnline checks them locally)
+	end
 	local m = map
 	if not m then
 		return
@@ -41,9 +45,12 @@ end
 
 -- True if the player has a live session in any server (this one first, then the Presence map, cached 10 s).
 function PresenceService.isOnline(userId: number): boolean
-	local here = Players:GetPlayerByUserId(userId)
+	local here = Actor.byUserId(userId)
 	if here and DataService.isLoaded(here) then
 		return true
+	end
+	if userId < 0 then
+		return false   -- a despawned bot
 	end
 	local c = cache[userId]
 	local now = os.clock()
@@ -63,13 +70,16 @@ function PresenceService.isOnline(userId: number): boolean
 end
 
 local function deliver(player: Player, payload: Types.RaidAlertPayload)
-	Remotes.event("NotifyRaidAlert"):FireClient(player, payload)
+	Util.fireClient(Remotes.event("NotifyRaidAlert"), player, payload)
 end
 
 -- Alert the den owner (+ crewmates in this server). rushHome = client shows a "Rush home" travel button.
 function PresenceService.alertOwner(ownerUserId: number, payload: Types.RaidAlertPayload)
-	local owner = Players:GetPlayerByUserId(ownerUserId)
-	if owner then
+	local owner = Actor.byUserId(ownerUserId)
+	if owner or ownerUserId < 0 then
+		if not owner then
+			return
+		end
 		deliver(owner, payload)
 		for _, mate in Util.crewmates(owner) do
 			deliver(mate, payload)
@@ -87,6 +97,9 @@ function PresenceService.alertOwner(ownerUserId: number, payload: Types.RaidAler
 end
 
 local function subscribe(player: Player)
+	if Actor.isBot(player) then
+		return
+	end
 	task.spawn(function()
 		local ok, conn = pcall(function(): RBXScriptConnection
 			return MessagingService:SubscribeAsync("SafeAlert_" .. player.UserId, function(msg: any)

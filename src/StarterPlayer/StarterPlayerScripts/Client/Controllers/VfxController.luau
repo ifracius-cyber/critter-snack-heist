@@ -764,12 +764,26 @@ local function fovPunch(amount: number)
 end
 
 ------------------------------------------------------------------ playback
+-- AI bots have negative userIds; their models live in workspace.RuntimeNpcs (attribute BotUserId).
+local function botCharacter(userId: number): Model?
+	local folder = workspace:FindFirstChild("RuntimeNpcs")
+	if not folder then
+		return nil
+	end
+	for _, m in folder:GetChildren() do
+		if m:IsA("Model") and m:GetAttribute("BotUserId") == userId then
+			return m
+		end
+	end
+	return nil
+end
+
 local function characterFor(userId: number, position: Vector3): Model?
 	if userId == 0 then
 		return nil
 	end
-	local plr = Players:GetPlayerByUserId(userId)
-	local char = plr and plr.Character
+	local plr = if userId > 0 then Players:GetPlayerByUserId(userId) else nil
+	local char = if userId < 0 then botCharacter(userId) else (plr and plr.Character)
 	if not char or not char.Parent then
 		return nil
 	end

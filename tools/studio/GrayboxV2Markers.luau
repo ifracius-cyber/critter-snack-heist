@@ -369,6 +369,9 @@ for _, plot in ipairs(CS:GetTagged("DenPlot")) do
 	P(door, "Lintel", V3(10, 1, 1), dcf * CF(0, 9.5, 0), C.tunnelFrame, "visual")
 	tag(door, "DenDoor", { PlotIndex = idx, PicksNeeded = 1, CharmGreen = false, CharmPurple = false, CharmGold = false,
 		OpenUntil = 0, OpenForCrewId = "" })
+	-- LoosePile marker (raid target "Crumb Sack from Loose Crumbs", SPEC §5.2; DenService sets SizeTier). 2026-12-06.
+	local pile = P(df, "LoosePile", V3(3, 1.5, 3), top * CF(W / 2 - 5, 0.75, -D / 2 + 7), C.door, "visual")
+	tag(pile, "LoosePile", { PlotIndex = idx, SizeTier = 0 })
 	if nDens % 5 == 0 then task.wait(0.05) end
 end
 
@@ -414,7 +417,7 @@ local EXPECT = {
 	{ "RangerHQ", RETAG_HOLLOW_RANGER_STATION and 2 or 1 }, { "KeySpawn", 5 }, { "CrateSpawn", 4 }, { "IngredientSpawn", 12 },
 	{ "GadgetSpawn", 3 }, { "PantryDoor", 5 }, { "NightLight", 6 }, { "PracticePad", 1 },
 	{ "TunnelArrival", 1 }, { "TrolleyPad", 2 }, { "HollowMarket", 1 }, { "GadgetBurrow", 1 }, { "GadgetBench", 1 },
-	{ "UpgradeBoard", 1 }, { "DenPlot", 20 }, { "BuildVolume", 20 }, { "DoorPath", 20 }, { "DenDoor", 20 }, { "RideDock", 20 },
+	{ "UpgradeBoard", 1 }, { "DenPlot", 20 }, { "BuildVolume", 20 }, { "DoorPath", 20 }, { "DenDoor", 20 }, { "LoosePile", 20 }, { "RideDock", 20 },
 	{ "HeistZone", 3 }, { "SnackSpawn", 42 }, { "AlarmSlot", 18 }, { "HideSpot", 20 }, { "LostFoundPen", 1 }, { "PenExit", 3 },
 	{ "PatrolBeacon", 8 }, { "TutorialMarker", 9 }, { "HollowSafeZone", 1 }, { "BurrowRing", 1 },
 }

@@ -15,6 +15,7 @@ local PlaceRole = require(Shared.PlaceRole)
 local Cosmetics = require(Shared.Config.Cosmetics)
 local Util = require(script.Parent.Parent.Util)
 local Status = require(script.Parent.Parent.Status)
+local Actor = require(script.Parent.Parent.Actor)
 local DataService = require(script.Parent.DataService)
 local RemoteGuard = require(script.Parent.RemoteGuard)
 local MovementService = require(script.Parent.MovementService)
@@ -191,7 +192,7 @@ function CritterService.isHot(player: Player): boolean
 	if not root then
 		return false
 	end
-	for _, other in Players:GetPlayers() do
+	for _, other in Actor.all() do
 		local t = Util.team(other)
 		if other ~= player and (t == "Ranger" or (t == "Bandit" and not Util.sameCrew(player, other))) then
 			local r = Util.getRoot(other)
@@ -449,7 +450,7 @@ function CritterService.start()
 		while true do
 			task.wait(0.2)
 			local now = Util.now()
-			for _, player in Players:GetPlayers() do
+			for _, player in Actor.all() do
 				local o = overrides[player]
 				if o and o.hideSpot and now >= o.hiddenUntil then
 					CritterService.unhide(player)

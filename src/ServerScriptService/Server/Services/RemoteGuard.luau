@@ -9,6 +9,7 @@ local Types = require(ReplicatedStorage.Shared.Types)
 local Constants = require(ReplicatedStorage.Shared.Constants)
 local Remotes = require(ReplicatedStorage.Shared.Remotes)
 local TelemetryService = require(script.Parent.TelemetryService)
+local Actor = require(script.Parent.Parent.Actor)
 
 type Bucket = { tokens: number, last: number }
 type Guard = { buckets: { [string]: Bucket }, global: Bucket, strikes: number, windowStart: number }
@@ -16,6 +17,10 @@ type Guard = { buckets: { [string]: Bucket }, global: Bucket, strikes: number, w
 local RemoteGuard = {}
 
 local guards: { [Player]: Guard } = {}
+-- Every registered intent, so AI bots (Actor proxies) can send the SAME intents through the SAME validators,
+-- rate buckets and handlers as real clients (RemoteGuard.actAs). Bots never get strikes/kicks.
+type Dispatch = { kind: "Event" | "Invoke", validate: (any) -> any, handler: (Player, any) -> any }
+local dispatch: { [string]: Dispatch } = {}
 local loadedCheck: (Player) -> boolean = function(_player: Player): boolean
 	return true
 end
@@ -64,7 +69,7 @@ function RemoteGuard.strike(player: Player, reason: string)
 	end
 	g.strikes += 1
 	TelemetryService.log("Strike", { userId = player.UserId, reason = reason, count = g.strikes })
-	if g.strikes > Constants.STRIKE_KICK and player.Parent then
+	if g.strikes > Constants.STRIKE_KICK and player.Parent and not Actor.isBot(player) then
 		player:Kick("Connection hiccup! Please rejoin.")
 	end
 end
@@ -92,6 +97,7 @@ end
 
 -- RemoteEvent intent. `validate` returns the typed payload or nil (bad payload = drop + strike).
 function RemoteGuard.onEvent<T>(name: string, validate: (any) -> T?, handler: (Player, T) -> ())
+	dispatch[name] = { kind = "Event", validate = validate :: any, handler = handler :: any }
 	Remotes.event(name).OnServerEvent:Connect(function(player: Player, payload: any)
 		if not loadedCheck(player) then
 			return
@@ -110,6 +116,7 @@ end
 
 -- RemoteFunction intent. Handler errors return Unavailable instead of hanging the client.
 function RemoteGuard.onInvoke<T>(name: string, validate: (any) -> T?, handler: (Player, T) -> any)
+	dispatch[name] = { kind = "Invoke", validate = validate :: any, handler = handler :: any }
 	Remotes.func(name).OnServerInvoke = function(player: Player, payload: any): any
 		if not loadedCheck(player) then
 			return fail("DataNotLoaded")
@@ -132,6 +139,40 @@ function RemoteGuard.onInvoke<T>(name: string, validate: (any) -> T?, handler: (
 end
 
 RemoteGuard.fail = fail
+
+-- AI bot intent (server-side only): same validator, rate bucket and handler as the client remote of that name.
+-- Events run in a new thread (like OnServerEvent); invokes return the handler result ({ ok, data } / { ok=false, err }).
+function RemoteGuard.actAs(bot: Player, name: string, payload: any): any
+	assert(Actor.isBot(bot), "RemoteGuard.actAs is for AI bots only")
+	local d = dispatch[name]
+	if not d then
+		return fail("Unavailable")
+	end
+	if not loadedCheck(bot) then
+		return fail("DataNotLoaded")
+	end
+	local value = d.validate(payload)
+	if value == nil then
+		return fail("BadPayload")
+	end
+	if not admit(bot, name) then
+		return fail("RateLimited")
+	end
+	if d.kind == "Event" then
+		task.spawn(d.handler, bot, value)
+		return { ok = true }
+	end
+	local ok, result = pcall(d.handler, bot, value)
+	if not ok then
+		warn(string.format("[RemoteGuard] bot %s handler error: %s", name, tostring(result)))
+		return fail("Unavailable")
+	end
+	return result
+end
+
+function RemoteGuard.forget(player: Player)
+	guards[player] = nil
+end
 
 function RemoteGuard.ok(data: any): any
 	return { ok = true, data = data }
@@ -203,6 +244,9 @@ end
 function V.player(v: any): Player?
 	if typeof(v) == "Instance" and v:IsA("Player") and v.Parent == Players then
 		return v
+	end
+	if Actor.isBot(v) and v.Parent ~= nil then
+		return v   -- only reachable from RemoteGuard.actAs (remote payloads can't carry the proxy table)
 	end
 	return nil
 end

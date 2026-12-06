@@ -8,6 +8,7 @@ local Types = require(ReplicatedStorage.Shared.Types)
 local Constants = require(ReplicatedStorage.Shared.Constants)
 local Remotes = require(ReplicatedStorage.Shared.Remotes)
 local PlaceRole = require(ReplicatedStorage.Shared.PlaceRole)
+local Actor = require(script.Parent.Actor)
 
 export type Signal<T> = {
 	connect: (fn: (T) -> ()) -> (),
@@ -224,7 +225,7 @@ end
 
 function Util.crewmates(player: Player): { Player }
 	local list: { Player } = {}
-	for _, other in Players:GetPlayers() do
+	for _, other in Actor.all() do
 		if other ~= player and Util.sameCrew(player, other) then
 			table.insert(list, other)
 		end
@@ -259,7 +260,7 @@ end
 
 function Util.characters(): { Instance }
 	local list: { Instance } = {}
-	for _, plr in Players:GetPlayers() do
+	for _, plr in Actor.all() do   -- players + bots (LOS exclusions)
 		if plr.Character then
 			table.insert(list, plr.Character)
 		end
@@ -330,12 +331,22 @@ function Util.serverState(): Configuration
 	return cfg
 end
 
+-- FireClient that skips AI bots (Actor proxies have no client). Use for every server -> one-client send.
+function Util.fireClient(remote: any, player: Player, ...: any)
+	if Actor.isBot(player) then
+		return
+	end
+	remote:FireClient(player, ...)
+end
+
+Util.isBot = Actor.isBot
+
 -- player = nil broadcasts to everyone.
 function Util.toast(player: Player?, code: string, args: { [string]: string | number }?)
 	local payload: Types.ToastPayload = { code = code, args = args }
 	local ev = Remotes.event("NotifyToast")
 	if player then
-		ev:FireClient(player, payload)
+		Util.fireClient(ev, player, payload)
 	else
 		ev:FireAllClients(payload)
 	end

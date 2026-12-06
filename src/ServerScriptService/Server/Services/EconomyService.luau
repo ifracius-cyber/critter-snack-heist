@@ -22,6 +22,7 @@ local Power = require(Shared.Config.Power)
 local GumdropShop = require(Shared.Config.GumdropShop)
 local Cosmetics = require(Shared.Config.Cosmetics)
 local Util = require(script.Parent.Parent.Util)
+local Actor = require(script.Parent.Parent.Actor)
 local DataService = require(script.Parent.DataService)
 local RemoteGuard = require(script.Parent.RemoteGuard)
 local ShopService = require(script.Parent.ShopService)
@@ -75,7 +76,7 @@ local okResult = RemoteGuard.ok
 
 local function payout(player: Player, source: Types.PayoutSource, amount: number, newBalance: number, wallet: Types.Wallet)
 	local msg: Types.PayoutPayload = { source = source, amount = amount, newBalance = newBalance, wallet = wallet }
-	Remotes.event("NotifyPayout"):FireClient(player, msg)
+	Util.fireClient(Remotes.event("NotifyPayout"), player, msg)
 end
 
 local function validAmount(amount: number): number?
@@ -235,6 +236,9 @@ end
 
 ------------------------------------------------------------------ sell multipliers
 local function isFriend(a: Player, b: Player): boolean
+	if Actor.isBot(a) or Actor.isBot(b) then
+		return false
+	end
 	local cache = friendCache[a]
 	if not cache then
 		cache = {}
@@ -506,7 +510,8 @@ local function handleUpgrade(player: Player, payload: Types.UpgradePayload): any
 	if not p then
 		return fail("DataNotLoaded")
 	end
-	if not inHollow(player) then
+	-- BotAway: an AI bot on its off-map den trip (split-place servers, BotService) upgrades from "home".
+	if not inHollow(player) and not (Actor.isBot(player) and Util.boolAttr(player, "BotAway", false)) then
 		return fail("TooFar")
 	end
 	local den = p.season.den
@@ -717,7 +722,7 @@ end
 local function recomputeMedian()
 	local now = Util.now()
 	local rates: { number } = {}
-	for _, player in Players:GetPlayers() do
+	for _, player in Actor.all() do   -- bots earn through the same sells, so they count toward the median
 		if Util.team(player) ~= "Ranger" and DataService.isLoaded(player) then
 			local log = sellLog[player]
 			local sum = 0

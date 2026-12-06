@@ -13,6 +13,7 @@ local Constants = require(Shared.Constants)
 local Remotes = require(Shared.Remotes)
 local Zones = require(Shared.Config.Zones)
 local Util = require(script.Parent.Parent.Util)
+local Actor = require(script.Parent.Parent.Actor)
 local DataService = require(script.Parent.DataService)
 
 type ZoneRt = { id: string, def: Types.ZoneDef, state: Types.ZoneState?, nextAt: number }
@@ -143,7 +144,7 @@ end
 
 local function checkAlarms()
 	local now = Util.now()
-	for _, player in Players:GetPlayers() do
+	for _, player in Actor.all() do
 		if Util.strAttr(player, "Team", "Civilian") ~= "Bandit" or Util.strAttr(player, "CritterState", "") ~= "Free" then
 			continue
 		end
@@ -184,7 +185,7 @@ function ZoneService.init()
 		local ev = Remotes.event("ZoneStateChanged")
 		for _, z in zones do
 			if z.state then
-				ev:FireClient(player, payloadFor(z))
+				Util.fireClient(ev, player, payloadFor(z))
 			end
 		end
 	end)

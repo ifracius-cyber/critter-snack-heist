@@ -19,6 +19,7 @@ local Constants = require(Shared.Constants)
 local Formulas = require(Shared.Formulas)
 local Snacks = require(Shared.Config.Snacks)
 local Util = require(script.Parent.Parent.Util)
+local Actor = require(script.Parent.Parent.Actor)
 local DataService = require(script.Parent.DataService)
 local RemoteGuard = require(script.Parent.RemoteGuard)
 local EconomyService = require(script.Parent.EconomyService)
@@ -160,7 +161,7 @@ local function returnHaul(raider: Player, reason: Types.RaidAlertPhase?)
 		return
 	end
 	hauls[raider] = nil
-	local owner = Players:GetPlayerByUserId(h.ownerId)
+	local owner = Actor.byUserId(h.ownerId)
 	local p = owner and DataService.get(owner)
 	for _, part in h.parts do
 		PickupService.removePickup(part.uid, "Returned")
@@ -204,7 +205,7 @@ local function deliver(raider: Player, h: Haul)
 			end
 		end
 	end
-	local owner = Players:GetPlayerByUserId(h.ownerId)
+	local owner = Actor.byUserId(h.ownerId)
 	local op = owner and DataService.get(owner)
 	if owner and op then
 		local nowU = Util.unix()
@@ -457,7 +458,10 @@ function RaidService.start()
 				local root = Util.getRoot(raider)
 				local ownPlot = DenService.plotIndexOf(raider)
 				local model = if ownPlot > 0 then DenService.plotModel(ownPlot) else nil
-				if root and model and Util.contains(model, root.Position) then
+				local base = model and Util.pivotOf(model)
+				-- Plot volume is the thin PlotBase slab: test the footprint at slab height (2026-12-06 fix).
+				if root and model and base
+					and Util.contains(model, Vector3.new(root.Position.X, base.Position.Y, root.Position.Z)) then
 					deliver(raider, h)
 				end
 			end

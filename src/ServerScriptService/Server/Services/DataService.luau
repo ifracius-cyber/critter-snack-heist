@@ -36,6 +36,7 @@ type Session = {
 	saving: boolean,
 	released: boolean,
 	lost: boolean,
+	bot: boolean?,   -- AI bot (Actor proxy): in-memory only, never saved, never sent deltas
 }
 type LoadStep = { priority: number, name: string, fn: (Player, Profile) -> () }
 
@@ -423,6 +424,9 @@ end
 
 -- Writes the session. release = drop the lock. Saves for one session are serialized.
 local function writeSession(s: Session, release: boolean): boolean
+	if s.bot then
+		return true   -- AI bots are never written to a DataStore
+	end
 	if s.released or s.lost then
 		return false
 	end
@@ -756,6 +760,44 @@ local function loadPlayer(player: Player)
 	ProfileLoaded.fire(player)
 end
 
+------------------------------------------------------------------ AI bots (CONTRACTS v2 §8d)
+-- Fresh default profile (bots start from it; nothing is read from or written to DataStores).
+function DataService.newProfile(): Profile
+	local p = defaultProfile()
+	DataService.recomputeBanked(nil, p)
+	return p
+end
+
+-- Registers an in-memory bot session and fires ProfileLoaded, so every service sets the bot up exactly like a
+-- player (team, health, heat, carry, den plot ...). Load steps (pass prefetch, gift mailbox, travel ticket) are
+-- player-only and skipped.
+function DataService.addBot(bot: Player, profile: Profile)
+	assert(Util.isBot(bot), "DataService.addBot: not a bot")
+	local s: Session = {
+		player = bot, key = "bot_" .. bot.UserId, profile = profile, ready = true, isNew = true,
+		dirty = {}, raw = {}, saving = false, released = false, lost = false, bot = true,
+	}
+	sessions[bot] = s
+	refreshDerived(bot, profile)
+	ProfileLoaded.fire(bot)
+end
+
+-- Fires ProfileReleasing (den plot, carried loot, rides are cleaned up by their services) and drops the session.
+function DataService.removeBot(bot: Player)
+	local s = sessions[bot]
+	if not s or not s.bot then
+		return
+	end
+	ProfileReleasing.fire(bot)
+	s.released = true
+	sessions[bot] = nil
+end
+
+function DataService.isBot(player: Player): boolean
+	local s = sessions[player]
+	return s ~= nil and s.bot == true
+end
+
 ------------------------------------------------------------------ lifecycle
 function DataService.init()
 	RemoteGuard.setLoadedCheck(DataService.isLoaded)
@@ -867,7 +909,9 @@ function DataService.start()
 			end
 			table.clear(s.dirty)
 			table.clear(s.raw)
-			remote:FireClient(player, deltas)
+			if not s.bot then
+				remote:FireClient(player, deltas)
+			end
 			refreshDerived(player, s.profile)
 		end
 	end)

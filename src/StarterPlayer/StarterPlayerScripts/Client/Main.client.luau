@@ -34,6 +34,8 @@
 	  Dim (Frame), Card (Frame) -> Stars, Title "Knocked out!", Detail, Countdown
 	TravelFade (ScreenGui, DisplayOrder 40, Enabled false)                      -- FeedbackController
 	  Fade (Frame) -> Label
+	Board (ScreenGui, DisplayOrder 6) -> Panel -> Header (TextButton), Rows -> Row_<n> (Dot, Name, Bot, Crumbs) -- BotController
+	Bot models (workspace.RuntimeNpcs.<Name>) -> BotTag (BillboardGui) -> Frame (Name, Bot), Alert "!"   -- BotController
 	PlayerGui.DamageNumbers (Folder) -> Dmg_<n> (BillboardGui) -> Amount       -- FeedbackController
 
 	Non-GUI client instances:
@@ -56,6 +58,7 @@ local InputController = require(Controllers.InputController)
 local ShopController = require(Controllers.ShopController)
 local SettingsController = require(Controllers.SettingsController)
 local FeedbackController = require(Controllers.FeedbackController)
+local BotController = require(Controllers.BotController)
 
 local function start(name: string, fn: () -> ())
 	local ok, err = pcall(fn)
@@ -72,6 +75,7 @@ start("TouchButtons", TouchButtons.init)
 start("InputController", InputController.init)
 start("ShopController", ShopController.init)
 start("SettingsController", SettingsController.init)
+start("BotController", BotController.init) -- AI bot overhead tags, "!" bubbles, Players/Bots board
 
 -- Left stack buttons. Shop/Settings open only from these taps (never auto-opened).
 HudController.bindButton("Shop", function()
