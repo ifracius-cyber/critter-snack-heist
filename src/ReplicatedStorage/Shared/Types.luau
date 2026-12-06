@@ -5,7 +5,7 @@
 export type Role = "Critter" | "Ranger"                          -- kept for v1 code paths; Team is the source of truth
 export type Team = "Civilian" | "Bandit" | "Ranger"
 export type CritterState = "Free" | "Safe" | "Hidden" | "Bubbled" | "InPen" | "Immune" | "KO" | "Traveling"
-export type Species = "Raccoon" | "Possum" | "Squirrel" | "Hedgehog"
+export type Species = "Squirrel" | "Raccoon" | "Hamster" | "RedPanda"
 export type Tier = "Common" | "Rare" | "Epic" | "Legendary"
 export type Rarity = "Common" | "Rare" | "Epic" | "Legendary"
 export type ZoneState = "Open" | "Closing" | "Restocking"

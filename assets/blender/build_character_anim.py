@@ -50,6 +50,17 @@ FPS = 30
 SPECIES = ["squirrel", "raccoon", "hamster", "redpanda"]
 ARM_NAME = {"squirrel": "Squirrel", "raccoon": "Raccoon", "hamster": "Hamster", "redpanda": "RedPanda"}
 ROLES = ["civilian", "bandit", "ranger", "baker", "cashier", "cook"]
+# Per-species tuning (2026-12-06 owner notes): the squirrel's tall tail swept into the head and filled the camera
+# view, and its "Paws up!" arms stayed beside the cheeks. TAIL_TUNE scales every Tail1-4 key and caps the upward
+# lift per bone (degrees, after scaling); species listed here get an anim_<clip>_<species>.fbx for every body clip
+# whose tail keys change. PAWS_UP holds the hold-up pose per species ("default" = shared base clip).
+TAIL_TUNE = {"squirrel": dict(scale=0.5, max_lift=6.0, max_sway=14.0)}
+PAWS_UP = {
+    "default": dict(swing=14, rais=112, sweep=0, elbow=58, wrist=32, ftw=6, ut=-6, head=-8, tail=30),
+    # squirrel: short arms + giant head -> a wide "V" over the head: arms nearly vertical and out to the side,
+    # forearms straight-ish, paws turned to face forward, head ducked forward (cowering) so the paws clear the ears.
+    "squirrel": dict(swing=4, rais=150, sweep=-8, elbow=18, wrist=14, ftw=40, ut=-4, head=10, tail=14),
+}
 R15 = ["Head", "UpperTorso", "LowerTorso", "LeftUpperArm", "LeftLowerArm", "LeftHand", "RightUpperArm",
        "RightLowerArm", "RightHand", "LeftUpperLeg", "LeftLowerLeg", "LeftFoot", "RightUpperLeg",
        "RightLowerLeg", "RightFoot"]
@@ -413,6 +424,45 @@ def merge_outfit(key, role, pieces, arm, coll):
 
 
 # ======================================================================= 1b. lid UV fix
+def split_tail(key):
+    """Moves the tail faces out of LowerTorso_Geo into their own skinned Tail_Geo MeshPart (same armature, same
+    weights), so the game can fade the tail for the local camera and keep it out of raycasts. A face goes to the tail
+    when every vertex has more Tail1-4 weight than anything else; the seam verts keep identical weights on both
+    sides, so nothing cracks."""
+    arm, parts, _ = rig_parts(key)
+    lt = parts["LowerTorso"]
+    tail_idx = {g.index for g in lt.vertex_groups if g.name in TAIL}
+    if not tail_idx:
+        return 0
+
+    def is_tail(v):
+        tw = sum(g.weight for g in v.groups if g.group in tail_idx)
+        ow = sum(g.weight for g in v.groups if g.group not in tail_idx)
+        return tw > ow
+
+    vt = [is_tail(v) for v in lt.data.vertices]
+    faces = [f.index for f in lt.data.polygons if all(vt[i] for i in f.vertices)]
+    if not faces:
+        return 0
+    tail_o = lt.copy()
+    tail_o.data = lt.data.copy()
+    tail_o.name = tail_o.data.name = f"{key}__Tail_Geo"
+    for c in lt.users_collection:
+        c.objects.link(tail_o)
+    keep = set(faces)
+    for o, drop in ((tail_o, lambda i: i not in keep), (lt, lambda i: i in keep)):
+        bm = bmesh.new()
+        bm.from_mesh(o.data)
+        bm.faces.ensure_lookup_table()
+        bmesh.ops.delete(bm, geom=[f for f in bm.faces if drop(f.index)], context="FACES")
+        bmesh.ops.delete(bm, geom=[v for v in bm.verts if not v.link_faces], context="VERTS")
+        bm.to_mesh(o.data)
+        bm.free()
+        o.data.update()
+    tail_o["segment"] = "LowerTorso"
+    return len(faces)
+
+
 def fix_lids(key):
     """Closed lids showed head+eye texels (baked while tucked inside the head). Re-map every lid loop into a tiny box
     inside the UV of the head-skin polygon right above that eye, so a closed lid reads as the surrounding fur."""
@@ -636,10 +686,12 @@ def stepped(f, T, seed, hold=12, amp=1.0, snap=0.3):
 CLIPS = {}
 
 
-def clip(name, frames, loop, priority, mask="full", markers=(), desc="", style=False, ground=False, face=False):
+def clip(name, frames, loop, priority, mask="full", markers=(), desc="", style=False, ground=False, face=False,
+         tuned=()):
+    """tuned = species that get their own variant of this clip because the generator reads c["species"]."""
     def deco(fn):
         CLIPS[name] = dict(name=name, T=frames, loop=loop, priority=priority, mask=mask, markers=list(markers),
-                           desc=desc, gen=fn, style=style, ground=ground, face=face)
+                           desc=desc, gen=fn, style=style, ground=ground, face=face, tuned=tuple(tuned))
         return fn
     return deco
 
@@ -1208,17 +1260,20 @@ def c_get_up(f, c):
 
 
 # ---------------------------------------------------------------- social
-@clip("paws_up", 40, True, "Action", desc='hold-up reaction "Paws up!": paws raised, frozen, nervous tremble')
+@clip("paws_up", 40, True, "Action", tuned=("squirrel",),
+      desc='hold-up reaction "Paws up!": paws raised, frozen, nervous tremble')
 def c_paws_up(f, c):
+    k = PAWS_UP.get(c.get("species"), PAWS_UP["default"])
     ph = 2 * math.pi * f / 40
     tr = math.sin(5 * ph)
     p = P()
     addp(p, z=0.02 + 0.004 * tr)
-    body_(p, lt=(-4, 0, 0), ut=(-6, 0, 1.2 * tr), head=(-8 + tr, 0, 0))
+    body_(p, lt=(-4, 0, 0), ut=(k["ut"], 0, 1.2 * tr), head=(k["head"] + tr, 0, 0))
     for sd, sg in (("L", 1), ("R", -1)):
-        arm_(p, sd, swing=14, rais=112 + 2 * tr * sg, elbow=58, wrist=32, ftw=6)
+        arm_(p, sd, swing=k["swing"], rais=k["rais"] + 2 * tr * sg, sweep=k["sweep"], elbow=k["elbow"],
+             wrist=k["wrist"], ftw=k["ftw"])
         leg_(p, sd, spread=-3, knee=6, toes=-8, turn=-6)
-    tail_(p, lift=30, wave=7, ph=5 * ph, lag=0.5, curl=6)
+    tail_(p, lift=k["tail"], wave=7, ph=5 * ph, lag=0.5, curl=6)
     return p
 
 
@@ -1574,11 +1629,65 @@ def build_loot_sack(key, rig, coll):
 def ctx_for(key, rig, style=True):
     st = {"raccoon": {"sneaky": 1}, "hamster": {"waddle": 1}, "squirrel": {"jitter": 1},
           "redpanda": {"showy": 1}}[key] if style else {}
-    return dict(species=key, style=st, hip=rig.hip, rig=rig)
+    return dict(species=key, style=st, hip=rig.hip, rig=rig, tail_tune=TAIL_TUNE.get(key))
 
 
 def eval_clip(cl, f, c):
-    return cl["gen"](float(f), c)
+    p = cl["gen"](float(f), c)
+    tt = c.get("tail_tune")
+    if tt and not cl["face"]:
+        for bn in TAIL:
+            v = p.get(bn)
+            if v:
+                v[0] = min(v[0] * tt["scale"], tt["max_lift"])
+                v[2] = max(-tt["max_sway"], min(tt["max_sway"], v[2] * tt["scale"]))
+    return p
+
+
+def tail_tune_changes(cl, rig, key):
+    """True when the species tail tune changes this clip's tail keys by more than 1 degree somewhere."""
+    if cl["face"] or key not in TAIL_TUNE:
+        return False
+    a = ctx_for(key, rig, style=cl["style"])
+    b = dict(a, tail_tune=None)
+    for fr in range(0, cl["T"] + 1, max(1, cl["T"] // 12)):
+        pa, pb = eval_clip(cl, fr, a), eval_clip(cl, fr, b)
+        for bn in TAIL:
+            va, vb = pa.get(bn, [0, 0, 0]), pb.get(bn, [0, 0, 0])
+            if max(abs(va[i] - vb[i]) for i in range(3)) > 1.0:
+                return True
+    return False
+
+
+def tail_head_clearance(rig, cl, c):
+    """Smallest distance (studs) from the Tail2-4 bone heads/tips to the Head bone segment over the clip."""
+    bl = {b.name: b.length for b in rig.arm.data.bones}
+    best = (1e9, 0)
+    for fr in range(0, cl["T"] + 1, max(1, cl["T"] // 16)):
+        M = rig.fk(rig.basis(eval_clip(cl, fr, c)))
+        h0 = M["Head"].to_translation()
+        h1 = (M["Head"] @ Vector((0, bl["Head"], 0, 1))).to_3d()
+        for bn in TAIL[1:]:
+            for pt in (M[bn].to_translation(), (M[bn] @ Vector((0, bl[bn], 0, 1))).to_3d()):
+                seg = h1 - h0
+                t = max(0.0, min(1.0, (pt - h0).dot(seg) / max(1e-9, seg.length_squared)))
+                d = (pt - (h0 + seg * t)).length
+                if d < best[0]:
+                    best = (d, fr)
+    return round(best[0], 3), best[1]
+
+
+def paws_up_metrics(rig, c):
+    """Paw height over the top of the Head bone (studs, + = above) and paw-to-head distance, frame 0."""
+    cl = CLIPS["paws_up"]
+    M = rig.fk(rig.basis(eval_clip(cl, 0, c)))
+    bl = {b.name: b.length for b in rig.arm.data.bones}
+    top = (M["Head"] @ Vector((0, bl["Head"], 0, 1))).to_3d()
+    out = {}
+    for sd in ("Left", "Right"):
+        hand = (M[sd + "Hand"] @ Vector((0, bl[sd + "Hand"], 0, 1))).to_3d()
+        out[sd] = dict(above_head_top=round(hand.z - top.z, 3), to_head_top=round((hand - top).length, 3))
+    return out
 
 
 def frames_of(cl):
@@ -1927,6 +2036,7 @@ def main():
     for key in SPECIES:
         data, info = reskin(key)
         info["lid_loops_remapped"] = fix_lids(key)
+        info["tail_geo_faces"] = split_tail(key)
         kds = {}
         arm, parts, roles = rig_parts(key)
         coll = bpy.data.collections["rig_" + key]
@@ -1953,8 +2063,8 @@ def main():
     for name, cl in CLIPS.items():
         c = ctx_for("raccoon", base_rig, style=False)
         actions[(name, None)] = make_action(base_rig, cl, c, "anim_" + name)
-        if cl["style"] or cl["ground"]:
-            for key in SPECIES:
+        for key in SPECIES:
+            if cl["style"] or cl["ground"] or key in cl["tuned"] or tail_tune_changes(cl, rigs[key], key):
                 cs = ctx_for(key, rigs[key], style=cl["style"])
                 actions[(name, key)] = make_action(rigs[key], cl, cs, f"anim_{name}_{key}")
         report["clips"][name] = dict(frames=cl["T"], seconds=round(cl["T"] / FPS, 3), loop=cl["loop"],
@@ -1998,6 +2108,23 @@ def main():
             log("clip check", key, role, chk[f"{key}/{role}"])
         rig_rest(arm)
     report["checks"]["outfit_penetration"] = chk
+
+    # ---- squirrel fixes: tail vs head clearance (tune off / on) and paws-up paw height, per species
+    tc = {}
+    for key in SPECIES:
+        rig = rigs[key]
+        row = {}
+        for name in ("idle", "idle2", "walk", "run", "jump", "fall", "land", "grab", "paws_up", "cheer", "dance",
+                     "laugh", "charge_dash", "hit_react", "sit"):
+            cl = CLIPS[name]
+            on = ctx_for(key, rig, style=cl["style"])
+            off = dict(on, tail_tune=None)
+            row[name] = dict(tune_off=tail_head_clearance(rig, cl, off), tune_on=tail_head_clearance(rig, cl, on))
+        tc[key] = row
+    report["checks"]["tail_head_clearance_studs"] = tc
+    report["checks"]["paws_up"] = {k: paws_up_metrics(rigs[k], ctx_for(k, rigs[k], style=False)) for k in SPECIES}
+    log("paws_up", report["checks"]["paws_up"])
+    log("tail clearance squirrel", {n: v["tune_on"] for n, v in tc["squirrel"].items()})
 
     # ---- exports
     if DO_EXPORT:

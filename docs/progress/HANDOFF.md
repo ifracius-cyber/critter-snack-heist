@@ -42,7 +42,7 @@ Read first: memory `/channel_private/rob-run-project.md` (all decisions + rules)
 ## In progress / next (in order)
 1. Import the new Blender island into Crumbton Studio; re-place shops, carts, hide spots, spawns, Pen, tunnel; foam to new coast; make swim-out current always win.
 2. Place 3 new heist shops with workers, alarms, Ranger patrols, loot; put up neon signs.
-3. Critters in game: fix squirrel tail vs camera + clipping, squirrel "Paws up" arms higher; then players/bots/Rangers/townsfolk switch (Hollow first).
+3. Critters in game: fix squirrel tail vs camera + clipping, squirrel "Paws up" arms higher; then players/bots/Rangers/townsfolk switch (Hollow first). Code + Blender changes ready on branch `claude/project-thread-8xom60`; PC steps in `docs/progress/CRITTER_SWAP_PLAN.md`.
 4. Build HUD v2 as decided above (world rings, map, backpack, health bar). Screenshots PC + phone.
 5. Lighting/shading pass on both places (Future vs ShadowMap test, atmosphere, bloom for neon, dusk preset). Before/after + FPS.
 6. QA scan: gaps, floating/sunk props, chairs facing tables, clipping, scale, duplicates. Auto-fix + list + before/after.

@@ -750,7 +750,7 @@ local function recomputeMedian()
 end
 
 ------------------------------------------------------------------ lifecycle
-local SPECIES_AND_RANGER = { "Raccoon", "Possum", "Squirrel", "Hedgehog", "Ranger" }
+local SPECIES_AND_RANGER = { "Squirrel", "Raccoon", "Hamster", "RedPanda", "Ranger" }
 local VENUES = { "SnackSwapCart", "CrateDock", "HollowMarket" }
 
 function EconomyService.init()

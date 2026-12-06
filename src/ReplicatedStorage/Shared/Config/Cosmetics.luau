@@ -9,7 +9,7 @@ export type CosmeticDef = {
 	productId: number,           -- direct-buy dev product, 0 = not sold for Robux
 }
 
-local Species: { Types.Species } = { "Raccoon", "Possum", "Squirrel", "Hedgehog" }
+local Species: { Types.Species } = { "Squirrel", "Raccoon", "Hamster", "RedPanda" }   -- launch line-up 2026-12-06
 
 local Items: { [string]: CosmeticDef } = {
 	outfit_picnic = { id = "outfit_picnic", slot = "Outfit", displayName = "Picnic Outfit", free = false, productId = 0 },

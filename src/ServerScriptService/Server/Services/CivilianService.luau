@@ -25,6 +25,7 @@ local PathfindingService = game:GetService("PathfindingService")
 
 local Shared = ReplicatedStorage.Shared
 local Civilians = require(Shared.Config.Civilians)
+local Critters = require(Shared.Config.Critters)
 local PlaceRole = require(Shared.PlaceRole)
 local Util = require(script.Parent.Parent.Util)
 local NpcBody = require(script.Parent.Parent.NpcBody)
@@ -47,7 +48,7 @@ type Npc = {
 	pathPending: boolean, facing: Vector3?, progressPos: Vector3?, stuckLegs: number,
 	-- calling
 	callMeter: number, callCooldownUntil: number, shownCall: number,
-	lastThink: number, walk: AnimationTrack?, idle: AnimationTrack?,
+	lastThink: number, walk: AnimationTrack?, idle: AnimationTrack?, anim: any?,
 }
 
 local CivilianService = {}
@@ -63,7 +64,6 @@ local pathTokenT = os.clock()
 local nameIdx = 0
 local started = false
 
-local ANIMS = { idle = "rbxassetid://507766666", walk = "rbxassetid://507777826" }
 
 local function now(): number
 	return Util.now()
@@ -242,6 +242,20 @@ end
 
 ------------------------------------------------------------------ animation
 local function animate(n: Npc)
+	local a = n.anim
+	if a then
+		if n.model:GetAttribute("PawsUp") then
+			return
+		end
+		local speed = flat(n.root.AssemblyLinearVelocity).Magnitude
+		if speed > 1 then
+			a:setLoco("walk", speed)
+		else
+			local work = n.model:GetAttribute("Working") and Critters.WorkIdle[n.model:GetAttribute("Role") :: any]
+			a:setLoco(if work and a:track(work) then work else "idle")
+		end
+		return
+	end
 	local walkT, idleT = n.walk, n.idle
 	if not walkT or not idleT then
 		return
@@ -283,19 +297,7 @@ local function makeBody(n: Npc, at: Vector3): boolean
 		root:SetNetworkOwner(nil)
 	end)
 	n.model, n.hum, n.root = model, hum, root
-	local animator = hum:FindFirstChildOfClass("Animator") or Instance.new("Animator")
-	animator.Parent = hum
-	local ok = pcall(function()
-		local a1 = Instance.new("Animation")
-		a1.AnimationId = ANIMS.walk
-		local a2 = Instance.new("Animation")
-		a2.AnimationId = ANIMS.idle
-		n.walk = animator:LoadAnimation(a1)
-		n.idle = animator:LoadAnimation(a2)
-	end)
-	if not ok then
-		n.walk, n.idle = nil, nil
-	end
+	n.anim = NpcBody.anim(model)   -- critter clips, or Roblox default walk/idle on placeholder rigs
 	byModel[model] = n
 	VisionService.register(model, n.kind, nil)
 	return true

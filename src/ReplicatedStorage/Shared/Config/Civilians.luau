@@ -4,7 +4,8 @@
 -- sight (Config/Vision profiles Tenant / Worker): a seen grab runs a "calling the Rangers" meter. Hold-ups
 -- (Config/HoldUp) freeze them and block the call. Server-only behaviour; capped for the phone budget.
 export type Appearance = {
-	species: string,        -- placeholder rig colors (Blender critter bodies replace these, same id)
+	species: string,        -- Config/Critters species (Blender critter body); placeholder rig colors until imported
+	role: string,           -- Config/Critters role outfit on the Blender critter (Civilian / Baker / Cashier / Cook)
 	outfit: string,         -- "Tenant" | "Apron" | "ChefHat" | "Cap" | "Vest" (placeholder accessory)
 	main: Color3, accent: Color3, outfitColor: Color3,
 }
@@ -65,24 +66,24 @@ local Civilians = {
 	-- Appearance ids -> placeholder look. NpcBody.build(appearanceId) prefers a Blender body
 	-- ServerStorage.NpcBodies.<appearanceId> (Model with Humanoid + HumanoidRootPart) when it exists.
 	Appearances = {
-		tenant_raccoon = { species = "Raccoon", outfit = "Tenant", main = Color3.fromRGB(128, 128, 140),
+		tenant_raccoon = { species = "Raccoon", role = "Civilian", outfit = "Tenant", main = Color3.fromRGB(128, 128, 140),
 			accent = Color3.fromRGB(55, 55, 66), outfitColor = Color3.fromRGB(110, 160, 210) },
-		tenant_possum = { species = "Possum", outfit = "Tenant", main = Color3.fromRGB(225, 220, 215),
-			accent = Color3.fromRGB(240, 170, 180), outfitColor = Color3.fromRGB(200, 120, 160) },
-		tenant_squirrel = { species = "Squirrel", outfit = "Cap", main = Color3.fromRGB(205, 120, 60),
+		tenant_hamster = { species = "Hamster", role = "Civilian", outfit = "Tenant", main = Color3.fromRGB(240, 205, 150),
+			accent = Color3.fromRGB(250, 240, 225), outfitColor = Color3.fromRGB(200, 120, 160) },
+		tenant_squirrel = { species = "Squirrel", role = "Civilian", outfit = "Cap", main = Color3.fromRGB(205, 120, 60),
 			accent = Color3.fromRGB(245, 220, 180), outfitColor = Color3.fromRGB(90, 150, 90) },
-		tenant_hedgehog = { species = "Hedgehog", outfit = "Tenant", main = Color3.fromRGB(150, 105, 70),
-			accent = Color3.fromRGB(240, 215, 175), outfitColor = Color3.fromRGB(230, 190, 80) },
-		worker_baker = { species = "Hedgehog", outfit = "ChefHat", main = Color3.fromRGB(150, 105, 70),
-			accent = Color3.fromRGB(240, 215, 175), outfitColor = Color3.fromRGB(250, 248, 240) },
-		worker_cashier = { species = "Possum", outfit = "Apron", main = Color3.fromRGB(225, 220, 215),
-			accent = Color3.fromRGB(240, 170, 180), outfitColor = Color3.fromRGB(220, 90, 90) },
-		worker_shopkeeper = { species = "Squirrel", outfit = "Vest", main = Color3.fromRGB(205, 120, 60),
+		tenant_redpanda = { species = "RedPanda", role = "Civilian", outfit = "Tenant", main = Color3.fromRGB(190, 85, 45),
+			accent = Color3.fromRGB(60, 40, 35), outfitColor = Color3.fromRGB(230, 190, 80) },
+		worker_baker = { species = "RedPanda", role = "Baker", outfit = "ChefHat", main = Color3.fromRGB(190, 85, 45),
+			accent = Color3.fromRGB(60, 40, 35), outfitColor = Color3.fromRGB(250, 248, 240) },
+		worker_cashier = { species = "Hamster", role = "Cashier", outfit = "Apron", main = Color3.fromRGB(240, 205, 150),
+			accent = Color3.fromRGB(250, 240, 225), outfitColor = Color3.fromRGB(220, 90, 90) },
+		worker_shopkeeper = { species = "Squirrel", role = "Cashier", outfit = "Vest", main = Color3.fromRGB(205, 120, 60),
 			accent = Color3.fromRGB(245, 220, 180), outfitColor = Color3.fromRGB(236, 72, 153) },
-		worker_cook = { species = "Raccoon", outfit = "ChefHat", main = Color3.fromRGB(128, 128, 140),
+		worker_cook = { species = "Raccoon", role = "Cook", outfit = "ChefHat", main = Color3.fromRGB(128, 128, 140),
 			accent = Color3.fromRGB(55, 55, 66), outfitColor = Color3.fromRGB(250, 248, 240) },
 	} :: { [string]: Appearance },
-	TenantLooks = { "tenant_raccoon", "tenant_possum", "tenant_squirrel", "tenant_hedgehog" },
+	TenantLooks = { "tenant_raccoon", "tenant_hamster", "tenant_squirrel", "tenant_redpanda" },
 	WorkerLooks = { Baker = "worker_baker", Cashier = "worker_cashier", Shopkeeper = "worker_shopkeeper",
 		TruckCook = "worker_cook" } :: { [string]: string },
 }

@@ -53,7 +53,8 @@ Still to verify in Studio (phase 2): the HRP proxy mesh name the importer wants 
 **Known issues / next:**
 - With arms fully overhead (`paws_up`, `cheer`), the short arms meet the giant heads, so those poses keep the paws beside the cheeks.
 - Small sleeve and forearm creases remain where paws were fused to the hips.
-- The squirrel's tall tail sweeps wide in the shared tail keys. If that bothers anyone in game, scale the Tail1-4 poses by 0.5 for the squirrel or let a client tail spring own them.
+- The squirrel's tall tail sweeps wide in the shared tail keys. **Fix (2026-12-06):** `TAIL_TUNE` halves the squirrel's Tail1-4 keys and caps lift/sway, exported as `anim_<clip>_squirrel.fbx` for every clip it changes; the tail is its own `Tail_Geo` mesh so the game can fade it for the local camera. Check `anim_report.json > checks.tail_head_clearance_studs`.
+- **Paws up (2026-12-06):** per-species pose in `PAWS_UP`; the squirrel gets a wide V over the head (`paws_up_squirrel`). Check `checks.paws_up` (paw height above the head top).
 - Ear rims were not touched (no ear bones).
 
 ## 3. Files

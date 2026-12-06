@@ -10,6 +10,8 @@ local ServerStorage = game:GetService("ServerStorage")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Civilians = require(ReplicatedStorage.Shared.Config.Civilians)
+local CritterAnim = require(ReplicatedStorage.Shared.CritterAnim)
+local CritterRig = require(script.Parent.CritterRig)
 
 local NpcBody = {}
 
@@ -72,10 +74,14 @@ function NpcBody.build(appearanceId: string, name: string): Model?
 	local model: Model? = nil
 	local lib = ServerStorage:FindFirstChild("NpcBodies")
 	local src = lib and lib:FindFirstChild(appearanceId)
-	if src and src:IsA("Model") and src:FindFirstChildOfClass("Humanoid") then
+	local look = Civilians.Appearances[appearanceId] or Civilians.Appearances[Civilians.TenantLooks[1]]
+	-- 1) Blender critter (fixed role: the other outfits are stripped), 2) per-id override, 3) placeholder rig.
+	local critter = CritterRig.build(look.species, look.role, name, false)
+	if critter then
+		model = critter
+	elseif src and src:IsA("Model") and src:FindFirstChildOfClass("Humanoid") then
 		model = src:Clone()
 	else
-		local look = Civilians.Appearances[appearanceId] or Civilians.Appearances[Civilians.TenantLooks[1]]
 		model = placeholder(look)
 	end
 	if not model then
@@ -122,7 +128,42 @@ local function rest(inst: Instance, prop: string): CFrame
 	return base :: CFrame
 end
 
+-- Shared Animator wrapper per NPC body (locomotion, work loops, paws up). Placeholder rigs get default walk/idle.
+local anims: { [Model]: any } = setmetatable({}, { __mode = "k" }) :: any
+function NpcBody.anim(model: Model): CritterAnim.Anim?
+	local a = anims[model]
+	if not a then
+		a = CritterAnim.new(model)
+		anims[model] = a
+		model.Destroying:Once(function()
+			anims[model] = nil
+		end)
+	end
+	return a
+end
+
 function NpcBody.setPawsUp(model: Model, on: boolean)
+	-- Blender critters: the authored "Paws up!" clip (species variant first) + surprised / worried face.
+	if CritterAnim.isCritter(model) then
+		local a = NpcBody.anim(model)
+		if a and a:track("paws_up") then
+			if on then
+				a:play("paws_up", 0.15, true)
+				a:play("face_surprised", 0.1)
+				task.delay(0.8, function()
+					if model:GetAttribute("PawsUp") then
+						a:play("face_worried", 0.2, true)
+					end
+				end)
+			else
+				a:stop("paws_up", 0.25)
+				a:stop("face_worried", 0.25)
+				a:stop("face_surprised", 0.1)
+			end
+			model:SetAttribute("PawsUp", on)
+			return
+		end
+	end
 	for _, jointName in { "LeftShoulder", "RightShoulder" } do
 		local sx = if jointName == "LeftShoulder" then 1 else -1
 		local tilt = ARM_UP * CFrame.Angles(0, 0, math.rad(12 * sx))

@@ -32,6 +32,9 @@ local Npc = require(Shared.Config.Npc)
 local Zones = require(Shared.Config.Zones)
 local Gadgets = require(Shared.Config.Gadgets)
 local Cosmetics = require(Shared.Config.Cosmetics)
+local Critters = require(Shared.Config.Critters)
+local CritterAnim = require(Shared.CritterAnim)
+local CritterRig = require(script.Parent.Parent.CritterRig)
 local Util = require(script.Parent.Parent.Util)
 local Actor = require(script.Parent.Parent.Actor)
 local DataService = require(script.Parent.DataService)
@@ -70,7 +73,7 @@ type Bot = {
 	hollowPlan: string?, upgrades: number, raidPlot: number, raidStep: number, travelAsked: boolean,
 	fleeGoal: Vector3?, wanderGoal: Vector3?, wanderLegs: number,
 	devGoal: Vector3?, devGoalT: number, devArrivedT: number,
-	spawnedAt: number, walk: AnimationTrack?, idle: AnimationTrack?, lastState: string,
+	spawnedAt: number, walk: AnimationTrack?, idle: AnimationTrack?, lastState: string, anim: any?,
 }
 
 local BotService = {}
@@ -96,15 +99,11 @@ local robinIndex = 1
 local brainMs = 0
 local isStudio = RunService:IsStudio()
 
-local ANIMS = {
-	idle = "rbxassetid://507766666",
-	walk = "rbxassetid://507777826",
-}
 local SPECIES_COLORS: { [string]: { Color3 } } = {
 	Raccoon = { Color3.fromRGB(128, 128, 140), Color3.fromRGB(55, 55, 66) },
-	Possum = { Color3.fromRGB(225, 220, 215), Color3.fromRGB(240, 170, 180) },
+	Hamster = { Color3.fromRGB(240, 205, 150), Color3.fromRGB(250, 240, 225) },
 	Squirrel = { Color3.fromRGB(205, 120, 60), Color3.fromRGB(245, 220, 180) },
-	Hedgehog = { Color3.fromRGB(150, 105, 70), Color3.fromRGB(240, 215, 175) },
+	RedPanda = { Color3.fromRGB(190, 85, 45), Color3.fromRGB(60, 40, 35) },
 }
 
 ------------------------------------------------------------------ small helpers
@@ -630,7 +629,7 @@ local function weldPart(parent: BasePart, size: Vector3, offset: CFrame, color: 
 	return part
 end
 
-local function buildModel(name: string, species: string, userId: number): Model?
+local function buildPlaceholder(name: string, species: string, userId: number): Model?
 	local colors = SPECIES_COLORS[species] or SPECIES_COLORS.Raccoon
 	local desc = Instance.new("HumanoidDescription")
 	desc.HeadColor = colors[1]
@@ -675,9 +674,32 @@ local function buildModel(name: string, species: string, userId: number): Model?
 	return model
 end
 
+-- Bots use the same Blender critters as players (all outfits kept, so a team switch is instant); placeholder rig
+-- until the species template is imported.
+local function buildModel(name: string, species: string, userId: number): Model?
+	local model = CritterRig.build(species, "Civilian", name, true)
+	if not model then
+		return buildPlaceholder(name, species, userId)
+	end
+	local m = model :: Model
+	m:SetAttribute("IsBot", true)
+	m:SetAttribute("BotUserId", userId)
+	m:SetAttribute("BotName", name)
+	local hum = m:FindFirstChildOfClass("Humanoid") :: Humanoid
+	hum.DisplayDistanceType = Enum.HumanoidDisplayDistanceType.None
+	hum.HealthDisplayType = Enum.HumanoidHealthDisplayType.AlwaysOff
+	hum.BreakJointsOnDeath = false
+	hum:SetStateEnabled(Enum.HumanoidStateType.Dead, false)
+	return m
+end
+
 local function updateLook(b: Bot)
 	local team = Util.team(b.actor)
 	b.model:SetAttribute("Team", team)
+	if CritterAnim.isCritter(b.model) then
+		CritterRig.setOutfit(b.model, (Critters.RoleForTeam :: any)[team] or "Civilian")
+		return
+	end
 	local bandana = b.model:FindFirstChild("Bandana", true)
 	local hat = b.model:FindFirstChild("RangerHat", true)
 	if bandana and bandana:IsA("BasePart") then
@@ -696,19 +718,38 @@ local function animate(b: Bot)
 		b.model:SetAttribute("CritterState", state)
 	end
 	local speed = flat(b.root.AssemblyLinearVelocity).Magnitude
-	local walk, idle = b.walk, b.idle
-	if walk and idle then
-		if speed > 1 then
-			if not walk.IsPlaying then
-				idle:Stop(0.2)
-				walk:Play(0.2)
-			end
-			walk:AdjustSpeed(math.clamp(speed / 14, 0.5, 2))
-		elseif not idle.IsPlaying then
-			walk:Stop(0.2)
-			idle:Play(0.2)
-		end
+	local a = b.anim
+	if not a then
+		return
 	end
+	if CritterAnim.isCritter(b.model) then
+		-- KO: fall + dizzy loop (sit stays off for critters), get up when it ends.
+		if state == "KO" then
+			if not a:isPlaying("ko_loop") and not a:isPlaying("ko") then
+				local t = a:play("ko", 0.1, false)
+				a:play("face_dizzy", 0.1, true)
+				if t then
+					t.Stopped:Once(function()
+						if b.lastState == "KO" then
+							a:play("ko_loop", 0.1, true)
+						end
+					end)
+				end
+			end
+			return
+		elseif a:isPlaying("ko") or a:isPlaying("ko_loop") then
+			a:stop("ko", 0.1)
+			a:stop("ko_loop", 0.1)
+			a:stop("face_dizzy", 0.2)
+			a:play("get_up", 0.1, false)
+		end
+		b.hum.Sit = false
+	end
+	local fill = Util.numAttr(b.actor, "CarryWeight", 0) / math.max(PickupService.capacityOf(b.actor), 1)
+	local st = b.hum:GetState()
+	local clip = CritterAnim.pickLoco(speed, fill, st == Enum.HumanoidStateType.Swimming,
+		st == Enum.HumanoidStateType.Freefall)
+	a:setLoco(clip, speed)
 end
 
 ------------------------------------------------------------------ spawn / despawn
@@ -820,16 +861,7 @@ local function spawnBot(role: string?, dev: string?, devTarget: Player?): Bot?
 	if b.wantRole == "Civilian" then
 		b.civUntil = now() + Npc.CivilianMinTime + math.random() * (Npc.CivilianMaxTime - Npc.CivilianMinTime)
 	end
-	local animator = hum:FindFirstChildOfClass("Animator") or Instance.new("Animator")
-	animator.Parent = hum
-	pcall(function()
-		local wa = Instance.new("Animation")
-		wa.AnimationId = ANIMS.walk
-		local ia = Instance.new("Animation")
-		ia.AnimationId = ANIMS.idle
-		b.walk = (animator :: Animator):LoadAnimation(wa)
-		b.idle = (animator :: Animator):LoadAnimation(ia)
-	end)
+	b.anim = CritterAnim.new(model)   -- critter clips, or Roblox default walk/idle on placeholder rigs
 	table.insert(bots, b)
 	byActor[actor] = b
 	DataService.addBot(actor, p)   -- ProfileLoaded: team, health, heat, carry, den plot ...

@@ -20,6 +20,8 @@ local DataService = require(script.Parent.DataService)
 local RemoteGuard = require(script.Parent.RemoteGuard)
 local MovementService = require(script.Parent.MovementService)
 local ZoneService = require(script.Parent.ZoneService)
+local CritterRig = require(script.Parent.Parent.CritterRig)
+local Critters = require(Shared.Config.Critters)
 
 type Override = {
 	inPen: boolean,
@@ -333,6 +335,27 @@ function CritterService.init()
 		end
 	end)
 
+	-- Launch line-up (2026-12-06): Possum -> Hamster, Hedgehog -> RedPanda (species + its Critter Power level).
+	DataService.addLoadStep(5, "SpeciesMigrate", function(_player: Player, p: Types.PlayerProfile)
+		local perm: any = p.permanent
+		for old, new in Critters.Migrate do
+			if perm.power[old] ~= nil then
+				perm.power[new] = math.max(perm.power[new] or 1, perm.power[old])
+				perm.power[old] = nil
+			end
+		end
+		for _, sp in Critters.Species do
+			perm.power[sp] = perm.power[sp] or 1
+		end
+		perm.species = (Critters.Migrate :: any)[perm.species] or perm.species
+		if not Critters.isSpecies(perm.species) then
+			perm.species = "Raccoon"
+		end
+	end)
+
+	-- Blender critters: once a species template is imported, players spawn as their critter (CritterRig).
+	local critterSpawning = CritterRig.takeOverSpawning()
+
 	DataService.ProfileLoaded.connect(function(player: Player)
 		local p = DataService.get(player)
 		if not p then
@@ -350,6 +373,16 @@ function CritterService.init()
 		local newbie = PlaceRole.kind == "City" and p.permanent.cityVisits <= Constants.NEWBIE_VISITS
 		player:SetAttribute("NewbieUntil", if newbie then Util.now() + Constants.NEWBIE_GLOW else 0)
 		CritterService.refresh(player)
+		if critterSpawning and not Actor.isBot(player) then
+			CritterRig.spawnPlayer(player)
+			player:GetAttributeChangedSignal("Team"):Connect(function()
+				local char = player.Character
+				local team = player:GetAttribute("Team")
+				if char and char:GetAttribute("CritterRig") then
+					CritterRig.setOutfit(char, (Critters.RoleForTeam :: any)[team] or "Civilian")
+				end
+			end)
+		end
 	end)
 
 	RemoteGuard.onEvent("RequestToggleBandana", function(v: any): Types.ToggleBandanaPayload?
@@ -399,7 +432,9 @@ function CritterService.init()
 		p.permanent.species = payload.species
 		DataService.markChanged(player, { "permanent", "species" })
 		player:SetAttribute("Species", payload.species)
-		-- TODO: rebuild the character from ReplicatedStorage.Assets.Critters[species] once rigs exist.
+		if critterSpawning then
+			CritterRig.spawnPlayer(player, root.CFrame)   -- swap body in place
+		end
 	end)
 
 	RemoteGuard.onEvent("RequestEquipCosmetic", function(v: any): Types.EquipPayload?

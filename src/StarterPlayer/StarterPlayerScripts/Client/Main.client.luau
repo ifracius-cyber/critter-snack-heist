@@ -48,6 +48,7 @@
 	  Snack models: GrabPrompt (ProximityPrompt), only if the server didn't provide one
 	  Player attribute LocalReducedMotion (client-local)
 	  Foliage MeshParts tagged WindSway: client-local sway CFrames; AmbientFoliageFx emitters toggled -- WindController
+	  Local critter: Tail.LocalTransparencyModifier (tail fade) + Humanoid.CameraOffset    -- CritterController
 	  WaterSurface Textures (Ripple/Sparkle) offsets + fade; ShoreFoam MeshParts pulse/lap CFrames -- WaterController
 ]]
 
@@ -68,6 +69,7 @@ local WaterController = require(Controllers.WaterController)
 local NpcAwarenessController = require(Controllers.NpcAwarenessController)
 local HoldUpController = require(Controllers.HoldUpController)
 local DenCompassController = require(Controllers.DenCompassController)
+local CritterController = require(Controllers.CritterController)
 
 local function start(name: string, fn: () -> ())
 	local ok, err = pcall(fn)
@@ -90,6 +92,7 @@ start("WaterController", WaterController.init) -- ocean ripple/sparkle drift (ta
 start("NpcAwarenessController", NpcAwarenessController.init) -- "?" -> "!" sight meters, call meter, "Paws up!" (CONTRACTS §8g)
 start("HoldUpController", HoldUpController.init) -- context action "Hold Up" on townsfolk
 start("DenCompassController", DenCompassController.init) -- The Hollow: own den + discovered dens edge pips
+start("CritterController", CritterController.init) -- Blender critter: animations + tail fade vs camera
 
 -- Left stack buttons. Shop/Settings open only from these taps (never auto-opened).
 HudController.bindButton("Shop", function()
