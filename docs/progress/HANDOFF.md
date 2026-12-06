@@ -1,11 +1,55 @@
-# Build-lead handoff (2026-12-06 ~06:00 UTC)
+# Critter Snack Heist handoff (2026-12-06 12:30 UTC)
 
-Snapshot of where the Critter Snack Heist build stands, for whoever picks up next (a fresh session of the build lead, or a teammate).
+Supersedes the 06:00 UTC handoff. Also in project files: rob-run-reimagined/HANDOFF_2026-12-06.md.
+
+Read first: memory `/channel_private/rob-run-project.md` (all decisions + rules), repo CLAUDE.md, docs/PLAYBOOK.md.
+
+## How we work
+- Mustafa = director. Every choice goes to him as an MCQ decision card in his voice (casual, short, "we want…", light punctuation). Visual questions need images.
+- Show visuals inline: the running preview page is https://claude.ai/artifact/7gq7ybnaNbpdESbnNGKbXS (slug 36267e81-680c-43ef-b813-617a31f297cd). Source html + jpgs were in /home/user/vis (container, may be gone); originals in /mnt/project-files/rob-run-reimagined/previews/.
+- Fetch repo images: `gh api -H "Accept: application/vnd.github.raw" "repos/ifracius-cyber/critter-snack-heist/contents/<path>?ref=build/mvp-1"` (try `assets/` and `Assets/`).
+- Work happens on his PC via a Remote Control session (Studio MCP + Blender bpy). Repo ifracius-cyber/critter-snack-heist, branch build/mvp-1.
+- The PC session hit his plan usage limit at 12:25 UTC; it resumes on its own at 15:40 UTC (9:40 AM Chicago). The new thread will need its own Remote Control session once that one is done; don't double up.
+- Standing rules: everything visible is Blender-modeled with full PBR; parts only for invisible collision/triggers. No gradients in UI. Kid-safe Mild rating (no guns: hold-up uses magic paw power). Mid-range phone 30+ FPS. Park, never delete. No publishing for 2-3 weeks. Deletes/irreversible steps need his typed words.
 
 ## Places (experience "Assets-RobRun", universe 10781592315)
-- **Crumbton / gameplay (start place)** placeId 105269257402040. Graybox city + v2 markers (`tools/studio/GrayboxV2Markers.luau`), `workspace.AllInOne=true` runs city + Hollow logic on one map for testing. Real Blender buildings placed: Butterbun Bakery, Sugarplum Candy Co., Food Truck Alley, Ranger Station, Hollow Gate Plaza, 21 houses (3 variants) + 97 street props (lamps, traffic lights, palms, hydrants, bins, planters, benches) — `tools/studio/PlaceHousesStreets.luau`, NOTES row 18. Town is all Blender models now except small graybox street furniture/cover pieces. Replaced graybox parts are parked in `ServerStorage.PendingAssets.*` (never deleted).
-- **Assets library** "12062026_1" placeId 109324765792238: `Workspace.KitLibrary` (graybox kit) + `Workspace.Showroom` (props, VFX gallery, Kit_Buildings).
-- **The Hollow** place: not created yet (owner action). Put its id in `src/ReplicatedStorage/Shared/Config/Places.luau`.
+- Crumbton / gameplay (start place): placeId 105269257402040. Island city (option 3) modeled in Blender, import into Studio is the next step.
+- The Hollow "12062026_2": placeId 90576063174246. 20 dens, hub, bots live.
+- Assets library "12062026_1": placeId 109324765792238 (KitLibrary + Showroom).
+- Teleports are simulated in Studio until publish (no publish for 2-3 weeks).
+
+## Open cards / waiting on Mustafa
+- No open decision cards. Hold-up aim tool card was never answered (default magic paw power).
+- Later on him: create passes/dev products (product IDs are 0), maturity questionnaire, rename experience; confirm CatchingAnimalsPack paste into asset place.
+
+## Decided today
+- Island: option 3 (curved downtown streets, forested NW hill + Hollow Gate tunnel, wavy cliff coast). Fully modeled in Blender.
+- Critters: Squirrel, Raccoon, Hamster (honey-cream), Red Panda. Hedgehog/possum shelved. All 6 role outfits approved.
+- New downtown heists: Sprinkle Ring Donuts (den Lv1), Frosty Paws Creamery (Lv3), Crunchtime Cereal Depot (Lv5, top). Modeled + polished.
+- Shop signs: physical neon signs for all 6 shops (modeled; render neon_signs.png).
+- HUD: no ring row on screen. Each shop's progress ring floats over the building and fades by distance (fades out at the door); same rings on a new Map (button / M) with pins. "Bag 0/6" replaced by a Backpack button with count badge + panel (rarer snacks take 2 slots). Health bar bottom centre, green→yellow→orange→red, hit flash, damage trail.
+- Storage: project stays in OneDrive, pinned "Always keep on this device". Big .blend files backed up to Google Drive "My Drive\Critter Snack Heist backups" (23 files, 330 MB); new .blend files gitignored; code + exports on GitHub.
+- Hold-up aim tool card (magic power vs toy blaster) was never answered; default = magic paw power.
+
+## Done (verified with renders/tests)
+- Bots: passive, retaliate ~14 s only; Ranger vision cone + ?→! meter, chase + net to Pen; shop workers call Rangers; hold-ups block calls; tenants with routines. Full loop tested in Crumbton.
+- The Hollow: 20 dens spread out (340+ studs apart), trails, den compass, art pass (mesa ranges, cliff ring, canyon pockets, oases, 120→20 lights), pass 2 cliff fixes.
+- Water: shallows→deep, swell, ripples, shoreline foam (+15 draw calls).
+- City texture pass, downtown 27 buildings + ~550 street props, skyline colour fix, no blank street walls, prop scale fix.
+- 61 gameplay props modeled, textures squeezed 120→44 MB.
+- Critters: skinned, 42 shared animations, per-species walk styles.
+
+## In progress / next (in order)
+1. Import the new Blender island into Crumbton Studio; re-place shops, carts, hide spots, spawns, Pen, tunnel; foam to new coast; make swim-out current always win.
+2. Place 3 new heist shops with workers, alarms, Ranger patrols, loot; put up neon signs.
+3. Critters in game: fix squirrel tail vs camera + clipping, squirrel "Paws up" arms higher; then players/bots/Rangers/townsfolk switch (Hollow first).
+4. Build HUD v2 as decided above (world rings, map, backpack, health bar). Screenshots PC + phone.
+5. Lighting/shading pass on both places (Future vs ShadowMap test, atmosphere, bloom for neon, dusk preset). Before/after + FPS.
+6. QA scan: gaps, floating/sunk props, chairs facing tables, clipping, scale, duplicates. Auto-fix + list + before/after.
+7. Hollow Gate tunnel rebuild: deep dark realistic tunnel (curved, damp, lamps fading to black, no back wall).
+8. Hollow open floors: more rock/shrub clumps; aerial looks square/hazy (weekly polish).
+9. Leftover: ~1,328 small .git loose objects still online-only in OneDrive; re-check, ask him to make sure OneDrive isn't paused if stuck.
+Later roadmap: animal rides, tutorial, leaderboards, VFX/SFX/music, camera feel, perf sign-off, weekly bug-bash. On Mustafa later: passes/products, maturity questionnaire, rename experience.
 
 ## Workflow that works
 - Code sync (no Rojo yet): `node tools/sync/sync_to_studio.js <outDir>` then run each `sync_N.luau` through Studio MCP `execute_luau` (Edit).
@@ -13,24 +57,7 @@ Snapshot of where the Critter Snack Heist build stands, for whoever picks up nex
 - Blender: build scripts in `assets/blender/` (kit, heroes, props, icons); 21 shared textures; FBX ≤ 19 MB; placement from `_PartCentres.json` (importer adds random yaw + 180° flip), collision from `_Collision.json`, sign text on invisible plates ~1.2 studs proud of sign meshes.
 - Uploads: Studio MCP `open_cloud_invoke` (owner approved; folder `...\Rob Run Recreation\Assets` approved). Ids in `assets/asset_ids.json` (on disk the folder is `Assets/`; git tracks `assets/`; stage with `git add -A assets` or update-index).
 
+
 ## Docs
 SPEC v0.4 (owner decisions log at top), CONTRACTS v2, PLAYBOOK (owner rules: realistic world + cartoon critters, Blender buildings, character-powered VFX, no UI gradients / textured hand-shaded sprites, Canva for 2D UI), `docs/art/UI_STYLE.md`, `docs/art/PERF_BUDGET.md` (mid-range phone 30 FPS), `docs/progress/` (NOTES, PLAYTEST log, CHECKLIST, screenshots).
 
-## Open with the owner
-- Q16 UI theme (4 mockups from the coordinator) → then Canva UI sprites + UI rebuild (also remove TextScaled per PERF_BUDGET).
-- Q17 icon style (board: https://claude.ai/artifact/JoXo9DLhrj3GamfVfQamFK; 43 Blender icons in `assets/ui/icons`).
-- 2-player test (owner starts Test → Clients and Servers, 2 players) for PvP, Ranger net → Pen, raids/safes.
-- Next build after houses/streets: den settlement in The Hollow.
-
-## Roadmap to completion (owner order, 2026-12-06)
-1. Foliage kit + wind + cartoon sky (in progress: build_foliage.py / PlaceFoliage.luau / WindController).
-2. Shop + HUD rebuild in Bakery Wood (in progress; sprites/glyphs/icons uploaded, ids in asset_ids.json).
-3. The Hollow split: owner made place "12062026_2"; needs it OPEN in Studio to read its placeId → Config/Places.luau, move dens + Burrow Ring there (desert-outskirts settlement), real TeleportService (works only in a published game).
-4. Den settlement build (Blender).
-5. Bots: defend dens, crack safes, use rides/keys/crates (BotService, Actor proxies; Studio toggle workspace attribute DevBots).
-6. Critter characters (4 species, R15-compatible rigs + animations) + animal rides.
-7. Tutorial / onboarding. 8. Leaderboards. 9. Monetization: owner creates passes/products → ids into Config/Monetization.luau. 10. Integration checklist + publish test.
-Also pending from owner: paste CatchingAnimalsPack into the asset place (lay out in Showroom.Characters).
-
-## Known gaps
-Tutorial, crews, ping/emote wheels, leaderboards, traps, Nibble minigame, critter character rigs, real ride models, monetization ids (0), Server Authority, Rojo install, kitchen untested.
