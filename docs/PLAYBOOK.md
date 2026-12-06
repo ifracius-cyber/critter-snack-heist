@@ -75,11 +75,12 @@ Prompts: neutral copy ("View Item", "Open Shop"), real non-resetting timers only
 ## 5. UI, VFX and engine rules
 **UI**
 - Use **UI Styling** (StyleSheet/StyleRule/StyleLink; tokens like `$Gold`, `$CatcherBlue`, `$RobberOrange`, `$Stroke`, `$Radius`). Hover/press via `StyleRule:SetPropertyTransitions({["*"]=TweenInfo.new(0.08, Enum.EasingStyle.Quad)})`, not hand tweens. [Styling](https://create.roblox.com/docs/ui/styling.md)
-- Fonts: headers Builder Extended Bold or Fredoka One; body Builder Sans. **Gotham is gone.** Header text: UIStroke #1A1A2E, thickness ~3, scale with font size, Round joins, plus vertical gradient.
+- Fonts: headers Builder Extended Bold or Fredoka One; body Builder Sans. **Gotham is gone.** Header text: UIStroke #1A1A2E, thickness ~3, scale with font size, Round joins (no gradient; see the no-gradients decision below).
 - Buttons: UICorner 0.25 scale, UIStroke 3–4 px darker than fill, UIShadow BlurRadius ~4 Offset (0,4); press = scale 0.92 + darken. Gray = disabled, red price = can't afford.
 - Mobile: Scale sizing + UIAspectRatioConstraint everywhere; touch targets ≥44 pt; keep bottom-left (stick) and bottom-right (jump) clear; action buttons (Grab, Drop, Sprint, Catch) around jump at 80% of its size; use ProximityPrompts for contextual actions. Test on a notched phone and a tablet. [Cross-platform](https://create.roblox.com/docs/ui/cross-platform-design)
 - HUD: currency pill top-center, count-up 0.4–0.6 s with +N pop and 1.15 punch; left side stack ≤5 buttons; toasts top-right, max 3 queued, ~2.5 s.
 - Input: **Input Action System** with one InputContext each for Robber, Catcher, Menu; every action bound for keyboard, gamepad and touch; key hints via InputActionLabel.
+- **Owner decision 2026-12-06: no gradients in UI.** No UIGradient and no smooth color gradients anywhere (panels, buttons, tabs, bars, icons, header text). Quality comes from painted texture baked into 9-slice PNG sprites (subtle grain, paper / candy / frosting / biscuit surface, specks, scuffs) plus hand-shaded lighting: flat base color + hard-edged highlight band on top, darker bottom lip/bevel, inner shadow, thick dark outline (#1A1A2E), hard cast drop shadow. Sprites are made in Canva (2D) / Blender (3D icons), not code-drawn; code only lays them out (ImageLabel SliceCenter) and animates them.
 
 **Game feel / VFX defaults [team rec]**
 - Hit-stop 0.05–0.08 s; camera shake ≤0.3 studs, ≤0.25 s, reduced on mobile; FOV +6–8 for 0.15 s on grab/boost; sprint trail + FOV 70→78; big-score moment 0.3 s at 0.5× slow-mo (client only).
