@@ -1,0 +1,164 @@
+{
+  "name": "bld_ranger_hq",
+  "exterior": {
+    "meshparts": 5,
+    "parts": {
+      "bld_ranger_hq_Brick": 38,
+      "bld_ranger_hq_Paint": 402,
+      "bld_ranger_hq_PlasterCream": 104,
+      "bld_ranger_hq_Sign": 40,
+      "bld_ranger_hq_Trim": 1130
+    },
+    "tris_lod0": 1714,
+    "tris_lod1": 930
+  },
+  "interior": {
+    "meshparts": 3,
+    "parts": {
+      "bld_ranger_hq_Int_PlasterCream": 26,
+      "bld_ranger_hq_Int_Tile": 6,
+      "bld_ranger_hq_Int_Trim": 496
+    },
+    "tris_lod0": 528,
+    "tris_lod1": 224
+  },
+  "total": {
+    "meshparts": 8,
+    "tris_lod0": 2242,
+    "tris_lod1": 1154,
+    "lod1_ratio": 0.51
+  },
+  "collision": {
+    "boxes": 8,
+    "tris": 96
+  },
+  "bounds": {
+    "x": [
+      -9.1,
+      8.75
+    ],
+    "y": [
+      -9.03,
+      9.03
+    ],
+    "z": [
+      0.0,
+      26.15
+    ]
+  },
+  "opening": {
+    "side": "W (Roblox -X)",
+    "roblox_z": [
+      54,
+      62
+    ],
+    "w": 8,
+    "h": 10,
+    "porch_inside": [
+      7,
+      16
+    ]
+  },
+  "placement": {
+    "pivot": "footprint centre at ground",
+    "roblox_position": [
+      137.0,
+      0.0,
+      58.0
+    ],
+    "yaw_deg": 0,
+    "front": "Roblox -X (west, plaza)",
+    "streaming": "Atomic",
+    "interior": "separate Atomic model"
+  },
+  "gameplay": {
+    "desk_part": {
+      "note": "move the graybox RangerHQ Desk (PrimaryPart, keep facing W) here; the Ring eject (pivot * (0, 3, -6)) then lands just outside the open front",
+      "roblox_centre": [
+        134.4,
+        1.85,
+        58.0
+      ],
+      "size": [
+        2.0,
+        3.3,
+        8.0
+      ],
+      "eject_point": [
+        128.4,
+        3.0,
+        58.0
+      ]
+    },
+    "replaces_graybox": [
+      "Kiosk",
+      "Roof",
+      "Sign"
+    ],
+    "enlist_prompt": {
+      "note": "ProximityPrompt on the Desk, players stand in the porch",
+      "roblox_position": [
+        131.9,
+        2.5,
+        58.0
+      ]
+    },
+    "lanterns": [
+      {
+        "roblox_position": [
+          128.2,
+          7.65,
+          52.0
+        ],
+        "light": "PointLight Range 10, Brightness 1, Shadows false"
+      },
+      {
+        "roblox_position": [
+          128.2,
+          7.65,
+          64.0
+        ],
+        "light": "PointLight Range 10, Brightness 1, Shadows false"
+      }
+    ],
+    "sign": {
+      "meshpart": "bld_ranger_hq_Sign",
+      "text": "RANGER STATION",
+      "face": "Front (Roblox -X, west)",
+      "text_color": "#1E4F8C on cream",
+      "font": "FredokaOne / Bold"
+    }
+  },
+  "textures": [
+    "crumbton_brick_Color.png",
+    "crumbton_brick_Normal.png",
+    "crumbton_brick_Roughness.png",
+    "crumbton_paint_Color.png",
+    "crumbton_paint_Metalness.png",
+    "crumbton_paint_Roughness.png",
+    "crumbton_plaster_Normal.png",
+    "crumbton_plaster_Roughness.png",
+    "crumbton_plaster_cream_Color.png",
+    "crumbton_tile_Color.png",
+    "crumbton_tile_Normal.png",
+    "crumbton_tile_Roughness.png",
+    "crumbton_trim_Color.png",
+    "crumbton_trim_Metalness.png",
+    "crumbton_trim_Normal.png",
+    "crumbton_trim_Roughness.png"
+  ],
+  "new_shared_textures": [],
+  "texture_size": 1024,
+  "texture_memory_mb": {
+    "rgba8_with_mips": 85.3,
+    "compressed_est": 21.3
+  },
+  "fbx_mb": {
+    "exterior": 14.89,
+    "lod1": 0.08,
+    "interior": 0.06,
+    "interior_lod1": 0.05,
+    "collision": 0.04
+  },
+  "errors": []
+}

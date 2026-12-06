@@ -141,6 +141,8 @@ Performance target: a 3-4 year old mid-range phone at 30+ FPS.
 |---|---|
 | `build_building_kit.py` | Seamless shared textures (numpy, 17 maps at 1024), 16 modular kit pieces + LOD1, validation, `out/crumbton_building_kit.blend`, FBX per piece, `out/building_kit_report.json`, `previews/building_kit_contact.png`. Also the shared library (mesh builder, pieces, UV/material code) the hero script imports. |
 | `build_hero_building.py` | Assembles Butterbun Bakery from the kit: exterior, separate interior, collision boxes, checks, FBX, `out/bld_butterbun_bakery_report.json`, three previews. |
+| `build_ranger_hq.py` | Crumbton Park Ranger Station (town RangerHQ, Plaza): cabin + enlist porch (one 8x10 open front), sign/collision/`_PartCentres.json`, previews. |
+| `build_hollow_gate_plaza.py` | Hollow Gate Plaza: art-deco gateway round the tunnel mouth, paving, Sticky Bun Fountain, instanced `prop_plaza_lamp/bench/planter`, `_Layout.json`, keep-clear checks. |
 
 ```powershell
 $blender = "C:\Program Files\Blender Foundation\Blender 5.3\blender.exe"

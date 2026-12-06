@@ -402,3 +402,143 @@ def parse_args(argv, desc):
     p.add_argument("--regen-textures", action="store_true", help="rebuild all shared maps")
     p.add_argument("--dry-run", action="store_true")
     return p.parse_args(argv)
+
+
+# =============================================================== part centres (Studio placer)
+def group_bounds(mb):
+    """{group: (lo xyz, hi xyz)} in Blender axes; one group = one MeshPart."""
+    out = {}
+    for pts, fam, _ in mb.faces:
+        g = fam.split("/")[0]
+        lo, hi = out.setdefault(g, ([1e9] * 3, [-1e9] * 3))
+        for p in pts:
+            for i in range(3):
+                lo[i] = min(lo[i], p[i])
+                hi[i] = max(hi[i], p[i])
+    return out
+
+
+def roblox_box(lo, hi):
+    """Blender AABB -> Roblox (centre, size): X = x, Y = z, Z = -y."""
+    c = [round((lo[0] + hi[0]) / 2, 3), round((lo[2] + hi[2]) / 2, 3), round(-(lo[1] + hi[1]) / 2, 3)]
+    s = [round(hi[0] - lo[0], 3), round(hi[2] - lo[2], 3), round(hi[1] - lo[1], 3)]
+    return c, s
+
+
+def placed_bounds(lo, hi, x, y, z, yaw):
+    """AABB of a local box after yaw (deg, about +Z) and translation."""
+    a = math.radians(yaw)
+    ca, sa = math.cos(a), math.sin(a)
+    xs, ys = [], []
+    for px in (lo[0], hi[0]):
+        for py in (lo[1], hi[1]):
+            xs.append(x + px * ca - py * sa)
+            ys.append(y + px * sa + py * ca)
+    return [min(xs), min(ys), lo[2] + z], [max(xs), max(ys), hi[2] + z]
+
+
+def part_entries(mb, base, suffix="", offset=(0.0, 0.0, 0.0), yaw=0.0, label=None):
+    out = []
+    for g, (lo, hi) in sorted(group_bounds(mb).items()):
+        lo2, hi2 = placed_bounds(lo, hi, offset[0], offset[1], offset[2], yaw)
+        c, s = roblox_box(lo2, hi2)
+        e = dict(meshpart="%s_%s%s" % (base, g, suffix), centre=c, size=s)
+        if yaw:
+            e["yaw_deg"] = yaw
+        if label:
+            e["instance"] = label
+        out.append(e)
+    return out
+
+
+def part_centres_json(path, entries, note, **extra):
+    with open(path, "w") as fh:
+        json.dump(dict(pivot_note=note, axes="Roblox (X east, Y up, Z south), studs from the pivot", parts=entries,
+                       **extra), fh, indent=2)
+
+
+def clear_volume(label, box, boxes, faces, e=0.05):
+    """box = (x0, y0, z0, x1, y1, z1) that must stay free of collision boxes and render vertices."""
+    x0, y0, z0, x1, y1, z1 = box
+    errs = []
+    for name, bx0, by0, bz0, bx1, by1, bz1 in boxes:
+        if bx0 < x1 - e and bx1 > x0 + e and by0 < y1 - e and by1 > y0 + e and bz0 < z1 - e and bz1 > z0 + e:
+            errs.append("%s blocked by collision %s" % (label, name))
+    for pts, fam, _ in faces:
+        for p in pts:
+            if x0 + e < p[0] < x1 - e and y0 + e < p[1] < y1 - e and z0 + e < p[2] < z1 - e:
+                errs.append("%s has render geometry (%s)" % (label, fam))
+                break
+        if len(errs) > 8:
+            break
+    return errs
+
+
+# =============================================================== street furniture (Trim only = 1 MeshPart)
+def p_bench(lod=0, length=5.0):
+    """Park bench, sitter faces local -y. Cast-iron deco ends, wood slats. Origin bottom centre."""
+    b = MB()
+    hl = length / 2.0
+    for x in (-hl + 0.15, hl - 0.4):
+        b.box(x, -0.9, 0.0, x + 0.25, -0.6, 1.75, K.IRON, "-x+x-y+y+z")          # front leg
+        b.box(x, 0.45, 0.0, x + 0.25, 0.75, 1.75, K.IRON, "-x+x-y+y+z")          # back leg
+        b.box(x, -0.9, 1.45, x + 0.25, 0.75, 1.65, K.IRON, "-x+x-y+y-z")         # seat rail
+        slanted_bar(b, x, x + 0.25, 0.55, 1.7, 0.95, 3.7, 0.25, K.IRON)          # back post
+        b.box(x - 0.05, -0.95, 2.45, x + 0.3, 0.55, 2.65, K.IRON, "-x+x-y+y+z-z")  # arm
+        if lod == 0:
+            b.box(x - 0.05, -1.0, 2.35, x + 0.3, -0.8, 2.75, K.GOLD, "-x+x-y+z")     # arm knob
+            b.box(x, -0.9, 0.5, x + 0.25, 0.75, 0.65, K.IRON, "-x+x-y+y+z-z")        # stretcher
+    n = 3 if lod == 0 else 1
+    for i in range(n):
+        y0 = -0.95 + i * 0.55 if lod == 0 else -0.95
+        y1 = y0 + 0.45 if lod == 0 else 0.6
+        b.box(-hl, y0, 1.65, hl, y1, 1.85, K.WOOD, "-x+x-y+y+z-z", uv=("st", [(0, 0), (1, 0), (1, 1), (0, 1)]))
+    for z0 in ((2.35, 3.15) if lod == 0 else (2.5,)):
+        za, zb = z0, z0 + (0.55 if lod == 0 else 1.1)
+        ya, yb = 0.5 + 0.2 * (za - 1.7), 0.5 + 0.2 * (zb - 1.7)
+        slanted_bar(b, -hl, hl, ya, za, yb, zb, 0.18, K.WOOD)
+    return b
+
+
+def p_lamp(lod=0):
+    """Art-deco plaza lamp post (~10.6 tall): cast plinth, fluted iron shaft, gold rings, white
+    globe (the placer adds a PointLight at the globe), gold finial. Origin bottom centre."""
+    b = MB()
+    seg = 8 if lod == 0 else 6
+    cyl_z(b, 0, 0, 0.0, 0.9, 0.7, seg, K.STONE, r1=0.6, top=K.STONE, st=True)
+    cyl_z(b, 0, 0, 0.9, 1.3, 0.38, seg, K.GOLD, r1=0.3, st=False)
+    cyl_z(b, 0, 0, 1.3, 8.6, 0.24, seg, K.IRON, r1=0.18, st=True)
+    if lod == 0:
+        for z in (4.4, 7.4):
+            cyl_z(b, 0, 0, z, z + 0.25, 0.3, seg, K.GOLD, st=False)
+            annulus_z(b, 0, 0, z + 0.25, 0.2, 0.3, seg, K.GOLD)
+            annulus_z(b, 0, 0, z, 0.2, 0.3, seg, K.GOLD, up=False)
+    cyl_z(b, 0, 0, 8.6, 9.0, 0.22, seg, K.GOLD, r1=0.5, st=False)
+    annulus_z(b, 0, 0, 9.0, 0.3, 0.5, seg, K.GOLD)
+    sphere(b, 0, 0, 9.75, 0.8, 0.8, 0.85, 10 if lod == 0 else 6, 6 if lod == 0 else 4, K.T("sign_board"))
+    cyl_z(b, 0, 0, 10.5, 10.75, 0.35, seg, K.GOLD, r1=0.08, st=False)
+    return b
+
+
+def p_planter(lod=0, w=4.0, h=2.2):
+    """Cast-stone planter with a mint gumdrop topiary and a ring of candy-coloured flowers."""
+    b = MB()
+    hw = w / 2.0
+    st = ("st", [(0, 0), (1, 0), (1, 1), (0, 1)])
+    b.box(-hw, -hw, 0.0, hw, hw, h, K.STONE, "-x+x-y+y", uv=st)
+    b.box(-hw - 0.2, -hw - 0.2, h, hw + 0.2, hw + 0.2, h + 0.3, K.MARBLE, "-x+x-y+y-z")
+    for x0, x1, y0, y1 in ((-hw - 0.2, hw + 0.2, -hw - 0.2, -hw + 0.3), (-hw - 0.2, hw + 0.2, hw - 0.3, hw + 0.2),
+                           (-hw - 0.2, -hw + 0.3, -hw + 0.3, hw - 0.3), (hw - 0.3, hw + 0.2, -hw + 0.3, hw - 0.3)):
+        b.rect_z(h + 0.3, x0, x1, y0, y1, 1, K.MARBLE)
+    b.rect_z(h + 0.15, -hw + 0.3, hw - 0.3, -hw + 0.3, hw - 0.3, 1, K.RUBBER)
+    if lod == 0:
+        b.box(-hw - 0.05, -hw - 0.05, 0.0, hw + 0.05, hw + 0.05, 0.35, K.T("terrazzo"), "-x+x-y+y+z")
+    seg, rings = (10, 6) if lod == 0 else (6, 4)
+    sphere(b, 0, 0, h + 1.65, 1.45, 1.45, 1.4, seg, rings, K.FRAME_MINT, z_min=h + 0.2)
+    sphere(b, 0, 0, h + 3.35, 0.75, 0.75, 0.7, seg - 2, rings - 1, K.FRAME_MINT)
+    if lod == 0:
+        cols = [K.T("awning_coral"), K.GOLD, K.T("awning_coral"), K.T("marble")]
+        for i in range(8):
+            a = 2 * math.pi * (i + 0.5) / 8
+            octa(b, 1.55 * math.cos(a), 1.55 * math.sin(a), h + 0.45, 0.28, 0.28, 0.22, cols[i % 4])
+    return b

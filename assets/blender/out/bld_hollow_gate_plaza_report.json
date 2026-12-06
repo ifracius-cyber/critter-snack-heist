@@ -1,0 +1,118 @@
+{
+  "name": "bld_hollow_gate_plaza",
+  "assets": {
+    "bld_hollow_gate_plaza": {
+      "meshparts": 6,
+      "parts": {
+        "bld_hollow_gate_plaza_Brick": 36,
+        "bld_hollow_gate_plaza_Paint": 1826,
+        "bld_hollow_gate_plaza_PlasterCream": 858,
+        "bld_hollow_gate_plaza_Sign": 40,
+        "bld_hollow_gate_plaza_SignBlade": 40,
+        "bld_hollow_gate_plaza_Trim": 592
+      },
+      "tris_lod0": 3392,
+      "tris_lod1": 1232
+    },
+    "prop_plaza_lamp": {
+      "meshparts": 1,
+      "parts": {
+        "prop_plaza_lamp_Trim": 298
+      },
+      "tris_lod0": 298,
+      "tris_lod1": 112
+    },
+    "prop_plaza_bench": {
+      "meshparts": 1,
+      "parts": {
+        "prop_plaza_bench_Trim": 192
+      },
+      "tris_lod0": 192,
+      "tris_lod1": 120
+    },
+    "prop_plaza_planter": {
+      "meshparts": 1,
+      "parts": {
+        "prop_plaza_planter_Trim": 266
+      },
+      "tris_lod0": 266,
+      "tris_lod1": 80
+    }
+  },
+  "placed_scene": {
+    "tris_lod0": 6948,
+    "tris_lod1": 2640,
+    "lod1_ratio": 0.38,
+    "unique_meshparts": 9,
+    "meshpart_instances": 20,
+    "prop_counts": {
+      "prop_plaza_lamp": 4,
+      "prop_plaza_bench": 4,
+      "prop_plaza_planter": 6
+    }
+  },
+  "collision": {
+    "boxes": 8,
+    "tris": 96
+  },
+  "bounds": {
+    "x": [
+      -30.8,
+      32.0
+    ],
+    "y": [
+      -42.0,
+      62.2
+    ],
+    "z": [
+      0.0,
+      28.25
+    ]
+  },
+  "keep_clear": [
+    "tunnel mouth + approach",
+    "SpawnLocations x4",
+    "TrolleyStop stop_plaza + pole",
+    "RespawnPoint rp_09",
+    "CartSpot spot_plaza + cart",
+    "Ranger Station",
+    "Ranger eject point"
+  ],
+  "placement": {
+    "pivot": "PlazaSafeZone centre at ground",
+    "roblox_position": [
+      114.0,
+      0.0,
+      30.0
+    ],
+    "yaw_deg": 0
+  },
+  "textures": [
+    "crumbton_brick_Color.png",
+    "crumbton_brick_Normal.png",
+    "crumbton_brick_Roughness.png",
+    "crumbton_paint_Color.png",
+    "crumbton_paint_Metalness.png",
+    "crumbton_paint_Roughness.png",
+    "crumbton_plaster_Normal.png",
+    "crumbton_plaster_Roughness.png",
+    "crumbton_plaster_cream_Color.png",
+    "crumbton_trim_Color.png",
+    "crumbton_trim_Metalness.png",
+    "crumbton_trim_Normal.png",
+    "crumbton_trim_Roughness.png"
+  ],
+  "new_shared_textures": [],
+  "fbx_mb": {
+    "bld_hollow_gate_plaza": 15.04,
+    "bld_hollow_gate_plaza_LOD1": 0.12,
+    "prop_plaza_lamp": 0.04,
+    "prop_plaza_lamp_LOD1": 0.03,
+    "prop_plaza_bench": 0.03,
+    "prop_plaza_bench_LOD1": 0.03,
+    "prop_plaza_planter": 0.04,
+    "prop_plaza_planter_LOD1": 0.03,
+    "collision": 0.04
+  },
+  "errors": []
+}
