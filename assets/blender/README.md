@@ -126,3 +126,128 @@ Each zone material is a layered Cycles graph, baked per asset:
 - The jar's glass is baked opaque (pale blue). Use SurfaceAppearance AlphaMode if see-through
   glass is wanted later.
 - Smart UV Project packs many small islands; texel density is even but not hand-optimised.
+
+---
+
+# Crumbton building kit + Butterbun Bakery (hero building)
+
+Owner decisions 2026-12-06: buildings are Blender models (Roblox parts only for collision,
+graybox and markers); realistic world, cartoon critters. Mood: sunny coastal art-deco snack
+town (coral / cream / mint, stepped parapets, pilasters, balconies, striped awnings, water
+tanks, red brick sidewalks). Original designs and kid-safe signage only (our shop names).
+Performance target: a 3-4 year old mid-range phone at 30+ FPS.
+
+| File | What it does |
+|---|---|
+| `build_building_kit.py` | Seamless shared textures (numpy, 17 maps at 1024), 16 modular kit pieces + LOD1, validation, `out/crumbton_building_kit.blend`, FBX per piece, `out/building_kit_report.json`, `previews/building_kit_contact.png`. Also the shared library (mesh builder, pieces, UV/material code) the hero script imports. |
+| `build_hero_building.py` | Assembles Butterbun Bakery from the kit: exterior, separate interior, collision boxes, checks, FBX, `out/bld_butterbun_bakery_report.json`, three previews. |
+
+```powershell
+$blender = "C:\Program Files\Blender Foundation\Blender 5.3\blender.exe"
+& $blender --background --factory-startup --python build_building_kit.py -- --out "$PWD\out"
+& $blender --background --factory-startup --python build_hero_building.py -- --out "$PWD\out"
+# tri counts / doorway check without Blender:
+& "C:\Program Files\Blender Foundation\Blender 5.3\5.3\python\bin\python.exe" build_hero_building.py --dry-run
+```
+Flags: kit `--only kit_a,kit_b --no-previews --no-fail --reuse-textures`; hero `--no-previews
+--no-fail --regen-textures` (the hero reuses existing maps by default). Each run takes about 10 s.
+
+## How it is built (performance rules)
+
+- **Few MeshParts.** One mesh per material family, not one per piece. Hero = 7 exterior
+  MeshParts + 3 interior MeshParts (+ invisible collision boxes).
+- **Shared tiling materials, no per-piece texture sets.** Every building uses the same 17 maps:
+
+  | Family (MeshPart suffix) | Maps (`out/fbx/crumbton_textures/`) | Use |
+  |---|---|---|
+  | `StuccoCoral`, `StuccoMint` | `crumbton_stucco_{coral,mint}_Color`, `crumbton_stucco_Normal`, `_Roughness` (normal/rough shared) | walls, tower, accents. Tiles every 8 studs (world-space UVs) |
+  | `PlasterCream` | `crumbton_plaster_cream_Color/Normal/Roughness` | pilasters, cornices, sills, reveals, interior walls |
+  | `Brick` | `crumbton_brick_*` (bricks 1 x 0.33 studs) | ground-floor back walls, sidewalks |
+  | `Tile` | `crumbton_tile_*` (2-stud cream/mint checker) | interior floor |
+  | `Trim` (+ `Sign`, `SignBlade`) | `crumbton_trim_Color/Normal/Roughness/Metalness`, a 4x4 atlas | glass (shop + window with baked curtain / warm interior hint), bronze + mint frames, coral + mint awning stripes, door wood, blank sign, iron, tank staves, cast stone, marble, counter panel, rubber, gold, terrazzo |
+
+  Memory: 17 x 1024 px is about 23 MB block-compressed (about 91 MB if uncompressed RGBA8,
+  mips included). That is paid **once for the whole town**, not per building.
+- **Upper floors are not enterable.** Window glass is a single opaque layer with the
+  curtain and lit-interior hint baked in. No transparency and no stacked glass. Shop glass has
+  one back face so it reads from inside.
+- **Ground-floor interior is its own model** (`_Interior.fbx`) so it can stream separately.
+- **Collision is boxes**, never the render mesh.
+- Detail is in the normal maps; geometry is lean (kit pieces 12-200 tris). Pieces like a wall
+  panel need only 12 tris, so the 200-tri floor in the original brief was not used.
+
+## Kit pieces (`out/fbx/kit_*/kit_*.fbx` + `_LOD1.fbx`)
+
+Contact sheet order (rows): wall_plain, wall_brick, wall_stucco, window_bay | balcony,
+storefront_bay, door_bay, door | awning, cornice, parapet_crown, corner_pilaster |
+pilaster, roof_cap, water_tank, sign_board. Per-piece tris / MeshParts are in
+`out/building_kit_report.json`.
+
+Piece frame: x along the facade (0..w, 4-stud grid), front face at y = 0 facing Blender -Y,
+wall thickness 2 into +Y, z = 0 at the piece base. Upper bays are 8 x 12, ground bays 8 x 16,
+and doorways are exactly 8 w x 10 h. Kit FBX files do **not** embed textures (they all share the
+17 maps). Assign materials in Studio with the snippet below.
+
+## Butterbun Bakery (`out/fbx/bld_butterbun_bakery/`)
+
+- Footprint 72 x 56 = v0.3 Bakery shell. Doorways 8 x 10: W back door (tutorial, centre), S
+  front door (x +20), E yard door (Roblox z -8). The SE corner tower rises to about 59.
+  The bounds with awnings are x -40..40, Blender y -32.6..29.1 (Roblox z -29.1..32.6), height 0..59.7.
+- **Pivot = footprint centre at ground-floor level.** Put it at Roblox **(184, 0.5, -64)**,
+  the top of the zone FloorPad. The interior floor is 0.03 above it. The counter (30 x 4,
+  top at Roblox y 4) matches the graybox `Counter` and its snack spawns. The ovens, display
+  island, bread rack and other gameplay props stay graybox/prop-kit parts.
+- Files: `bld_butterbun_bakery.fbx` (exterior LOD0, textures embedded), `_LOD1.fbx`,
+  `_Interior.fbx`, `_Collision.fbx` (one box per object), and `_Collision.json` (the same
+  boxes as Roblox-axis offset/size from the pivot, if you would rather make plain Parts).
+
+## Studio import (hero)
+
+1. Make one-time **material library**: `ServerStorage.CrumbtonMaterials` with six
+   SurfaceAppearances named `StuccoCoral`, `StuccoMint`, `PlasterCream`, `Brick`, `Tile`, `Trim`
+   (upload the 17 PNGs once; Normal/Roughness/Metalness as data maps; stucco Normal/Roughness are
+   shared by both stucco colours; no MetalnessMap except Trim).
+2. File > Import 3D `bld_butterbun_bakery.fbx` **as one Model**, Scale Unit Stud (check the
+   size: 72 wide, 56 deep). Import `_Interior.fbx` as a second Model, and `_Collision.fbx` (or
+   build Parts from the JSON) as a third. Pivot all three to the footprint centre / floor level
+   and place them at (184, 0.5, -64). Check the sign faces the south street (Roblox +Z). If it faces
+   north, rotate all three 180 degrees about Y.
+3. Assign shared SurfaceAppearances by name suffix (command bar, select the models first):
+   ```lua
+   local lib = game:GetService("ServerStorage"):WaitForChild("CrumbtonMaterials")
+   local alias = { Sign = "Trim", SignBlade = "Trim" }
+   for _, root in ipairs(game:GetService("Selection"):Get()) do
+       for _, mp in ipairs(root:GetDescendants()) do
+           if mp:IsA("MeshPart") then
+               local fam = mp.Name:gsub("_LOD1$", ""):match("_(%a+)$")
+               local sa = lib:FindFirstChild(alias[fam] or fam)
+               if sa then
+                   for _, old in ipairs(mp:GetChildren()) do if old:IsA("SurfaceAppearance") then old:Destroy() end end
+                   sa:Clone().Parent = mp
+                   mp.TextureID = ""
+               end
+           end
+       end
+   end
+   ```
+4. **Collision:** the collision boxes are the **only** CanCollide parts: `CanCollide = true`,
+   `Transparency = 1`, `CollisionFidelity = Box`, `CanQuery = true` (raycasts/catch checks),
+   `CanTouch = false`, `CastShadow = false`. Plain Parts from the JSON are cheaper than MeshParts.
+5. **Visual MeshParts** (exterior + interior): `CanCollide = false`, `CanQuery = false`,
+   `CanTouch = false`, `CollisionFidelity = Box` (Hull is fine for the tower/water tank if a
+   rough hull is ever needed), `Anchored = true`, `RenderFidelity = Automatic`, `CastShadow = true`
+   on the exterior, false on interior small parts (lamps, door leaves).
+6. **Signs:** `..._Sign` (main sign): SurfaceGui `Face = Back` (Roblox +Z), text "Butterbun
+   Bakery". `..._SignBlade`: two SurfaceGuis, `Face = Front` and `Face = Back`, text stacked
+   vertically. Both MeshParts' bounding boxes are the sign face, so the SurfaceGui sits on it.
+   The previews show placeholder lettering only.
+7. **Streaming:** put the exterior + collision in the zone's existing Atomic `HeistZone` model
+   (`Geometry`), and the interior as a separate child model. LOD1 (`_LOD1.fbx`) is for a far
+   impostor or MeshPart LOD if wired later. It has the same MeshPart names and materials.
+8. Remove the graybox `Wall*` / `Lintel*` / `ZoneSign` parts of `zone_bakery` once the model
+   is in; keep `FloorPad`, `Shutter_N`, spawns, alarms and props. Re-run the doorway/spawn
+   playtest.
+
+Checks run by the hero script (exit 1 on failure): LOD0 <= 12,000, collision <= 300 tris,
+all triangles and identity transforms, and every doorway volume (8 x 10 through the wall)
+free of collision boxes and render geometry.

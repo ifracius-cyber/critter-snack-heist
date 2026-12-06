@@ -1,0 +1,399 @@
+{
+  "pieces": [
+    {
+      "name": "kit_wall_plain",
+      "desc": "4x12 smooth cream plaster panel",
+      "meshparts": 1,
+      "parts": [
+        "kit_wall_plain_PlasterCream"
+      ],
+      "tris_lod0": 12,
+      "tris_lod1": 12,
+      "lod1_ratio": 1.0,
+      "textures": [
+        "crumbton_plaster_Normal.png",
+        "crumbton_plaster_Roughness.png",
+        "crumbton_plaster_cream_Color.png"
+      ],
+      "errors": []
+    },
+    {
+      "name": "kit_wall_brick",
+      "desc": "4x12 red brick panel, cast plinth",
+      "meshparts": 2,
+      "parts": [
+        "kit_wall_brick_Brick",
+        "kit_wall_brick_PlasterCream"
+      ],
+      "tris_lod0": 20,
+      "tris_lod1": 20,
+      "lod1_ratio": 1.0,
+      "textures": [
+        "crumbton_brick_Color.png",
+        "crumbton_brick_Normal.png",
+        "crumbton_brick_Roughness.png",
+        "crumbton_plaster_Normal.png",
+        "crumbton_plaster_Roughness.png",
+        "crumbton_plaster_cream_Color.png"
+      ],
+      "errors": []
+    },
+    {
+      "name": "kit_wall_stucco",
+      "desc": "4x12 coral stucco, deco speed lines",
+      "meshparts": 2,
+      "parts": [
+        "kit_wall_stucco_PlasterCream",
+        "kit_wall_stucco_StuccoCoral"
+      ],
+      "tris_lod0": 42,
+      "tris_lod1": 12,
+      "lod1_ratio": 0.29,
+      "textures": [
+        "crumbton_plaster_Normal.png",
+        "crumbton_plaster_Roughness.png",
+        "crumbton_plaster_cream_Color.png",
+        "crumbton_stucco_Normal.png",
+        "crumbton_stucco_Roughness.png",
+        "crumbton_stucco_coral_Color.png"
+      ],
+      "errors": []
+    },
+    {
+      "name": "kit_window_bay",
+      "desc": "8x12 window bay",
+      "meshparts": 4,
+      "parts": [
+        "kit_window_bay_PlasterCream",
+        "kit_window_bay_StuccoCoral",
+        "kit_window_bay_StuccoMint",
+        "kit_window_bay_Trim"
+      ],
+      "tris_lod0": 126,
+      "tris_lod1": 72,
+      "lod1_ratio": 0.57,
+      "textures": [
+        "crumbton_plaster_Normal.png",
+        "crumbton_plaster_Roughness.png",
+        "crumbton_plaster_cream_Color.png",
+        "crumbton_stucco_Normal.png",
+        "crumbton_stucco_Roughness.png",
+        "crumbton_stucco_coral_Color.png",
+        "crumbton_stucco_mint_Color.png",
+        "crumbton_trim_Color.png",
+        "crumbton_trim_Metalness.png",
+        "crumbton_trim_Normal.png",
+        "crumbton_trim_Roughness.png"
+      ],
+      "errors": []
+    },
+    {
+      "name": "kit_balcony",
+      "desc": "8-wide balcony + railing",
+      "meshparts": 3,
+      "parts": [
+        "kit_balcony_PlasterCream",
+        "kit_balcony_StuccoMint",
+        "kit_balcony_Trim"
+      ],
+      "tris_lod0": 176,
+      "tris_lod1": 66,
+      "lod1_ratio": 0.38,
+      "textures": [
+        "crumbton_plaster_Normal.png",
+        "crumbton_plaster_Roughness.png",
+        "crumbton_plaster_cream_Color.png",
+        "crumbton_stucco_Normal.png",
+        "crumbton_stucco_Roughness.png",
+        "crumbton_stucco_mint_Color.png",
+        "crumbton_trim_Color.png",
+        "crumbton_trim_Metalness.png",
+        "crumbton_trim_Normal.png",
+        "crumbton_trim_Roughness.png"
+      ],
+      "errors": []
+    },
+    {
+      "name": "kit_storefront_bay",
+      "desc": "8x16 shop glass bay",
+      "meshparts": 3,
+      "parts": [
+        "kit_storefront_bay_PlasterCream",
+        "kit_storefront_bay_StuccoCoral",
+        "kit_storefront_bay_Trim"
+      ],
+      "tris_lod0": 66,
+      "tris_lod1": 54,
+      "lod1_ratio": 0.82,
+      "textures": [
+        "crumbton_plaster_Normal.png",
+        "crumbton_plaster_Roughness.png",
+        "crumbton_plaster_cream_Color.png",
+        "crumbton_stucco_Normal.png",
+        "crumbton_stucco_Roughness.png",
+        "crumbton_stucco_coral_Color.png",
+        "crumbton_trim_Color.png",
+        "crumbton_trim_Metalness.png",
+        "crumbton_trim_Normal.png",
+        "crumbton_trim_Roughness.png"
+      ],
+      "errors": []
+    },
+    {
+      "name": "kit_door_bay",
+      "desc": "8x16 bay, 8x10 doorway",
+      "meshparts": 3,
+      "parts": [
+        "kit_door_bay_PlasterCream",
+        "kit_door_bay_StuccoCoral",
+        "kit_door_bay_Trim"
+      ],
+      "tris_lod0": 82,
+      "tris_lod1": 56,
+      "lod1_ratio": 0.68,
+      "textures": [
+        "crumbton_plaster_Normal.png",
+        "crumbton_plaster_Roughness.png",
+        "crumbton_plaster_cream_Color.png",
+        "crumbton_stucco_Normal.png",
+        "crumbton_stucco_Roughness.png",
+        "crumbton_stucco_coral_Color.png",
+        "crumbton_trim_Color.png",
+        "crumbton_trim_Metalness.png",
+        "crumbton_trim_Normal.png",
+        "crumbton_trim_Roughness.png"
+      ],
+      "errors": []
+    },
+    {
+      "name": "kit_door",
+      "desc": "4x10 door leaf",
+      "meshparts": 1,
+      "parts": [
+        "kit_door_Trim"
+      ],
+      "tris_lod0": 64,
+      "tris_lod1": 16,
+      "lod1_ratio": 0.25,
+      "textures": [
+        "crumbton_trim_Color.png",
+        "crumbton_trim_Metalness.png",
+        "crumbton_trim_Normal.png",
+        "crumbton_trim_Roughness.png"
+      ],
+      "errors": []
+    },
+    {
+      "name": "kit_awning",
+      "desc": "8-wide striped awning",
+      "meshparts": 1,
+      "parts": [
+        "kit_awning_Trim"
+      ],
+      "tris_lod0": 64,
+      "tris_lod1": 20,
+      "lod1_ratio": 0.31,
+      "textures": [
+        "crumbton_trim_Color.png",
+        "crumbton_trim_Metalness.png",
+        "crumbton_trim_Normal.png",
+        "crumbton_trim_Roughness.png"
+      ],
+      "errors": []
+    },
+    {
+      "name": "kit_cornice",
+      "desc": "8 run: stepped cornice + parapet",
+      "meshparts": 2,
+      "parts": [
+        "kit_cornice_PlasterCream",
+        "kit_cornice_StuccoCoral"
+      ],
+      "tris_lod0": 54,
+      "tris_lod1": 38,
+      "lod1_ratio": 0.7,
+      "textures": [
+        "crumbton_plaster_Normal.png",
+        "crumbton_plaster_Roughness.png",
+        "crumbton_plaster_cream_Color.png",
+        "crumbton_stucco_Normal.png",
+        "crumbton_stucco_Roughness.png",
+        "crumbton_stucco_coral_Color.png"
+      ],
+      "errors": []
+    },
+    {
+      "name": "kit_parapet_crown",
+      "desc": "16-wide stepped crown + sunburst",
+      "meshparts": 3,
+      "parts": [
+        "kit_parapet_crown_PlasterCream",
+        "kit_parapet_crown_StuccoMint",
+        "kit_parapet_crown_Trim"
+      ],
+      "tris_lod0": 80,
+      "tris_lod1": 30,
+      "lod1_ratio": 0.38,
+      "textures": [
+        "crumbton_plaster_Normal.png",
+        "crumbton_plaster_Roughness.png",
+        "crumbton_plaster_cream_Color.png",
+        "crumbton_stucco_Normal.png",
+        "crumbton_stucco_Roughness.png",
+        "crumbton_stucco_mint_Color.png",
+        "crumbton_trim_Color.png",
+        "crumbton_trim_Metalness.png",
+        "crumbton_trim_Normal.png",
+        "crumbton_trim_Roughness.png"
+      ],
+      "errors": []
+    },
+    {
+      "name": "kit_corner_pilaster",
+      "desc": "corner column, 12 tall",
+      "meshparts": 3,
+      "parts": [
+        "kit_corner_pilaster_PlasterCream",
+        "kit_corner_pilaster_StuccoMint",
+        "kit_corner_pilaster_Trim"
+      ],
+      "tris_lod0": 94,
+      "tris_lod1": 44,
+      "lod1_ratio": 0.47,
+      "textures": [
+        "crumbton_plaster_Normal.png",
+        "crumbton_plaster_Roughness.png",
+        "crumbton_plaster_cream_Color.png",
+        "crumbton_stucco_Normal.png",
+        "crumbton_stucco_Roughness.png",
+        "crumbton_stucco_mint_Color.png",
+        "crumbton_trim_Color.png",
+        "crumbton_trim_Metalness.png",
+        "crumbton_trim_Normal.png",
+        "crumbton_trim_Roughness.png"
+      ],
+      "errors": []
+    },
+    {
+      "name": "kit_pilaster",
+      "desc": "4-wide pilaster, 12 tall",
+      "meshparts": 3,
+      "parts": [
+        "kit_pilaster_PlasterCream",
+        "kit_pilaster_StuccoMint",
+        "kit_pilaster_Trim"
+      ],
+      "tris_lod0": 76,
+      "tris_lod1": 36,
+      "lod1_ratio": 0.47,
+      "textures": [
+        "crumbton_plaster_Normal.png",
+        "crumbton_plaster_Roughness.png",
+        "crumbton_plaster_cream_Color.png",
+        "crumbton_stucco_Normal.png",
+        "crumbton_stucco_Roughness.png",
+        "crumbton_stucco_mint_Color.png",
+        "crumbton_trim_Color.png",
+        "crumbton_trim_Metalness.png",
+        "crumbton_trim_Normal.png",
+        "crumbton_trim_Roughness.png"
+      ],
+      "errors": []
+    },
+    {
+      "name": "kit_roof_cap",
+      "desc": "roof bulkhead 8x6x7 + vents",
+      "meshparts": 3,
+      "parts": [
+        "kit_roof_cap_PlasterCream",
+        "kit_roof_cap_StuccoCoral",
+        "kit_roof_cap_Trim"
+      ],
+      "tris_lod0": 70,
+      "tris_lod1": 22,
+      "lod1_ratio": 0.31,
+      "textures": [
+        "crumbton_plaster_Normal.png",
+        "crumbton_plaster_Roughness.png",
+        "crumbton_plaster_cream_Color.png",
+        "crumbton_stucco_Normal.png",
+        "crumbton_stucco_Roughness.png",
+        "crumbton_stucco_coral_Color.png",
+        "crumbton_trim_Color.png",
+        "crumbton_trim_Metalness.png",
+        "crumbton_trim_Normal.png",
+        "crumbton_trim_Roughness.png"
+      ],
+      "errors": []
+    },
+    {
+      "name": "kit_water_tank",
+      "desc": "rooftop water tank",
+      "meshparts": 1,
+      "parts": [
+        "kit_water_tank_Trim"
+      ],
+      "tris_lod0": 198,
+      "tris_lod1": 68,
+      "lod1_ratio": 0.34,
+      "textures": [
+        "crumbton_trim_Color.png",
+        "crumbton_trim_Metalness.png",
+        "crumbton_trim_Normal.png",
+        "crumbton_trim_Roughness.png"
+      ],
+      "errors": []
+    },
+    {
+      "name": "kit_sign_board",
+      "desc": "16x3.2 blank sign",
+      "meshparts": 3,
+      "parts": [
+        "kit_sign_board_PlasterCream",
+        "kit_sign_board_Sign",
+        "kit_sign_board_StuccoMint"
+      ],
+      "tris_lod0": 50,
+      "tris_lod1": 34,
+      "lod1_ratio": 0.68,
+      "textures": [
+        "crumbton_plaster_Normal.png",
+        "crumbton_plaster_Roughness.png",
+        "crumbton_plaster_cream_Color.png",
+        "crumbton_stucco_Normal.png",
+        "crumbton_stucco_Roughness.png",
+        "crumbton_stucco_mint_Color.png",
+        "crumbton_trim_Color.png",
+        "crumbton_trim_Metalness.png",
+        "crumbton_trim_Normal.png",
+        "crumbton_trim_Roughness.png"
+      ],
+      "errors": []
+    }
+  ],
+  "texture_dir": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\assets\\blender\\out\\fbx\\crumbton_textures",
+  "textures": [
+    "crumbton_stucco_coral_Color.png",
+    "crumbton_stucco_Normal.png",
+    "crumbton_stucco_Roughness.png",
+    "crumbton_stucco_mint_Color.png",
+    "crumbton_plaster_cream_Color.png",
+    "crumbton_plaster_Normal.png",
+    "crumbton_plaster_Roughness.png",
+    "crumbton_brick_Color.png",
+    "crumbton_brick_Normal.png",
+    "crumbton_brick_Roughness.png",
+    "crumbton_tile_Color.png",
+    "crumbton_tile_Normal.png",
+    "crumbton_tile_Roughness.png",
+    "crumbton_trim_Color.png",
+    "crumbton_trim_Normal.png",
+    "crumbton_trim_Roughness.png",
+    "crumbton_trim_Metalness.png"
+  ],
+  "texture_size": 1024,
+  "texture_memory_mb": {
+    "rgba8_with_mips": 90.7,
+    "compressed_est": 22.7
+  }
+}
