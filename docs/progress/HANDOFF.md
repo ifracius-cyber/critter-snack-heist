@@ -1,75 +1,33 @@
-# Critter Snack Heist handoff (2026-12-06 12:30 UTC)
+# Critter Snack Heist handoff (2026-12-07 04:20 UTC)
 
-Supersedes the 06:00 UTC handoff. Also in project files: rob-run-reimagined/HANDOFF_2026-12-06.md.
+Supersedes the 2026-12-06 12:30 UTC handoff (kept in git history at bfe1522). Also in project files: rob-run-reimagined/HANDOFF_2026-12-07.md.
 
-Read first: memory `/channel_private/rob-run-project.md` (all decisions + rules), repo CLAUDE.md, docs/PLAYBOOK.md.
+Read first: memory `/channel_private/rob-run-project.md`, `/channel_private/feedback-2026-12-06.md`, `/channel_private/critter-swap.md`; repo CLAUDE.md, docs/PLAYBOOK.md, docs/feedback/2026-12-06/FEEDBACK_2.md, docs/progress/NOTES.md (rows 37-53 = this thread's work, with numbers and screenshots).
+
+## Branches (important)
+- All of this thread's work is on **`claude/project-thread-8xom60`** (the PC session committed on `claude/project-thread-8piw40`; both branches are identical at the handoff commit).
+- **Not merged into `build/mvp-1`** (still at bfe1522). Merging needs Mustafa's ok; ask him on a card before you build on build/mvp-1, or base the next branch on claude/project-thread-8xom60.
 
 ## How we work
-- Mustafa = director. Every choice goes to him as an MCQ decision card in his voice (casual, short, "we want…", light punctuation). Visual questions need images.
-- Show visuals inline: the running preview page is https://claude.ai/artifact/7gq7ybnaNbpdESbnNGKbXS (slug 36267e81-680c-43ef-b813-617a31f297cd). Source html + jpgs were in /home/user/vis (container, may be gone); originals in /mnt/project-files/rob-run-reimagined/previews/.
-- Fetch repo images: `gh api -H "Accept: application/vnd.github.raw" "repos/ifracius-cyber/critter-snack-heist/contents/<path>?ref=build/mvp-1"` (try `assets/` and `Assets/`).
-- Work happens on his PC via a Remote Control session (Studio MCP + Blender bpy). Repo ifracius-cyber/critter-snack-heist, branch build/mvp-1.
-- The PC session hit his plan usage limit at 12:25 UTC; it resumes on its own at 15:40 UTC (9:40 AM Chicago). The new thread will need its own Remote Control session once that one is done; don't double up.
-- Standing rules: everything visible is Blender-modeled with full PBR; parts only for invisible collision/triggers. No gradients in UI. Kid-safe Mild rating (no guns: hold-up uses magic paw power). Mid-range phone 30+ FPS. Park, never delete. No publishing for 2-3 weeks. Deletes/irreversible steps need his typed words.
+- Mustafa = director. Choices go to him as MCQ decision cards in his voice; visual questions need images. Examples he gives are illustrative, not literal values.
+- Work runs on his PC via a Remote Control session (Studio MCP execute_luau + Blender bpy, Open Cloud uploads). Don't run two sessions at once. A session started from a thread only takes his messages + that thread's start_remote_control instructions.
+- Deletes and stopping playtests need his own typed words. Park, never delete. No publishing for 2-3 weeks (since 2026-12-06), so phones can't test yet.
+- Code sync: `tools/sync/code_to_rbxmx.js` packs src/ into private Model asset 128970115496600; Studio LoadAssets it (old folders parked in PendingAssets.SyncBackup).
+- Previews: /mnt/project-files/rob-run-reimagined/previews/ (37_* to 53_*).
 
-## Places (experience "Assets-RobRun", universe 10781592315)
-- Crumbton / gameplay (start place): placeId 105269257402040. Island city (option 3) modeled in Blender, import into Studio is the next step.
-- The Hollow "12062026_2": placeId 90576063174246. 20 dens, hub, bots live.
-- Assets library "12062026_1": placeId 109324765792238 (KitLibrary + Showroom).
-- Teleports are simulated in Studio until publish (no publish for 2-3 weeks).
+## Places
+- Crumbton (start place) 105269257402040: saved v96.
+- The Hollow 90576063174246: saved v54.
+- Assets library 109324765792238.
 
-## Open cards / waiting on Mustafa
-- No open decision cards. Hold-up aim tool card was never answered (default magic paw power).
-- Later on him: create passes/dev products (product IDs are 0), maturity questionnaire, rename experience; confirm CatchingAnimalsPack paste into asset place.
+## Done this thread (all verified in Studio, see NOTES rows)
+- Critters in game in both places (37-39): Blender rigs + 102 clips, CritterRig/CritterAnim/CritterController, squirrel tail fade, Paws up locked by Mustafa, Possum->Hamster / Hedgehog->RedPanda profile migration, avatar-fallback race fixed.
+- Feedback #2, all items (40-51): A bugs (collision, floating/rotated parts, map holes, hitbox/texture), B names hidden + bots blend in (no BOT tag), locked first person, C hold F Civilian->Bandit with fill ring, backpack grid by rarity (1/2/3/4), 7 sell stations, exit points as only teleport, big heists every 30 min (loot sells at stations only), den spins (earned + 150 Gumdrops, cap 10/day, odds + pity), gadget unlocks + upgrades (levels reset weekly), animal stats, Ranger 15 min shifts (exit hop gives up Ranger), Blender props, birds, subtle night glow, weather cycle + foliage sway, desert tumbleweeds + blowing sand, nature fill (70 trees/60 bushes/80 clumps), cartoon texture pass (reversible, tools/studio/CartoonPass.luau), 20 per-animal clips, FPS check.
+- Phones (52-53): DetailLod (phones hide small far props 90-220 studs, landmarks never hide, Config/DetailLod), StreamingTargetRadius 1024 -> 512 (old value in an attribute), phone street 707k -> ~445k tris (draw calls ~unchanged, ~430 floor from NPCs/pickups/sky); HUD rail labels shrink to fit; Den/Settings in a second column on touch (Config/HudLayout) so the thumbstick doesn't cover them.
 
-## Decided today
-- Island: option 3 (curved downtown streets, forested NW hill + Hollow Gate tunnel, wavy cliff coast). Fully modeled in Blender.
-- Critters: Squirrel, Raccoon, Hamster (honey-cream), Red Panda. Hedgehog/possum shelved. All 6 role outfits approved.
-- New downtown heists: Sprinkle Ring Donuts (den Lv1), Frosty Paws Creamery (Lv3), Crunchtime Cereal Depot (Lv5, top). Modeled + polished.
-- Shop signs: physical neon signs for all 6 shops (modeled; render neon_signs.png).
-- HUD: no ring row on screen. Each shop's progress ring floats over the building and fades by distance (fades out at the door); same rings on a new Map (button / M) with pins. "Bag 0/6" replaced by a Backpack button with count badge + panel (rarer snacks take 2 slots). Health bar bottom centre, green→yellow→orange→red, hit flash, damage trail.
-- Storage: project stays in OneDrive, pinned "Always keep on this device". Big .blend files backed up to Google Drive "My Drive\Critter Snack Heist backups" (23 files, 330 MB); new .blend files gitignored; code + exports on GitHub.
-- Hold-up aim tool card (magic power vs toy blaster) was never answered; default = magic paw power.
-
-## Done (verified with renders/tests)
-- Bots: passive, retaliate ~14 s only; Ranger vision cone + ?→! meter, chase + net to Pen; shop workers call Rangers; hold-ups block calls; tenants with routines. Full loop tested in Crumbton.
-- The Hollow: 20 dens spread out (340+ studs apart), trails, den compass, art pass (mesa ranges, cliff ring, canyon pockets, oases, 120→20 lights), pass 2 cliff fixes.
-- Water: shallows→deep, swell, ripples, shoreline foam (+15 draw calls).
-- City texture pass, downtown 27 buildings + ~550 street props, skyline colour fix, no blank street walls, prop scale fix.
-- 61 gameplay props modeled, textures squeezed 120→44 MB.
-- Critters: skinned, 42 shared animations, per-species walk styles.
-
-## In progress / next (in order)
-1. Import the new Blender island into Crumbton Studio; re-place shops, carts, hide spots, spawns, Pen, tunnel; foam to new coast; make swim-out current always win.
-2. Place 3 new heist shops with workers, alarms, Ranger patrols, loot; put up neon signs.
-3. Critters in game: fix squirrel tail vs camera + clipping, squirrel "Paws up" arms higher; then players/bots/Rangers/townsfolk switch (Hollow first). Code + Blender changes ready on branch `claude/project-thread-8xom60`; PC steps in `docs/progress/CRITTER_SWAP_PLAN.md`.
-4. Build HUD v2 as decided above (world rings, map, backpack, health bar). Screenshots PC + phone.
-5. Lighting/shading pass on both places (Future vs ShadowMap test, atmosphere, bloom for neon, dusk preset). Before/after + FPS.
-6. QA scan: gaps, floating/sunk props, chairs facing tables, clipping, scale, duplicates. Auto-fix + list + before/after.
-7. Hollow Gate tunnel rebuild: deep dark realistic tunnel (curved, damp, lamps fading to black, no back wall).
-8. Hollow open floors: more rock/shrub clumps; aerial looks square/hazy (weekly polish).
-9. Leftover: ~1,328 small .git loose objects still online-only in OneDrive; re-check, ask him to make sure OneDrive isn't paused if stuck.
-Later roadmap: animal rides, tutorial, leaderboards, VFX/SFX/music, camera feel, perf sign-off, weekly bug-bash. On Mustafa later: passes/products, maturity questionnaire, rename experience.
-
-## PC session state when it stopped (usage limit, ~12:25 UTC)
-Six background agents were cut off mid-task. Their files are on disk and committed as one WIP commit right after this handoff ("WIP: agents stopped by usage limit"). Nothing was reported or reviewed, so **verify each before trusting it**:
-| Task | Evidence on disk | Where it stopped / what to check |
-|---|---|---|
-| Island import into Crumbton (+ 3 heist shops + neon signs) | `docs/progress/32_before_*`, `32_after_*` (aerial, downtown, harbor, street, spawn, beauty), `32_neon_*` day/dusk; `Config/Zones.luau`, `Snacks.luau`, `Island.luau`, `Civilians.luau`, `BoundaryService.luau` modified; `tools/studio/ImportCrumbtonIsland*.luau` | Was writing the CONTRACTS log / NOTES / HANDOFF, so the import looks done. Check in Studio: zones donuts/creamery/cereal wired + playable, swim-out current now beats swimmers, AllInOne off, CHANGED_v2 meshes swapped, Blender-only audit = 0, perf numbers (never reported). |
-| HUD v2 (world rings, Map, Backpack, health bar) | New `BackpackController`, `MapController`, `ZoneInfo`, `NeonSignController` (from the import agent), `Config/MapView.luau`; Assets/ui sprites + `Assets/ui/map/`; `HudController.luau` modified | **Stopped while rewriting HudController**, so it may be half-written. Diff it against 58e9f91 before syncing. Not Play-tested; no 36_* screenshots yet. |
-| Lighting pass (both places) | `34_light_before/after_*` incl. shop interior, dusk Crumbton + Hollow | Was writing the NOTES row; Crumbton after-FPS not measured; the day/evening-cycle opinion for a card never came. Check `tools/studio/LightingPreset.luau` exists. |
-| QA placement scan | `35_qa_hollow_*` (before/after for sign, lantern, pot), `QA_MESH_CHECK.json` | The Hollow was scanned + partly fixed; it was on the asset place; **Crumbton not scanned yet** (it was waiting for the import). Check `tools/studio/QAScanPlacement.luau` / `QAFixPlacement.luau`, and that fixes parked rather than deleted. |
-| Hollow Gate dark tunnel | `Assets/blender/build_hollow_tunnel.py` | Was fixing its sightline test (lines slipping past the front wall). Renders and Studio placement are not done. |
-| Critters into the game | Commit 2005466 (squirrel tail split, calmer tail, higher Paws up, CritterRig/CritterAnim, players/bots/townsfolk load critters with placeholder fallback) | The Studio import/upload of the rigs + 42 clips and the Hollow test status are unknown; check `Assets/asset_ids.json` "characters"/"animations" and `CRITTER_SWAP_PLAN.md`. |
-Other loose ends: `Assets/_sync/` (sync output, can be gitignored), `Assets/blender/merge_upload_fbx.py` and `render_island_map.py` (agent helpers). The git `fsck --full` OneDrive issue (1,328 loose objects online-only) is not re-checked yet.
-
-## Workflow that works
-- Code sync (no Rojo yet): `node tools/sync/sync_to_studio.js <outDir>` then run each `sync_N.luau` through Studio MCP `execute_luau` (Edit).
-- Studio-only test bridge: `ServerStorage.DevHook:Invoke(service, fn, ...)` and `("__profile","set",player,path,value)`. Never `require()` services from the command bar (separate module copies).
-- Blender: build scripts in `assets/blender/` (kit, heroes, props, icons); 21 shared textures; FBX ≤ 19 MB; placement from `_PartCentres.json` (importer adds random yaw + 180° flip), collision from `_Collision.json`, sign text on invisible plates ~1.2 studs proud of sign meshes.
-- Uploads: Studio MCP `open_cloud_invoke` (owner approved; folder `...\Rob Run Recreation\Assets` approved). Ids in `assets/asset_ids.json` (on disk the folder is `Assets/`; git tracks `assets/`; stage with `git add -A assets` or update-index).
-
-
-## Docs
-SPEC v0.4 (owner decisions log at top), CONTRACTS v2, PLAYBOOK (owner rules: realistic world + cartoon critters, Blender buildings, character-powered VFX, no UI gradients / textured hand-shaded sprites, Canva for 2D UI), `docs/art/UI_STYLE.md`, `docs/art/PERF_BUDGET.md` (mid-range phone 30 FPS), `docs/progress/` (NOTES, PLAYTEST log, CHECKLIST, screenshots).
-
+## Open / next
+- **Feedback #3 (Mustafa 2026-12-07 03:45 UTC) is the next thread's job:** new "Map" experience/place to travel to settlements, other people's settlements and the city; settlement batches with a fixed player count (example 150) so you only rob people in your batch; once Bandit you stay Bandit until you leave or die; **third person instead of first person** (reverses feedback #2 B6) with a tiny circle cursor; load assets as players get closer; find any more UI cutoffs; black parts hanging over meshes (investigate).
+- Real-phone FPS in Crumbton still unknown (needs a private publish when Mustafa allows). If under 30: lower-detail buildings or smaller streaming radius.
+- Galaxy A06 HUD rail clears the thumbstick by only ~7 px.
+- Older leftovers: Hollow Gate dark tunnel (assets/blender/build_hollow_tunnel.py sightline test, never placed; may be moot with exit points), Hollow open floors polish, `Assets/_sync/` gitignore, OneDrive git loose objects check.
+- On Mustafa later: passes/dev products (ids 0), maturity questionnaire (declare paid random items: Gumdrop spins), rename experience, merge to build/mvp-1.
