@@ -971,6 +971,13 @@ No new RemoteEvents/RemoteFunctions. Bots send the existing client intents serve
 | 2 | Art: `ReplicatedStorage.Assets.Birds.<Gull|Pigeon>` = Model {Body, WingL, WingR} built by `tools/studio/BuildBirdKits.luau` from the Blender birds (`Assets/blender/build_birds.py`, ids in `out/birds_report.json`). Pivot = feet, front -Z; wings carry attr `HingeLocal` (CFrame, shoulder hinge in wing space). No template = that kind skipped (no placeholder art). |
 | 3 | Client only: `Controllers/BirdController.luau` (started in Main after WaterController) builds client-local models in `workspace.AmbientBirds` for zones within range of the camera, drops them when out of range. Scarers = players + `RuntimeNpcs` + `RuntimeTownsfolk` roots (speed from position delta, 5 Hz). States ground / air / land; one BulkMoveTo per frame. No remotes, no server state, nothing collides or is queryable. |
 
+#### 8o. Night glow (owner feedback #2 D14, 2026-12-06, NOTES row 45)
+| # | Contract |
+|---|---|
+| 1 | Config `Shared/Config/Glow.luau`: `MaxLights` 32, `Range` 200 (+ `FadeBand` 40), `CheckEvery` 0.5, ClockTime ramps (`DuskStart` 17.3 -> `NightFull` 18.8, `DawnStart` 5.4 -> `DayFull` 6.9), `EnvDimWeight` 0.6, `LampLight` (1.5 / range 13, warm) and `MachineLight` (1.2 / 10, `Min` 0.5) used by the tag tool. |
+| 2 | Tags: `GlowLight` (a Light; attrs `GlowBase` = night brightness, optional `GlowMin` 0..1 = darkness floor) and `GlowSurface` (BasePart; Neon at night, attr `DayMaterial` by day). Set in Edit by `tools/studio/TagGlowSources.luau` (Crumbton: 46 street lanterns + 3 lobby lamps + 6 island lamp heads get new lights; 72 plaza LampLights + 2 ranger HQ lanterns tagged; Snack-o-Matic template light. Hollow: 20 den spin machines + kit). Tagged lights are saved `Enabled = false`. |
+| 3 | Client only: `Controllers/GlowController.luau` (after BirdController). Darkness from `Lighting.ClockTime`, raised by workspace attr `EnvDim` (0..1, written by the weather owner, D15). Every 0.5 s: nearest `MaxLights` tagged lights in the world (templates outside workspace skipped) within `Range` are on at `GlowBase * max(dark, GlowMin) * edge fade`; the rest off. Never writes Lighting. Interior LightRigs, neon signs, HomeLight and gadget lights are not tagged. |
+
 ## 9. Implementation status (2026-12-06)
 | Built | Stubbed / TODO |
 |---|---|

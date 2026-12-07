@@ -63,6 +63,7 @@
 	  Local critter: Tail.LocalTransparencyModifier (tail fade) + Humanoid.CameraOffset    -- CritterController
 	  WaterSurface Textures (Ripple/Sparkle) offsets + fade; ShoreFoam MeshParts pulse/lap CFrames -- WaterController
 	  workspace.AmbientBirds (client-local folder of bird models) -- BirdController
+	  Lights tagged GlowLight (Enabled/Brightness), parts tagged GlowSurface (Material) -- GlowController
 ]]
 
 local Controllers = script.Parent.Controllers
@@ -80,6 +81,7 @@ local BotController = require(Controllers.BotController)
 local WindController = require(Controllers.WindController)
 local WaterController = require(Controllers.WaterController)
 local BirdController = require(Controllers.BirdController)
+local GlowController = require(Controllers.GlowController)
 local NeonSignController = require(Controllers.NeonSignController)
 local NpcAwarenessController = require(Controllers.NpcAwarenessController)
 local HoldUpController = require(Controllers.HoldUpController)
@@ -114,6 +116,7 @@ start("BotController", BotController.init) -- bot overhead tags, parked off (SHO
 start("WindController", WindController.init) -- foliage sway (tag WindSway) + park leaf drift; off with reduced motion
 start("WaterController", WaterController.init) -- ocean ripple/sparkle drift (tag WaterSurface) + shore foam pulse (tag ShoreFoam)
 start("BirdController", BirdController.init) -- ambient gulls (coast) + pigeons (downtown squares) that scatter; client-only (Config/Birds)
+start("GlowController", GlowController.init) -- night glow: tagged lamp lights on from dusk to dawn, nearest 32 only (Config/Glow)
 start("NeonSignController", NeonSignController.init) -- shop neon signs: day/night look + HeistZone State (tag NeonSign)
 start("NpcAwarenessController", NpcAwarenessController.init) -- "?" -> "!" sight meters, call meter, "Paws up!" (CONTRACTS §8g)
 start("HoldUpController", HoldUpController.init) -- context action "Hold Up" on townsfolk
