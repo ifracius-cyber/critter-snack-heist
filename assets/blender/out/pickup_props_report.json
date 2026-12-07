@@ -1,0 +1,371 @@
+{
+  "blender": "5.3.0",
+  "style": "realistic",
+  "tri_budget": 800,
+  "blend": "pickup_props.blend",
+  "preview": "previews\\pickup_props.png",
+  "fbx_written": [
+    "fbx\\ing_flour\\ing_flour.fbx",
+    "fbx\\ing_flour\\ing_flour_LOD1.fbx",
+    "fbx\\ing_berry\\ing_berry.fbx",
+    "fbx\\ing_berry\\ing_berry_LOD1.fbx",
+    "fbx\\ing_butter\\ing_butter.fbx",
+    "fbx\\ing_butter\\ing_butter_LOD1.fbx",
+    "fbx\\ing_cocoa\\ing_cocoa.fbx",
+    "fbx\\ing_cocoa\\ing_cocoa_LOD1.fbx",
+    "fbx\\ing_honey\\ing_honey.fbx",
+    "fbx\\ing_honey\\ing_honey_LOD1.fbx",
+    "fbx\\ing_vanilla\\ing_vanilla.fbx",
+    "fbx\\ing_vanilla\\ing_vanilla_LOD1.fbx",
+    "fbx\\CrumbPouch\\CrumbPouch.fbx",
+    "fbx\\CrumbPouch\\CrumbPouch_LOD1.fbx",
+    "fbx\\key\\key.fbx",
+    "fbx\\key\\key_LOD1.fbx",
+    "fbx\\crate_t1\\crate_t1.fbx",
+    "fbx\\crate_t1\\crate_t1_LOD1.fbx",
+    "fbx\\crate_t2\\crate_t2.fbx",
+    "fbx\\crate_t2\\crate_t2_LOD1.fbx",
+    "fbx\\crate_t3\\crate_t3.fbx",
+    "fbx\\crate_t3\\crate_t3_LOD1.fbx",
+    "fbx\\heist_cargo_crate\\heist_cargo_crate.fbx",
+    "fbx\\heist_cargo_crate\\heist_cargo_crate_LOD1.fbx"
+  ],
+  "assets": [
+    {
+      "id": "ing_flour",
+      "kind": "Ingredient",
+      "budget": 800,
+      "tris": 736,
+      "size": [
+        0.927,
+        0.85,
+        1.176
+      ],
+      "ok": true,
+      "issues": [],
+      "notes": [
+        "raw 566, bevel 1034, decimated yes, 10s"
+      ],
+      "lod1_tris": 368,
+      "texture": "512x512",
+      "maps": [
+        "fbx\\ing_flour\\ing_flour_Color.png",
+        "fbx\\ing_flour\\ing_flour_Normal.png",
+        "fbx\\ing_flour\\ing_flour_Roughness.png",
+        "fbx\\ing_flour\\ing_flour_Metalness.png"
+      ],
+      "fbx": [
+        "fbx\\ing_flour\\ing_flour.fbx",
+        "fbx\\ing_flour\\ing_flour_LOD1.fbx"
+      ]
+    },
+    {
+      "id": "ing_berry",
+      "kind": "Ingredient",
+      "budget": 800,
+      "tris": 736,
+      "size": [
+        0.976,
+        0.959,
+        0.892
+      ],
+      "ok": true,
+      "issues": [],
+      "notes": [
+        "raw 666, bevel 1554, decimated yes, 10s"
+      ],
+      "lod1_tris": 368,
+      "texture": "512x512",
+      "maps": [
+        "fbx\\ing_berry\\ing_berry_Color.png",
+        "fbx\\ing_berry\\ing_berry_Normal.png",
+        "fbx\\ing_berry\\ing_berry_Roughness.png",
+        "fbx\\ing_berry\\ing_berry_Metalness.png"
+      ],
+      "fbx": [
+        "fbx\\ing_berry\\ing_berry.fbx",
+        "fbx\\ing_berry\\ing_berry_LOD1.fbx"
+      ]
+    },
+    {
+      "id": "ing_butter",
+      "kind": "Ingredient",
+      "budget": 800,
+      "tris": 540,
+      "size": [
+        1.264,
+        0.917,
+        0.494
+      ],
+      "ok": true,
+      "issues": [],
+      "notes": [
+        "raw 284, bevel 540, decimated no, 11s"
+      ],
+      "lod1_tris": 270,
+      "texture": "512x512",
+      "maps": [
+        "fbx\\ing_butter\\ing_butter_Color.png",
+        "fbx\\ing_butter\\ing_butter_Normal.png",
+        "fbx\\ing_butter\\ing_butter_Roughness.png",
+        "fbx\\ing_butter\\ing_butter_Metalness.png"
+      ],
+      "fbx": [
+        "fbx\\ing_butter\\ing_butter.fbx",
+        "fbx\\ing_butter\\ing_butter_LOD1.fbx"
+      ]
+    },
+    {
+      "id": "ing_cocoa",
+      "kind": "Ingredient",
+      "budget": 800,
+      "tris": 736,
+      "size": [
+        0.728,
+        0.722,
+        1.074
+      ],
+      "ok": true,
+      "issues": [],
+      "notes": [
+        "raw 574, bevel 1062, decimated yes, 8s"
+      ],
+      "lod1_tris": 368,
+      "texture": "512x512",
+      "maps": [
+        "fbx\\ing_cocoa\\ing_cocoa_Color.png",
+        "fbx\\ing_cocoa\\ing_cocoa_Normal.png",
+        "fbx\\ing_cocoa\\ing_cocoa_Roughness.png",
+        "fbx\\ing_cocoa\\ing_cocoa_Metalness.png"
+      ],
+      "fbx": [
+        "fbx\\ing_cocoa\\ing_cocoa.fbx",
+        "fbx\\ing_cocoa\\ing_cocoa_LOD1.fbx"
+      ]
+    },
+    {
+      "id": "ing_honey",
+      "kind": "Ingredient",
+      "budget": 800,
+      "tris": 736,
+      "size": [
+        0.908,
+        0.908,
+        1.108
+      ],
+      "ok": true,
+      "issues": [],
+      "notes": [
+        "raw 602, bevel 1082, decimated yes, 9s"
+      ],
+      "lod1_tris": 368,
+      "texture": "512x512",
+      "maps": [
+        "fbx\\ing_honey\\ing_honey_Color.png",
+        "fbx\\ing_honey\\ing_honey_Normal.png",
+        "fbx\\ing_honey\\ing_honey_Roughness.png",
+        "fbx\\ing_honey\\ing_honey_Metalness.png"
+      ],
+      "fbx": [
+        "fbx\\ing_honey\\ing_honey.fbx",
+        "fbx\\ing_honey\\ing_honey_LOD1.fbx"
+      ]
+    },
+    {
+      "id": "ing_vanilla",
+      "kind": "Ingredient",
+      "budget": 800,
+      "tris": 736,
+      "size": [
+        1.346,
+        0.331,
+        1.231
+      ],
+      "ok": true,
+      "issues": [],
+      "notes": [
+        "raw 480, bevel 1108, decimated yes, 37s"
+      ],
+      "lod1_tris": 368,
+      "texture": "1024x1024",
+      "maps": [
+        "fbx\\ing_vanilla\\ing_vanilla_Color.png",
+        "fbx\\ing_vanilla\\ing_vanilla_Normal.png",
+        "fbx\\ing_vanilla\\ing_vanilla_Roughness.png",
+        "fbx\\ing_vanilla\\ing_vanilla_Metalness.png"
+      ],
+      "fbx": [
+        "fbx\\ing_vanilla\\ing_vanilla.fbx",
+        "fbx\\ing_vanilla\\ing_vanilla_LOD1.fbx"
+      ]
+    },
+    {
+      "id": "CrumbPouch",
+      "kind": "Pickup",
+      "budget": 800,
+      "tris": 736,
+      "size": [
+        0.811,
+        0.826,
+        0.903
+      ],
+      "ok": true,
+      "issues": [],
+      "notes": [
+        "raw 634, bevel 1370, decimated yes, 14s"
+      ],
+      "lod1_tris": 368,
+      "texture": "512x512",
+      "maps": [
+        "fbx\\CrumbPouch\\CrumbPouch_Color.png",
+        "fbx\\CrumbPouch\\CrumbPouch_Normal.png",
+        "fbx\\CrumbPouch\\CrumbPouch_Roughness.png",
+        "fbx\\CrumbPouch\\CrumbPouch_Metalness.png"
+      ],
+      "fbx": [
+        "fbx\\CrumbPouch\\CrumbPouch.fbx",
+        "fbx\\CrumbPouch\\CrumbPouch_LOD1.fbx"
+      ]
+    },
+    {
+      "id": "key",
+      "kind": "Key",
+      "budget": 800,
+      "tris": 736,
+      "size": [
+        0.328,
+        0.146,
+        0.848
+      ],
+      "ok": true,
+      "issues": [],
+      "notes": [
+        "raw 350, bevel 798, decimated yes, 13s"
+      ],
+      "lod1_tris": 368,
+      "texture": "512x512",
+      "maps": [
+        "fbx\\key\\key_Color.png",
+        "fbx\\key\\key_Normal.png",
+        "fbx\\key\\key_Roughness.png",
+        "fbx\\key\\key_Metalness.png"
+      ],
+      "fbx": [
+        "fbx\\key\\key.fbx",
+        "fbx\\key\\key_LOD1.fbx"
+      ]
+    },
+    {
+      "id": "crate_t1",
+      "kind": "Crate",
+      "budget": 800,
+      "tris": 556,
+      "size": [
+        2.49,
+        1.83,
+        1.76
+      ],
+      "ok": true,
+      "issues": [],
+      "notes": [
+        "raw 556, bevel 556, decimated no, 32s"
+      ],
+      "lod1_tris": 278,
+      "texture": "1024x1024",
+      "maps": [
+        "fbx\\crate_t1\\crate_t1_Color.png",
+        "fbx\\crate_t1\\crate_t1_Normal.png",
+        "fbx\\crate_t1\\crate_t1_Roughness.png",
+        "fbx\\crate_t1\\crate_t1_Metalness.png"
+      ],
+      "fbx": [
+        "fbx\\crate_t1\\crate_t1.fbx",
+        "fbx\\crate_t1\\crate_t1_LOD1.fbx"
+      ]
+    },
+    {
+      "id": "crate_t2",
+      "kind": "Crate",
+      "budget": 800,
+      "tris": 620,
+      "size": [
+        2.49,
+        1.848,
+        1.784
+      ],
+      "ok": true,
+      "issues": [],
+      "notes": [
+        "raw 620, bevel 620, decimated no, 33s"
+      ],
+      "lod1_tris": 310,
+      "texture": "1024x1024",
+      "maps": [
+        "fbx\\crate_t2\\crate_t2_Color.png",
+        "fbx\\crate_t2\\crate_t2_Normal.png",
+        "fbx\\crate_t2\\crate_t2_Roughness.png",
+        "fbx\\crate_t2\\crate_t2_Metalness.png"
+      ],
+      "fbx": [
+        "fbx\\crate_t2\\crate_t2.fbx",
+        "fbx\\crate_t2\\crate_t2_LOD1.fbx"
+      ]
+    },
+    {
+      "id": "crate_t3",
+      "kind": "Crate",
+      "budget": 800,
+      "tris": 716,
+      "size": [
+        2.49,
+        1.85,
+        1.784
+      ],
+      "ok": true,
+      "issues": [],
+      "notes": [
+        "raw 716, bevel 716, decimated no, 38s"
+      ],
+      "lod1_tris": 358,
+      "texture": "1024x1024",
+      "maps": [
+        "fbx\\crate_t3\\crate_t3_Color.png",
+        "fbx\\crate_t3\\crate_t3_Normal.png",
+        "fbx\\crate_t3\\crate_t3_Roughness.png",
+        "fbx\\crate_t3\\crate_t3_Metalness.png"
+      ],
+      "fbx": [
+        "fbx\\crate_t3\\crate_t3.fbx",
+        "fbx\\crate_t3\\crate_t3_LOD1.fbx"
+      ]
+    },
+    {
+      "id": "heist_cargo_crate",
+      "kind": "Crate",
+      "budget": 800,
+      "tris": 760,
+      "size": [
+        2.49,
+        1.931,
+        1.845
+      ],
+      "ok": true,
+      "issues": [],
+      "notes": [
+        "raw 760, bevel 760, decimated no, 40s"
+      ],
+      "lod1_tris": 380,
+      "texture": "1024x1024",
+      "maps": [
+        "fbx\\heist_cargo_crate\\heist_cargo_crate_Color.png",
+        "fbx\\heist_cargo_crate\\heist_cargo_crate_Normal.png",
+        "fbx\\heist_cargo_crate\\heist_cargo_crate_Roughness.png",
+        "fbx\\heist_cargo_crate\\heist_cargo_crate_Metalness.png"
+      ],
+      "fbx": [
+        "fbx\\heist_cargo_crate\\heist_cargo_crate.fbx",
+        "fbx\\heist_cargo_crate\\heist_cargo_crate_LOD1.fbx"
+      ]
+    }
+  ]
+}
