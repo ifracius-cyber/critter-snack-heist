@@ -993,6 +993,12 @@ No new RemoteEvents/RemoteFunctions. Bots send the existing client intents serve
 - **Off:** under a roof, with no ground below, or with reduced motion (player attr `LocalReducedMotion`).
 - **Wind source:** `workspace.GlobalWind` from EnvironmentController (§8p).
 
+#### 8r. Nature fill on the main map (owner feedback #2 D17, 2026-12-06, NOTES row 48)
+- **Tool:** `tools/studio/FillNature.luau` (Edit, Crumbton). Seeded and idempotent; a rerun parks the old `workspace.StaticGeometry.NatureFill` in ServerStorage.PendingAssets.NatureFill_Old.
+- **Assets:** clones of the Blender foliage already in the place (fol_tree_shade / blossom / sapling, fol_bush_round / flowering, fol_grass_tall, fol_flowers_sunny / berry). WindSway tags come with the clone; WindController stays capped (150 parts within 120 studs).
+- **Placement:** Poisson-disk dart throwing over the island with minimum spacing (trees 34 studs, bushes 16, grass/flowers 9) that also counts the foliage already there, so nothing clumps. A spot must be open lawn: a ray down plus a ring of rays all hit `*_IslandGrass`, flat ground, trunk and canopy volumes free of other parts, and at least 10 studs from every Interactables / SpawnLocations part.
+- **Budget:** 70 trees, 60 bushes, 80 grass/flowers, about 83k extra tris. Bushes, grass and flowers cast no shadow. StreamingEnabled is on. Checked in the bot FPS pass.
+
 ## 9. Implementation status (2026-12-06)
 | Built | Stubbed / TODO |
 |---|---|
