@@ -200,6 +200,46 @@ function SettingsController.init()
 	end)
 	toggleRow = row
 
+	-- PC shift lock (owner 2026-12-07): same switch as tapping Alt. Client-only, not saved.
+	if UserInputService.KeyboardEnabled then
+		local ShoulderCameraController = require(Controllers.ShoulderCameraController)
+		local slRow: TextButton = create("TextButton", {
+			Name = "ShiftLockRow",
+			BackgroundTransparency = 1,
+			Text = "",
+			AutoButtonColor = false,
+			Position = UDim2.fromScale(0.08, 0.6),
+			Size = UDim2.fromScale(0.84, 0.26),
+			Parent = window,
+		})
+		UiTheme.Inset({ Name = "Well", Size = UDim2.fromScale(1, 1), Parent = slRow })
+		UiTheme.text({
+			Name = "Label",
+			Position = UDim2.fromScale(0.06, 0.1),
+			Size = UDim2.fromScale(0.6, 0.8),
+			Text = "Shift lock (Alt)\nMouse steers the camera",
+			TextXAlignment = Enum.TextXAlignment.Left,
+			ZIndex = 2,
+			Parent = slRow,
+		}, { size = 14, font = UiTheme.BodyFont, color = C.Cream })
+		local slToggle = UiTheme.Toggle(ShoulderCameraController.isShiftLock(), {
+			AnchorPoint = Vector2.new(1, 0.5),
+			Position = UDim2.fromScale(0.95, 0.5),
+			Size = UDim2.fromScale(0.26, 0.62),
+			ZIndex = 2,
+			Parent = slRow,
+		}, function(on: boolean)
+			ShoulderCameraController.setShiftLock(on)
+		end)
+		UiTheme.attachPress(slRow, nil, nil, {})
+		slRow.Activated:Connect(function()
+			ShoulderCameraController.setShiftLock(not ShoulderCameraController.isShiftLock())
+		end)
+		player:GetAttributeChangedSignal("LocalShiftLock"):Connect(function()
+			slToggle.set(ShoulderCameraController.isShiftLock())
+		end)
+	end
+
 	-- Sync the local attribute whenever saved settings arrive (snapshot or delta).
 	DataController.onChanged(function(path, _value)
 		if DataController.touches(path, { "permanent", "settings" }) then

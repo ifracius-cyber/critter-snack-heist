@@ -36,8 +36,11 @@ Camera.TurnSpeed = 14         -- per second (exponential), 0 = snap
 Camera.CollisionRadius = 0.45
 Camera.PushOutLerp = 6        -- per second
 
--- PC: hold this key to free the mouse (click HUD buttons). Menus free it on their own.
-Camera.FreeMouseKey = Enum.KeyCode.LeftAlt
+-- PC shift lock (owner 2026-12-07: "click alt to switch on and off of shift lock"). On = mouse locked to the
+-- centre with the ring cursor, body faces the camera. Off = normal mouse, hold right mouse button to orbit, body
+-- turns only while moving. Tap either Alt key to toggle; Settings has the same switch. Menus free the mouse anyway.
+Camera.ShiftLockDefault = true
+Camera.ShiftLockKeys = { Enum.KeyCode.LeftAlt, Enum.KeyCode.RightAlt }
 
 -- Touch drags that start here belong to the thumbstick, never to the camera (fractions of the screen).
 Camera.ThumbZone = { maxX = 0.4, minY = 0.45 }

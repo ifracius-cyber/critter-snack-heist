@@ -68,6 +68,7 @@ function CursorController.init()
 	build()
 	RunService:BindToRenderStep("CshCursor", Enum.RenderPriority.Camera.Value + 2, function()
 		local show = not InputController.isMenuOpen() and alive()
+			and (CameraCfg.FirstPerson or ShoulderCameraController.wantsRing())   -- shift lock off on PC: OS cursor only
 		if ring.Visible ~= show then
 			ring.Visible = show
 		end

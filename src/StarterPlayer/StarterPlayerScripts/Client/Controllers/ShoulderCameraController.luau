@@ -9,7 +9,8 @@
 --     stands a little left of centre, the screen centre (ring cursor, CursorController) is the aim point.
 --   * Zoom 8-14 studs (Config/Camera, also Player.CameraMin/MaxZoomDistance from RoleService): mouse wheel, pinch.
 --     Never first person.
---   * Look input: PC mouse locked to the centre (shift-lock style; hold LeftAlt or open any menu to free it),
+--   * Look input: PC shift lock on = mouse locked to the centre (tap Alt or the Settings switch to toggle; menus
+--     free it); shift lock off = normal mouse, hold the right mouse button to orbit,
 --     touch drag anywhere outside the thumbstick zone, gamepad right stick.
 --   * Facing: the body turns to the camera heading while the mouse is locked (PC) or while moving (touch, pad);
 --     Humanoid.AutoRotate is off while this runs. Seated / KO / dead bodies are left alone.
@@ -37,6 +38,8 @@ local zoomWant = CameraCfg.DefaultZoom
 local dist = CameraCfg.DefaultZoom -- after collision
 local padLook = Vector2.zero
 local mouseLocked = false
+local shiftLock = CameraCfg.ShiftLockDefault
+local rmbDown = false
 
 type TouchInfo = { pos: Vector3 }
 local touches: { [InputObject]: TouchInfo } = {}
@@ -62,9 +65,6 @@ end
 
 local function wantsFreeMouse(): boolean
 	if InputController.isMenuOpen() then
-		return true
-	end
-	if UserInputService:IsKeyDown(CameraCfg.FreeMouseKey) then
 		return true
 	end
 	return player:GetAttribute("CameraFreeMouse") == true -- debug / other modals
@@ -129,13 +129,17 @@ local function step(dt: number)
 	end
 
 	-- mouse lock (PC)
-	local wantLock = usingMouse() and not wantsFreeMouse()
+	local mouse = usingMouse() and not wantsFreeMouse()
+	local wantLock = mouse and shiftLock
+	local orbit = mouse and not shiftLock and rmbDown -- shift lock off: right-drag orbits
 	mouseLocked = wantLock
-	local wantBehavior = if wantLock then Enum.MouseBehavior.LockCenter else Enum.MouseBehavior.Default
+	local wantBehavior = if wantLock then Enum.MouseBehavior.LockCenter
+		elseif orbit then Enum.MouseBehavior.LockCurrentPosition
+		else Enum.MouseBehavior.Default
 	if UserInputService.MouseBehavior ~= wantBehavior then
 		UserInputService.MouseBehavior = wantBehavior
 	end
-	if wantLock then
+	if wantLock or orbit then
 		local d = UserInputService:GetMouseDelta()
 		local s = CameraCfg.MouseSens * UserSettings():GetService("UserGameSettings").MouseSensitivity
 		addLook(d.X * s, d.Y * s)
@@ -201,12 +205,22 @@ end
 
 local function bindInput()
 	UserInputService.InputBegan:Connect(function(input: InputObject, processed: boolean)
+		if table.find(CameraCfg.ShiftLockKeys, input.KeyCode) and not UserInputService:GetFocusedTextBox() then
+			ShoulderCameraController.setShiftLock(not shiftLock)
+			return
+		end
+		if input.UserInputType == Enum.UserInputType.MouseButton2 and not processed then
+			rmbDown = true
+		end
 		if input.UserInputType == Enum.UserInputType.Touch and not processed and not inThumbZone(input.Position) then
 			touches[input] = { pos = input.Position }
 			pinchDist = nil
 		end
 	end)
 	UserInputService.InputEnded:Connect(function(input: InputObject)
+		if input.UserInputType == Enum.UserInputType.MouseButton2 then
+			rmbDown = false
+		end
 		if touches[input] then
 			touches[input] = nil
 			pinchDist = nil
@@ -260,6 +274,21 @@ function ShoulderCameraController.isMouseLocked(): boolean
 	return mouseLocked
 end
 
+-- PC shift lock (Alt / Settings). Mirrored to the client-local attribute LocalShiftLock for the Settings switch.
+function ShoulderCameraController.setShiftLock(on: boolean)
+	shiftLock = on
+	player:SetAttribute("LocalShiftLock", on)
+end
+
+function ShoulderCameraController.isShiftLock(): boolean
+	return shiftLock
+end
+
+-- Ring cursor: hidden only on PC with the mouse free (the OS cursor shows instead).
+function ShoulderCameraController.wantsRing(): boolean
+	return mouseLocked or not usingMouse()
+end
+
 function ShoulderCameraController.init()
 	if CameraCfg.FirstPerson then
 		return -- parked B6 path is active: the engine's LockFirstPerson camera runs instead
@@ -280,6 +309,7 @@ function ShoulderCameraController.init()
 	if player.Character then
 		onChar(player.Character)
 	end
+	player:SetAttribute("LocalShiftLock", shiftLock)
 	bindInput()
 	RunService:BindToRenderStep("CshShoulderCamera", Enum.RenderPriority.Camera.Value, step)
 	-- playtest hooks (execute_luau on the client): CameraDebugYaw / CameraDebugPitch in degrees
