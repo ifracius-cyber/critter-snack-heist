@@ -16,6 +16,8 @@ local Batches = {
 	},
 	-- First join (owner, 2026-12-07): land in your own den on your batch's Hollow map, then the Map hub, then Crumbton.
 	FirstJoinRoute = { "Den", "MapHub", "City" },
+	RouteNewPlayersToDen = true, -- a brand-new player who joins Crumbton is sent to their den first (den unlocked)
+	BatchMapServers = true,      -- each batch map is its own reserved Hollow server (else any Hollow server)
 	StoreName = "Batches_v1",
 }
 return table.freeze(Batches)

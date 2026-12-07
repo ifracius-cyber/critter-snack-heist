@@ -48,6 +48,8 @@ local PickupService = require(script.Parent.PickupService)
 local HeatService = require(script.Parent.HeatService)
 local CombatService = require(script.Parent.CombatService)
 local TelemetryService = require(script.Parent.TelemetryService)
+local BatchService = require(script.Parent.BatchService)   -- feedback #3: batch map servers + first-join route
+local Batches = require(Shared.Config.Batches)
 
 type Invite = { id: string, from: Player, to: Player, pad: Instance, expiresAt: number }
 type Boarding = { leader: Player, party: { Player }, pad: Instance, intent: Types.TravelIntent, endsAt: number }
@@ -202,8 +204,8 @@ local function placeIdFor(kind: Types.PlaceKind): number
 end
 
 local function reservedCode(kind: Types.PlaceKind): string?
-	if game.PrivateServerId == "" then
-		return nil
+	if game.PrivateServerId == "" or BatchService.isBatchServer() then
+		return nil   -- public server, or a batch map server (its players go to the shared Crumbton)
 	end
 	local cached = privateCodes[kind]
 	if cached then
@@ -389,36 +391,52 @@ local function teleportParty(party: { Player }, toPlace: Types.PlaceKind, intent
 	end
 	local placeId = placeIdFor(toPlace)
 	if placeId == 0 or RunService:IsStudio() then
-		print(string.format("[TravelService] (Studio/unset place) would TeleportAsync(%s=%d, %d players, intent=%s)",
-			toPlace, placeId, #ready, intent))
 		for _, player in ready do
+			local rec = if toPlace == "Hollow" then BatchService.ensure(player) else nil
+			print(string.format("[TravelService] (Studio/unset place) would TeleportAsync(%s=%d, %s, intent=%s%s)",
+				toPlace, placeId, player.Name, intent,
+				if rec then (", batch %d map %d den %d"):format(rec.batch, rec.map, rec.slot) else ""))
 			simulateArrival(player, toPlace, intent, dest)
 		end
 		return
 	end
-	local options = Instance.new("TeleportOptions")
-	local code = reservedCode(toPlace)
-	if code then
-		options.ReservedServerAccessCode = code
-	end
-	options:SetTeleportData({ hint = intent })   -- loading-art hint only; never trusted
-	for attempt = 1, Constants.TELEPORT_RETRIES do
-		local ok, err = pcall(function()
-			TeleportService:TeleportAsync(placeId, ready, options)
-		end)
-		if ok then
-			return
-		end
-		warn(string.format("[TravelService] TeleportAsync attempt %d failed: %s", attempt, tostring(err)))
-		for _, player in ready do
-			notify(player, "Retry", tostring(attempt))
-		end
-		task.wait(2)
-	end
+	-- Groups by access code: a VIP chain code for everyone, else (to The Hollow) each player's batch map server.
+	local groups: { [string]: { Player } } = {}
+	local vip = reservedCode(toPlace)
 	for _, player in ready do
-		toLobby(player, "TeleportFailed")
+		local code = vip or (if toPlace == "Hollow" then BatchService.hollowCode(player) else nil) or ""
+		groups[code] = groups[code] or {}
+		table.insert(groups[code], player)
+	end
+	for code, group in groups do
+		local options = Instance.new("TeleportOptions")
+		if code ~= "" then
+			options.ReservedServerAccessCode = code
+		end
+		options:SetTeleportData({ hint = intent })   -- loading-art hint only; never trusted
+		local sent = false
+		for attempt = 1, Constants.TELEPORT_RETRIES do
+			local ok, err = pcall(function()
+				TeleportService:TeleportAsync(placeId, group, options)
+			end)
+			if ok then
+				sent = true
+				break
+			end
+			warn(string.format("[TravelService] TeleportAsync attempt %d failed: %s", attempt, tostring(err)))
+			for _, player in group do
+				notify(player, "Retry", tostring(attempt))
+			end
+			task.wait(2)
+		end
+		if not sent then
+			for _, player in group do
+				toLobby(player, "TeleportFailed")
+			end
+		end
 	end
 end
+TravelService.teleportParty = teleportParty
 
 ------------------------------------------------------------------ tunnel entry (City)
 local function hasDen(player: Player): boolean
@@ -893,12 +911,39 @@ function TravelService.init()
 			arrivals[player] = t
 		end
 	end)
+	-- Feedback #3 first-join route (Config/Batches.FirstJoinRoute Den -> MapHub -> City): a brand-new player who
+	-- joins Crumbton (the start place) gets their den unlocked and goes to it, on their batch's Hollow map server.
+	local firstJoin: { [Player]: boolean } = {}
+	DataService.addLoadStep(55, "FirstJoinDen", function(player: Player, p: Types.PlayerProfile)
+		if PlaceRole.kind ~= "City" or not Batches.Enabled or not Batches.RouteNewPlayersToDen or Actor.isBot(player) then
+			return
+		end
+		local perm = p.permanent
+		if arrivals[player] or perm.denUnlocked or perm.firstHaulPaid or perm.cityVisits > 1 then
+			return
+		end
+		perm.denUnlocked = true
+		perm.cityVisits = math.max(0, perm.cityVisits - 1)   -- this bounce is not one of the 3 Newbie Glow visits
+		firstJoin[player] = true
+	end)
 	DataService.ProfileLoaded.connect(function(player: Player)
 		local t = arrivals[player]
 		arrivals[player] = nil
 		if t then
 			applyArrival(player, t)
 		end
+		if firstJoin[player] then
+			firstJoin[player] = nil
+			TelemetryService.log("FirstJoinToDen", { userId = player.UserId })
+			task.delay(1, function()
+				if player.Parent then
+					teleportParty({ player }, "Hollow", "Critter", "Den")
+				end
+			end)
+		end
+	end)
+	Players.PlayerRemoving:Connect(function(player: Player)
+		firstJoin[player] = nil
 	end)
 
 	RemoteGuard.onInvoke("RequestTravel", function(v: any): Types.TravelPayload?

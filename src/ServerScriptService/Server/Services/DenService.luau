@@ -21,6 +21,7 @@ local SeasonService = require(script.Parent.SeasonService)
 local PickupService = require(script.Parent.PickupService)
 local CombatService = require(script.Parent.CombatService)
 local BuildService = require(script.Parent.BuildService)
+local BatchService = require(script.Parent.BatchService)   -- feedback #3: your den = your batch DenSlot
 
 local AUTOPILOT_PAY_EVERY = 10
 local JAR_SYNC_EVERY = 5
@@ -234,6 +235,11 @@ local function assign(player: Player)
 		table.insert(indices, Util.numAttr(inst, "PlotIndex", 0))
 	end
 	table.sort(indices)
+	-- Batch map servers keep each player's den slot (Config/Batches): try DenSlot first, then the first free plot.
+	local rec = BatchService.ensure(player)
+	if rec and table.find(indices, rec.slot) then
+		table.insert(indices, 1, rec.slot)
+	end
 	for _, index in indices do
 		if index > 0 and not owners[index] then
 			owners[index] = player
