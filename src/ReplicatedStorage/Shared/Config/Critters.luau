@@ -99,16 +99,16 @@ end
 -- locomotion and skips the rest). Keys are clip names from anim_clips.json; a species variant is
 -- "<clip>_<filekey>" (e.g. "paws_up_squirrel", "walk_hamster") and wins over the base clip.
 Critters.Clips = {
-	idle = "rbxassetid://78419302223829", idle_squirrel = "rbxassetid://82539863271784", idle_raccoon = "rbxassetid://98509436403481", idle_hamster = "rbxassetid://92016462501639", idle_redpanda = "rbxassetid://78762902948345",
+	idle = "rbxassetid://78419302223829", idle_squirrel = "rbxassetid://104810079308097", idle_raccoon = "rbxassetid://138739657491149", idle_hamster = "rbxassetid://134660690463472", idle_redpanda = "rbxassetid://104491293704719",
 	idle2 = "rbxassetid://139662577843382", idle2_squirrel = "rbxassetid://76388383173055",
-	walk = "rbxassetid://81095108026530", walk_squirrel = "rbxassetid://75329954803561", walk_raccoon = "rbxassetid://123935800341858", walk_hamster = "rbxassetid://94515875835007", walk_redpanda = "rbxassetid://135629025146931",
-	run = "rbxassetid://88431479972485", run_squirrel = "rbxassetid://125543564127082", run_raccoon = "rbxassetid://104987976145885", run_hamster = "rbxassetid://89545488327778", run_redpanda = "rbxassetid://88190557402325",
+	walk = "rbxassetid://81095108026530", walk_squirrel = "rbxassetid://101981834683220", walk_raccoon = "rbxassetid://90096959225095", walk_hamster = "rbxassetid://96504629691131", walk_redpanda = "rbxassetid://140007209239874",
+	run = "rbxassetid://88431479972485", run_squirrel = "rbxassetid://115787616066708", run_raccoon = "rbxassetid://130879661312084", run_hamster = "rbxassetid://127075983864011", run_redpanda = "rbxassetid://89739017656754",
 	sneak = "rbxassetid://93756562503226", sneak_squirrel = "rbxassetid://104564005021888", sneak_raccoon = "rbxassetid://130821932538696", sneak_hamster = "rbxassetid://90850759456436", sneak_redpanda = "rbxassetid://104080881886373",
-	jump = "rbxassetid://139877860196608", jump_squirrel = "rbxassetid://79362971026710",
+	jump = "rbxassetid://139877860196608", jump_squirrel = "rbxassetid://102936118064478", jump_raccoon = "rbxassetid://140457256344283", jump_hamster = "rbxassetid://102947466292403", jump_redpanda = "rbxassetid://111648022745046",
 	fall = "rbxassetid://115112288591791", fall_squirrel = "rbxassetid://129855786962725",
 	land = "rbxassetid://134178616511259", land_squirrel = "rbxassetid://112570444835098",
 	swim = "rbxassetid://104309094871493", swim_squirrel = "rbxassetid://129265399651476",
-	climb = "rbxassetid://92610118283145", climb_squirrel = "rbxassetid://93863171899723",
+	climb = "rbxassetid://92610118283145", climb_squirrel = "rbxassetid://100298398995063", climb_raccoon = "rbxassetid://98014033142680", climb_hamster = "rbxassetid://107875128354387", climb_redpanda = "rbxassetid://73028902791715",
 	carry_idle = "rbxassetid://96051742335068", carry_idle_squirrel = "rbxassetid://87748784009712",
 	carry_walk = "rbxassetid://101657077874012", carry_walk_squirrel = "rbxassetid://76963379642494", carry_walk_raccoon = "rbxassetid://84358675000378", carry_walk_hamster = "rbxassetid://107513172151380", carry_walk_redpanda = "rbxassetid://111217873670629",
 	carry_run = "rbxassetid://133478149053763", carry_run_squirrel = "rbxassetid://73974973166959",

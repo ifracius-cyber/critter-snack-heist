@@ -1005,6 +1005,12 @@ No new RemoteEvents/RemoteFunctions. Bots send the existing client intents serve
 - **Toon textures:** `assets/blender/cartoonize_textures.py` (Blender + numpy): Kuwahara filter (grime to flat paint, edges kept), large-scale blotches flattened to 25%, saturation x1.18, wrap-padded so tiling holds. Id map: `assets/blender/out/toon_textures/toon_ids.json`.
 - **Not touched:** signs, vehicles, foliage, loot, window/neon atlases (they carry detail the look needs). New art should ship without Normal/Metalness maps to match.
 
+
+#### 8t. Per-animal locomotion (owner feedback #2 D19, 2026-12-06, NOTES row 50)
+- **Source:** `assets/blender/build_character_anim.py` `refine_layer` (idle / walk / run) and `air_layer` (jump / climb) on top of each species style: squirrel jitter (bounding run with a tail wave, hop walk, nibbling idle with paws at the chest), hamster waddle (arms-out run, head bob, belly breathing, stubby flapping hop, butt-wiggle climb), raccoon sneaky (low head-forward lope, paw-rubbing idle, compact reaching jump, strong pull climb), red panda showy (high-knee prance, big tail swish, tail-curl idle, arms-wide twist jump, balancing-tail climb). Jump and climb are now species variants too (`style=True`).
+- **Pipeline:** `dump_anim_poses.py` (108 clips) -> `tools/studio/gen/write_anim_rbxmx.js` with `rig_frames_<Species>.json` -> Open Cloud Animation upload (20/20 approved) -> `Assets/_anim_rbx/anim_ids.json` -> `fill_critter_ids.js` -> Config/Critters.luau Clips + assets/asset_ids.json. `CritterAnim` already plays `<clip>_<species>` first, so no code change. Quick look sheet: `--no-export --d19-sheet`.
+- **Ids:** idle/walk/run/jump/climb x squirrel/raccoon/hamster/redpanda in Critters.Clips (old ids replaced; the old assets stay on Roblox).
+
 ## 9. Implementation status (2026-12-06)
 | Built | Stubbed / TODO |
 |---|---|

@@ -750,6 +750,113 @@ def style_layer(p, f, T, c, kind):
             body_(p, lt=(0, 0, 4 * math.sin(ph)))
             for sd, sg in (("L", 1), ("R", -1)):
                 arm_(p, sd, rais=6, wrist=10 * math.sin(ph + sg))
+    return refine_layer(p, f, T, c, kind)
+
+
+def refine_layer(p, f, T, c, kind):
+    """Owner feedback #2 D19 (2026-12-06): stronger per-animal idle / walk / run so each moves like itself.
+    squirrel: springy bounding run, hop in the walk, paws at the chest nibbling when idle.
+    hamster: round and busy: arms paddling out wide on the run, belly breathing, bobbing head.
+    raccoon: low, head-forward lope, rubs its paws together when idle (the classic raccoon fidget).
+    red panda: prancing high knees on the walk, big balancing tail on the run, tail curled round when idle."""
+    st = c["style"]
+    if not st:
+        return p
+    ph = 2 * math.pi * f / T
+    if st.get("jitter"):
+        if kind == "run":
+            body_(p, lt=(8 * math.sin(2 * ph), 0, 0), ut=(-4 * math.sin(2 * ph), 0, 0))
+            addp(p, z=0.05 * abs(math.sin(ph)))
+            tail_(p, lift=8, wave_lift=10, ph=2 * ph, lag=0.9)
+        elif kind == "walk":
+            addp(p, z=0.03 * abs(math.sin(ph)))
+            tail_(p, wave_lift=6, ph=2 * ph)
+        elif kind == "idle":
+            for sd, sg in (("L", 1), ("R", -1)):
+                arm_(p, sd, swing=34, sweep=14, elbow=88, wrist=-14 + 7 * math.sin(6 * ph + sg))
+            add(p, "Head", -6 + 3 * math.sin(6 * ph), 0, 0)
+    if st.get("waddle"):
+        if kind == "run":
+            for sd, sg in (("L", 1), ("R", -1)):
+                arm_(p, sd, rais=16 + 10 * math.sin(2 * ph + sg), elbow=10)
+            body_(p, lt=(-5, 0, 0), head=(4 * math.sin(2 * ph), 0, 0))
+        elif kind == "walk":
+            body_(p, head=(3 * math.sin(2 * ph), 0, 0))
+        elif kind == "idle":
+            body_(p, lt=(-3 + 2.5 * math.sin(ph), 0, 0), ut=(-2 * math.sin(ph), 0, 0))
+            addp(p, z=0.02 * math.sin(ph))
+    if st.get("sneaky"):
+        if kind == "run":
+            body_(p, lt=(6, 0, 0), ut=(4, 0, 0), head=(-10, 0, 0))
+            addp(p, z=-0.04)
+            for sd in "LR":
+                arm_(p, sd, swing=8, elbow=12)
+        elif kind == "idle":
+            for sd, sg in (("L", 1), ("R", -1)):
+                arm_(p, sd, swing=26, sweep=22, elbow=62 + 8 * math.sin(4 * ph + sg * 1.6),
+                     wrist=14 * math.sin(4 * ph + sg * 1.6))
+    if st.get("showy"):
+        if kind == "walk":
+            for sd, sg in (("L", 1), ("R", -1)):
+                a = ph if sg == 1 else ph + math.pi
+                k = pos(math.cos(a))
+                leg_(p, sd, swing=14 * k, knee=22 * k, toes=-8 * k)
+            addp(p, z=0.02 * abs(math.sin(ph)))
+        elif kind == "run":
+            tail_(p, lift=6, wave=8, wave_lift=8, ph=ph, lag=0.9)
+        elif kind == "idle":
+            tail_(p, sway=26, curl=6)
+    return p
+
+
+def air_layer(p, f, T, c, kind):
+    """D19: per-animal jump and ledge climb (on top of the shared one-shot keys). t = 0..1 through the clip;
+    every layer fades to zero at the clip end so the hand-off to idle / walk is unchanged."""
+    st = c["style"]
+    if not st:
+        return p
+    t = min(max(f / T, 0.0), 1.0)
+    bell = math.sin(math.pi * t)
+    if kind == "jump":
+        if st.get("jitter"):      # squirrel: springy, tail whips straight up, paws high
+            addp(p, z=0.05 * bell)
+            tail_(p, lift=24 * bell, curl=8 * bell)
+            for sd in "LR":
+                arm_(p, sd, swing=20 * bell, rais=18 * bell)
+        if st.get("waddle"):      # hamster: stubby hop, little legs stay down, arms flap out wide
+            body_(p, lt=(-6 * bell, 0, 0))
+            for sd, sg in (("L", 1), ("R", -1)):
+                arm_(p, sd, swing=-30 * bell, rais=(40 + 18 * math.sin(4 * math.pi * t + sg)) * bell)
+                leg_(p, sd, swing=-18 * bell, knee=-24 * bell)
+        if st.get("sneaky"):      # raccoon: compact and quiet, paws reach forward like grabbing a ledge
+            body_(p, lt=(6 * bell, 0, 0), head=(-8 * bell, 0, 0))
+            for sd in "LR":
+                arm_(p, sd, swing=-40 * bell, rais=-30 * bell, elbow=26 * bell, wrist=-20 * bell)
+        if st.get("showy"):       # red panda: arms spread, chest out, a little twist, tail swish
+            body_(p, lt=(0, 0, 14 * bell), ut=(-8 * bell, 0, 0), head=(-6 * bell, 0, 0))
+            for sd in "LR":
+                arm_(p, sd, swing=-50 * bell, rais=46 * bell)
+            tail_(p, lift=10 * bell, wave=18 * bell, ph=2 * math.pi * t)
+    elif kind == "climb":
+        mid = smooth01(min(max((f - 4) / 18.0, 0.0), 1.0)) * (1 - smooth01(min(max((f - 22) / 8.0, 0.0), 1.0)))
+        end = smooth01(min(max((f - 22) / 8.0, 0.0), 1.0)) * (1 - t) * 3   # rises after the pull, 0 at the end
+        if st.get("jitter"):      # squirrel: quick scrabble up, tail high for balance
+            for sd, sg in (("L", 1), ("R", -1)):
+                arm_(p, sd, swing=14 * sg * math.sin(1.7 * f) * mid)
+                leg_(p, sd, swing=18 * sg * math.sin(1.7 * f + 1) * mid, knee=16 * mid)
+            tail_(p, lift=18 * mid, wave=10 * mid, ph=f * 0.9)
+        if st.get("waddle"):      # hamster: struggles, legs kick, then a happy butt-wiggle on top
+            for sd, sg in (("L", 1), ("R", -1)):
+                leg_(p, sd, swing=22 * sg * math.sin(1.2 * f) * mid, knee=20 * mid)
+            body_(p, lt=(0, 0, 12 * math.sin(1.6 * f) * end))
+        if st.get("sneaky"):      # raccoon: smooth expert pull, then a glance left / right on top
+            body_(p, ut=(8 * mid, 0, 0))
+            add(p, "Head", 0, 0, 26 * math.sin(2 * math.pi * (f - 22) / 8.0) * end)
+        if st.get("showy"):       # red panda: tail swings for balance, chest-out flourish at the top
+            tail_(p, lift=12 * mid, wave=20 * mid, ph=f * 0.5)
+            body_(p, ut=(-8 * end, 0, 0))
+            for sd in "LR":
+                arm_(p, sd, rais=30 * end, wrist=20 * end)
     return p
 
 
@@ -871,7 +978,7 @@ def crouch_pose(depth=0.25, lean=18, knee=70, arms_back=35):
     return p
 
 
-@clip("jump", 12, False, "Movement", desc="take-off into tuck (Roblox plays it as the jump starts)")
+@clip("jump", 12, False, "Movement", desc="take-off into tuck (Roblox plays it as the jump starts)", style=True)
 def c_jump(f, c):
     k0 = crouch_pose(0.18, 14, 56, 30)
     tail_(k0, lift=-10)
@@ -898,7 +1005,7 @@ def c_jump(f, c):
     for sd in "LR":
         arm_(k3, sd, swing=24, rais=64, elbow=32)
     tail_(k3, lift=16, curl=8)
-    return keyed([(0, k0), (3, k1), (7, k2), (12, k3)], f)
+    return air_layer(keyed([(0, k0), (3, k1), (7, k2), (12, k3)], f), f, 12, c, "jump")
 
 
 @clip("fall", 24, True, "Movement", desc="falling: paws flail, legs bicycle")
@@ -954,7 +1061,7 @@ def c_swim(f, c):
 
 
 @clip("climb", 30, False, "Action", desc="short ledge mantle: reach, pull, knee up, stand (script moves the HRP)",
-      markers=[("GrabFrame", 4, "ledge"), ("Footstep", 22, "L"), ("Footstep", 28, "R")])
+      markers=[("GrabFrame", 4, "ledge"), ("Footstep", 22, "L"), ("Footstep", 28, "R")], style=True)
 def c_climb(f, c):
     k0 = P()
     addp(k0, z=0.08)
@@ -988,7 +1095,7 @@ def c_climb(f, c):
     leg_(k3, "R", swing=30, knee=70, toes=-40)
     tail_(k3, lift=8)
     k4 = padd(P(), RELAX)
-    return keyed([(0, k0), (8, k1), (15, k2), (22, k3), (30, k4)], f)
+    return air_layer(keyed([(0, k0), (8, k1), (15, k2), (22, k3), (30, k4)], f), f, 30, c, "climb")
 
 
 # ---------------------------------------------------------------- carry
@@ -2173,9 +2280,10 @@ def main():
         tmpd = os.path.join(REN, "_rows")
         os.makedirs(tmpd, exist_ok=True)
         render_poses(rigs, merged, sacks, tmpd)
-        for key in (["raccoon"] if PREVIEW else SPECIES):
+        for key in ([] if "--d19-sheet" in ARGV else ["raccoon"] if PREVIEW else SPECIES):
             render_strip(key, rigs, merged, sacks, tmpd)
-        render_skin_test(rigs, merged, tmpd)
+        if "--d19-sheet" not in ARGV:
+            render_skin_test(rigs, merged, tmpd)
         try:
             os.rmdir(tmpd)
         except OSError:
@@ -2244,6 +2352,11 @@ def render_poses(rigs, merged, sacks, tmpd):
             ("HIT REACT", "hit_react", 4, "squirrel", "civilian", False, False),
             ("LAUGH", "laugh", 7, "squirrel", "civilian", False, False)]
     per_row = 4
+    if "--d19-sheet" in ARGV:  # D19 quick look: idle / walk / run / jump / climb on every species
+        sheet = [(f"{lb} {k.upper()}", cn, fr, k, "civilian", False, False) for k in SPECIES
+                 for (lb, cn, fr) in (("IDLE", "idle", 40), ("WALK", "walk", 8), ("RUN", "run", 5),
+                                      ("JUMP", "jump", 6), ("CLIMB", "climb", 26))]
+        per_row = 5
     angles = (-30, 90, 160)
     cell = 9.6
     rows = []
