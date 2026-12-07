@@ -999,6 +999,12 @@ No new RemoteEvents/RemoteFunctions. Bots send the existing client intents serve
 - **Placement:** Poisson-disk dart throwing over the island with minimum spacing (trees 34 studs, bushes 16, grass/flowers 9) that also counts the foliage already there, so nothing clumps. A spot must be open lawn: a ray down plus a ring of rays all hit `*_IslandGrass`, flat ground, trunk and canopy volumes free of other parts, and at least 10 studs from every Interactables / SpawnLocations part.
 - **Budget:** 70 trees, 60 bushes, 80 grass/flowers, about 83k extra tris. Bushes, grass and flowers cast no shadow. StreamingEnabled is on. Checked in the bot FPS pass.
 
+#### 8s. Cartoon texture pass (owner feedback #2 D18, 2026-12-06, NOTES row 49)
+- **Tool:** `tools/studio/CartoonPass.luau` (Edit, both places; `REVERT = true` undoes it). Every change keeps the original in an attribute (CartoonOrigNormal / CartoonOrigMetal / CartoonOrigColor / CartoonOrigMaterial, Lighting.CartoonOrig).
+- **Changes:** SurfaceAppearance NormalMap + MetalnessMap cleared (flat shading, fewer textures). 31 tiling surface Color maps (walls, bases, plaster, stucco, brick, trim, grass, paver, asphalt, plaza, sand, dirt, rock, wood) swapped for repainted toon versions. Plastic -> SmoothPlastic. Lighting.EnvironmentSpecularScale 0.55 -> 0.12.
+- **Toon textures:** `assets/blender/cartoonize_textures.py` (Blender + numpy): Kuwahara filter (grime to flat paint, edges kept), large-scale blotches flattened to 25%, saturation x1.18, wrap-padded so tiling holds. Id map: `assets/blender/out/toon_textures/toon_ids.json`.
+- **Not touched:** signs, vehicles, foliage, loot, window/neon atlases (they carry detail the look needs). New art should ship without Normal/Metalness maps to match.
+
 ## 9. Implementation status (2026-12-06)
 | Built | Stubbed / TODO |
 |---|---|
