@@ -11,6 +11,12 @@ Transform.HoldSeconds = 1.5
 -- Seconds of unbroken hold, Bandit -> Civilian (same rules as the old bandana-down: nothing carried, outside heist
 -- zones, 15 s calm). Set to 0 to disallow switching back by hold.
 Transform.BackHoldSeconds = 1.5
+-- Bandit lock (owner feedback #3, 2026-12-07): once a Civilian becomes a Bandit (hold, or bots' bandana toggle),
+-- there is no way back to Civilian until they leave the place (teleport / exit point / leave the server: the
+-- lock is per server) or get KO'd / die (CritterService clears the player attribute BanditLocked). Server-enforced
+-- in CritterService.transformCheck + the bots' bandana path; the HUD circle / touch button show "Locked".
+-- false = the old way back (BackHoldSeconds hold under the bandana-down rules).
+Transform.BanditLock = true
 -- Server check interval while a hold runs (s).
 Transform.TickSeconds = 0.1
 -- Cancel if the critter moves more than this many studs from where the hold started. 0 = walking is allowed

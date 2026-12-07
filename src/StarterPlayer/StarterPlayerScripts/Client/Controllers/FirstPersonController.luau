@@ -1,5 +1,7 @@
 --!strict
 -- FirstPersonController (owner feedback #2 B6, 2026-12-06): locked first person for everyone.
+-- PARKED 2026-12-07 (feedback #3: third person, ShoulderCameraController). The own-paws part only runs when
+-- Config/Camera.FirstPerson = true; the KO screen below still runs in third person.
 -- The server sets Player.CameraMode = LockFirstPerson and Min/MaxZoom 0.5 (RoleService); this module only does
 -- the local look:
 --  * Own paws: Roblox's camera hides the whole character in first person (LocalTransparencyModifier = 1). Right
@@ -24,6 +26,7 @@ local TweenService = game:GetService("TweenService")
 
 local Controllers = script.Parent
 local UiTheme = require(Controllers.UiTheme)
+local CameraCfg = require(game:GetService("ReplicatedStorage").Shared.Config.Camera)
 
 local player = Players.LocalPlayer
 local create = UiTheme.create
@@ -178,13 +181,17 @@ end
 ------------------------------------------------------------------ init
 function FirstPersonController.init()
 	buildKoScreen()
-	player.CharacterAdded:Connect(bindCharacter)
-	if player.Character then
-		bindCharacter(player.Character)
+	if CameraCfg.FirstPerson then
+		player.CharacterAdded:Connect(bindCharacter)
+		if player.Character then
+			bindCharacter(player.Character)
+		end
 	end
 	-- After the camera (Enum.RenderPriority.Camera) so its first-person hide runs first.
 	RunService:BindToRenderStep("CshFirstPersonPaws", Enum.RenderPriority.Camera.Value + 1, function(dt: number)
-		showPaws()
+		if CameraCfg.FirstPerson then
+			showPaws()
+		end
 		if koOn and not UiTheme.isReducedMotion() then
 			orbit += dt * 1.6
 			placeStars()

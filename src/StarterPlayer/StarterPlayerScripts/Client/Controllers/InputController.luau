@@ -742,10 +742,12 @@ function InputController.init()
 		TouchButtons.setActionVisible("Critter", "Transform", on)
 		local btn = TouchButtons.get("Critter", "Transform")
 		if btn then
-			btn.Text = TransformController.target()
+			local locked = TransformController.locked() -- feedback #3 Bandit lock
+			btn.Text = if locked then "Locked" else TransformController.target()
+			btn.TextTransparency = if locked then 0.4 else 0
 		end
 	end
-	for _, attr in { "Team", "Role" } do
+	for _, attr in { "Team", "Role", "BanditLocked" } do
 		player:GetAttributeChangedSignal(attr):Connect(refreshTransformButton)
 	end
 	refreshTransformButton()

@@ -99,6 +99,9 @@ function CritterService.setTeam(player: Player, team: Types.Team)
 	end
 	player:SetAttribute("Team", team)
 	player:SetAttribute("Role", if team == "Ranger" then "Ranger" else "Critter")
+	-- Feedback #3 Bandit lock: every way into Bandit locks it; any server-made switch away (KO respawn, Pen,
+	-- travel, Ranger shift) is a "left / knocked out" case and clears it.
+	player:SetAttribute("BanditLocked", team == "Bandit" and TransformCfg.BanditLock)
 	ov(player).bandanaPending = 0
 	CritterService.refresh(player)
 	MovementService.refresh(player)
@@ -138,6 +141,10 @@ local function handleBandana(player: Player, up: boolean)
 		end
 	else
 		if team ~= "Bandit" or not bandanaPlaceOk(root.Position) then
+			return
+		end
+		if player:GetAttribute("BanditLocked") == true then
+			Util.toast(player, "bandit_locked") -- feedback #3: bots follow the same lock
 			return
 		end
 		if carryingAnything(player) then
@@ -204,6 +211,9 @@ function CritterService.transformCheck(player: Player, up: boolean): (boolean, s
 	end
 	if team ~= "Bandit" then
 		return false, nil
+	end
+	if player:GetAttribute("BanditLocked") == true then
+		return false, "bandit_locked" -- feedback #3: Bandit until you leave the place or get KO'd
 	end
 	if carryingAnything(player) then
 		return false, "bandana_locked_carrying"
@@ -358,6 +368,7 @@ function CritterService.setKO(player: Player, untilT: number)
 	o.bubbledUntil = 0
 	o.bandanaPending = 0
 	player:SetAttribute("KOUntil", untilT)
+	player:SetAttribute("BanditLocked", false) -- feedback #3: a KO lifts the Bandit lock
 	MovementService.setFrozen(player, math.max(untilT - Util.now(), 0))
 	CritterService.refresh(player)
 end
@@ -384,6 +395,21 @@ end
 
 ------------------------------------------------------------------ lifecycle
 function CritterService.init()
+	-- Feedback #3 Bandit lock: dying (void, under-map, any Humanoid death) lifts it like a KO does.
+	local function watchDeath(player: Player)
+		player.CharacterAdded:Connect(function(char: Model)
+			local hum = char:WaitForChild("Humanoid", 10)
+			if hum and hum:IsA("Humanoid") then
+				hum.Died:Connect(function()
+					player:SetAttribute("BanditLocked", false)
+				end)
+			end
+		end)
+	end
+	Players.PlayerAdded:Connect(watchDeath)
+	for _, p in Players:GetPlayers() do
+		watchDeath(p)
+	end
 	-- Newbie Glow: first 120 s of each of the first 3 city visits.
 	DataService.addLoadStep(50, "CityVisits", function(_player: Player, p: Types.PlayerProfile)
 		if PlaceRole.kind == "City" then

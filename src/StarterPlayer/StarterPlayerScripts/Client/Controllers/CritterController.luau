@@ -7,8 +7,9 @@
 --   (LocalTransparencyModifier, this client only) while its tip bones sit between the camera and the head; the
 --   Humanoid.CameraOffset lifts the camera a little per species (Config/Critters TailFade + CameraOffsetY).
 --   Tail / outfits are CanQuery false on the server, so they never pop the camera in either.
---   B6 (2026-12-06): the camera is now locked first person (RoleService), so the Roblox camera hides the whole
---   body and CameraOffsetY is the eye height; the tail fade stays as a no-op fallback. Paws: FirstPersonController.
+--   Feedback #3 (2026-12-07): third person again (ShoulderCameraController, over the right shoulder, 8-14 studs),
+--   so the tail fade is live again; CameraOffsetY nudges the camera pivot per species (eye height only if the
+--   parked first person, Config/Camera.FirstPerson, is turned back on).
 -- Other code can call CritterController.play(clip) for actions (grab, paw_swipe, emotes ...).
 -- Runtime instances: none (Animation objects only, parented nowhere).
 local Players = game:GetService("Players")
@@ -62,7 +63,7 @@ local function setup(char: Model)
 	end
 	current = anim
 	local species = char:GetAttribute("Species") :: string
-	-- B6: locked first person, so this is the eye height above the head centre. Stored on the Humanoid so the
+	-- Camera pivot nudge per species (eye height in the parked first person). Stored on the Humanoid so the
 	-- hit shake (FeedbackController) settles back to it instead of zero.
 	local eyeY = (Critters.CameraOffsetY :: any)[species] or 0.3
 	hum:SetAttribute("BaseCameraOffsetY", eyeY)

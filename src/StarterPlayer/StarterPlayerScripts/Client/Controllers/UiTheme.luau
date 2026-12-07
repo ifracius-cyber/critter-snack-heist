@@ -908,7 +908,7 @@ end
 
 export type CurrencyPillObj = { frame: Frame, amount: TextLabel, icon: ImageLabel, punch: UIScale }
 
--- Frame (sized by caller) -> Bg (currency_pill_bg) + Icon (3D, overlaps the left end by ~25%) + Amount.
+-- Frame (sized by caller) -> Bg (currency_pill_bg, 0.8 W) + Icon (3D, 1.12 H, covers only the left cap) + Amount.
 function UiTheme.CurrencyPill(icon: string, props: { [string]: any }): CurrencyPillObj
 	local frame: Frame = create("Frame", { BackgroundTransparency = 1, Name = props.Name or "CurrencyPill" })
 	for key, v in props do
@@ -917,17 +917,20 @@ function UiTheme.CurrencyPill(icon: string, props: { [string]: any }): CurrencyP
 		end
 	end
 	local punch: UIScale = create("UIScale", { Name = "Punch", Scale = 1, Parent = frame })
+	-- Feedback #3 UI cutoff: the icon used to be 1.35x the pill height and sat high, so it poked above the
+	-- frame (clipped by the top inset) and covered a big piece of the bar's left end. Now 1.12x, centred, and
+	-- the bar starts further right: the icon only covers the rounded cap.
 	UiTheme.image("currency_pill_bg", {
 		Name = "Bg",
 		AnchorPoint = Vector2.new(1, 0.5),
 		Position = UDim2.fromScale(1, 0.5),
-		Size = UDim2.fromScale(0.86, 1),
+		Size = UDim2.fromScale(0.8, 1),
 		Parent = frame,
 	})
 	local iconImg = UiTheme.iconImage(icon, {
 		AnchorPoint = Vector2.new(0, 0.5),
-		Position = UDim2.fromScale(0, 0.44),
-		Size = UDim2.fromScale(1.35, 1.35),
+		Position = UDim2.fromScale(0, 0.5),
+		Size = UDim2.fromScale(1.12, 1.12),
 		SizeConstraint = Enum.SizeConstraint.RelativeYY,
 		ZIndex = 3,
 		Parent = frame,

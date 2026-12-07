@@ -98,6 +98,8 @@ local MapController = require(Controllers.MapController)
 local BackpackController = require(Controllers.BackpackController)
 local TransformController = require(Controllers.TransformController)
 local FirstPersonController = require(Controllers.FirstPersonController)
+local ShoulderCameraController = require(Controllers.ShoulderCameraController)
+local CursorController = require(Controllers.CursorController)
 local SpinController = require(Controllers.SpinController)
 local ExitPointController = require(Controllers.ExitPointController)
 local HeistBannerController = require(Controllers.HeistBannerController)
@@ -135,7 +137,9 @@ start("ZoneRingController", ZoneRingController.init) -- heist-site rings above t
 start("MapController", MapController.init) -- island map (M / Map button)
 start("BackpackController", BackpackController.init) -- backpack panel (B / Backpack button)
 start("TransformController", TransformController.init) -- C7 hold F / "Bandit" button: Civilian <-> Bandit (server-timed)
-start("FirstPersonController", FirstPersonController.init) -- B6 locked first person: own paws visible + KO screen
+start("FirstPersonController", FirstPersonController.init) -- KO screen; own paws only if Config/Camera.FirstPerson (parked B6)
+start("ShoulderCameraController", ShoulderCameraController.init) -- feedback #3: over-the-shoulder third person (Config/Camera)
+start("CursorController", CursorController.init) -- feedback #3: tiny centred ring cursor; OS cursor hidden while the mouse is locked
 start("SpinController", SpinController.init) -- C13 den Spin Machine modal + gadget workshop (SpinPrompt)
 start("ExitPointController", ExitPointController.init) -- C10 Exit Point destination picker (NotifyExitPoint)
 start("HeistBannerController", HeistBannerController.init) -- C11 Big Heist banner + countdown + site marker

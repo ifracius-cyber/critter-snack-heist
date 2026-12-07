@@ -126,9 +126,15 @@ function NeonSignController.init()
 	CollectionService:GetInstanceAddedSignal("NeonSign"):Connect(function(m: Instance)
 		if m:IsA("Model") then
 			task.defer(function()
-				signs[m] = collect(m)
+				if m.Parent then
+					signs[m] = collect(m)
+				end
 			end)
 		end
+	end)
+	-- Streaming (feedback #3): a sign that streams out is a dead copy; forget it (it comes back as a new instance).
+	CollectionService:GetInstanceRemovedSignal("NeonSign"):Connect(function(m: Instance)
+		signs[m :: any] = nil
 	end)
 	task.spawn(function()
 		local t0 = os.clock()

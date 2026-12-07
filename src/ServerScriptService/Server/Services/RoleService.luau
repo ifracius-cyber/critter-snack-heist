@@ -16,6 +16,7 @@ local RemoteGuard = require(script.Parent.RemoteGuard)
 local MovementService = require(script.Parent.MovementService)
 local CritterService = require(script.Parent.CritterService)
 local RangerShift = require(Shared.Config.RangerShift)
+local CameraCfg = require(Shared.Config.Camera)
 
 local RoleService = {}
 
@@ -207,16 +208,23 @@ function RoleService.endShift(player: Player, reason: string): boolean
 	return true
 end
 
--- Owner feedback #2 (2026-12-06):
---  B6: locked first person for everyone, everywhere (no zoom out; carry / swim / ride / KO force no other view).
+-- Owner feedback #2 (2026-12-06) / #3 (2026-12-07):
+--  #3: over-the-shoulder third person (client ShoulderCameraController), zoom 8-14, never first person.
+--  B6 (parked): locked first person for everyone; Config/Camera.FirstPerson = true brings it back.
 --  B5: no overhead names. CritterRig.prepare hides them on every critter body; this also covers the default
 --      Roblox character used before the critter templates are imported.
 local FIRST_PERSON_ZOOM = 0.5
 
 local function applyPlayerView(player: Player)
-	player.CameraMode = Enum.CameraMode.LockFirstPerson
-	player.CameraMinZoomDistance = FIRST_PERSON_ZOOM
-	player.CameraMaxZoomDistance = FIRST_PERSON_ZOOM
+	if CameraCfg.FirstPerson then
+		player.CameraMode = Enum.CameraMode.LockFirstPerson
+		player.CameraMinZoomDistance = FIRST_PERSON_ZOOM
+		player.CameraMaxZoomDistance = FIRST_PERSON_ZOOM
+	else
+		player.CameraMode = Enum.CameraMode.Classic
+		player.CameraMaxZoomDistance = CameraCfg.MaxZoom -- max first so min never exceeds it
+		player.CameraMinZoomDistance = CameraCfg.MinZoom
+	end
 	player.NameDisplayDistance = 0
 	local function hideName(char: Model)
 		local hum = char:WaitForChild("Humanoid", 10)

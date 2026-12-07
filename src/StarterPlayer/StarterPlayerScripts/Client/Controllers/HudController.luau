@@ -8,13 +8,13 @@
 -- labels use fixed TextSize per breakpoint (UiTheme registry), no TextScaled, no UIGradient.
 --
 -- ScreenGui "Hud" (DisplayOrder 5, ResetOnSpawn false, ScreenInsets CoreUISafeInsets, ZIndexBehavior Sibling)
---   TopBar (Frame, AnchorPoint (0.5,0), Position {0.5,0},{0.015,0}, Size {0.62,0},{0.075,0} RelativeYY)
+--   TopBar (Frame, AnchorPoint (0.5,0), Position {0.5,0},{0.022,0}, Size {0.62,0},{0.075,0} RelativeYY)
 --     UIListLayout (Horizontal, centered, Padding 0.08)
 --     CrumbsPill / GumdropsPill (Frame {0.44,0},{1,0})                      -- UiTheme.CurrencyPill
 --       Punch (UIScale)  Bg (currency_pill_bg, Slice)  Icon (3D)  Amount (Fredoka 18)  Pop ("+N")  Hit (Gumdrops)
---   HeatMeter (Frame, AnchorPoint (0.5,0), Position {0.5,0},{0.1,0}, Size {0.21,0},{0.042,0} RelativeYY, Bandits only)
+--   HeatMeter (Frame, AnchorPoint (0.5,0), Position {0.5,0},{0.118,0}, Size {0.21,0},{0.042,0} RelativeYY, Bandits only)
 --     Punch (UIScale), Bar (progress_bar gold = Heat/5), Label "Heat 3"
---   CombatTag (Frame, AnchorPoint (0.5,0), Position {0.5,0},{0.155,0}, Size {0.3,0},{0.046,0} RelativeYY, hidden)
+--   CombatTag (Frame, AnchorPoint (0.5,0), Position {0.5,0},{0.172,0}, Size {0.3,0},{0.046,0} RelativeYY, hidden)
 --     Bg (currency_pill_bg)  Glyph (combat)  Label "In combat 7"   (server attribute InCombatUntil)
 --   LeftStack (Frame, Position {0,margin},{0.14,0}, margin = 0.25 x button px + 10 px (captions never clip at the
 --       left edge; the gui itself is inside CoreUISafeInsets), Size {0.12,0},{0.72,0} RelativeYY; touch: 0.11 H)
@@ -245,7 +245,7 @@ local function buildHeat(parent: Instance)
 	heatFrame = create("Frame", {
 		Name = "HeatMeter",
 		AnchorPoint = Vector2.new(0.5, 0),
-		Position = UDim2.fromScale(0.5, 0.1),
+		Position = UDim2.fromScale(0.5, 0.118), -- feedback #3: clear gap under the currency pills (was 0.1, touching)
 		Size = UDim2.fromScale(0.21, 0.042),
 		SizeConstraint = Enum.SizeConstraint.RelativeYY,
 		BackgroundTransparency = 1,
@@ -492,6 +492,8 @@ local tfPunch: UIScale
 local tfFill: UIScale
 local tfKey: TextLabel
 local tfCaption: TextLabel
+local tfLock: ImageLabel? = nil
+local tfBezel: ImageLabel? = nil
 local tfDoneSeen = math.huge
 
 local function layoutBottom()
@@ -554,6 +556,21 @@ local function buildTransformCircle(parent: Instance)
 		ZIndex = 6,
 		Parent = well,
 	}, { size = 15, font = UiTheme.HeaderFont, color = C.Cream, stroke = 1 })
+	-- Feedback #3 Bandit lock: painted lock badge (hud atlas) in the well, caption "Locked", no fill.
+	local lock: ImageLabel = create("ImageLabel", {
+		Name = "Lock",
+		AnchorPoint = Vector2.new(0.5, 0.5),
+		Position = UDim2.fromScale(0.5, 0.5),
+		Size = UDim2.fromScale(0.62, 0.62),
+		BackgroundTransparency = 1,
+		ScaleType = Enum.ScaleType.Fit,
+		Visible = false,
+		ZIndex = 6,
+		Parent = well,
+	})
+	UiTheme.Assets.applyHud(lock, "lock_badge")
+	tfLock = lock
+	tfBezel = tfRoot:FindFirstChild("Bezel") :: ImageLabel?
 	tfCaption = UiTheme.text({
 		Name = "Caption",
 		AnchorPoint = Vector2.new(0.5, 0.5),
@@ -584,6 +601,19 @@ local function buildTransformCircle(parent: Instance)
 			tfFill.Scale = 0
 			return
 		end
+		local locked = TransformController.locked()
+		if tfLock then
+			tfLock.Visible = locked
+		end
+		if tfBezel then
+			tfBezel.ImageTransparency = if locked then 0.35 else 0
+		end
+		if locked then
+			tfCaption.Text = "Locked"
+			tfFill.Scale = 0
+			tfKey.Text = ""
+			return
+		end
 		tfCaption.Text = TransformController.target()
 		local p = TransformController.progress()
 		tfFill.Scale = p
@@ -605,7 +635,7 @@ local function buildCombatTag(parent: Instance)
 	combatTag = create("Frame", {
 		Name = "CombatTag",
 		AnchorPoint = Vector2.new(0.5, 0),
-		Position = UDim2.fromScale(0.5, 0.155),
+		Position = UDim2.fromScale(0.5, 0.172), -- below the moved Heat meter
 		Size = UDim2.fromScale(0.3, 0.046),
 		SizeConstraint = Enum.SizeConstraint.RelativeYY,
 		BackgroundTransparency = 1,
@@ -956,7 +986,7 @@ function HudController.init()
 	local topBar: Frame = create("Frame", {
 		Name = "TopBar",
 		AnchorPoint = Vector2.new(0.5, 0),
-		Position = UDim2.fromScale(0.5, 0.015),
+		Position = UDim2.fromScale(0.5, 0.022), -- feedback #3: a little more room under the top inset
 		Size = UDim2.fromScale(0.62, 0.075),
 		SizeConstraint = Enum.SizeConstraint.RelativeYY,
 		BackgroundTransparency = 1,

@@ -68,6 +68,7 @@ local TEXT: { [string]: string } = {
 	bandana_locked_carrying = "Drop your snacks first to go back to Civilian.",
 	bandana_locked_zone = "Leave the shop first to go back to Civilian.",
 	bandana_locked_calm = "Stay calm a few seconds before going back to Civilian.",
+	bandit_locked = "You're a Bandit now! Leave town or get knocked out to be a Civilian again.",
 	-- C9 Sell Stations (EconomyService prompt) / C10 Exit Points / C11 Big Heists
 	station_sold = "Sold {count} for {crumbs} Crumbs! Bank them at an Exit Point.",
 	station_nothing = "Nothing to sell. Grab some snacks first!",

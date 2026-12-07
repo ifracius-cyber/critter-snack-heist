@@ -17,6 +17,7 @@ local Controllers = script.Parent
 local Net = require(Controllers.Net)
 local VfxController = require(Controllers.VfxController)
 local CritterController = require(Controllers.CritterController)
+local ToastController = require(Controllers.ToastController)
 local Transform = require(ReplicatedStorage.Shared.Config.Transform)
 local PlaceRole = require(ReplicatedStorage.Shared.PlaceRole)
 
@@ -51,6 +52,12 @@ function TransformController.available(): boolean
 	return team == "Bandit" and Transform.BackHoldSeconds > 0
 end
 
+-- Feedback #3 Bandit lock: a Bandit can't go back until they leave the place or get KO'd (server attribute
+-- BanditLocked, set and enforced by CritterService). The HUD circle and the touch button show "Locked".
+function TransformController.locked(): boolean
+	return player:GetAttribute("Team") == "Bandit" and player:GetAttribute("BanditLocked") == true
+end
+
 -- "Bandit" or "Civilian": what a hold started now turns you into.
 function TransformController.target(): string
 	return if player:GetAttribute("Team") == "Bandit" then "Civilian" else "Bandit"
@@ -58,6 +65,10 @@ end
 
 function TransformController.began()
 	if holding or not TransformController.available() then
+		return
+	end
+	if TransformController.locked() then
+		ToastController.showCode("bandit_locked") -- the server would refuse too; say why right away
 		return
 	end
 	local st = player:GetAttribute("CritterState")
