@@ -1011,6 +1011,13 @@ No new RemoteEvents/RemoteFunctions. Bots send the existing client intents serve
 - **Pipeline:** `dump_anim_poses.py` (108 clips) -> `tools/studio/gen/write_anim_rbxmx.js` with `rig_frames_<Species>.json` -> Open Cloud Animation upload (20/20 approved) -> `Assets/_anim_rbx/anim_ids.json` -> `fill_critter_ids.js` -> Config/Critters.luau Clips + assets/asset_ids.json. `CritterAnim` already plays `<clip>_<species>` first, so no code change. Quick look sheet: `--no-export --d19-sheet`.
 - **Ids:** idle/walk/run/jump/climb x squirrel/raccoon/hamster/redpanda in Critters.Clips (old ids replaced; the old assets stay on Roblox).
 
+#### 8u. Lighter Crumbton for phones (owner pick, 2026-12-07, NOTES row 52)
+- **Phone detail radius:** `Config/DetailLod.luau` + client `Controllers/DetailLodController.luau` (City place only, touch screen without keyboard). Small decorative props under the listed `Roots` hide past a per-kind distance (grass/flowers 90, hydrants/bins 110, benches/cafe sets 120, rooftop clutter/planters/heist fit-out/shop interiors 140, bushes and other props 160, lamps/paving inlays 220 studs) with `LocalTransparencyModifier = 1`; 12-stud hysteresis; 120 checks every 0.1 s; rescan every 6 s for streamed-in units. Nothing is deleted, moved or replicated. `DetailLod.Keep` names (heist RoofSign, Roof, Mural, Glow, LightRig) never hide, so landmarks stay visible from far away. Trees, building shells and `workspace.Interactables` are never matched.
+- **Off switch / test:** `DetailLod.Enabled = false`, or workspace attribute `ForceDetailLod` (true forces it on in Studio, false forces it off on a phone).
+- **Streaming:** Crumbton `workspace.StreamingTargetRadius` 1024 -> 512 in the place file (original kept in workspace attribute `PhoneLiteOrigTargetRadius`; `default.project.json` still says 1024, the City place overrides it). It is server-wide (engine), so all devices get 512 with the SLIM skyline past it (PERF_BUDGET section 5).
+- **Shared materials:** checked, no change needed: buildings are already one mesh per material and repeated infill buildings share meshes (engine instancing).
+- **HUD left rail:** `HudController` `fitRailCaptions()` sizes every rail caption together (11 x UI scale, shrinking to a minimum of 8) until the longest ("Backpack") fits its box; re-runs on UI scale and box size changes.
+
 ## 9. Implementation status (2026-12-06)
 | Built | Stubbed / TODO |
 |---|---|

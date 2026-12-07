@@ -700,8 +700,41 @@ local backpackBadge: ImageLabel
 local backpackCount: TextLabel
 local keyHints: { GuiObject } = {}
 
+-- Left-rail captions share one size that fits the widest word ("Backpack", "Settings"): on narrow phones the
+-- breakpoint size overflowed the 1.3x-button caption box and the screen edge cut it to "ackpack" (2026-12-07).
+local railCaptions: { TextLabel } = {}
+local railFitQueued = false
+local function fitRailCaptions()
+	if railFitQueued then
+		return
+	end
+	railFitQueued = true
+	task.defer(function()
+		railFitQueued = false
+		local s = math.floor(11 * UiTheme.scaleFactor() + 0.5)
+		local function allFit(): boolean
+			for _, l in railCaptions do
+				if l.Parent and l.Visible and l.AbsoluteSize.X > 0 and l.TextBounds.X > l.AbsoluteSize.X - 2 then
+					return false
+				end
+			end
+			return true
+		end
+		local function apply()
+			for _, l in railCaptions do
+				l.TextSize = s
+			end
+		end
+		apply()
+		while s > 8 and not allFit() do
+			s -= 1
+			apply()
+		end
+	end)
+end
+
 local function caption(btn: GuiButton, text: string)
-	UiTheme.text({
+	local lbl = UiTheme.text({
 		Name = "Caption",
 		AnchorPoint = Vector2.new(0.5, 0.5),
 		Position = UDim2.fromScale(0.5, 0.9),
@@ -711,6 +744,9 @@ local function caption(btn: GuiButton, text: string)
 		ZIndex = btn.ZIndex + 3,
 		Parent = btn,
 	}, { size = 11, font = UiTheme.HeaderFont, color = C.Cream, stroke = 1 })
+	table.insert(railCaptions, lbl)
+	lbl:GetPropertyChangedSignal("AbsoluteSize"):Connect(fitRailCaptions)
+	fitRailCaptions()
 end
 
 local function keyHint(btn: GuiButton, key: string)
@@ -852,6 +888,9 @@ local function buildLeftStack(parent: Instance)
 		end
 	end
 	relayout()
+	UiTheme.onScale(leftStack, function()
+		fitRailCaptions() -- after the breakpoint text resize, shrink the rail captions back to fit
+	end)
 	UserInputService.LastInputTypeChanged:Connect(relayout)
 	gui:GetPropertyChangedSignal("AbsoluteSize"):Connect(relayout)
 end
