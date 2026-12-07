@@ -5,7 +5,7 @@ Supersedes the 2026-12-06 12:30 UTC handoff (kept in git history at bfe1522). Al
 Read first: memory `/channel_private/rob-run-project.md`, `/channel_private/feedback-2026-12-06.md`, `/channel_private/critter-swap.md`; repo CLAUDE.md, docs/PLAYBOOK.md, docs/feedback/2026-12-06/FEEDBACK_2.md, docs/progress/NOTES.md (rows 37-53 = this thread's work, with numbers and screenshots).
 
 ## Branches (important)
-- All of this thread's work is on **`claude/project-thread-8xom60`** (the PC session committed on `claude/project-thread-8piw40`; both branches are identical at the handoff commit).
+- All of this thread's work is on **`claude/project-thread-8xom60`** (the PC session committed on `claude/project-thread-8piw40` and it was merged in up to e4217da; only this handoff commit is extra).
 - **Not merged into `build/mvp-1`** (still at bfe1522). Merging needs Mustafa's ok; ask him on a card before you build on build/mvp-1, or base the next branch on claude/project-thread-8xom60.
 
 ## How we work
