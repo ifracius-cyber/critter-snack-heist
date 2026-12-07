@@ -23,6 +23,8 @@
 --       "4/6"; orange >= 80 %, red when full), Key ("B", keyboard only), Caption "Backpack"
 --     Map (round_button_wood) -> Glyph (atlas glyph_map), Key ("M"), Caption "Map"
 --     Shop / Den / Settings (round_button_wood + flat glyph + caption)
+--   LeftStack2 (Frame, same size, one button + 0.6 gap right of LeftStack): on touch screens Den and Settings move
+--       here (Config/HudLayout) so the rail ends above the resting thumbstick ring; empty on PC.
 --   TransformHold (Frame, AnchorPoint (1,1), left of the HealthBar, Size {0.105,0},{0.105,0} RelativeYY, max 86 px;
 --       shown while a transform is possible)  C7 hold-F circle
 --     Punch (UIScale)  Bezel (round_button_wood_normal)  Well (WoodDeep disc) -> Fill (Gold disc, Grow UIScale
@@ -51,6 +53,7 @@ local DataController = require(Controllers.DataController)
 local Net = require(Controllers.Net)
 local TransformController = require(Controllers.TransformController)
 local RangerShift = require(game:GetService("ReplicatedStorage").Shared.Config.RangerShift)
+local HudLayout = require(game:GetService("ReplicatedStorage").Shared.Config.HudLayout)
 
 local player = Players.LocalPlayer
 local create = UiTheme.create
@@ -866,17 +869,42 @@ local function buildLeftStack(parent: Instance)
 	caption(stackButton("Den", 4, "den"), "Den")
 	caption(stackButton("Settings", 5, "settings"), "Settings")
 
-	-- Touch: slightly smaller buttons so 5 fit above the thumbstick; keyboard: key hints.
+	-- Second column for touch screens (Config/HudLayout, CONTRACTS §8v): keeps the rail above the thumbstick.
+	local leftStack2: Frame = create("Frame", {
+		Name = "LeftStack2",
+		Size = leftStack.Size,
+		SizeConstraint = Enum.SizeConstraint.RelativeYY,
+		BackgroundTransparency = 1,
+		Parent = parent,
+	})
+	local stackLayout2: UIListLayout = create("UIListLayout", {
+		FillDirection = Enum.FillDirection.Vertical,
+		SortOrder = Enum.SortOrder.LayoutOrder,
+		Parent = leftStack2,
+	})
+
+	-- Touch: slightly smaller buttons and a second column so the rail ends above the thumbstick; keyboard: key hints.
 	local function relayout()
 		local touch = UserInputService.TouchEnabled and not UserInputService.KeyboardEnabled
 		local b = if touch then 0.11 else 0.12
 		leftStack.Size = UDim2.fromScale(b, 0.72)
+		leftStack2.Size = leftStack.Size
 		-- Left margin (phone bug 2026-12-06: "ackpack" clipped at the screen edge). The Hud ScreenGui already sits
 		-- inside CoreUISafeInsets (notch / GuiInset); captions are 1.3x the button and centred, so they overhang
 		-- the button by 0.15 of its width (plus the stroke). Margin = that overhang + a 10 px gutter.
 		local btnPx = b * gui.AbsoluteSize.Y
-		leftStack.Position = UDim2.new(0, math.floor(btnPx * 0.25) + 10, 0.14, 0)
+		local left = math.floor(btnPx * 0.25) + 10
+		leftStack.Position = UDim2.new(0, left, 0.14, 0)
+		leftStack2.Position = UDim2.new(0, left + math.floor(btnPx * (1 + HudLayout.ColumnGapScale)), 0.14, 0)
 		stackLayout.Padding = UDim.new(0.012 / 0.72, 0)
+		stackLayout2.Padding = stackLayout.Padding
+		local split = touch and HudLayout.TouchSecondColumnEnabled
+		for _, n in HudLayout.TouchSecondColumn do
+			local btn = buttons[n]
+			if btn then
+				btn.Parent = if split then leftStack2 else leftStack
+			end
+		end
 		for _, n in { "Backpack", "Map", "Shop", "Den", "Settings" } do
 			local btn = buttons[n]
 			if btn then

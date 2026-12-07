@@ -1018,6 +1018,11 @@ No new RemoteEvents/RemoteFunctions. Bots send the existing client intents serve
 - **Shared materials:** checked, no change needed: buildings are already one mesh per material and repeated infill buildings share meshes (engine instancing).
 - **HUD left rail:** `HudController` `fitRailCaptions()` sizes every rail caption together (11 x UI scale, shrinking to a minimum of 8) until the longest ("Backpack") fits its box; re-runs on UI scale and box size changes.
 
+#### 8v. HUD rail clear of the phone thumbstick (2026-12-07, NOTES row 53)
+- **Problem:** on phones the five-button left rail ran into the resting thumbstick ring (iPhone 17 Pro: ring y 230-304 of a 323 px HUD, Settings at 237-281; Den caption to ~245). Five buttons with captions need ~290 px; ~225 px are free above the ring.
+- **Fix:** `Config/HudLayout.luau` + `HudController` `relayout()`: on touch screens (touch, no keyboard) the buttons in `TouchSecondColumn` (Den, Settings) move to `LeftStack2`, a second column one button + `ColumnGapScale` (0.6) to the right of `LeftStack`, same top. Rail now: Backpack / Map / Shop in column 1, Den / Settings in column 2. PC / keyboard keeps one column (re-checked). Off switch: `TouchSecondColumnEnabled = false`. Button names, callbacks (`HudController.bind`) and captions are unchanged.
+- **Checked (Device Simulator, both places):** iPhone 17 Pro rail bottom 187 vs ring top 230; Galaxy A06 rail bottom 180 vs ring top 187; all captions TextFits.
+
 ## 9. Implementation status (2026-12-06)
 | Built | Stubbed / TODO |
 |---|---|
