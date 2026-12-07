@@ -29,6 +29,7 @@ local CombatService = require(script.Parent.CombatService)
 local BuildService = require(script.Parent.BuildService)
 local DenService = require(script.Parent.DenService)
 local PresenceService = require(script.Parent.PresenceService)
+local BatchService = require(script.Parent.BatchService)  -- feedback #3: rob only inside your settlement batch
 
 export type HaulPart = { uid: string, kind: "Snack" | "Crumbs" | "Item", key: string?, crumbs: number, item: Types.PantryItem? }
 type Haul = { plot: number, ownerId: number, parts: { HaulPart } }
@@ -89,7 +90,7 @@ function RaidService.raidError(raider: Player, plot: number): Types.ErrorCode?
 	if not owner or not root then
 		return "Unavailable"
 	end
-	if owner == raider or Util.sameCrew(owner, raider) then
+	if owner == raider or Util.sameCrew(owner, raider) or not BatchService.canRob(raider, owner) then
 		return "NotEligible"
 	end
 	if Util.team(raider) ~= "Bandit" or not Util.isHollow(root.Position) or not Util.inTagged("BurrowRing", root.Position) then

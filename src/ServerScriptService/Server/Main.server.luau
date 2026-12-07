@@ -47,6 +47,7 @@ local core: { Service } = {
 	svc("ShopService"),
 	svc("EconomyService"),
 	svc("SeasonService"),
+	svc("BatchService"),      -- feedback #3: settlement batches (Config/Batches); RaidService asks canRob
 	svc("PresenceService"),
 	svc("MovementService"),
 	svc("CritterService"),
