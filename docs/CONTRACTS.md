@@ -964,6 +964,13 @@ No new RemoteEvents/RemoteFunctions. Bots send the existing client intents serve
 | 7 | Species select: `RequestSetSpecies` validates against `Critters.AllSpecies`; the handler accepts starters always, other species only when `permanent.spin.species[sp] == true`, never `needsModel`. |
 | 8 | World: `SpinMachine` tag (BasePart / Attachment / Model, attr `PlotIndex`; 0 = shared). SpinService adds ProximityPrompt `SpinPrompt` (attr `SpinMachine` = true, HoldDuration 0, range 10). Client `SpinController` (ScreenGui `Spin`, DisplayOrder 34) opens on that prompt and hides prompts on other players' dens locally. |
 
+#### 8n. Ambient birds (owner feedback #2 C12, 2026-12-06, NOTES row 44)
+| # | Contract |
+|---|---|
+| 1 | Config `Shared/Config/Birds.luau`: `Enabled`, `ActiveRange` 240, scare rule (`ScareClose` 5 studs always; within `ScareRadius` 14 when moving faster than `ScareSpeed` 7), far LOD (`FarRange` 120 -> every `FarUpdateEvery` 3rd frame), `Kinds` (Gull / Pigeon: speeds, flap, glide, circle height/radius, air/ground times), `Zones` ({id, place = PlaceRole, kind, center, radius, count, airShare}; 5 gull coast stretches, 3 pigeon squares, Crumbton only). |
+| 2 | Art: `ReplicatedStorage.Assets.Birds.<Gull|Pigeon>` = Model {Body, WingL, WingR} built by `tools/studio/BuildBirdKits.luau` from the Blender birds (`Assets/blender/build_birds.py`, ids in `out/birds_report.json`). Pivot = feet, front -Z; wings carry attr `HingeLocal` (CFrame, shoulder hinge in wing space). No template = that kind skipped (no placeholder art). |
+| 3 | Client only: `Controllers/BirdController.luau` (started in Main after WaterController) builds client-local models in `workspace.AmbientBirds` for zones within range of the camera, drops them when out of range. Scarers = players + `RuntimeNpcs` + `RuntimeTownsfolk` roots (speed from position delta, 5 Hz). States ground / air / land; one BulkMoveTo per frame. No remotes, no server state, nothing collides or is queryable. |
+
 ## 9. Implementation status (2026-12-06)
 | Built | Stubbed / TODO |
 |---|---|

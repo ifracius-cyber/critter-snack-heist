@@ -1,0 +1,202 @@
+{
+  "style": "chunky cartoon birds, flat palette colours from one shared 256px atlas (C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\fbx\\birds\\birds_Color.png); no N/R/M maps",
+  "axes": "Roblox axes; bird faces Roblox -Z (NormalId.Front), up +Y. Body pivot = bottom centre between the feet (ground). Wing pivot = shoulder hinge. Blender (x,y,z) -> Roblox (x,z,-y).",
+  "wing_motion": {
+    "place": "wingCFrame = bodyPivotCFrame * CFrame.new(hinge_offset_from_body_origin)",
+    "flap": "left wing: * CFrame.Angles(0, 0, -a) raises it (a > 0); right wing: * CFrame.Angles(0, 0, a) raises it. Rotation is about the hinge's Roblox Z (front-back) axis.",
+    "fold_left": "* CFrame.Angles(math.rad(10),0,0) * CFrame.Angles(0, math.rad(88), 0) * CFrame.Angles(math.rad(-60),0,0)   (tip points back along +Z, wing hugs the body side)",
+    "fold_right": "* CFrame.Angles(math.rad(10),0,0) * CFrame.Angles(0, math.rad(-88), 0) * CFrame.Angles(math.rad(60),0,0)"
+  },
+  "birds": {
+    "gull": {
+      "pieces": {
+        "gull_body": {
+          "tris": 476,
+          "budget": 600,
+          "size_studs": [
+            0.799,
+            1.392,
+            2.189
+          ],
+          "bounds_min": [
+            -0.3994,
+            0.0,
+            1.0571
+          ],
+          "bounds_max": [
+            0.3994,
+            1.392,
+            -1.1318
+          ],
+          "note": "bounds are relative to the piece's own pivot (Roblox axes)",
+          "fbx": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\fbx\\birds\\gull_body.fbx"
+        },
+        "gull_wing_l": {
+          "tris": 104,
+          "budget": 150,
+          "size_studs": [
+            2.01,
+            0.126,
+            0.642
+          ],
+          "bounds_min": [
+            -1.95,
+            -0.0062,
+            0.3812
+          ],
+          "bounds_max": [
+            0.06,
+            0.1196,
+            -0.2604
+          ],
+          "note": "bounds are relative to the piece's own pivot (Roblox axes)",
+          "hinge_offset_from_body_origin": [
+            -0.34,
+            0.912,
+            -0.07
+          ],
+          "spread_direction": "-X",
+          "fbx": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\fbx\\birds\\gull_wing_l.fbx"
+        },
+        "gull_wing_r": {
+          "tris": 104,
+          "budget": 150,
+          "size_studs": [
+            2.01,
+            0.126,
+            0.642
+          ],
+          "bounds_min": [
+            -0.06,
+            -0.0062,
+            0.3812
+          ],
+          "bounds_max": [
+            1.95,
+            0.1196,
+            -0.2604
+          ],
+          "note": "bounds are relative to the piece's own pivot (Roblox axes)",
+          "hinge_offset_from_body_origin": [
+            0.34,
+            0.912,
+            -0.07
+          ],
+          "spread_direction": "+X",
+          "fbx": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\fbx\\birds\\gull_wing_r.fbx"
+        }
+      },
+      "spread_size_studs_WxHxD": [
+        4.58,
+        1.392,
+        2.189
+      ],
+      "length_studs": 2.189,
+      "wingspan_studs": 4.58,
+      "target": {
+        "length": 2.2,
+        "span": 4.4
+      }
+    },
+    "pigeon": {
+      "pieces": {
+        "pigeon_body": {
+          "tris": 588,
+          "budget": 600,
+          "size_studs": [
+            0.533,
+            0.838,
+            1.29
+          ],
+          "bounds_min": [
+            -0.2663,
+            0.0,
+            0.6995
+          ],
+          "bounds_max": [
+            0.2663,
+            0.838,
+            -0.5903
+          ],
+          "note": "bounds are relative to the piece's own pivot (Roblox axes)",
+          "fbx": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\fbx\\birds\\pigeon_body.fbx"
+        },
+        "pigeon_wing_l": {
+          "tris": 136,
+          "budget": 150,
+          "size_studs": [
+            1.08,
+            0.06,
+            0.42
+          ],
+          "bounds_min": [
+            -1.02,
+            -0.0049,
+            0.2436
+          ],
+          "bounds_max": [
+            0.06,
+            0.0556,
+            -0.1764
+          ],
+          "note": "bounds are relative to the piece's own pivot (Roblox axes)",
+          "hinge_offset_from_body_origin": [
+            -0.22,
+            0.538,
+            -0.04
+          ],
+          "spread_direction": "-X",
+          "fbx": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\fbx\\birds\\pigeon_wing_l.fbx"
+        },
+        "pigeon_wing_r": {
+          "tris": 136,
+          "budget": 150,
+          "size_studs": [
+            1.08,
+            0.06,
+            0.42
+          ],
+          "bounds_min": [
+            -0.06,
+            -0.0049,
+            0.2436
+          ],
+          "bounds_max": [
+            1.02,
+            0.0556,
+            -0.1764
+          ],
+          "note": "bounds are relative to the piece's own pivot (Roblox axes)",
+          "hinge_offset_from_body_origin": [
+            0.22,
+            0.538,
+            -0.04
+          ],
+          "spread_direction": "+X",
+          "fbx": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\fbx\\birds\\pigeon_wing_r.fbx"
+        }
+      },
+      "spread_size_studs_WxHxD": [
+        2.48,
+        0.838,
+        1.29
+      ],
+      "length_studs": 1.29,
+      "wingspan_studs": 2.48,
+      "target": {
+        "length": 1.3,
+        "span": 2.4
+      }
+    }
+  },
+  "previews": [
+    "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\previews\\birds\\gull_spread.png",
+    "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\previews\\birds\\gull_folded.png",
+    "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\previews\\birds\\pigeon_spread.png",
+    "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\previews\\birds\\pigeon_folded.png"
+  ],
+  "contact_sheet": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\previews\\birds\\contact_sheet.png",
+  "asset_ids": {"gull_body": 118662521532348, "gull_wing_l": 137944041074893, "gull_wing_r": 70459585233443, "pigeon_body": 136711838472898, "pigeon_wing_l": 84345973907330, "pigeon_wing_r": 113448026637532, "_note": "uploaded 2026-12-07 via Open Cloud, creator user 1165289534, all moderation Approved"},
+  "blend": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\Assets\\blender\\out\\birds.blend",
+  "failures": []
+}
