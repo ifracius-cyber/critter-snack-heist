@@ -10,6 +10,8 @@
 --   4. Place each rectangle's top 0.35 below its lowest cell.
 -- Output: StaticGeometry.MapHolePatch, which is rebuilt on every run; the previous folder is parked in
 -- ServerStorage.PendingAssets as MapHolePatch_old_<time>. UnderMapService (server) is the runtime safety net.
+-- AFTER EVERY RUN: run tools/studio/HideExposedUnderlay.luau (feedback #3). The strips reach under the grass lip at
+-- the coast and show from the sea as a black stepped ledge; that pass makes the edge runs invisible colliders.
 local CS = game:GetService("CollectionService")
 local SS = game:GetService("ServerStorage")
 local STEP, LOW, HIGH, KEEP_OUT = 4, -0.6, 2.5, 14
