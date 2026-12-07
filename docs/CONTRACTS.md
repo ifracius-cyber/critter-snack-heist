@@ -985,6 +985,14 @@ No new RemoteEvents/RemoteFunctions. Bots send the existing client intents serve
 | 2 | Server `Services/WeatherService.luau` (core list, both places): workspace attrs `Weather` (string) + `WeatherSince` (server time). Studio hook: workspace attr `WeatherLock` (preset name) applies at once and holds. No remotes, no gameplay effect. |
 | 3 | Client `Controllers/EnvironmentController.luau` (after GlowController) owns, client-locally: `Lighting.ClockTime` (from `workspace:GetServerTimeNow()`, so every player shares the sky; Studio hook workspace attr `ClockOverride`), Lighting Brightness / Ambient / OutdoorAmbient / Exposure / Env scales (day = the place's authored values, night = Config), Atmosphere Density/Haze/Offset/Color/Decay, Terrain Clouds, the place ColorCorrection Saturation (not KoDesaturate), `workspace.GlobalWind`, workspace attr `EnvDim` (0..1, read by GlowController §8o) and folder `workspace.ClientWeather` (Rain + Leaves emitters; rain off under a roof within 40 studs; leaves off with reduced motion and in the Hollow). WindController sway follows GlobalWind unchanged. Nothing else may write these Lighting values at runtime (LightingPreset.luau is an Edit-time tool only). |
 
+#### 8q. Desert wind: tumbleweeds + blowing sand (owner feedback #2 D16, 2026-12-06, NOTES row 47)
+- **Where:** the Hollow only (`Config/Desert.Places`). Client-only and cosmetic: `DesertController` (StarterPlayerScripts), nothing on the server, no remotes.
+- **Tumbleweed model:** `ReplicatedStorage.Assets.Desert.Tumbleweed`, one MeshPart from Blender (`assets/blender/build_tumbleweed.py`, 1056 tris, Model asset 136694312465693), built by `tools/studio/BuildDesertKit.luau` (Edit, idempotent, old kit parked in PendingAssets.Desert_Old). Attribute `RollRadius`. No collision, query, touch or shadow.
+- **Tumbleweeds:** `Desert.Tumbleweed.Count` (6) clones in `workspace.ClientDesert`. They spawn on open terrain 45-85 studs upwind of the camera, roll downwind at `max(MinSpeed, flatWind * SpeedPerWind)`, hop and spin about their own axis, steer round walls (forward ray) and follow the ground (down ray). Recycled past `Despawn` studs. One BulkMoveTo per frame.
+- **Sand:** one part with two emitters (`Grains`: small dark specks; `Wisps`: soft smoke dust), tilted `Lift` degrees up from the wind line, kept `Box` studs around and ahead of the camera. Rates scale with the flat wind magnitude (`GrainsPerWind`, `WispsPerWind`), so Windy (about 190 grains/s) blows hard and Clear (about 70) is a light drift.
+- **Off:** under a roof, with no ground below, or with reduced motion (player attr `LocalReducedMotion`).
+- **Wind source:** `workspace.GlobalWind` from EnvironmentController (§8p).
+
 ## 9. Implementation status (2026-12-06)
 | Built | Stubbed / TODO |
 |---|---|

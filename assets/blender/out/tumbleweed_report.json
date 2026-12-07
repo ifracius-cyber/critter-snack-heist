@@ -1,0 +1,21 @@
+{
+  "style": "loose ball of dry twigs (24 arcs, 3-sided tubes); untextured, game sets MeshPart.Color",
+  "tris": 1056,
+  "budget": 1100,
+  "size_studs": [
+    2.842,
+    2.822,
+    2.711
+  ],
+  "roll_radius": 1.421,
+  "pivot": "ball centre",
+  "suggested_color_rgb": [
+    196,
+    152,
+    96
+  ],
+  "preview": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\assets\\blender\\out\\previews\\tumbleweed\\tumbleweed.png",
+  "fbx": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\assets\\blender\\out\\fbx\\tumbleweed\\tumbleweed.fbx",
+  "blend": "C:\\Users\\ifrac\\OneDrive\\Documents\\Roblox Games\\Rob Run Recreation\\assets\\blender\\out\\tumbleweed.blend",
+  "failures": []
+}
