@@ -956,5 +956,29 @@
         "M": 138745788546259
       }
     }
+  },
+  "tree_grate_v2": {
+    "_note": "Street tree grate v2 (replaces dt_tree_grate black slab). build_tree_grate.py, uploaded 2026-12-07, creator user 1165289534, moderation Approved. 4 x 0.12 x 4 studs, pivot = trunk centre at the bottom; scale X/Z uniformly to ~2.4 on narrow sidewalks. Textures: Decal id -> Image id (use the Image ids in SurfaceAppearance).",
+    "model": 134565544526598,
+    "mesh": 124548946705695,
+    "size": [
+      4.0,
+      0.12,
+      4.0
+    ],
+    "tris": 638,
+    "lod1_tris": 150,
+    "decals": {
+      "C": 122833313286344,
+      "N": 103692028996128,
+      "R": 74136154763430,
+      "M": 76217255480065
+    },
+    "textures": {
+      "C": 87990139456852,
+      "N": 126844695662723,
+      "R": 103789194015625,
+      "M": 77265092446466
+    }
   }
 }

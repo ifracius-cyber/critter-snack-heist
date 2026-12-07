@@ -1,0 +1,52 @@
+{
+  "blender": "5.3.0",
+  "style": "stylized PBR (cartoon cast iron)",
+  "tri_budget": 660,
+  "lod1_target": 150,
+  "replaces": "dt_tree_grate (build_crumbton_island.py k_tree_grate)",
+  "studio": {
+    "pivot": "trunk centre, bottom (y=0)",
+    "footprint_studs": [
+      4.0,
+      4.0
+    ],
+    "narrow_sidewalk_scale": "uniform X/Z to ~2.4 studs (0.6)",
+    "collision": "none needed (walkable); CanCollide off or Box"
+  },
+  "blend": "tree_grate_v2.blend",
+  "preview": "previews/tree_grate_v2.png",
+  "fbx_written": [
+    "fbx/tree_grate_v2/tree_grate_v2.fbx",
+    "fbx/tree_grate_v2/tree_grate_v2_LOD1.fbx"
+  ],
+  "assets": [
+    {
+      "id": "tree_grate_v2",
+      "kind": "StreetProp",
+      "budget": 660,
+      "tris": 638,
+      "size": [
+        4.0,
+        4.0,
+        0.12
+      ],
+      "ok": true,
+      "issues": [],
+      "notes": [
+        "raw 638 tris, 8s"
+      ],
+      "lod1_tris": 150,
+      "texture": "512x512",
+      "maps": [
+        "fbx/tree_grate_v2/tree_grate_v2_Color.png",
+        "fbx/tree_grate_v2/tree_grate_v2_Normal.png",
+        "fbx/tree_grate_v2/tree_grate_v2_Roughness.png",
+        "fbx/tree_grate_v2/tree_grate_v2_Metalness.png"
+      ],
+      "fbx": [
+        "fbx/tree_grate_v2/tree_grate_v2.fbx",
+        "fbx/tree_grate_v2/tree_grate_v2_LOD1.fbx"
+      ]
+    }
+  ]
+}
