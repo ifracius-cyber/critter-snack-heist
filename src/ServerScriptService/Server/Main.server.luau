@@ -67,6 +67,7 @@ local core: { Service } = {
 	svc("RewardService"),
 	svc("RewardedAdService"),
 	svc("LeaderboardService"),
+	svc("WeatherService"),    -- D15 cosmetic weather pick (workspace Weather/WeatherSince); clients draw it (Config/Weather)
 }
 
 -- Crumbton: heist zones, Golden Snacks, Pen, Rangers, tutorial, AI bots.

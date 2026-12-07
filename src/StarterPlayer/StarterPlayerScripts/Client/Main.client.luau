@@ -64,6 +64,8 @@
 	  WaterSurface Textures (Ripple/Sparkle) offsets + fade; ShoreFoam MeshParts pulse/lap CFrames -- WaterController
 	  workspace.AmbientBirds (client-local folder of bird models) -- BirdController
 	  Lights tagged GlowLight (Enabled/Brightness), parts tagged GlowSurface (Material) -- GlowController
+	  Lighting (ClockTime, Brightness, ambients), Atmosphere, Clouds, workspace.GlobalWind + attribute EnvDim,
+	  workspace.ClientWeather (Rain / Leaves emitters) -- EnvironmentController
 ]]
 
 local Controllers = script.Parent.Controllers
@@ -82,6 +84,7 @@ local WindController = require(Controllers.WindController)
 local WaterController = require(Controllers.WaterController)
 local BirdController = require(Controllers.BirdController)
 local GlowController = require(Controllers.GlowController)
+local EnvironmentController = require(Controllers.EnvironmentController)
 local NeonSignController = require(Controllers.NeonSignController)
 local NpcAwarenessController = require(Controllers.NpcAwarenessController)
 local HoldUpController = require(Controllers.HoldUpController)
@@ -117,6 +120,7 @@ start("WindController", WindController.init) -- foliage sway (tag WindSway) + pa
 start("WaterController", WaterController.init) -- ocean ripple/sparkle drift (tag WaterSurface) + shore foam pulse (tag ShoreFoam)
 start("BirdController", BirdController.init) -- ambient gulls (coast) + pigeons (downtown squares) that scatter; client-only (Config/Birds)
 start("GlowController", GlowController.init) -- night glow: tagged lamp lights on from dusk to dawn, nearest 32 only (Config/Glow)
+start("EnvironmentController", EnvironmentController.init) -- D15 day/night clock + weather blend (Lighting, GlobalWind, EnvDim) + camera rain/leaves (Config/Weather)
 start("NeonSignController", NeonSignController.init) -- shop neon signs: day/night look + HeistZone State (tag NeonSign)
 start("NpcAwarenessController", NpcAwarenessController.init) -- "?" -> "!" sight meters, call meter, "Paws up!" (CONTRACTS §8g)
 start("HoldUpController", HoldUpController.init) -- context action "Hold Up" on townsfolk

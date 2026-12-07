@@ -978,6 +978,13 @@ No new RemoteEvents/RemoteFunctions. Bots send the existing client intents serve
 | 2 | Tags: `GlowLight` (a Light; attrs `GlowBase` = night brightness, optional `GlowMin` 0..1 = darkness floor) and `GlowSurface` (BasePart; Neon at night, attr `DayMaterial` by day). Set in Edit by `tools/studio/TagGlowSources.luau` (Crumbton: 46 street lanterns + 3 lobby lamps + 6 island lamp heads get new lights; 72 plaza LampLights + 2 ranger HQ lanterns tagged; Snack-o-Matic template light. Hollow: 20 den spin machines + kit). Tagged lights are saved `Enabled = false`. |
 | 3 | Client only: `Controllers/GlowController.luau` (after BirdController). Darkness from `Lighting.ClockTime`, raised by workspace attr `EnvDim` (0..1, written by the weather owner, D15). Every 0.5 s: nearest `MaxLights` tagged lights in the world (templates outside workspace skipped) within `Range` are on at `GlowBase * max(dark, GlowMin) * edge fade`; the rest off. Never writes Lighting. Interior LightRigs, neon signs, HomeLight and gadget lights are not tagged. |
 
+#### 8p. Weather + day/night (owner feedback #2 D15, 2026-12-06, NOTES row 46)
+| # | Contract |
+|---|---|
+| 1 | Config `Shared/Config/Weather.luau`: `Day` (CycleSeconds 1200, DayShare 0.7, Night look), `Pools` per place (City: Clear 50 / Windy 20 / Rain 15 / Fog 15; Hollow: Clear 60 / Windy 40), `Presets` (absolute `Wind`, `Dim`; Atmosphere / Clouds values RELATIVE to the place's authored look), BlendSeconds 25, StayMin/Max 240-420, overcast/fog colours, rain + leaf emitter settings, `LeavesIn`. |
+| 2 | Server `Services/WeatherService.luau` (core list, both places): workspace attrs `Weather` (string) + `WeatherSince` (server time). Studio hook: workspace attr `WeatherLock` (preset name) applies at once and holds. No remotes, no gameplay effect. |
+| 3 | Client `Controllers/EnvironmentController.luau` (after GlowController) owns, client-locally: `Lighting.ClockTime` (from `workspace:GetServerTimeNow()`, so every player shares the sky; Studio hook workspace attr `ClockOverride`), Lighting Brightness / Ambient / OutdoorAmbient / Exposure / Env scales (day = the place's authored values, night = Config), Atmosphere Density/Haze/Offset/Color/Decay, Terrain Clouds, the place ColorCorrection Saturation (not KoDesaturate), `workspace.GlobalWind`, workspace attr `EnvDim` (0..1, read by GlowController §8o) and folder `workspace.ClientWeather` (Rain + Leaves emitters; rain off under a roof within 40 studs; leaves off with reduced motion and in the Hollow). WindController sway follows GlobalWind unchanged. Nothing else may write these Lighting values at runtime (LightingPreset.luau is an Edit-time tool only). |
+
 ## 9. Implementation status (2026-12-06)
 | Built | Stubbed / TODO |
 |---|---|
