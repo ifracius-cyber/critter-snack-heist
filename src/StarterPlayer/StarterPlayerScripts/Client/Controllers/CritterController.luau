@@ -125,12 +125,19 @@ local function setup(char: Model)
 			local st = hum:GetState()
 			local clip = CritterAnim.pickLoco(speed, fill, st == Enum.HumanoidStateType.Swimming,
 				st == Enum.HumanoidStateType.Freefall, player:GetAttribute("Sneaking") == true)
-			stillFor = if clip == "idle" then stillFor + dt else 0
-			if clip == "idle" and stillFor > FIDGET_EVERY then
+			local riding = player:GetAttribute("RideId")
+			if type(riding) == "string" and riding ~= "" then
+				-- owner 2026-12-08: sitting in your car (RideService welds the car under the root)
 				stillFor = 0
-				anim:play("idle2", 0.3, false)
+				anim:setLoco("ride_sit")
+			else
+				stillFor = if clip == "idle" then stillFor + dt else 0
+				if clip == "idle" and stillFor > FIDGET_EVERY then
+					stillFor = 0
+					anim:play("idle2", 0.3, false)
+				end
+				anim:setLoco(clip, speed)
 			end
-			anim:setLoco(clip, speed)
 		end
 
 		-- blinks

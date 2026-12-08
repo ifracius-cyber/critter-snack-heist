@@ -1,0 +1,192 @@
+{
+  "blender": "5.3.0",
+  "style": "stylized PBR (cartoon tortoise-shell kart)",
+  "tri_budget": 4000,
+  "studio": {
+    "model_pivot": "ground-contact centre (tyre bottoms y=0), front = -Z",
+    "axes": "Roblox (x, y, z) = Blender (x, z, -y)",
+    "wheels": "pivot = axle centre, spin about local X",
+    "seat_point_roblox": [
+      0.0,
+      1.32,
+      0.85
+    ],
+    "cargo_point_roblox": [
+      0.0,
+      1.19,
+      3.05
+    ],
+    "collision": "Body CollisionFidelity Box / Hull; wheels CanCollide off"
+  },
+  "blend": "car_shellby_v1.blend",
+  "previews": [
+    "previews/car_shellby_v1.png",
+    "previews/car_shellby_v1_rear.png"
+  ],
+  "fbx_written": [
+    "fbx/car_shellby_v1/car_shellby_v1.fbx",
+    "fbx/car_shellby_v1/car_shellby_v1_LOD1.fbx"
+  ],
+  "assets": [
+    {
+      "id": "car_shellby_v1",
+      "kind": "Vehicle",
+      "budget": 4000,
+      "tris": 3882,
+      "size_blender_xyz": [
+        5.04,
+        7.44,
+        3.473
+      ],
+      "size_roblox_xyz": [
+        5.04,
+        3.473,
+        7.44
+      ],
+      "parts": {
+        "Body": {
+          "tris": 2858,
+          "size": [
+            3.7,
+            7.44,
+            3.003
+          ],
+          "pivot_blender": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "pivot_roblox": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "bbox_centre_local_blender": [
+            0.0,
+            0.0,
+            1.971
+          ],
+          "non_tri": 0,
+          "xform_ok": true,
+          "lod1_tris": 1428
+        },
+        "Wheel_FL": {
+          "tris": 256,
+          "size": [
+            0.68,
+            1.6,
+            1.6
+          ],
+          "pivot_blender": [
+            -2.15,
+            2.35,
+            0.8
+          ],
+          "pivot_roblox": [
+            -2.15,
+            0.8,
+            -2.35
+          ],
+          "bbox_centre_local_blender": [
+            -0.03,
+            0.0,
+            0.0
+          ],
+          "non_tri": 0,
+          "xform_ok": true,
+          "lod1_tris": 128
+        },
+        "Wheel_FR": {
+          "tris": 256,
+          "size": [
+            0.68,
+            1.6,
+            1.6
+          ],
+          "pivot_blender": [
+            2.15,
+            2.35,
+            0.8
+          ],
+          "pivot_roblox": [
+            2.15,
+            0.8,
+            -2.35
+          ],
+          "bbox_centre_local_blender": [
+            0.03,
+            0.0,
+            0.0
+          ],
+          "non_tri": 0,
+          "xform_ok": true,
+          "lod1_tris": 128
+        },
+        "Wheel_RL": {
+          "tris": 256,
+          "size": [
+            0.68,
+            1.6,
+            1.6
+          ],
+          "pivot_blender": [
+            -2.15,
+            -2.35,
+            0.8
+          ],
+          "pivot_roblox": [
+            -2.15,
+            0.8,
+            2.35
+          ],
+          "bbox_centre_local_blender": [
+            -0.03,
+            -0.0,
+            0.0
+          ],
+          "non_tri": 0,
+          "xform_ok": true,
+          "lod1_tris": 128
+        },
+        "Wheel_RR": {
+          "tris": 256,
+          "size": [
+            0.68,
+            1.6,
+            1.6
+          ],
+          "pivot_blender": [
+            2.15,
+            -2.35,
+            0.8
+          ],
+          "pivot_roblox": [
+            2.15,
+            0.8,
+            2.35
+          ],
+          "bbox_centre_local_blender": [
+            0.03,
+            -0.0,
+            0.0
+          ],
+          "non_tri": 0,
+          "xform_ok": true,
+          "lod1_tris": 128
+        }
+      },
+      "ok": true,
+      "issues": [],
+      "notes": [
+        "raw 3882 tris, 39s"
+      ],
+      "texture": "1024x1024",
+      "maps": {
+        "Color": "fbx/car_shellby_v1/car_shellby_v1_Color.png",
+        "Normal": "fbx/car_shellby_v1/car_shellby_v1_Normal.png",
+        "Roughness": "fbx/car_shellby_v1/car_shellby_v1_Roughness.png",
+        "Metalness": "fbx/car_shellby_v1/car_shellby_v1_Metalness.png"
+      }
+    }
+  ]
+}

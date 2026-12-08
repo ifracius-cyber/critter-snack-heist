@@ -133,6 +133,7 @@ start("NpcAwarenessController", NpcAwarenessController.init) -- "?" -> "!" sight
 start("HoldUpController", HoldUpController.init) -- context action "Hold Up" on townsfolk
 start("DenCompassController", DenCompassController.init) -- The Hollow: own den + discovered dens edge pips
 start("CritterController", CritterController.init) -- Blender critter: animations + tail fade vs camera
+start("RideWheelController", require(Controllers.RideWheelController).init) -- owner 2026-12-08: car wheels spin with speed
 start("ZoneRingController", ZoneRingController.init) -- heist-site rings above the shops, distance fade
 start("MapController", MapController.init) -- island map (M / Map button)
 start("BackpackController", BackpackController.init) -- backpack panel (B / Backpack button)

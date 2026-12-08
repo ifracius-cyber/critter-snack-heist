@@ -148,9 +148,39 @@ for _, d in sg:GetDescendants() do
 end
 ovP:AddToFilter(fol) -- foliage spacing is handled by the point hash, not by overlap
 
+-- Beaches: the flat sand at Bakery Beach etc. is drawn on the IslandGrass top, with the
+-- *_IslandSand / *_IslandSandWet skirt underneath, so the top hit alone says "grass".
+-- Owner rule: no trees/bushes/clumps on any beach. Reject any point with a sand layer
+-- under it or within 16 studs of one.
+local islandOnly = RaycastParams.new()
+islandOnly.FilterType = Enum.RaycastFilterType.Include
+islandOnly.FilterDescendantsInstances = { sg.Island }
+local function sandUnder(x, z)
+	local origin = Vector3.new(x, 400, z)
+	for _ = 1, 6 do
+		local r = workspace:Raycast(origin, Vector3.new(0, -500, 0), islandOnly)
+		if not r then return false end
+		if r.Instance.Name:match("_IslandSand") then return true end
+		origin = r.Position - Vector3.new(0, 0.05, 0)
+	end
+	return false
+end
+local function nearBeach(x, z)
+	if sandUnder(x, z) then return true end
+	for _, rad in { 8, 12, 16 } do
+		for k = 0, 7 do
+			local a = k * math.pi / 4
+			if sandUnder(x + math.cos(a) * rad, z + math.sin(a) * rad) then return true end
+		end
+	end
+	return false
+end
+
 local function grassAt(x, z)
 	local r = workspace:Raycast(Vector3.new(x, 400, z), Vector3.new(0, -500, 0), rayP)
-	if r and r.Instance.Name:match("_IslandGrass$") and r.Normal.Y > 0.9 then return r.Position.Y end
+	if r and r.Instance.Name:match("_IslandGrass$") and r.Normal.Y > 0.9 and not nearBeach(x, z) then
+		return r.Position.Y
+	end
 	return nil
 end
 local function volFree(x, y, z, rad, y0, y1)

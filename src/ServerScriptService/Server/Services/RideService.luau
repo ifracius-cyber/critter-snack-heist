@@ -123,7 +123,70 @@ local function applySpeed(player: Player)
 end
 
 ------------------------------------------------------------------ chassis
+-- Owner 2026-12-08 cars: a Blender car template (ReplicatedStorage.Assets.Rides.<rideId> or .Default) replaces the
+-- box when present. Template: PrimaryPart "Body", wheels named "Wheel_*" (pivot = axle), model pivot = ground under
+-- the car, attribute SeatOffset (Vector3, model space) = where the driver's root sits. Wheels get Motor6Ds so the
+-- client (RideWheelController) can spin them with Motor6D.Transform; everything else is welded to Body.
+local function carTemplate(rideId: string): Model?
+	local assets = ReplicatedStorage:FindFirstChild("Assets")
+	local folder = assets and assets:FindFirstChild(Rides.Behaviour.ModelFolder)
+	if not folder then
+		return nil
+	end
+	local t = folder:FindFirstChild(rideId) or folder:FindFirstChild("Default")
+	return if t and t:IsA("Model") and t.PrimaryPart then t else nil
+end
+
+local function buildCar(template: Model, rideId: string): Model
+	local model = template:Clone()
+	model.Name = rideId
+	local body = model.PrimaryPart :: BasePart
+	for _, d in model:GetDescendants() do
+		if d:IsA("JointInstance") or d:IsA("WeldConstraint") then
+			d:Destroy()   -- template joints are rebuilt below
+		end
+	end
+	for _, d in model:GetDescendants() do
+		if d:IsA("BasePart") then
+			d.Anchored = false
+			d.CanCollide = false
+			d.CanTouch = false
+			d.CanQuery = false
+			d.Massless = true
+			if d ~= body then
+				if string.sub(d.Name, 1, 6) == "Wheel_" then
+					local m = Instance.new("Motor6D")
+					m.Name = "WheelMotor"
+					m.Part0 = body
+					m.Part1 = d
+					m.C0 = body.CFrame:ToObjectSpace(d.CFrame)
+					m.Parent = d
+				else
+					local w = Instance.new("WeldConstraint")
+					w.Part0 = body
+					w.Part1 = d
+					w.Parent = d
+				end
+			end
+		end
+	end
+	model:SetAttribute("IsCar", true)
+	return model
+end
+
 local function buildChassis(rideId: string, owner: Player): Model
+	local template = carTemplate(rideId)
+	if template then
+		local car = buildCar(template, rideId)
+		local _, cap = stats(owner, rideId)
+		car:SetAttribute("RideId", rideId)
+		car:SetAttribute("OwnerUserId", owner.UserId)
+		car:SetAttribute("SaddleWeight", 0)
+		car:SetAttribute("SaddleCap", cap)
+		car:SetAttribute("IsRobux", (Rides.Rides[rideId] and Rides.Rides[rideId].kind == "Robux") == true)
+		CollectionService:AddTag(car, "Ride")
+		return car
+	end
 	local model = Instance.new("Model")
 	model.Name = rideId
 	local body = Instance.new("Part")
@@ -155,7 +218,17 @@ local function mount(player: Player, a: Active)
 	end
 	local body = a.model.PrimaryPart :: BasePart
 	body.Anchored = false
-	a.model:PivotTo(root.CFrame * CFrame.new(0, -2.5, 0))
+	if a.model:GetAttribute("IsCar") == true then
+		-- wheels on the ground under the critter, driver's root over the seat
+		local hum = char:FindFirstChildOfClass("Humanoid")
+		local drop = (if hum then hum.HipHeight else 2) + root.Size.Y / 2
+		local seat = a.model:GetAttribute("SeatOffset")
+		local s = if typeof(seat) == "Vector3" then seat else Vector3.zero
+		local flat = CFrame.lookAt(root.Position, root.Position + Vector3.new(root.CFrame.LookVector.X, 0, root.CFrame.LookVector.Z))
+		a.model:PivotTo(flat * CFrame.new(-s.X, -drop, -s.Z))
+	else
+		a.model:PivotTo(root.CFrame * CFrame.new(0, -2.5, 0))
+	end
 	local weld = Instance.new("WeldConstraint")
 	weld.Name = "RideWeld"
 	weld.Part0 = root
@@ -164,6 +237,9 @@ local function mount(player: Player, a: Active)
 	a.model.Parent = char
 	a.mounted = true
 	Util.setAttr(player, "RideId", a.rideId)
+	if a.rideId ~= "ride_ostrich" then
+		Util.setAttr(player, "LastRideId", a.rideId)
+	end
 	applySpeed(player)
 end
 
@@ -228,7 +304,7 @@ local function spawnSpotOk(player: Player, rideId: string): boolean
 		end
 		return false
 	end
-	if Util.inTagged("HeistZone", pos) or Util.inTagged("PlazaSafeZone", pos) then
+	if Util.inTagged("HeistZone", pos) or (Rides.Behaviour.AutoParkInPlaza and Util.inTagged("PlazaSafeZone", pos)) then
 		return false   -- auto-park areas
 	end
 	if Util.nearestTagged("RideGarage", pos, range) then
@@ -288,6 +364,79 @@ local function handleRide(player: Player, payload: Types.RidePayload)
 	active[player] = newActive
 	mount(player, newActive)
 	syncSaddle(player)
+end
+
+------------------------------------------------------------------ spawn in your car (owner 2026-12-08)
+-- The ride a player gets on spawn: Rangers on shift ride the Patrol Ostrich; otherwise the last ride used this
+-- session if still owned, else the best owned ride (highest effective tier; Robux beats Crumb at the same tier).
+function RideService.bestRide(player: Player): string
+	if Util.team(player) == "Ranger" then
+		return "ride_ostrich"
+	end
+	local last = Util.strAttr(player, "LastRideId", "")
+	if last ~= "" and last ~= "ride_ostrich" and RideService.owns(player, last) then
+		return last
+	end
+	local best, bestScore = "ride_tortoise", -1
+	for id, def in Rides.Rides do
+		if def.kind ~= "Ranger" and RideService.owns(player, id) then
+			local score = def.tier * 2 + (if def.kind == "Robux" then 1 else 0)
+			if score > bestScore then
+				best, bestScore = id, score
+			end
+		end
+	end
+	return best
+end
+
+local mountPending: { [Player]: boolean } = {}
+
+-- Puts the player in their ride wherever they are (no garage / dock needed). Quietly does nothing when they can't
+-- ride right now (KO, pen, hiding, carrying a crate, in a heist zone, already riding).
+function RideService.autoMount(player: Player): boolean
+	if not Rides.Behaviour.SpawnInRide or mountPending[player] then
+		return false
+	end
+	local root = Util.getRoot(player)
+	local state = Util.strAttr(player, "CritterState", "Free")
+	if not root or (state ~= "Free" and state ~= "Safe" and state ~= "Immune") then
+		return false
+	end
+	if Util.boolAttr(player, "CarryingCrate", false) or Util.inTagged("HeistZone", root.Position) then
+		return false
+	end
+	local a = active[player]
+	if a and a.mounted then
+		return true
+	end
+	if a then
+		mount(player, a)   -- your parked ride comes to you
+		return true
+	end
+	local p = DataService.get(player)
+	if not p then
+		return false
+	end
+	local rideId = RideService.bestRide(player)
+	local readyAt = p.season.rides.readyAt[rideId] or 0
+	local now = Util.now()
+	if now < readyAt then
+		if Rides.Behaviour.RetryOnCooldown then
+			mountPending[player] = true
+			task.delay(readyAt - now + 0.5, function()
+				mountPending[player] = nil
+				if player.Parent then
+					RideService.autoMount(player)
+				end
+			end)
+		end
+		return false
+	end
+	local newActive: Active = { rideId = rideId, model = buildChassis(rideId, player), mounted = false, saddle = {}, loading = 0 }
+	active[player] = newActive
+	mount(player, newActive)
+	syncSaddle(player)
+	return true
 end
 
 local function handleLoad(player: Player)
@@ -475,6 +624,21 @@ function RideService.init()
 				sendHome(player, false)
 			end
 		end)
+		-- Owner 2026-12-08: spawn / arrive already sitting in your car.
+		player.CharacterAdded:Connect(function(char: Model)
+			task.delay(Rides.Behaviour.SpawnDelay, function()
+				local t0 = os.clock()
+				while player.Parent and player.Character == char and not DataService.get(player) and os.clock() - t0 < 20 do
+					task.wait(0.5)
+				end
+				if player.Parent and player.Character == char then
+					RideService.autoMount(player)
+				end
+			end)
+		end)
+	end)
+	Players.PlayerRemoving:Connect(function(player: Player)
+		mountPending[player] = nil
 	end)
 end
 
@@ -488,7 +652,8 @@ function RideService.start()
 					local root = Util.getRoot(player)
 					local state = Util.strAttr(player, "CritterState", "Free")
 					if not root or state == "Bubbled" or state == "KO" or state == "InPen" or state == "Hidden"
-						or Util.inTagged("HeistZone", root.Position) or Util.inTagged("PlazaSafeZone", root.Position) then
+						or Util.inTagged("HeistZone", root.Position)
+						or (Rides.Behaviour.AutoParkInPlaza and Util.inTagged("PlazaSafeZone", root.Position)) then
 						park(player)
 					else
 						applySpeed(player)

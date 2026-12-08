@@ -1,0 +1,158 @@
+{
+  "_note": "Starter car (Shellby tortoise kart). Uploaded 2026-12-08 via Open Cloud. Template ReplicatedStorage.Assets.Rides.Default built in Crumbton (rotated 180 deg so front = -Z; the imported FBX came in front = +Z). Pivot = ground-contact centre via Body.PivotOffset. Template may not be saved in Crumbton (Studio disconnected before the save): rebuild from these ids if missing.",
+  "model_asset_id": 79044617895337,
+  "fbx": "assets/blender/out/fbx/car_shellby_v1/car_shellby_v1.fbx",
+  "fbx_lod1": "assets/blender/out/fbx/car_shellby_v1/car_shellby_v1_LOD1.fbx",
+  "tris_lod0_total": 3882,
+  "size_studs_xyz": [
+    5.04,
+    3.47,
+    7.44
+  ],
+  "textures_shared_by_all_parts": {
+    "files": {
+      "C": "assets/blender/out/fbx/car_shellby_v1/car_shellby_v1_Color.png",
+      "N": "assets/blender/out/fbx/car_shellby_v1/car_shellby_v1_Normal.png",
+      "R": "assets/blender/out/fbx/car_shellby_v1/car_shellby_v1_Roughness.png",
+      "M": "assets/blender/out/fbx/car_shellby_v1/car_shellby_v1_Metalness.png"
+    },
+    "map_size": 1024,
+    "decals": {
+      "C": 125629688630172,
+      "N": 113297740940670,
+      "R": 73782749974730,
+      "M": 87768574968349
+    },
+    "images": {
+      "C": 128648878264656,
+      "N": 126922321283793,
+      "R": 74162304482962,
+      "M": 99042436276635
+    }
+  },
+  "parts": [
+    {
+      "name": "Body",
+      "MeshId": 77656163165141,
+      "size_blender_measured": [
+        3.7,
+        3.003,
+        7.44
+      ],
+      "size_loaded": [
+        3.7,
+        3.003,
+        7.44
+      ],
+      "pivot_offset": [
+        0,
+        0,
+        0
+      ],
+      "tris": 2858,
+      "lod1_tris": 1428,
+      "note": "bbox centre is at (0, 1.971, 0.0) from the pivot (the body starts at y = 0.47; it does not reach the ground)"
+    },
+    {
+      "name": "Wheel_FL",
+      "MeshId": 126885668402939,
+      "size_blender_measured": [
+        0.68,
+        1.6,
+        1.6
+      ],
+      "size_loaded": [
+        0.68,
+        1.6,
+        1.6
+      ],
+      "pivot_offset": [
+        -2.15,
+        0.8,
+        -2.35
+      ],
+      "tris": 256,
+      "lod1_tris": 128,
+      "spin_axis": "local X"
+    },
+    {
+      "name": "Wheel_FR",
+      "MeshId": 86309721623422,
+      "size_blender_measured": [
+        0.68,
+        1.6,
+        1.6
+      ],
+      "size_loaded": [
+        0.68,
+        1.6,
+        1.6
+      ],
+      "pivot_offset": [
+        2.15,
+        0.8,
+        -2.35
+      ],
+      "tris": 256,
+      "lod1_tris": 128,
+      "spin_axis": "local X"
+    },
+    {
+      "name": "Wheel_RL",
+      "MeshId": 72464815978317,
+      "size_blender_measured": [
+        0.68,
+        1.6,
+        1.6
+      ],
+      "size_loaded": [
+        0.68,
+        1.6,
+        1.6
+      ],
+      "pivot_offset": [
+        -2.15,
+        0.8,
+        2.35
+      ],
+      "tris": 256,
+      "lod1_tris": 128,
+      "spin_axis": "local X"
+    },
+    {
+      "name": "Wheel_RR",
+      "MeshId": 114646944260033,
+      "size_blender_measured": [
+        0.68,
+        1.6,
+        1.6
+      ],
+      "size_loaded": [
+        0.68,
+        1.6,
+        1.6
+      ],
+      "pivot_offset": [
+        2.15,
+        0.8,
+        2.35
+      ],
+      "tris": 256,
+      "lod1_tris": 128,
+      "spin_axis": "local X"
+    }
+  ],
+  "wheel_note": "Axle centre = pivot. The hubcap side makes each wheel bbox centre sit 0.03 studs outward along X from the axle (on the axle line), so spinning about the bbox centre's X axis is also correct.",
+  "seat_point": [
+    0,
+    1.32,
+    0.85
+  ],
+  "seat_note": "Driver hips: top of the seat cushion, 0.85 behind the centre. The cockpit rim is about 2.6-3.5 studs high.",
+  "cargo_point": [
+    0,
+    1.19,
+    3.05
+  ],
+  "cargo_note": "Floor centre of the wooden cargo tray at the back, inside size about 2.7 x 1.1 (x, z), walls 0.42 high."
+}
