@@ -1,0 +1,25 @@
+{
+ "pieces": {
+  "gdoor_panel_1": {
+   "glow": false,
+   "tris": 2840
+  },
+  "gdoor_panel_2": {
+   "glow": false,
+   "tris": 2296
+  },
+  "gdoor_panel_3": {
+   "glow": false,
+   "tris": 2296
+  },
+  "gdoor_panel_4": {
+   "glow": true,
+   "tris": 1788
+  },
+  "gdoor_track": {
+   "glow": false,
+   "tris": 7400
+  }
+ },
+ "palette_colors": 11
+}
