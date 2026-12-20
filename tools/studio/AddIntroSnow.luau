@@ -80,3 +80,6 @@ return table.concat(made, "\n")
 -- Then capped for cheap devices (applied 2026-12-20): Street SnowNear Crystals 30/s, Soft 50/s; SnowFar Soft 70/s.
 -- Playtest-tuned (2026-12-20): all emitters LightInfluence 0.3; Crystals Size 0.32 -> 0.28; Alley SnowNear resized to
 -- 36x30 at (6, 26, -7) (z -22..8, so flakes stay a few studs from the camera at z ~13), Crystals 16/s, Soft 26/s.
+-- Owner 2026-12-20 12:18 "Make the particles smaller and more dense with less offset" (applied): every emitter Rate x2.5,
+-- SpreadAngle 3, Acceleration (0.12, -0.4, 0.06), Speed 3.5..4.5; sizes Crystals 0.18, near Soft 0.2, far Soft 0.32.
+-- Rates now: Alley near 40/65, lane 145; Street near 75/125, far 175; Home yard 42/67.
