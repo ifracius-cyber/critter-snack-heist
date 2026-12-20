@@ -1,0 +1,37 @@
+{
+ "pieces": {
+  "alley_dumpster": {
+   "glow": false,
+   "tris": 1052
+  },
+  "alley_trash_bags": {
+   "glow": false,
+   "tris": 1696
+  },
+  "alley_wall_lamp": {
+   "glow": true,
+   "tris": 1004
+  },
+  "rest_back_door": {
+   "glow": true,
+   "tris": 1444
+  },
+  "rest_pendant_lamp": {
+   "glow": true,
+   "tris": 668
+  },
+  "rest_pizza_oven": {
+   "glow": true,
+   "tris": 2470
+  },
+  "rest_prep_counter": {
+   "glow": false,
+   "tris": 3196
+  },
+  "rest_wall_shelf": {
+   "glow": false,
+   "tris": 1764
+  }
+ },
+ "palette_colors": 35
+}
