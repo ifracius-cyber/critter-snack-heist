@@ -1,0 +1,65 @@
+{
+ "pieces": {
+  "home_armchair": {
+   "glow": false,
+   "tris": 3056
+  },
+  "home_backpack": {
+   "glow": false,
+   "tris": 1520
+  },
+  "home_bed_single": {
+   "glow": false,
+   "tris": 4040
+  },
+  "home_bookshelf": {
+   "glow": false,
+   "tris": 7376
+  },
+  "home_coffee_table": {
+   "glow": false,
+   "tris": 1060
+  },
+  "home_dresser": {
+   "glow": false,
+   "tris": 2268
+  },
+  "home_floor_lamp": {
+   "glow": true,
+   "tris": 736
+  },
+  "home_nightstand": {
+   "glow": false,
+   "tris": 880
+  },
+  "home_phone": {
+   "glow": true,
+   "tris": 380
+  },
+  "home_red_cap": {
+   "glow": false,
+   "tris": 1742
+  },
+  "home_rug": {
+   "glow": false,
+   "tris": 640
+  },
+  "home_side_table": {
+   "glow": false,
+   "tris": 1080
+  },
+  "home_sofa": {
+   "glow": false,
+   "tris": 4040
+  },
+  "home_table_lamp": {
+   "glow": true,
+   "tris": 984
+  },
+  "home_tv_stand": {
+   "glow": false,
+   "tris": 1232
+  }
+ },
+ "palette_colors": 45
+}
