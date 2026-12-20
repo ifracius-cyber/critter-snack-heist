@@ -1,0 +1,306 @@
+{
+ "furn_cc_display_cabinet": {
+  "parts": [
+   "furn_cc_display_cabinet",
+   "furn_cc_display_cabinet__glass"
+  ],
+  "tris": {
+   "furn_cc_display_cabinet": 3748,
+   "furn_cc_display_cabinet__glass": 1248
+  },
+  "tris_total": 4996,
+  "size_xyz_blender": [
+   4.0,
+   1.75,
+   6.47
+  ],
+  "hitbox_roblox": [
+   4,
+   6.5,
+   1.75
+  ],
+  "anchor": "floor",
+  "scale_fit": 1.0,
+  "fits": true,
+  "min_z": 0.0,
+  "max_z": 6.47,
+  "max_y": 0.875,
+  "surfaces": [],
+  "lights": [
+   {
+    "kind": "spot",
+    "pos": [
+     0.0,
+     -0.475,
+     5.5
+    ],
+    "dir": [
+     0,
+     0.25,
+     -1
+    ],
+    "color": "#FFE7A8",
+    "range": 8,
+    "brightness": 2.2,
+    "angle": 70
+   }
+  ],
+  "lod1_tris": 1166
+ },
+ "furn_cc_trophy_pedestal": {
+  "parts": [
+   "furn_cc_trophy_pedestal",
+   "furn_cc_trophy_pedestal__glass"
+  ],
+  "tris": {
+   "furn_cc_trophy_pedestal": 1148,
+   "furn_cc_trophy_pedestal__glass": 300
+  },
+  "tris_total": 1448,
+  "size_xyz_blender": [
+   1.75,
+   1.75,
+   4.46
+  ],
+  "hitbox_roblox": [
+   1.75,
+   4.5,
+   1.75
+  ],
+  "anchor": "floor",
+  "scale_fit": 1.0,
+  "fits": true,
+  "min_z": 0.0,
+  "max_z": 4.46,
+  "max_y": 0.875,
+  "surfaces": [],
+  "lights": [
+   {
+    "kind": "spot",
+    "pos": [
+     0.0,
+     -0.2,
+     4.45
+    ],
+    "dir": [
+     0,
+     0.15,
+     -1
+    ],
+    "color": "#FFF4D6",
+    "range": 6,
+    "brightness": 1.8,
+    "angle": 45
+   }
+  ],
+  "lod1_tris": 380
+ },
+ "furn_cc_grail_frame": {
+  "parts": [
+   "furn_cc_grail_frame",
+   "furn_cc_grail_frame__glass"
+  ],
+  "tris": {
+   "furn_cc_grail_frame": 564,
+   "furn_cc_grail_frame__glass": 132
+  },
+  "tris_total": 696,
+  "size_xyz_blender": [
+   4.0,
+   0.33,
+   2.5
+  ],
+  "hitbox_roblox": [
+   4,
+   2.5,
+   0.35
+  ],
+  "anchor": "wall",
+  "scale_fit": 1.0,
+  "fits": true,
+  "min_z": 0.0,
+  "max_z": 2.5,
+  "max_y": 0.175,
+  "surfaces": [],
+  "lights": [
+   {
+    "kind": "spot",
+    "pos": [
+     0.0,
+     -0.275,
+     2.28
+    ],
+    "dir": [
+     0,
+     0.2,
+     -1
+    ],
+    "color": "#FFE7A8",
+    "range": 5,
+    "brightness": 1.5,
+    "angle": 80
+   }
+  ],
+  "lod1_tris": 174
+ },
+ "furn_cc_lounge_chair": {
+  "parts": [
+   "furn_cc_lounge_chair"
+  ],
+  "tris": {
+   "furn_cc_lounge_chair": 4740
+  },
+  "tris_total": 4740,
+  "size_xyz_blender": [
+   2.98,
+   2.848,
+   3.4
+  ],
+  "hitbox_roblox": [
+   3,
+   3.75,
+   3
+  ],
+  "anchor": "floor",
+  "scale_fit": 1.0,
+  "fits": true,
+  "min_z": 0.0,
+  "max_z": 3.4003,
+  "max_y": 1.4239,
+  "surfaces": [],
+  "lights": [],
+  "lod1_tris": 1658
+ },
+ "furn_cc_neon_sign": {
+  "parts": [
+   "furn_cc_neon_sign",
+   "furn_cc_neon_sign__glass",
+   "furn_cc_neon_sign__neon"
+  ],
+  "tris": {
+   "furn_cc_neon_sign": 204,
+   "furn_cc_neon_sign__glass": 92,
+   "furn_cc_neon_sign__neon": 840
+  },
+  "tris_total": 1136,
+  "size_xyz_blender": [
+   4.0,
+   0.2,
+   1.5
+  ],
+  "hitbox_roblox": [
+   4,
+   1.5,
+   0.25
+  ],
+  "anchor": "wall",
+  "scale_fit": 1.0,
+  "fits": true,
+  "min_z": 0.0,
+  "max_z": 1.5,
+  "max_y": 0.125,
+  "surfaces": [],
+  "lights": [
+   {
+    "kind": "point",
+    "pos": [
+     0.0,
+     -0.375,
+     0.75
+    ],
+    "color": "#FFC94A",
+    "range": 7,
+    "brightness": 1.2
+   }
+  ],
+  "lod1_tris": 70
+ },
+ "furn_seat_couch": {
+  "parts": [
+   "furn_seat_couch"
+  ],
+  "tris": {
+   "furn_seat_couch": 4752
+  },
+  "tris_total": 4752,
+  "size_xyz_blender": [
+   7.0,
+   3.25,
+   2.877
+  ],
+  "hitbox_roblox": [
+   7,
+   3.5,
+   3.25
+  ],
+  "anchor": "floor",
+  "scale_fit": 1.0,
+  "fits": true,
+  "min_z": 0.0,
+  "max_z": 2.8774,
+  "max_y": 1.625,
+  "surfaces": [],
+  "lights": [],
+  "lod1_tris": 1662
+ },
+ "furn_store_bookshelf": {
+  "parts": [
+   "furn_store_bookshelf",
+   "furn_store_bookshelf__glass"
+  ],
+  "tris": {
+   "furn_store_bookshelf": 4928,
+   "furn_store_bookshelf__glass": 44
+  },
+  "tris_total": 4972,
+  "size_xyz_blender": [
+   4.0,
+   1.5,
+   6.5
+  ],
+  "hitbox_roblox": [
+   4,
+   6.5,
+   1.5
+  ],
+  "anchor": "floor",
+  "scale_fit": 1.0,
+  "fits": true,
+  "min_z": 0.0,
+  "max_z": 6.5,
+  "max_y": 0.75,
+  "surfaces": [
+   6.5
+  ],
+  "lights": [],
+  "lod1_tris": 1660
+ },
+ "furn_bed_double": {
+  "parts": [
+   "furn_bed_double"
+  ],
+  "tris": {
+   "furn_bed_double": 5260
+  },
+  "tris_total": 5260,
+  "size_xyz_blender": [
+   5.492,
+   7.489,
+   3.5
+  ],
+  "hitbox_roblox": [
+   5.5,
+   3.5,
+   7.5
+  ],
+  "anchor": "floor",
+  "scale_fit": 0.999,
+  "fits": true,
+  "min_z": 0.0,
+  "max_z": 3.5,
+  "max_y": 3.7447,
+  "surfaces": [],
+  "lights": [],
+  "lod1_tris": 1840
+ }
+}
