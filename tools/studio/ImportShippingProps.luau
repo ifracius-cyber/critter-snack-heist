@@ -1,7 +1,7 @@
 --!nocheck
 -- ImportShippingProps (owner OK 2026-12-20 "Looks good!"): 12 packing mini-game props from
 -- Assets/blender/auctioneer/build_shipping_props.py -> export_propset_roblox.py (palette atlas, LOD1 0.35).
--- Group 6338302: Model 128493512279808 (LOD0), Model 95685772021298 (LOD1), palette Image 98846289555639.
+-- Group 6338302: Model 128493512279808 (LOD0), Model 95685772021298 (LOD1), palette Image 132773549197342 tex_ship_props_palette (sRGB; the first upload 98846289555639 held linear colours and showed too dark).
 -- Templates: ReplicatedStorage.Stream.Shipping.<name> = Hitbox Part (mesh bounds, PrimaryPart, pivot at the bottom
 -- centre, invisible, no collision) + "Mesh" MeshPart (palette, RenderFidelity Automatic, front -Z).
 -- LOD1 MeshParts -> ReplicatedStorage.Stream.ShippingLOD1.<name>. Nothing is placed in the world.
@@ -12,7 +12,7 @@ local IS = game:GetService("InsertService")
 local RS = game:GetService("ReplicatedStorage")
 local SS = game:GetService("ServerStorage")
 
-local LOD0, LOD1, PALETTE = 128493512279808, 95685772021298, "rbxassetid://98846289555639"
+local LOD0, LOD1, PALETTE = 128493512279808, 95685772021298, "rbxassetid://132773549197342"
 local META = {
 	ship_paper_wad = { "Pad", "Basic" },
 	ship_paper_fill = { "Pad", "Basic" },

@@ -1,0 +1,21 @@
+{
+ "pieces": {
+  "ship_box_medium_closed": {
+   "glow": false,
+   "tris": 2328
+  },
+  "ship_box_medium_open": {
+   "glow": false,
+   "tris": 3092
+  },
+  "ship_box_small_closed": {
+   "glow": false,
+   "tris": 2360
+  },
+  "ship_box_small_open": {
+   "glow": false,
+   "tris": 2860
+  }
+ },
+ "palette_colors": 7
+}
