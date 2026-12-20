@@ -83,3 +83,6 @@ return table.concat(made, "\n")
 -- Owner 2026-12-20 12:18 "Make the particles smaller and more dense with less offset" (applied): every emitter Rate x2.5,
 -- SpreadAngle 3, Acceleration (0.12, -0.4, 0.06), Speed 3.5..4.5; sizes Crystals 0.18, near Soft 0.2, far Soft 0.32.
 -- Rates now: Alley near 40/65, lane 145; Street near 75/125, far 175; Home yard 42/67.
+-- Owner 2026-12-20 12:19 "Make the flakes fall slowly too, not too fast" (applied): Speed 1.6..2.2, Acceleration
+-- (0.06, -0.08, 0.03), RotSpeed -25..25, Rate x0.6; each volume part now spans ground to its top (Size.Y = top,
+-- centred at top/2) so the air is full the moment a shot cuts in; Lifetime 10..14.
