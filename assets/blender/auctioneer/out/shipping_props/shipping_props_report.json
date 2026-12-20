@@ -1,0 +1,182 @@
+{
+ "ship_tape_gun": {
+  "tris": 4532,
+  "size_xyz_blender": [
+   1.02,
+   0.385,
+   1.014
+  ],
+  "hitbox_roblox": [
+   1.0,
+   1.0,
+   0.45
+  ],
+  "min_z": 0.0,
+  "lod1_tris": 1580
+ },
+ "ship_tape_roll": {
+  "tris": 1880,
+  "size_xyz_blender": [
+   0.54,
+   0.597,
+   0.212
+  ],
+  "hitbox_roblox": [
+   0.6,
+   0.25,
+   0.65
+  ],
+  "min_z": 0.0,
+  "lod1_tris": 654
+ },
+ "ship_tape_seal": {
+  "tris": 36,
+  "size_xyz_blender": [
+   1.024,
+   0.45,
+   0.28
+  ],
+  "hitbox_roblox": [
+   1.05,
+   0.3,
+   0.45
+  ],
+  "min_z": 0.0,
+  "lod1_tris": 6
+ },
+ "ship_bubble_roll": {
+  "tris": 13696,
+  "size_xyz_blender": [
+   1.54,
+   1.226,
+   0.85
+  ],
+  "hitbox_roblox": [
+   1.6,
+   0.85,
+   1.3
+  ],
+  "min_z": 0.0,
+  "lod1_tris": 4790
+ },
+ "ship_bubble_wrap": {
+  "tris": 3036,
+  "size_xyz_blender": [
+   1.1,
+   0.856,
+   0.414
+  ],
+  "hitbox_roblox": [
+   1.15,
+   0.45,
+   0.85
+  ],
+  "min_z": 0.0,
+  "lod1_tris": 1054
+ },
+ "ship_peanuts_carton": {
+  "tris": 14728,
+  "size_xyz_blender": [
+   1.75,
+   1.608,
+   1.05
+  ],
+  "hitbox_roblox": [
+   1.6,
+   1.4,
+   1.7
+  ],
+  "min_z": 0.0,
+  "lod1_tris": 5133
+ },
+ "ship_peanut_fill": {
+  "tris": 12480,
+  "size_xyz_blender": [
+   1.055,
+   1.083,
+   0.38
+  ],
+  "hitbox_roblox": [
+   1.05,
+   0.4,
+   1.05
+  ],
+  "min_z": 0.0,
+  "lod1_tris": 4368
+ },
+ "ship_paper_wad": {
+  "tris": 1280,
+  "size_xyz_blender": [
+   0.554,
+   0.462,
+   0.39
+  ],
+  "hitbox_roblox": [
+   0.55,
+   0.45,
+   0.5
+  ],
+  "min_z": 0.0,
+  "lod1_tris": 448
+ },
+ "ship_paper_fill": {
+  "tris": 13560,
+  "size_xyz_blender": [
+   1.2,
+   1.231,
+   0.386
+  ],
+  "hitbox_roblox": [
+   1.05,
+   0.5,
+   1.05
+  ],
+  "min_z": 0.0,
+  "lod1_tris": 4746
+ },
+ "ship_label": {
+  "tris": 3172,
+  "size_xyz_blender": [
+   0.9,
+   0.018,
+   1.35
+  ],
+  "hitbox_roblox": [
+   0.9,
+   1.35,
+   0.03
+  ],
+  "min_z": 0.0,
+  "lod1_tris": 1096
+ },
+ "ship_label_printer": {
+  "tris": 4856,
+  "size_xyz_blender": [
+   0.954,
+   1.619,
+   0.57
+  ],
+  "hitbox_roblox": [
+   1.0,
+   0.7,
+   1.75
+  ],
+  "min_z": 0.0,
+  "lod1_tris": 1683
+ },
+ "ship_dropoff_bin": {
+  "tris": 3728,
+  "size_xyz_blender": [
+   2.87,
+   2.802,
+   4.208
+  ],
+  "hitbox_roblox": [
+   3.0,
+   4.6,
+   2.7
+  ],
+  "min_z": 0.0,
+  "lod1_tris": 1284
+ }
+}

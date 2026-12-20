@@ -1,0 +1,53 @@
+{
+ "pieces": {
+  "ship_bubble_roll": {
+   "glow": false,
+   "tris": 13696
+  },
+  "ship_bubble_wrap": {
+   "glow": false,
+   "tris": 3036
+  },
+  "ship_dropoff_bin": {
+   "glow": false,
+   "tris": 3728
+  },
+  "ship_label": {
+   "glow": false,
+   "tris": 3172
+  },
+  "ship_label_printer": {
+   "glow": true,
+   "tris": 4856
+  },
+  "ship_paper_fill": {
+   "glow": false,
+   "tris": 13560
+  },
+  "ship_paper_wad": {
+   "glow": false,
+   "tris": 1280
+  },
+  "ship_peanut_fill": {
+   "glow": false,
+   "tris": 12480
+  },
+  "ship_peanuts_carton": {
+   "glow": false,
+   "tris": 14728
+  },
+  "ship_tape_gun": {
+   "glow": false,
+   "tris": 4532
+  },
+  "ship_tape_roll": {
+   "glow": false,
+   "tris": 1880
+  },
+  "ship_tape_seal": {
+   "glow": false,
+   "tris": 36
+  }
+ },
+ "palette_colors": 25
+}

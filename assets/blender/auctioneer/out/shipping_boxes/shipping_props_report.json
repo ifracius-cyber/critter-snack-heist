@@ -1,0 +1,58 @@
+{
+ "ship_box_small_closed": {
+  "tris": 2360,
+  "size_xyz_blender": [
+   1.826,
+   1.526,
+   1.4
+  ],
+  "hitbox_roblox": [
+   1.82,
+   1.4,
+   1.52
+  ],
+  "min_z": 0.0
+ },
+ "ship_box_small_open": {
+  "tris": 2860,
+  "size_xyz_blender": [
+   3.146,
+   2.891,
+   1.427
+  ],
+  "hitbox_roblox": [
+   3.15,
+   1.43,
+   2.89
+  ],
+  "min_z": 0.0
+ },
+ "ship_box_medium_closed": {
+  "tris": 2328,
+  "size_xyz_blender": [
+   2.626,
+   2.226,
+   2.0
+  ],
+  "hitbox_roblox": [
+   2.62,
+   2.0,
+   2.22
+  ],
+  "min_z": 0.0
+ },
+ "ship_box_medium_open": {
+  "tris": 3092,
+  "size_xyz_blender": [
+   4.615,
+   4.276,
+   2.027
+  ],
+  "hitbox_roblox": [
+   4.62,
+   2.03,
+   4.28
+  ],
+  "min_z": 0.0
+ }
+}
