@@ -1,0 +1,218 @@
+{
+ "furn_gear_phone_tripod": {
+  "tris": 2368,
+  "size_xyz_blender": [
+   1.25,
+   1.102,
+   4.37
+  ],
+  "hitbox_roblox": [
+   1.5,
+   4.5,
+   1.5
+  ],
+  "scale_fit": 1.0,
+  "fits": true,
+  "min_z": 0.0,
+  "max_z": 4.37,
+  "lod1_tris": 806
+ },
+ "furn_gear_webcam": {
+  "tris": 1344,
+  "size_xyz_blender": [
+   0.78,
+   0.416,
+   0.722
+  ],
+  "hitbox_roblox": [
+   0.9,
+   0.8,
+   0.6
+  ],
+  "scale_fit": 1.0,
+  "fits": true,
+  "min_z": 0.0,
+  "max_z": 0.7225,
+  "lod1_tris": 452
+ },
+ "furn_gear_dslr_tripod": {
+  "tris": 5308,
+  "size_xyz_blender": [
+   1.878,
+   1.931,
+   4.9
+  ],
+  "hitbox_roblox": [
+   2,
+   5,
+   2
+  ],
+  "scale_fit": 1.0,
+  "fits": true,
+  "min_z": 0.0,
+  "max_z": 4.9,
+  "lod1_tris": 1729
+ },
+ "furn_gear_ring_light": {
+  "tris": 3180,
+  "size_xyz_blender": [
+   1.357,
+   0.962,
+   5.0
+  ],
+  "hitbox_roblox": [
+   1.5,
+   5,
+   1.5
+  ],
+  "scale_fit": 0.962,
+  "fits": true,
+  "min_z": 0.0,
+  "max_z": 5.0,
+  "lod1_tris": 1112
+ },
+ "furn_gear_softbox": {
+  "tris": 1656,
+  "size_xyz_blender": [
+   1.595,
+   2.0,
+   4.647
+  ],
+  "hitbox_roblox": [
+   2.5,
+   6,
+   2
+  ],
+  "scale_fit": 0.835,
+  "fits": true,
+  "min_z": 0.0,
+  "max_z": 4.6471,
+  "lod1_tris": 562
+ },
+ "furn_gear_rgb_tubes": {
+  "tris": 2580,
+  "size_xyz_blender": [
+   2.341,
+   0.66,
+   5.196
+  ],
+  "hitbox_roblox": [
+   2.5,
+   5.5,
+   1.5
+  ],
+  "scale_fit": 1.0,
+  "fits": true,
+  "min_z": 0.0,
+  "max_z": 5.1955,
+  "lod1_tris": 902
+ },
+ "furn_gear_headset": {
+  "tris": 2192,
+  "size_xyz_blender": [
+   0.797,
+   0.64,
+   1.055
+  ],
+  "hitbox_roblox": [
+   0.9,
+   1.1,
+   0.7
+  ],
+  "scale_fit": 1.0,
+  "fits": true,
+  "min_z": 0.0,
+  "max_z": 1.055,
+  "lod1_tris": 767
+ },
+ "furn_gear_usb_mic": {
+  "tris": 2192,
+  "size_xyz_blender": [
+   0.54,
+   0.54,
+   1.183
+  ],
+  "hitbox_roblox": [
+   0.6,
+   1.2,
+   0.6
+  ],
+  "scale_fit": 1.0,
+  "fits": true,
+  "min_z": 0.0,
+  "max_z": 1.1828,
+  "lod1_tris": 765
+ },
+ "furn_gear_boom_mic": {
+  "tris": 2248,
+  "size_xyz_blender": [
+   0.69,
+   1.861,
+   1.81
+  ],
+  "hitbox_roblox": [
+   1.2,
+   2.4,
+   2.0
+  ],
+  "scale_fit": 1.0,
+  "fits": true,
+  "min_z": 0.0,
+  "max_z": 1.81,
+  "lod1_tris": 782
+ },
+ "furn_gear_single_monitor": {
+  "tris": 680,
+  "size_xyz_blender": [
+   2.3,
+   0.55,
+   1.751
+  ],
+  "hitbox_roblox": [
+   2.4,
+   1.8,
+   0.8
+  ],
+  "scale_fit": 1.0,
+  "fits": true,
+  "min_z": 0.0,
+  "max_z": 1.7512,
+  "lod1_tris": 192
+ },
+ "furn_gear_dual_monitor": {
+  "tris": 1424,
+  "size_xyz_blender": [
+   3.8,
+   0.776,
+   1.61
+  ],
+  "hitbox_roblox": [
+   4,
+   2,
+   1
+  ],
+  "scale_fit": 1.0,
+  "fits": true,
+  "min_z": 0.0,
+  "max_z": 1.61,
+  "lod1_tris": 426
+ },
+ "furn_gear_triple_monitor": {
+  "tris": 2536,
+  "size_xyz_blender": [
+   5.62,
+   1.513,
+   1.91
+  ],
+  "hitbox_roblox": [
+   6,
+   2.2,
+   1.6
+  ],
+  "scale_fit": 1.0,
+  "fits": true,
+  "min_z": 0.0,
+  "max_z": 1.91,
+  "lod1_tris": 772
+ }
+}

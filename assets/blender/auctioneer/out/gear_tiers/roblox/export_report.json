@@ -1,0 +1,53 @@
+{
+ "pieces": {
+  "furn_gear_boom_mic": {
+   "glow": true,
+   "tris": 2248
+  },
+  "furn_gear_dslr_tripod": {
+   "glow": true,
+   "tris": 5308
+  },
+  "furn_gear_dual_monitor": {
+   "glow": true,
+   "tris": 1424
+  },
+  "furn_gear_headset": {
+   "glow": true,
+   "tris": 2192
+  },
+  "furn_gear_phone_tripod": {
+   "glow": true,
+   "tris": 2368
+  },
+  "furn_gear_rgb_tubes": {
+   "glow": true,
+   "tris": 2580
+  },
+  "furn_gear_ring_light": {
+   "glow": true,
+   "tris": 3180
+  },
+  "furn_gear_single_monitor": {
+   "glow": true,
+   "tris": 680
+  },
+  "furn_gear_softbox": {
+   "glow": true,
+   "tris": 1656
+  },
+  "furn_gear_triple_monitor": {
+   "glow": true,
+   "tris": 2536
+  },
+  "furn_gear_usb_mic": {
+   "glow": true,
+   "tris": 2192
+  },
+  "furn_gear_webcam": {
+   "glow": true,
+   "tris": 1344
+  }
+ },
+ "palette_colors": 30
+}
