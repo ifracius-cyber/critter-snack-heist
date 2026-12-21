@@ -2,7 +2,7 @@
 -- ImportPlotTier2 (owner OK 2026-12-20 21:30 UTC "Everything else is OK"): the Tier 2 "Fixed-Up Garage" Blender
 -- pieces from Assets/blender/auctioneer/build_plot_tier2.py -> export_propset_roblox.py (palette atlas, LOD1 0.35).
 -- Group 6338302: Model 129919793095435 plot_t2_props (LOD0), Model 90682514245630 plot_t2_props_lod1,
--- Image 125111489088344 tex_plot_t2_palette.
+-- Image 125111489088344 tex_plot_t2_palette (v1), 135801257909074 tex_plot_t2_palette_v3 (cream hex felt, live; v2 126925252991178 was an unchanged re-upload).
 -- Installs into ServerStorage.AssetLibrary.Plots.Tier2.House.Garage:
 --   * GarageDoor Panel1..4 -> full-view glass panels. Same track; Offset = CFrame.new(import position), the
 --     same maths as the old door (Angles(0,pi,0) * import-rel CFrame).
@@ -14,7 +14,7 @@ local IS = game:GetService("InsertService")
 local SS = game:GetService("ServerStorage")
 local CS = game:GetService("CollectionService")
 
-local LOD0, LOD1, PALETTE = 129919793095435, 90682514245630, "rbxassetid://125111489088344"
+local LOD0, LOD1, PALETTE = 129919793095435, 90682514245630, "rbxassetid://135801257909074"
 local H = 2.7
 local COOL = Color3.fromRGB(255, 248, 236)
 
