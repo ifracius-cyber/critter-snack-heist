@@ -46,6 +46,8 @@ Rules for agents:
 | plot_t3_props_v2 / _lod1 (Studio Apartment: stair, loft window, door, lantern; `ServerStorage.AssetLibrary.PlotTier3(LOD1)`) | 128074805090698 / 70711784012899 |
 | plot_t3_props / _lod1 (old 14-riser stair, unused) | 134359610800685 / 81502266207794 |
 | tex_plot_t2_palette_v3 / tex_plot_t3_palette (Image) | 135801257909074 / 92923668271765 |
+| ship_pack_station_levels / _lod1 (packing station L1-L4; `ReplicatedStorage.Stream.Shipping(LOD1).ship_pack_station_l1..l4`, raw in `ServerStorage.AssetLibrary.PackStation(LOD1)`) | 132635692528946 / 97345185979445 |
+| tex_ship_pack_station_palette (Image) | 91349225778966 |
 | src_furn_pack2_set7 / _lod1 | 140504866499668 / 127171471815829 |
 | src_furn_pack2_bed / _lod1 | 123855626312203 / 99207829848561 |
 | src_furn_pack1 / _lod1 | 93740935874735 / 128936324138433 |
